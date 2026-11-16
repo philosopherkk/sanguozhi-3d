@@ -81,6 +81,12 @@ export interface ImperialEvent extends TimelineDateFields {
   quoteHeading?: string
   note?: string
   disputed?: boolean
+  /**
+   * 關鍵事變：導致時代改變，或令地圖上一個政權出現／消失的事件。
+   * 判據取自資料本身（`ticks` 轉折年、快照換圖年、勢力 `activeFrom`／`activeTo`），
+   * 不是主觀分級；詳情卡要寫明點解呢一年改變了格局。
+   */
+  critical?: boolean
   /** 同時期另一國（日本）的對應事件 */
   crossRefs?: CrossRef[]
 }

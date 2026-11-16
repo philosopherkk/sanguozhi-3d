@@ -39,6 +39,12 @@ export interface TimelineEvent extends Sourced, TimelineDateFields {
   factions: FactionId[]
   location: string
   type: EventType
+  /**
+   * 關鍵事變：導致時代改變，或令地圖上一個政權出現／消失的事件。
+   * 判據取自資料本身（轉折年、快照換圖年、勢力興亡年），不是主觀分級；
+   * 詳情卡要寫明點解呢一年改變了格局。
+   */
+  critical?: boolean
 }
 
 export interface Faction {
