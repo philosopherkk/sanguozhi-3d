@@ -44,10 +44,9 @@ export interface SengokuTimelineEvent extends SengokuSourced, TimelineDateFields
   location: string
   type: SengokuEventType
   /**
-   * 關鍵事變：導致時代改變、令地圖上一個政權出現／消失，或令整體權力格局
-   * 改變（政治轉折，如政體更替、攝政與軍權轉移）之事件。
+   * 關鍵事變：導致時代改變，或令地圖上一個政權出現／消失的事件。
    * 判據取自資料本身（轉折年、快照換圖年、勢力興亡年），不是主觀分級；
-   * 詳情卡要寫明點解呢一年改變了格局。盤點見 scripts/audit_critical.mjs。
+   * 詳情卡要寫明點解呢一年改變了格局。
    */
   critical?: boolean
 }

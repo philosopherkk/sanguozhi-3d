@@ -18,11 +18,9 @@ export interface EraEvent extends TimelineDateFields {
   disputed?: boolean
   note?: string
   /**
-   * 關鍵事變：導致時代改變、令地圖上一個政權出現／消失，或令整體權力格局
-   * 改變（政治轉折，如政體更替、攝政與軍權轉移）之事件。
+   * 關鍵事變：導致時代改變，或令地圖上一個政權出現／消失的事件。
    * 判據取自資料本身（`keyYears`、勢力 `activeFrom`／`activeTo`、時代界線年），
    * 不是主觀分級；詳情卡要寫明點解呢一年改變了格局。
-   * 盤點見 scripts/audit_critical.mjs。
    */
   critical?: boolean
   /** 同時期另一國（中國）的對應事件 */
