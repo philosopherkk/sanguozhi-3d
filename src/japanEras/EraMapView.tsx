@@ -5,6 +5,8 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
+import { MapCredit } from '../components/MapCredit'
+import { CollapsiblePowerBoard } from '../components/CollapsiblePowerBoard'
 import { MapLayerBar } from '../components/map/MapLayerBar'
 import { MapRouteLegend } from '../components/map/MapRouteLegend'
 import {
@@ -346,13 +348,19 @@ export function EraMapView({
           </div>
         ) : null}
         <p className="map-2d__basemap-title">
-          {mapBase
-            ? mapBase.title ?? '亞洲—太平洋戰區（今測海岸線）'
-            : '現代列島地勢'} · 勢力示意採 {territoryYear}
-          年快照 · 滾輪縮放，拖曳平移
+          <span className="map-2d__basemap-name">
+            {mapBase
+              ? mapBase.title ?? '亞洲—太平洋戰區（今測海岸線）'
+              : '現代列島地勢'}
+          </span>
+          <span className="map-2d__basemap-meta">
+             · 勢力示意採 {territoryYear} 年快照 ·{' '}
+            <span className="map-2d__hint-desktop">滾輪縮放，拖曳平移</span>
+            <span className="map-2d__hint-touch">雙指縮放</span>
+          </span>
         </p>
       </div>
-      <p className="map-2d__credit">
+      <MapCredit>
         底圖：
         {mapBase ? (
           `${mapBase.credit}。`
@@ -370,7 +378,7 @@ export function EraMapView({
         {fringeFootnote ? ` 外周：${fringeFootnote}` : ''}
         渡海只標壇之浦與箱館。色塊預設半透明（約
         0.62，點選約 0.78）。{shadeNote}
-      </p>
+      </MapCredit>
     </div>
   )
 }
@@ -394,8 +402,7 @@ export function EraPowerBoard({
 }) {
   const intro = selectedFaction ? eraIntro?.(selectedFaction) : undefined
   return (
-    <div className="power-board">
-      <p className="power-board__title">勢力佔區（{territoryYear} 快照）</p>
+    <CollapsiblePowerBoard title={`勢力佔區（${territoryYear} 快照）`}>
       {intro ? (
         <p className="power-board__sub">
           <strong>時代簡介 · </strong>
@@ -425,6 +432,6 @@ export function EraPowerBoard({
           )
         })}
       </ul>
-    </div>
+    </CollapsiblePowerBoard>
   )
 }

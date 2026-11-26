@@ -118,14 +118,14 @@
 
 .side-rail__label {
   margin-right: auto;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   color: var(--accent);
 }
 
 .side-rail__map-first {
   font: inherit;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.15rem 0.35rem;
   border: 1px solid var(--line);
@@ -136,6 +136,22 @@
 
 .side-rail__map-first {
   color: var(--ink);
+}
+
+/* 窄屏用「回到地圖」如實描述捲回地圖的行為（見 backToMap）；
+   桌面與平板維持「顯示地圖」——那裡的行為是收合側欄讓出地圖。 */
+.side-rail__map-first--mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .side-rail__map-first--desktop {
+    display: none;
+  }
+
+  .side-rail__map-first--mobile {
+    display: inline;
+  }
 }
 
 .side-rail__chips {
@@ -150,7 +166,7 @@
 
 .side-rail__chip {
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   padding: 0.55rem 0.2rem;
   writing-mode: vertical-rl;
@@ -202,7 +218,7 @@
 }
 
 .collapsible-shell__hint {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   letter-spacing: 0.06em;
   overflow: hidden;
@@ -214,7 +230,7 @@
 .collapsible-shell__toggle {
   margin-left: auto;
   font: inherit;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.12rem 0.35rem;
   border: 1px solid var(--line);
@@ -234,6 +250,8 @@
 
 .collapsible-shell__body {
   overflow: auto;
+  /* 面板內滾到盡頭不連鎖滾動背後頁面（同 .content-dock__body 慣例） */
+  overscroll-behavior: contain;
   min-height: 0;
   padding: 0 0.4rem 0.45rem;
 }
@@ -248,12 +266,13 @@
 }
 
 .map-stage-dock--tl {
-  max-width: min(22.5rem, 36vw);
+  /* 同 --inspect：窄視口下限 15rem，收起時標題列先至放得落勢力名 */
+  max-width: min(22.5rem, max(15rem, 36vw));
   max-height: min(62vh, calc(100% - 8.5rem));
 }
 
 .map-stage-dock__hint {
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
   overflow: hidden;
@@ -346,7 +365,7 @@
 
 .app-header__tag {
   margin: 0.15rem 0 0;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.2em;
   color: var(--accent);
 }
@@ -366,7 +385,7 @@
 
 .reading-controls button {
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 0.22rem 0.38rem;
   border: 1px solid var(--line);
@@ -432,7 +451,7 @@ html[data-theme='light'] .app-footer {
 .app-header__nengo {
   flex-basis: 100%;
   text-align: center;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--accent-dim);
   line-height: 1.2;
@@ -499,7 +518,7 @@ html[data-theme='light'] .app-footer {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.2rem 0.75rem;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   margin-bottom: 0;
   line-height: 1.2;
@@ -528,7 +547,7 @@ html[data-theme='light'] .app-footer {
   align-items: center;
   gap: 0.45rem;
   margin-top: 0.2rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--accent);
 }
@@ -550,7 +569,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .timeline-month-bar__label {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--muted);
   margin-right: 0.25rem;
@@ -608,7 +627,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .year-scrubber__tick-dot {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   opacity: 0.7;
 }
 
@@ -644,7 +663,7 @@ html[data-theme='light'] .app-footer {
 
 .year-scrubber__note {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--ink-muted);
   flex: 1;
@@ -659,7 +678,7 @@ html[data-theme='light'] .app-footer {
 
 .year-scrubber__note-toggle {
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--line);
@@ -809,6 +828,8 @@ html[data-theme='light'] .app-footer {
   width: 16rem;
   max-height: min(22rem, 52vh);
   overflow: auto;
+  /* 彈出卡內滾到盡頭不連鎖滾動地圖與整頁 */
+  overscroll-behavior: contain;
   pointer-events: auto;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
@@ -867,7 +888,7 @@ html[data-theme='light'] .app-footer {
 
 .zhou-dock__bar button {
   font: inherit;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.12rem 0.35rem;
   border: 1px solid var(--line);
@@ -878,6 +899,8 @@ html[data-theme='light'] .app-footer {
 
 .zhou-dock__body {
   overflow: auto;
+  /* 面板內滾到盡頭不連鎖滾動背後頁面（同 .content-dock__body 慣例） */
+  overscroll-behavior: contain;
   padding: 0 0.4rem 0.45rem;
   min-height: 0;
 }
@@ -912,6 +935,8 @@ html[data-theme='light'] .app-footer {
   width: min(22rem, 36vw);
   max-height: min(62vh, 36rem);
   overflow: auto;
+  /* 卡片內滾到盡頭不連鎖滾動地圖與整頁 */
+  overscroll-behavior: contain;
 }
 
 .zhou-faction-card__events {
@@ -923,7 +948,7 @@ html[data-theme='light'] .app-footer {
 
 .zhou-faction-card__events h4 {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
@@ -941,14 +966,14 @@ html[data-theme='light'] .app-footer {
 
 .zhou-faction-card__events strong {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .zhou-faction-card__events span,
 .zhou-faction-card__events p {
   display: block;
   margin: 0.12rem 0 0;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -956,7 +981,7 @@ html[data-theme='light'] .app-footer {
   display: block;
   margin-top: 0.08rem;
   font-style: normal;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   color: var(--accent-dim);
 }
 
@@ -981,7 +1006,7 @@ html[data-theme='light'] .app-footer {
 .map-layer-bar__fold,
 .map-layer-bar__tabs button {
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   padding: 0.28rem 0.55rem;
   border: 1px solid transparent;
@@ -999,7 +1024,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .map-layer-bar__fold span {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--accent-dim);
 }
@@ -1089,7 +1114,7 @@ html[data-theme='light'] .app-footer {
 
 .route-legend h3 {
   margin: 0 0 0.25rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
@@ -1114,7 +1139,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .route-legend span {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
   line-height: 1.35;
 }
@@ -1140,7 +1165,7 @@ html[data-theme='light'] .app-footer {
 
 .route-legend__foot {
   margin: 0.45rem 0 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: var(--ink-muted);
 }
@@ -1161,6 +1186,8 @@ html[data-theme='light'] .app-footer {
   display: flex;
   gap: 0.28rem;
   overflow-x: auto;
+  /* 橫向拖到盡頭不連鎖滾動整頁（同 era-bar 慣例，見 mobile.css） */
+  overscroll-behavior-x: contain;
   padding-bottom: 0.2rem;
 }
 
@@ -1170,7 +1197,7 @@ html[data-theme='light'] .app-footer {
   flex-direction: column;
   align-items: flex-start;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 0.2rem 0.4rem;
   border: 1px solid var(--line);
@@ -1180,7 +1207,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .late-stage-bar__row button small {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   opacity: 0.8;
 }
 
@@ -1244,7 +1271,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .era-bar button small {
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   opacity: 0.8;
 }
@@ -1283,7 +1310,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .map-2d__zoom-btn--text {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   height: auto;
   min-height: 1.85rem;
@@ -1291,12 +1318,16 @@ html[data-theme='light'] .app-footer {
 }
 
 .map-2d__zoom-btn--reset {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
 }
 
 .map-2d__overlay .map-2d__province {
   pointer-events: auto;
+}
+
+.map-2d__hint-touch {
+  display: none;
 }
 
 .map-2d__basemap-title {
@@ -1306,7 +1337,7 @@ html[data-theme='light'] .app-footer {
   bottom: 0;
   margin: 0;
   padding: 0.35rem 0.5rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--ink);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
@@ -1330,15 +1361,22 @@ html[data-theme='light'] .app-footer {
   letter-spacing: 0.12em;
 }
 
+/* 底圖與授權說明（六個地圖元件共用的 <MapCredit> details 元素）：桌面與平板
+   滑鼠下全文常開、自然換行。舊 nowrap+ellipsis 會把 140–346 字的授權長文截斷，
+   資訊不可達；窄屏以 summary 收攏成一行、展開後才佔位（393px 實測全文佔
+   88–198px 蠶食地圖，見 docs/MOBILE_PLAN.md 修 14 跟進節；收攏規則在 mobile.css）。 */
 .map-2d__credit {
   flex-shrink: 0;
   margin: 0;
   font-size: 0.75rem;
-  line-height: 1.4;
+  line-height: 1.3;
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+}
+.map-2d__credit__summary {
+  display: none; /* 全文常開，毋須收攏開關 */
+}
+.map-2d__credit__body {
+  display: block;
 }
 
 .map-2d__credit a {
@@ -1359,8 +1397,15 @@ html[data-theme='light'] .app-footer {
   top: 0.55rem;
   left: 0.55rem;
   width: auto;
-  max-width: min(22.5rem, 36vw);
+  /* 窄視口下限 15rem：390px 下 36vw 只得 140px，收起時標題列放不下
+     「勢力檢視＋勢力名＋展開」，勢力名被 ellipsis 截短（實測需 27px 僅得 21px） */
+  max-width: min(22.5rem, max(15rem, 36vw));
   max-height: none;
+  /* 高度必須在此確定：浮層內 Dock 的百分比 max-height 以本疊層為包含塊，
+     包含塊高度不定時百分比上限整體失效（實測 390px 展開態高 1194px，
+     超出 844px 視口且面板內部滾動無法啟動）。本疊層 pointer-events:none，
+     放大範圍不遮擋地圖點擊。 */
+  height: calc(100% - 1.1rem);
   overflow: visible;
   z-index: 3;
 }
@@ -1372,7 +1417,40 @@ html[data-theme='light'] .app-footer {
   transform: none;
   max-width: none;
   max-height: none;
+  /* 同 --inspect：高度必須確定，否則浮層內 Dock 的百分比 max-height
+     失效，展開態超出視口（實測 390px 勢力榜高 1084px、底 1526px） */
+  height: calc(100% - 1.1rem);
   overflow: visible;
+}
+
+/* 勢力板（sengoku／bakumatsu）直接浮在 --tl 疊層內：390px 下列表長，
+   板高 482.9px、底 869px 超出視口 844px 且頁面不捲動，底部不可達。
+   疊層高度已定，故以 max-height:100% 收緊，超出的部分交由列表內部滾動。 */
+.map-stage__overlay--tl > .power-board {
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.map-stage__overlay--tl > .power-board .power-board__title,
+.map-stage__overlay--tl > .power-board .power-board__head {
+  flex: none;
+}
+
+.map-stage__overlay--tl > .power-board .power-board__list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* 揀中勢力時詳情面板出現，列表不可被擠到 0 高（實測列表 ch 歸零），
+     留至少三行高度讓用戶仍可換選勢力 */
+  min-height: 4.5rem;
+}
+
+/* 詳情面板同樣可縮並內部滾動，否則 390px 下面板 320px 頂穿板框 */
+.map-stage__overlay--tl > .power-board .faction-situation {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .map-stage__overlay--tr {
@@ -1395,7 +1473,7 @@ html[data-theme='light'] .app-footer {
   margin: 0;
   margin-left: auto;
   padding: 0.3rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--ink-muted);
   background: rgba(8, 12, 14, 0.72);
@@ -1431,13 +1509,13 @@ html[data-theme='light'] .app-footer {
 
 .power-board__sub {
   margin: 0.15rem 0 0;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
 }
 
 .power-board__toggle {
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.2rem 0.4rem;
   border: 1px solid var(--line);
@@ -1453,7 +1531,7 @@ html[data-theme='light'] .app-footer {
   margin: 0 0 0.45rem;
   padding: 0.3rem 0.4rem;
   font: inherit;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-align: left;
   color: var(--accent);
@@ -1515,7 +1593,7 @@ html[data-theme='light'] .app-footer {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .power-board__swatch {
@@ -1536,7 +1614,7 @@ html[data-theme='light'] .app-footer {
 .power-board__nums {
   font-variant-numeric: tabular-nums;
   color: var(--accent);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   flex-shrink: 0;
 }
 
@@ -1557,14 +1635,14 @@ html[data-theme='light'] .app-footer {
 
 .power-board__provinces {
   margin: 0.15rem 0 0;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--accent-dim);
 }
 
 .power-board__note {
   margin: 0.5rem 0 0;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: var(--accent-dim);
 }
@@ -1582,6 +1660,8 @@ html[data-theme='light'] .app-footer {
   padding: 0.45rem 0.5rem 0.55rem;
   max-height: 20rem;
   overflow: auto;
+  /* 面板內滾到盡頭不連鎖滾動詳情窗與整頁 */
+  overscroll-behavior: contain;
   background: rgba(8, 12, 10, 0.92);
   border: 1px solid var(--line);
 }
@@ -1603,7 +1683,7 @@ html[data-theme='light'] .app-footer {
 .faction-situation__head small {
   display: block;
   margin-top: 0.1rem;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   color: var(--accent);
 }
@@ -1616,7 +1696,7 @@ html[data-theme='light'] .app-footer {
 
 .faction-situation__head button {
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--accent-dim);
   background: transparent;
@@ -1631,14 +1711,14 @@ html[data-theme='light'] .app-footer {
 
 .faction-situation__block h4 {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 
 .faction-situation__block p {
   margin: 0.12rem 0 0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -1646,7 +1726,7 @@ html[data-theme='light'] .app-footer {
   display: block;
   margin-top: 0.08rem;
   font-style: normal;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   color: var(--accent-dim);
 }
 
@@ -1661,7 +1741,7 @@ html[data-theme='light'] .app-footer {
   margin: 0;
   max-width: min(94%, 40rem);
   padding: 0.2rem 0.6rem;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   letter-spacing: 0.04em;
   text-align: center;
@@ -1689,14 +1769,14 @@ html[data-theme='light'] .app-footer {
 
 .faction-inspect__kicker {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--accent);
 }
 
 .faction-inspect__head button {
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--accent-dim);
   background: transparent;
@@ -1724,7 +1804,7 @@ html[data-theme='light'] .app-footer {
 
 .faction-inspect__head h3 small {
   margin-left: auto;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   color: var(--accent);
 }
@@ -1732,7 +1812,7 @@ html[data-theme='light'] .app-footer {
 .faction-inspect__land {
   grid-column: 1 / -1;
   margin: 0.15rem 0 0;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: var(--ink-muted);
 }
@@ -1760,13 +1840,13 @@ html[data-theme='light'] .app-footer {
 .faction-inspect__stat h4,
 .faction-inspect__changes h4 {
   margin: 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 
 .faction-inspect__badge {
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   color: var(--accent);
   border: 1px solid var(--line);
@@ -1782,7 +1862,7 @@ html[data-theme='light'] .app-footer {
 .faction-inspect__detail,
 .faction-inspect__change p {
   margin: 0.15rem 0 0;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--ink);
 }
@@ -1791,7 +1871,7 @@ html[data-theme='light'] .app-footer {
   display: block;
   margin-top: 0.15rem;
   font-style: normal;
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   color: var(--accent-dim);
 }
@@ -1818,14 +1898,14 @@ html[data-theme='light'] .app-footer {
   display: grid;
   place-items: center;
   height: 1.35rem;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--bg-deep);
   background: var(--accent);
 }
 
 .faction-inspect__change-title {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
@@ -1836,7 +1916,7 @@ html[data-theme='light'] .app-footer {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.65rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
 }
 
@@ -1938,7 +2018,7 @@ html[data-theme='light'] .app-footer {
 
 .territory-provenance-note {
   margin: 0.35rem 0 0;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--ink-muted);
 }
@@ -2015,7 +2095,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .content-dock__tab-year {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -2098,7 +2178,7 @@ html[data-theme='light'] .app-footer {
 }
 
 .chengyu-card__badge {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--accent-muted, var(--accent));
@@ -2120,7 +2200,7 @@ html[data-theme='light'] .app-footer {
 
 .chengyu-card__source {
   margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -2130,13 +2210,13 @@ html[data-theme='light'] .app-footer {
   margin-right: 0.35rem;
   padding: 0.05rem 0.3rem;
   border: 1px solid var(--line);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
 }
 
 .chengyu-card__note {
   margin: 0 0 0.35rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
   color: var(--ink-muted);
   font-style: italic;
@@ -2259,14 +2339,14 @@ html[data-theme='light'] .app-footer {
 
 .person-card__cta {
   margin: 0.3rem 0 0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--accent-dim);
 }
 
 .person-rank {
   font-variant-numeric: tabular-nums;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--accent-dim);
   min-width: 1.1rem;
 }
@@ -2323,7 +2403,7 @@ html[data-theme='light'] .app-footer {
 
 .article-panel__collapse {
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.25rem 0.45rem;
   border: 1px solid var(--line);
@@ -2334,7 +2414,7 @@ html[data-theme='light'] .app-footer {
 
 .article-panel__close {
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.25rem 0.45rem;
   border: 1px solid var(--line);
@@ -2346,7 +2426,7 @@ html[data-theme='light'] .app-footer {
 
 .article-panel__source {
   margin: 0 0 0.4rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--accent);
   letter-spacing: 0.06em;
 }
@@ -2354,6 +2434,8 @@ html[data-theme='light'] .app-footer {
 .article-panel__body {
   max-height: min(28rem, 46vh);
   overflow: auto;
+  /* 面板內滾到盡頭不連鎖滾動整頁 */
+  overscroll-behavior: contain;
   font-size: 0.85rem;
   line-height: 1.65;
   color: var(--ink-muted);
@@ -2365,7 +2447,7 @@ html[data-theme='light'] .app-footer {
 
 .article-panel__note {
   margin: 0.45rem 0 0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   color: #c9a060;
 }
@@ -2421,7 +2503,7 @@ html[data-theme='light'] .app-footer {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   padding: 0.08rem 0.35rem;
   border: 1px solid;
   color: var(--ink-muted);
@@ -2538,7 +2620,7 @@ html[data-theme='light'] .app-footer {
 .timeline-type {
   display: inline-block;
   margin-left: 0.4rem;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--accent-dim);
   border: 1px solid var(--line);
@@ -2572,7 +2654,7 @@ html[data-theme='light'] .app-footer {
   padding: 0.4rem clamp(0.85rem, 2.5vw, 1.5rem);
   border-top: 1px solid var(--line);
   background: var(--bg-deep);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--accent-dim);
   line-height: 1.4;
 }
@@ -2594,7 +2676,7 @@ html:not([data-theme='light']) .app-footer {
 
 .app-footer__toggle {
   font: inherit;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 0.15rem 0.4rem;
   border: 1px solid var(--line);
@@ -2698,7 +2780,7 @@ html:not([data-theme='light']) .app-footer {
 }
 
 .topic-switch__range {
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
@@ -2997,7 +3079,7 @@ html:not([data-theme='light']) .app-footer {
 .event-detail__quote cite {
   display: block;
   margin-top: 0.4rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-style: normal;
   letter-spacing: 0.06em;
   color: var(--accent-dim);
@@ -3247,7 +3329,7 @@ html:not([data-theme='light']) .topic-switch button.is-active {
 }
 
 .timeline-title-link__hint {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--accent-dim);
 }
@@ -3259,6 +3341,12 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   display: grid;
   place-items: center;
   padding: 1rem;
+}
+
+/* 開窗時容器本身獲得焦點（見 ClassicDetailModal 的焦點效果），
+   容器非互動控件，不顯示 focus ring；窗內控件的焦點樣式不受影響。 */
+.event-detail:focus {
+  outline: none;
 }
 
 /* 2026-11-11 修正（使用者實測）：詳情窗開著時，「大事・人物・成語」分頁條
@@ -3415,13 +3503,13 @@ html:not([data-theme='light']) .topic-switch button.is-active {
 }
 
 .people-aka {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--accent-dim);
 }
 
 .people-role {
   margin-left: auto;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--accent);
 }
@@ -3450,10 +3538,13 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   align-self: center;
   display: inline-grid;
   place-items: center;
+  position: relative;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  overflow: hidden;
+  /* 角標要露出圓外，不能用 overflow:hidden 裁它；
+     圓形裁切改由 img 自身的 border-radius 負責。 */
+  overflow: visible;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.05);
   color: inherit;
@@ -3468,6 +3559,24 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   height: 100%;
   object-fit: cover;
   object-position: 50% 22%;
+  border-radius: 50%;
+}
+
+/* 「想像圖」可見角標：不只靠 alt／title。底色用紙色 token，
+   深淺兩主題都與圖像內容對得開；11px 為 UI 標籤下限，不得再小。 */
+.person-portrait__badge {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  padding: 1px 4px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 
 .person-portrait--lg {
@@ -3547,7 +3656,7 @@ html:not([data-theme='light']) .topic-switch button.is-active {
 }
 
 .unreg-panel__place {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -3622,6 +3731,21 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   border-top: 1px solid #c4a574;
 }
 
+/* 面板標題列：標題在左、關閉鍵在右。手機沒有 Escape 鍵，
+   原本只能再按底欄同一顆開關關閉，改給一個明確出口。 */
+.bottom-bar__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.bottom-bar button.bottom-bar__close {
+  min-height: var(--tap-min);
+  padding-inline: 0.7rem;
+}
+
 .bottom-bar__input {
   width: 100%;
   box-sizing: border-box;
@@ -3653,6 +3777,14 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   cursor: pointer;
 }
 
+/* 命中摘要可能帶整段內文與出處，限制兩行以免單筆結果撐滿面板。 */
+.bottom-bar__list button {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .bottom-bar__row {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -3678,6 +3810,54 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   opacity: 0.85;
 }
 
+/* 提示獨占一行，換頁按鈕靠右。 */
+.bottom-bar__tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+/* 目前停住的命中項：反白，否則三十個結果看不出跳到第幾個。 */
+.bottom-bar__list button.is-current {
+  background: #f6eedc;
+  color: #1b150d;
+}
+
+/*
+ * 訊息列：搜尋找不到、書籤加入或刪除、跳年失敗都靠它回報。
+ * 面板關閉時它獨立存在，因此固定於設定列上方；面板內改回一般排版，
+ * 沿用面板自身背景（見下條）。
+ */
+.bottom-bar__status {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottombar-h) + 0.5rem);
+  z-index: 61;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  margin: 0;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.9rem;
+  background: #1b150d;
+  color: #f6eedc;
+  border: 1px solid #c4a574;
+}
+
+.bottom-bar__panel .bottom-bar__status {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: none;
+  margin: 0 0 0.5rem;
+  padding: 0.45rem 0;
+  background: transparent;
+  color: inherit;
+  border: 0;
+}
+
 html[data-theme='light'] .bottom-bar,
 html[data-theme='light'] .bottom-bar__panel {
   background: #fbf7ee;
@@ -3701,6 +3881,49 @@ html[data-theme='light'] .bottom-bar button[aria-expanded='true'] {
 html[data-theme='light'] .bottom-bar__kind {
   background: #6d4c2a;
   color: #fbf7ee;
+}
+
+html[data-theme='light'] .bottom-bar__list button.is-current {
+  background: #1c1914;
+  color: #fbf7ee;
+}
+
+html[data-theme='light'] .bottom-bar__status {
+  background: #fbf7ee;
+  color: #1c1914;
+  border-color: #6d4c2a;
+}
+
+/*
+ * 窄屏按擊區：本列原本只有 2.4rem≈38px，行動版最小標準是 44px
+ * （--tap-min，見 src/mobile.css）。列高同步加高，否則按鈕被列高剪掉。
+ */
+@media (max-width: 700px) {
+  :root {
+    --bottombar-h: calc(3.4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .bottom-bar button,
+  .bottom-bar__panel button,
+  .bottom-bar__primary {
+    min-height: var(--tap-min);
+    font-size: 0.95rem;
+  }
+
+  .bottom-bar__input {
+    min-height: var(--tap-min);
+  }
+
+  /* 刪除書籤屬圖示按鈕，無文字可撐寬，補方形下限以免變成細長條。 */
+  .bottom-bar__row button:last-child {
+    min-width: var(--tap-min);
+  }
+
+  /* 單獨按鈕（白底／搜尋／書籤）的兩字標籤被 flex 壓縮至 36px，
+     文字實寬 40px 而溢出框線；收窄左右內距讓文字完整顯示。 */
+  .bottom-bar button.bottom-bar__solo {
+    padding-inline: 0.25rem;
+  }
 }
 
 .search-flash {

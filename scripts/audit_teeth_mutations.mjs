@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 /**
- * 突變測試：證明三支 `--teeth` 閘門本身有牙（2026-11-14 使用者裁定入庫；
- * 2026-11-15 第十二輪補入 audit:mobile——佢嘅六條注入探針此前冇任何東西驗證過）。
+ * 突變測試：證明四支 `--teeth` 閘門本身有牙（2026-11-14 使用者裁定入庫；
+ * 2026-11-15 第十二輪補入 audit:mobile——佢嘅六條注入探針此前冇任何東西驗證過；
+ * 2026-11-23 補入 audit:data——簡體表混入繁簡同形「西」誤報 30 處，舊牙口連
+ *   「唔准誤報」嗰邊都冇，逼到其他 agent 刪正文避閘，呢組成對突變係直接回歸）。
  *
- * 點解要呢支：`audit:map --teeth`、`audit:chars --teeth` 與 `audit:mobile --teeth`
+ * 點解要呢支：`audit:map --teeth`、`audit:chars --teeth`、`audit:mobile --teeth` 與
+ * `audit:data --teeth`
  * 都係「注入壞樣本 → 必須報紅」，但判斷用嘅係**同一支閘門**。所以一旦有人把規則
  * 改弱——正則收細、豁免放大、字表抽走一個字、註冊表來源檔名打錯——teeth 會跟住
  * 變橡皮章而照樣全綠（本專案已記過五次同一根因）。
@@ -14,12 +17,12 @@
  *   （教訓：之前 temp 目錄嗰支 python 版係直接改 scripts/audit_map_accuracy.mjs，
  *     中途斷喺會留低半改狀態；teeth_chars.py 更係喺 src/ 落盤注入檔，會被 `git add -A` 誤收。）
  *
- * 用法：npm run audit:teeth-mutations            （三組都跑）
- *       npm run audit:teeth-mutations -- --only=map|chars|mobile
+ * 用法：npm run audit:teeth-mutations            （四組都跑）
+ *       npm run audit:teeth-mutations -- --only=map|chars|mobile|data
  *
  * 口徑：末行 `audit:teeth-mutations — 失敗 N 項` 係 scripts/gate-ci.mjs 抓嘅指標，改格式要一起改。
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
@@ -124,7 +127,7 @@ const SUITES = [
   {
     name: 'chars',
     gate: 'audit:chars --teeth',
-    min: 29,
+    min: 30,
     metric: /失敗 (\d+) 項/,
     /** 副本要喺 `<tmp>/chars/` 重鋪成縮小版 repo：佢會 own import.meta.dirname 去搵
      *  `./lib/gate-baseline.ts` 與 `../reports/chars-allowlist.json`；缺一個就係假紅。 */
@@ -134,6 +137,9 @@ const SUITES = [
       write(file, read('scripts/audit-chars.ts'))
       write(join(base, 'scripts', 'lib', 'gate-baseline.ts'), read('scripts/lib/gate-baseline.ts'))
       write(join(base, 'reports', 'chars-allowlist.json'), read('reports/chars-allowlist.json'))
+      // 2026-11-25 補：audit-chars 會讀同目錄的 gate-ci.mjs（核對兩條 selfcheck 閘門仍有註冊），
+      // 副本缺這檔就 fail-closed 報紅 → 控制項假紅。照 lib／allowlist 的慣例一併鋪進去。
+      write(join(base, 'scripts', 'gate-ci.mjs'), read('scripts/gate-ci.mjs'))
       return {
         file,
         spawn: (f) =>
@@ -149,6 +155,11 @@ const SUITES = [
       // 豁免範圍太大就等於失明（audit:chars 嘅五次根因）。U+5BF9 對、U+6238 日式新字。
       { name: 'HARD 抽走最常見簡體字 U+5BF9（字表覆蓋率退化）', find: "\u5bf9: '對', ", to: '' },
       { name: 'HARD 抽走日本新字 U+6238', find: "\u6238: '戶', ", to: '' },
+      // 第十四輪（2026-11-25）：「噶U+53A6」呢類簡體形溜過閘門後補入嘅字級條目。抽走佢 →
+      // audit-chars --teeth 嘅「U+53A6 必須咬到」未咬到 ＋ 源碼守門「HARD 表含 U+53A6→U+5EC8」報紅。
+      // ⚠ 廈 係 U+5EC8 唔係 U+5ECA（本檔第一版寫錯 codepoint，突變搵唔到錨點先至露餡）
+      { name: 'HARD 抽走 U+53A6（廈 字級條目退化 → 簡體形溜過）',
+        find: "\u53a6: '\u5ec8',", to: '' },
       { name: '粵語豁免過寬（isAgentWorkspace 恒真 → 網站文字都放行）',
         find: 'function isAgentWorkspace(p: string): boolean {',
         to: 'function isAgentWorkspace(p: string): boolean {\n  return true // 突變' },
@@ -238,6 +249,11 @@ const SUITES = [
       { name: '兩用字組名單抽走一支（記錄表嘅詞變做冇組可歸）',
         find: "'\u5e72', '\u4f1a',",
         to: "'\u4f1a'," },
+      // 2026-11-25：新增行零容忍（audit:selfcheck）只能靠源碼守門——閘門被註銷時，
+      // 既有輸出零變化，行為突變永遠測不到。呢條把守門的正則改錯，健康 repo 都要照報。
+      { name: '守門正則寫錯（selfcheck 閘門被註銷也照綠，護欄變裝飾）',
+        find: '/agent-selfcheck\\.mjs origin\\/main/',
+        to: '/agent-selfcheck\\.mjs origin\\/nope/' },
     ],
   },
   {
@@ -280,6 +296,41 @@ const SUITES = [
         find: 'parseRules(body, selector, out)', to: 'parseRules(body, null, out)' },
       { name: '窄屏定義收細到 360px（640／700 的修訂全部默默喺閘門以外）',
         find: 'mediaMaxW(r.media) <= 760', to: 'mediaMaxW(r.media) <= 360' },
+    ],
+  },
+  {
+    name: 'data',
+    gate: 'audit:data --teeth',
+    min: 4,
+    metric: /audit:data --teeth — 失敗 (\d+) 項/,
+    /** 副本要 import 真 src/data 先跑到得 `--teeth`（頂層 import 冇得避）；
+     *  symlink 指返真 src，突變的是規則、唔係樣本，亦唔會覆寫 docs/AUDIT.md。 */
+    stage(dir) {
+      const base = join(dir, 'data')
+      const file = join(base, 'audit-data.ts')
+      write(file, read('scripts/audit-data.ts'))
+      symlinkSync(join(ROOT, 'src'), join(dir, 'src'), 'dir')
+      return {
+        file,
+        spawn: (f) =>
+          spawnSync(process.execPath, ['--experimental-strip-types', f, '--teeth'], {
+            cwd: ROOT,
+            encoding: 'utf8',
+          }),
+      }
+    },
+    mutations: [
+      // 呢組係 2026-11-23 單事故的直接回歸：「西」喺簡體表入面誤報 30 處，
+      // 而舊牙口連「唔准誤報」嗰邊都冇——以下每條都要睇到 teeth 報紅。
+      { name: '簡體表抽走 U+6C49（最常見的簡體字之一失明）',
+        find: '\u4eea\u6c49\u8fb9\u53d8\u4e91', to: '\u4eea\u8fb9\u53d8\u4e91' },
+      { name: '簡體表加返「西」（30 處誤報復辟，正正係本輪嘅事故）',
+        find: '\u6ca1\u4e1c\u4e60\u6b22\u8fdb', to: '\u6ca1\u4e1c\u897f\u4e60\u6b22\u8fdb' },
+      { name: '粵語表抽走「嘅」（網站文案口語化無人叫）',
+        find: '/[嘅咗佢喺冇咩噉嚟嘢唔]/u', to: '/[咗佢喺冇咩噉嚟嘢唔]/u' },
+      { name: '要偵到嗰邊嘅探針清單抽走一半（淨低嘅清單照樣全綠）',
+        find: "const MUST_BITE = ['\u6c49', '\u4e1c\u6c49', '\u8fd9\u662f', '\u8bf4\u4e0d\u5b8c', '\u6211\u4eec', '\u6218\u4e89', '\u5934\u53d1']",
+        to: "const MUST_BITE = ['\u6c49', '\u4e1c\u6c49', '\u8fd9\u662f']" },
     ],
   },
 ]

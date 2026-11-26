@@ -133,21 +133,38 @@
      現改為：地圖限高，內容緊接其後，整頁自然捲動；分頁列黏在頂端，
      內層不再各自捲動，使用者只面對一條捲軸。
      overscroll-behavior 防止拖到盡頭時連鎖滾動整頁。 */
+  /* ── 修 6b：改由整份文件捲動 ──
+     原本主區是唯一捲動容器，視窗只剩約 440px，其中地圖佔 340px 且攔截觸控，
+     一指落在地圖上就捲不動頁面（使用者反映「很難上下捲」）。
+     現把 html／body 與 .app-shell 的高度鎖與 overflow:hidden 解除，頁頭、
+     時代列、年代軸隨內容自然捲走，只剩分頁列黏頂；iOS 網址列也能跟著收起。
+     主區不再 overflow，所以 audit:mobile 的 mobile-pager 改認文件捲動。 */
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .app-shell {
+    display: block;
+    height: auto;
+    max-height: none;
+    min-height: calc(100dvh - var(--bottombar-h, 0px));
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-bottom: var(--bottombar-h, 3rem);
+  }
+
   .app-shell__main,
   .app-shell__main--map-side,
   .app-shell__main--map-side:has(.side-rail--collapsed) {
     display: block;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    overflow: visible;
     /* 保留單欄宣告：display:block 已達成堆疊，但這條同時是結構閘門
        （audit:mobile 的 mapside-stack）所認的可堆疊標記 */
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .app-shell__main::-webkit-scrollbar {
-    display: none;
   }
 
   /* 地圖限高：約四成螢幕高，下限讓圖例與圖層列放得下，上限避免大螢幕過高。 */
@@ -156,10 +173,10 @@
     min-height: 15rem;
   }
 
-  /* 內容至少一屏高：收起時間軸令主區變高時，捲動範圍不會縮到低於展開門檻而來回跳。 */
+  /* 內容至少近一屏高：切換分頁（人物名單較短）時整頁不會突然縮短而被拉回頂端。 */
   .app-shell__main > :not(:first-child) {
     height: auto;
-    min-height: 100%;
+    min-height: calc(100dvh - 10rem);
   }
 
   /* 內容區不再自成捲動容器：側欄與分頁本體全部攤開，由主區統一捲動。 */
@@ -188,15 +205,30 @@
      圖例改置頂，底部留給圖層列與縮放。
      （原並列 .map-2d__frontier-legend：邊界圖例元件已刪，TSX 無
      此類名，殭屍規則已移除。） */
+  /* 行軍圖例改為橫向條：直向一指交還整頁，橫向滑動才瀏覽圖例。
+     原本直向內部捲動會吞掉整頁上滑，即使 overscroll 設 auto 亦會先耗掉手勢。 */
   .map-2d__route-legend {
     top: 2.4rem;
     bottom: auto;
-    max-width: 42vw;
-    max-height: 6.5rem;
-    overflow-y: auto;
+    max-width: 76vw;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    /* 圖例內滑動不應連鎖到地圖或整頁 */
-    overscroll-behavior: contain;
+  }
+
+  .map-2d__route-legend ul {
+    display: flex;
+    flex-direction: row;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .map-2d__route-legend li {
+    flex: 0 0 auto;
+    max-width: 9rem;
   }
 
   .map-2d__route-legend {
@@ -271,17 +303,52 @@
     right: auto;
     transform: translateX(-50%);
     max-width: calc(100% - 1rem);
-    bottom: calc(1.7rem + var(--safe-bottom));
+    bottom: calc(2.9rem + var(--safe-bottom));
   }
 
-  /* 出處署名：393px 實測 .map-2d__credit 被 ellipsis 裁走 39px（連同底圖授權條款
-     一起看不見；title 屬性在觸控裝置不會顯示）。窄屏允許換行與收縮。 */
-  .map-2d__credit {
-    flex-shrink: 1;
-    min-width: 0;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
+  /* 地圖出處與疆域說明（修 15，根治）：393px 逐幅實測六幅時代地圖的
+     .map-2d__credit 全文佔 40–198px（西漢 146px、當代 198px），修 14 壓縮
+     排字後仍佔 35–193px，持續蠶食地圖高度。改用 <details> 摺疊
+     （元件 src/components/MapCredit.tsx）：收起時只佔一行 summary
+     （開關按擊區補到 --tap-min），全文在使用者展開後才佔位。
+     ＋/－ 為純文字偽元素指示器，不引入新圖示字型；浮層方案的取捨
+     記錄見 docs/MOBILE_PLAN.md 修 14 跟進節。 */
+  .map-2d__credit__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: var(--tap-min);
+    font-size: 0.75rem;
+    cursor: pointer;
+    list-style: none; /* Safari 的三角標記是另一偽元素，須成對關閉 */
+  }
+  .map-2d__credit__summary::-webkit-details-marker {
+    display: none;
+  }
+  .map-2d__credit__summary::before {
+    content: "＋";
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  .map-2d__credit[open] > .map-2d__credit__summary::before {
+    content: "－";
+  }
+  .map-2d__credit__summary:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .map-2d__credit__body {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    /* 地圖單開路徑中 credit 是貼底的最後一個元素，故加安全區；
+       有分頁條的頁面 credit 不貼底，多出的留白無害 */
+    padding: 0.25rem 0.1rem calc(0.25rem + var(--safe-bottom));
+  }
+
+  /* 地圖殼內距與行距（修 14）：393px 下每 0.1rem 都是地圖畫布高度。 */
+  .map-2d {
+    gap: 0.2rem;
+    padding: 0.2rem 0.35rem 0.15rem;
   }
 
   /* 浮動情報面板不應占滿整幅地圖 */
@@ -590,8 +657,10 @@
      map-2d__caret、map-2d__frontier-legend、terr-label__prov、
      year-scrubber__note--press 共七組，已於同日殭屍清理自兩份
      CSS 移除；faction-legend__btn 一組則由上游先刪）。 */
+  /* 分頁年份（.content-dock__tab-year）刻意不給 min-height：它只是按鈕內
+     的一行標籤，與分頁同屬一個按擊區。先前誤列為獨立控件，44px 下限
+     把整列分頁撐到 93px，白耗手機約 40px 垂直空間。 */
   .content-dock__tab,
-  .content-dock__tab-year,
   .timeline-year--btn,
   .timeline-month-chip,
   .timeline-title-link,
@@ -895,7 +964,9 @@
 
    做法是下限而非重排：低於 10px 者一律提到 11px（0.6875rem），
    10–11px 提到 11.5px（0.71875rem），11–11.5px 提到 12px（0.75rem），
-   已是 12px 者不動。相對大小次序保持不變，兩欄版面與側欄密度
+   已是 12px 者不動。其後 ui 佇列把一般介面（按鈕、清單、卡片、說明
+   文字）一律改以 12px 為下限，地圖與圖層列標籤仍保留 11／11.5px 的
+   階次，故下面每組規則分開撰寫。相對大小次序保持不變，兩欄版面與側欄密度
    （15 個勢力 chip、行軍圖例）只受 +1～1.7px 的影響。全部以 rem 寫，
    故「小／大」字級控制（FONT_STEPS 改 html 百分比）仍可相乘縮放。
 
@@ -911,27 +982,33 @@
    已記錄），但 fine 正是桌面預設值，三個視窗即可直接驗證本區。
    ============================================================ */
 @media (min-width: 860px) and (pointer: fine) {
-  /* 9.3–9.9px → 11px */
+  /* 9.3–9.9px → 12px：一般介面文字（專題年份、時間軸說明、頁腳開關） */
   .topic-switch__range,
-  .map-2d__dynasty-hint,
   .year-scrubber__note,
   .year-scrubber__note-toggle,
-  .app-footer__toggle,
-  .map-layer-bar__fold span {
-    font-size: 0.6875rem;
+  .app-footer__toggle {
+    font-size: 0.75rem;
   }
-  /* 10.4–10.9px → 11.5px */
+  /* 11px → 12px：圖層列的展開按鈕、其說明文字與國號未立年的
+     地圖提示，皆屬一般介面文字，非與縮放綁定之圖上標籤 */
+  .map-2d__dynasty-hint,
+  .map-layer-bar__fold span {
+    font-size: 0.75rem;
+  }
+  /* 10.4–10.9px → 12px：一般介面文字（時間軸說明、標題連結提示、
+     事件類型、年號、頁籤年份、勢力 chip） */
   .year-scrubber__hint,
-  .side-rail__map-first,
   .timeline-title-link__hint,
   .timeline-type,
   .app-header__nengo,
-  .map-2d__basemap-title,
   .content-dock__tab-year,
   .faction-chip {
-    font-size: 0.71875rem;
+    font-size: 0.75rem;
   }
-  /* 11.5px → 12px */
+  /* 11.5px → 12px：底圖標題與側欄地圖首行屬一般介面文字，
+     與圖層列按鈕、側欄標籤、月份列標籤同級 */
+  .side-rail__map-first,
+  .map-2d__basemap-title,
   .app-header__tag,
   .map-layer-bar__fold,
   .map-layer-bar__tabs button,
@@ -941,16 +1018,45 @@
   }
 }
 
-/* ── 捲到內容區時收起時間軸控制（僅窄屏；桌面主區不捲動） ──
-   旗標由 useCollapseOnScroll 掛在 <html data-chrome>，各時代標頭共用。
-   標頭只留標題與年份，朝代列、年代滑桿與專題切換收起，把版面還給
-   大事、人物、成語；捲回地圖後旗標關閉，全部自動展開。 */
-@media (max-width: 700px) {
-  html[data-chrome='collapsed'] .era-bar,
-  html[data-chrome='collapsed'] .year-scrubber,
-  html[data-chrome='collapsed'] .topic-switch,
-  html[data-chrome='collapsed'] .app-header__tag {
-    display: none;
+/* ── 捲到內容區時的旗標 ──
+   旗標由 useCollapseOnScroll 掛在 <html data-chrome>。頁頭、時代列與年代軸現在
+   隨文件自然捲走，不必再用 display:none 收起（那會令高度突變而跳動），
+   旗標只負責收起底欄、換浮動「時間軸」鈕的位置。 */
+
+/* ── 地圖不再吞掉捲動 ──
+   地圖原本一律 touch-action:none，一指落在地圖上（約佔視窗七成）就只會拖
+   地圖、捲不動頁面。未放大時一指上下滑改交還給頁面；兩指捏合仍由
+   mapViewport 接管。放大後（--zoomed）才鎖回 none，讓單指能平移地圖，
+   要繼續捲頁就按「重置」或在地圖外滑動。 */
+@media (max-width: 700px),
+       (orientation: landscape) and (max-height: 460px) and (pointer: coarse) {
+  .map-2d__basemap-wrap {
+    touch-action: pan-y;
+  }
+
+  .map-2d__basemap-wrap--zoomed {
+    touch-action: none;
+  }
+
+  /* 戰國／幕末的勢力榜改為多行排列：全部項目一次顯示，不設內部捲動，
+     直向一指必定交還整頁（橫向條仍會被瀏覽器當成捲動容器而吞掉手勢）。 */
+  .map-stage__overlay--tl > .power-board .power-board__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: 0.25rem;
+  }
+
+  .map-stage__overlay--tl > .power-board .power-board__list > li {
+    flex: 0 1 auto;
+    min-width: 7rem;
+  }
+
+  /* 勢力詳情面板的內部捲動不應鎖住整頁：內容讀到盡頭時把捲動交還給頁面。 */
+  .map-stage__overlay--tl > .power-board .faction-situation {
+    overscroll-behavior-y: auto;
   }
 }
 
@@ -983,6 +1089,25 @@
     color: #1c1914;
     border-color: #6d4c2a;
   }
+
+  /* 進入內容（data-chrome='collapsed'）後收起底部工具列，把約 54px 還給
+     內文；捲回地圖、或按「時間軸」就地展開（pinned）即自動回來。
+     面板打開時必須留著，否則搜尋／書籤會失去返回入口。 */
+  .bottom-bar {
+    transition: transform 0.22s ease;
+  }
+
+  html[data-chrome='collapsed'] .bottom-bar {
+    transform: translateY(100%);
+  }
+
+  html:has(.bottom-bar__panel) .bottom-bar {
+    transform: none;
+  }
+
+  html[data-chrome='collapsed'] .chrome-fab {
+    bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* ── 窄屏地圖浮層分層（地圖限高後的防撞） ──
@@ -995,15 +1120,34 @@
     top: 2.2rem;
   }
 
+  /* 底圖標題分兩行：地名一行、快照與操作提示一行。原本單行 + ellipsis
+     在 390px 下最長要 564px（日本列島地勢），地名被攔腰截斷。 */
   .map-2d__basemap-title {
+    white-space: normal;
+    overflow: hidden;
+    padding: 0.2rem 0.5rem;
+    line-height: 1.35;
+  }
+
+  .map-2d__basemap-name,
+  .map-2d__basemap-meta {
+    display: block;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding: 0.25rem 0.5rem;
+  }
+
+  /* 觸控沒有滾輪：把桌面提示換成「雙指縮放」，用語貼近實際操作。 */
+  .map-2d__hint-desktop {
+    display: none;
+  }
+
+  .map-2d__hint-touch {
+    display: inline;
   }
 
   .map-2d__dynasty-hint {
-    bottom: calc(5.2rem + var(--safe-bottom, 0px));
+    bottom: calc(6.4rem + var(--safe-bottom, 0px));
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;

@@ -8,6 +8,7 @@
  *
  * 用法：
  *   npm run gates                       比較基線（CI 用）
+ *   npm run gates -- --only=audit:chars 只跑一條（agent 改完單項時用，收工仍要跑全量）
  *   npm run gates -- --update-baseline  記錄新基線（只應在數字改善後執行）
  */
 import { execSync } from 'node:child_process'
@@ -23,6 +24,14 @@ const GATES = [
     name: 'audit:data',
     cmd: 'npm run audit:data',
     metrics: { fail: /audit:data — fail (\d+)/, warn: /audit:data — fail \d+, warn (\d+)/ },
+  },
+  // 2026-11-23 補：audit:data 嘅簡體字表曾混入繁簡同形嘅「西」，30 處假 warn
+  // 逼到其他 agent 刪正文避閘（commit 2bddae2d）。成對探針（要偵到／唔准誤報）
+  // 入閘，牙口由 audit:teeth-mutations 嘅 data 組驗證。
+  {
+    name: 'audit:data:teeth',
+    cmd: 'npm run audit:data:teeth',
+    metrics: { fail: /audit:data --teeth — 失敗 (\d+) 項/ },
   },
   { name: 'audit:wiring', cmd: 'npm run audit:wiring', metrics: { fail: /audit:wiring — fail (\d+)/ } },
   {
@@ -55,6 +64,36 @@ const GATES = [
     metrics: { fail: /audit:map --teeth — 失敗 (\d+) 項/ },
   },
   { name: 'audit:chars', cmd: 'npm run audit:chars', metrics: { hard: /硬傷 (\d+)/ } },
+  // 2026-11-21 補：自檢本來只掃檔案，小模型把簡體字寫入 commit 標題無人察覺
+  // （幾個含簡體字的標題都進了 main）。用同一支字表掃 origin/main..HEAD。
+  {
+    name: 'audit:commit-msgs',
+    cmd: 'node scripts/agent-selfcheck.mjs --commits origin/main',
+    metrics: { hard: /agent-selfcheck --commits — 命中 (\d+) 處/ },
+  },
+  // 2026-11-25 補：自檢本來要 agent「自己記得跑」才生效，而且對非 src/ 的新增行只提示
+  // 不計失敗，所以 agents 往 reports/ 寫入口語、寫入錯字都得靠人工覆核才發現。
+  // 現在由 gate-ci 直接對分支淨差異跑一次，數字有兩欄：
+  //   hard＝新增行的簡體字／日本新字形／殘骸／衝突標記，零容忍；
+  //   warn＝粵語虛詞，棘輪（只能減不能增）。
+  // 分成兩欄是實測逼出來的：四支 agent 分支＋護欄的合併樹 hard 一度變 68，全部是
+  // 代理寫報告的工作語言，而真簡體字 0 處被淹在里面——一欄報表等於把紅變成噪音。
+  // 只掃 diff、不改寫存量也出於同一考慮：reports/ 五百多行、docs/ 與 scripts/ 近千行，
+  // 一次改寫會引入錯碼位風險（小模型把「將」寫成「将」就是這樣來的）。
+  {
+    name: 'audit:selfcheck',
+    // --branch 一定要給：預設的 `git diff origin/main` 是兩點式，主線領先時會把
+    // 「主線已經改好的行」當成本支新增的行來咬（實測：主線 a4a4f893 把 robots.txt
+    // 第四行的粵語虛詞與簡體形改回書面語之後，四支 agent 分支各被冤枉兩處）。
+    // --branch 讓自檢自己換算成共同祖先，等價於三點式，代理只為自己的行負責。
+    cmd: 'node scripts/agent-selfcheck.mjs origin/main --branch',
+    metrics: {
+      // 用 [^\n]* 串起來，不要把全形「／」寫死進比對式：上一次寫成半形 `/`
+      // 就直接抽不到數字，gate-ci 的「抽不到即報錯」把它抓回來了。
+      hard: /agent-selfcheck —[^\n]*命中 (\d+) 處/,
+      warn: /粵語虛詞 (\d+) 行/,
+    },
+  },
   // 2026-11-13 補：audit:chars 連續多輪報「硬傷 0」，實則 `对` `传` `开` `学` `经` `张`
   // `赵` `户` `阳` `铁` 這些最常見的簡體字一個都不在字表裡——277 字是「看到哪個錯字就補
   // 哪個」長出來的，覆蓋率從沒被量過，數字綠是因為沒有人在查。這條閘門不量內容，量的是
@@ -86,6 +125,16 @@ const GATES = [
     name: 'audit:mobile:teeth',
     cmd: 'npm run audit:mobile -- --teeth',
     metrics: { fail: /audit:mobile --teeth — 失敗 (\d+) 項/ },
+  },
+  // 2026-11-17 補：淺色主題的字看不清已修過一次，但沒有護欄會擋住下一次
+  // 色值退化（調淺一號在開發畫面裡看不出）。主閘門查 16 組「文字色／底色」
+  // 對比度是否全部達 4.5:1（只查 exit code）；teeth 閘門把 --ink-muted 疊成
+  // --bg，確認規則仍會報紅，防止變成永遠綠的橡皮章。
+  { name: 'audit:contrast', cmd: 'npm run audit:contrast', metrics: {} },
+  {
+    name: 'audit:contrast:teeth',
+    cmd: 'npm run audit:contrast -- --teeth',
+    metrics: { fail: /audit:contrast --teeth — 失敗 (\d+) 項/ },
   },
   // 2026-11-08 補：使用者隨機抽查應仁之亂即見內容極薄，追查發現既有 event-depth
   // 從未讀取事件詳情檔案（timelineDetails 字串比對 0 次）。41 條受測、27 條缺口。
@@ -167,9 +216,9 @@ function run(cmd) {
   }
 }
 
-function measure() {
+function measure(gateList = GATES) {
   const got = {}
-  for (const g of GATES) {
+  for (const g of gateList) {
     const { code, out } = run(g.cmd)
     const m = { exit: code }
     for (const [key, re] of Object.entries(g.metrics)) {
@@ -185,7 +234,19 @@ function measure() {
 }
 
 const UPDATE = process.argv.includes('--update-baseline')
-const current = measure()
+const ONLY = process.argv.find((a) => a.startsWith('--only='))?.slice('--only='.length)
+if (ONLY && UPDATE) {
+  console.error('gates — --only 不能與 --update-baseline 同時用（會把局部結果寫成全量基線）')
+  process.exit(2)
+}
+const gateList = ONLY
+  ? GATES.filter((g) => g.name.includes(ONLY))
+  : GATES
+if (ONLY && !gateList.length) {
+  console.error(`gates — 找不到符合 --only=${ONLY} 的閘門`)
+  process.exit(2)
+}
+const current = measure(gateList)
 
 const missing = []
 for (const [name, m] of Object.entries(current)) {
@@ -220,8 +281,23 @@ for (const [name, cur] of Object.entries(current)) {
     const b = old[key]
     const tag = b === undefined ? '新' : val < b ? `↓${b - val}` : val > b ? `↑${val - b}` : '='
     parts.push(`${key}=${val}(${tag})`)
-    if (b !== undefined && val > b) worse.push(`${name}.${key} ${b} → ${val}`)
-    if (b !== undefined && val < b) better.push(`${name}.${key} ${b} → ${val}`)
+    if (b === undefined) {
+      // 基線只能人手更新（--update-baseline），所以新閘門若帶非零值入場而不計惡化，
+      // 就可以「先進場、等人補基線」把紅永久合法化——新加的 audit:selfcheck 正好
+      // 踩到這條縫。硬性指標因此必須以零值進場。
+      //
+      // warn 例外，語義是棘輪而非零容忍：它量的多是存量（例如非 src/ 的粵語虛詞 68 行，
+      // 全是代理報告的工作語言）。要求新 warn 也歸零，等於逼一次幾百行的倉促改寫，
+      // 而小模型改寫正是錯碼位的來源（11-21 教訓）。warn 以現值進場、人工記一次基線，
+      // 之後只能減不能增；進場值會印在報告裡，不會無聲通過。
+      const kind = Object.keys(gMetrics[name] ?? {}).find((k) => k === key)
+      if (val > 0 && kind !== 'warn') {
+        worse.push(`${name}.${key} 新指標 ${val}（硬性新閘門要以零值進場，先修再入 gate-ci）`)
+      } else if (val > 0) {
+        console.log(`  ‼ ${name}.${key} 新指標 ${val}：warn 以現值進場，人工記錄基線後只能下降`)
+      }
+    } else if (val > b) worse.push(`${name}.${key} ${b} → ${val}`)
+    else if (val < b) better.push(`${name}.${key} ${b} → ${val}`)
   }
   // 有數字指標的閘門以指標為準：audit:wiring 等目前就有既存 fail，
   // 把 exit≠0 當成惡化會讓護欄永遠紅，最後所有人都忽略它——這正是要避免的失效模式。

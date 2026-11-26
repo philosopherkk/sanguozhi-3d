@@ -2,7 +2,8 @@
 
 > 本檔為五支排程 agent 的共同鐵律。各 agent 每輪開工前必讀本檔與 `AGENTS.md`。
 > 執行環境：OpenCode 背景服務（桌面 app），本機模型 `strata/unsloth-ud-iq4_xs-v31`。
-> 併發上限：**任何時刻最多兩支** agent 同時執行（本機模型資源所限）。
+> 併發上限：**任何時刻最多一支** agent 執行（本機模型一次只載一個；由 `scripts/agent-run.sh` 互斥鎖把關）。
+> 每支 agent 的逐步手冊在 `docs/agents/`（README.md 加各自的 `<key>.md`），排程提示只負責開工 bootstrap。
 
 ## 0. 真確性鐵律（最高優先，違反即本輪作廢）
 
@@ -95,11 +96,10 @@ npm run lint           # 0 error
 - 維基連結死活：只信 MediaWiki API `action=query&redirects=1&titles=` 的 `missing` 欄；
   **HTTP 200 不等於條目存在**。
 
-## 4. 五支 agent、職責與檔案擁有權
+## 4. 四支 agent、職責與檔案擁有權（`agent/ui` 已於 2026-11-22 停用）
 
 | Agent (branch) | 任務 | 主要負責檔案 | 主閘門 |
 |---|---|---|---|
-| `agent/ui` | 介面與體驗，尤重手機／平板 | `src/App.css`、`src/mobile.css`、`src/index.css`、各 `components/**.tsx`（版面與觸控，不動資料） | `audit:mobile`（結構不變量） |
 | `agent/enrich` | 內容加厚（敘事三段、三層意譯、詳情、人物維基連結、成語覆蓋） | 各 `*/data/timeline*.ts`、`readingLayers`、`detail`/`details`、`studentEvents`、`src/chengyu/data/idioms.json`、人物 `wiki` 欄 | `audit:event-depth`、`audit:detail-depth`、`audit:reading-layers`、`audit:chengyu-coverage` |
 | `agent/map` | 疆域／版圖精度（示意邊界、era rings、勢力控制幾何、底圖） | `src/geo/**`、`src/data/territory/**`、`src/data/{provinces,basemapProvinces,territoryControl,historicalBasemaps}.ts`、imperial `realmRanges/outerRings/tangRings/yananRing/liaoWest/warlordRanges/modernChina.ts`、sengoku `regions/tracedDomains/codhKokugunMeshes`、bakumatsu 藩域 mesh、`jpDomains.ts` | `audit:war-shape`、`audit:geo`、`audit:ranges` |
 | `agent/march` | 行軍／進軍路線（陸海路徑、箭頭座標、路線年份與事件對齊） | `src/data/marchRoutes.ts`（僅 `CHINA_MARCH_ROUTES` 與型別）、各 `*/data/marchRoutes*.ts`、imperial `routesSuitang/routesNanbei/line/waypoints.ts`、`src/components/map/RouteOverlay.tsx`、`MapRouteLegend.tsx` | `audit:map`（路線海陸與年份一致性） |
@@ -113,18 +113,37 @@ npm run lint           # 0 error
 
 ## 5. 併發時鐘（OpenCode 排程，Asia/Hong_Kong，皆於整點 :10 觸發）
 
-設計使**任一時刻最多兩支**同時執行：各 agent 佔不同鐘點、彼此至少相隔 1 小時起跑；
-單輪控制在 ~60 分鐘內，故最壞情況只有「前一支尾段」與「後一支開頭」重疊＝2 支，永不達 3。
+設計使**任一時刻最多一支**執行：每兩小時只排一支，單輪預算 60 分鐘（`HF_AGENT_BUDGET_MIN`），鎖的活性規則（本機模型每步約 2 至 3 分鐘，一輪實測 40 至 76 分鐘，曾有一輪跑到 146 分鐘）。2026-11-18—19 曾連環 BUSY 三輪：排程工作階段實際開工可遲 50—90 分鐘，舊鎖只按開工時間判「仍在跑」，把後續輪次卡死，故改為下述活性規則：
+
+- 開工未滿 60 分鐘：視為仍在跑。
+- 60 至 90 分鐘：只有鎖主在最近 35 分鐘內跑過 `left <key>` 才算仍在跑。
+- 滿 90 分鐘（`HF_AGENT_HARD_MIN`）：一律視為已死。外部收割程式（見下）會中止該 session 並釋放鎖。
+- 心跳只有鎖主自己跑 `left <key>` 才會刷新；別人誤跑只會收到 `NOT_OWNER`。
+
+下一支開工時若鎖仍有效，`start` 會等最多 100 秒並印 `WAIT`，agent 原樣重跑，累計最多等 60 分鐘（`HF_AGENT_MAXWAIT_MIN`）才印 `BUSY` 放棄。這樣前一輪超時只是延後下一輪，不是整輪作廢，也不會疊上去。
 
 | Agent | cron | 每日次數 |
 |---|---|---|
-| `agent/accuracy` | `10 0,4,8,12,16,20 * * *` | 6 |
-| `agent/enrich` | `10 2,6,10,14,18,22 * * *` | 6 |
-| `agent/map` | `10 1,9,17 * * *` | 3 |
-| `agent/march` | `10 3,11,19 * * *` | 3 |
-| `agent/ui` | `10 5,13,21 * * *` | 3 |
+| `agent/enrich` | `10 0,4,10,20 * * *` | 4 |
+| `agent/accuracy` | `10 2,12,14,22 * * *` | 4 |
+| `agent/march` | `10 6,16 * * *` | 2 |
+| `agent/map` | `10 8,18 * * *` | 2 |
 
-（`07,15,23` 時段刻意留空作緩衝。）如需調整頻率，改各 schedule 的 cron 即可，但**務必維持「同一鐘點至多一支起跑、彼此相隔 ≥1 小時」**以守住併發 ≤2。
+（單數鐘點全部留空，作為超時緩衝。）改頻率時務必維持「同一鐘點至多一支起跑」，且同一支不要連續兩個鐘點。cron 一改，watchdog 才會用新提示重建排程（只改提示文字不會被發現）。
+
+### 互斥鎖與自檢工具
+
+- `sh scripts/agent-run.sh start|left|end <key>`：鎖檔 `$HOME/.historyfirst-agent.lock`，`start` 印 `GO`、`WAIT` 或 `BUSY`，`left` 印 `LEFT`、`TIMEUP`、`STOP` 或 `NOT_OWNER`。
+- 收割程式 `~/.historyfirst-reaper/reap.py`（使用者層 launchd，每 10 分鐘）：鎖開工滿 90 分鐘就呼叫 `/api/session/<id>/interrupt` 中止鎖主，把該 worktree 未 commit 的改動以 `git stash push -u` 保存（避免下一輪因工作區不乾淨而停擺），再刪鎖。紀錄在 `~/.historyfirst-reaper/reaper.log`。。
+- `node scripts/agent-selfcheck.mjs [base]`：查新增行的簡體字、粵語虛詞（`src/`）、拉丁亂碼、工具呼叫殘骸、衝突標記，並列出新漢字供人工核對。只看已追蹤或已 `git add` 的檔案。
+- 快速卡 `docs/agents/QUICK.md`（約 45 行）：**每輪唯一必讀**，已寫進五支排程 prompt 的第 6 步；完整手冊只在 QUICK 講不清楚時讀開頭「速查」段（最多 30 行），不整檔讀入。
+- 省 token 守則：長輸出重導向後只看 `tail -n 20` 並另 `echo exit=$?`，絕不用管線接 `grep`；不用內嵌 Python 印明細，改用 `agent-queue.mjs`／`agent-report.sh`。一輪最多 4 項就收工，不為跑滿預算而找事。
+- 統一佇列 `node scripts/agent-queue.mjs [key]`：agent 不再自行設計工作，照佇列第一項做。
+- 模型鎖核對 `node scripts/agent-model-check.mjs`：比對鎖檔內容與權威 registry，取代只看檔案是否存在。
+- 報告骨架 `sh scripts/agent-report.sh <key> <BASE>`：數字由指令抓，模型只補文字。
+- commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
+- 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
+- 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）
 
