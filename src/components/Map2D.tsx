@@ -10,6 +10,7 @@ import {
   type FrontierZone,
 } from '../data/marchRoutes'
 import { basemapForYear } from '../data/historicalBasemaps'
+import { MapCredit } from './MapCredit'
 import { MapLayerBar } from './map/MapLayerBar'
 import { MapRouteLegend } from './map/MapRouteLegend'
 import { MARCH_ROUTE_SAME_YEAR, RouteOverlay } from './map/RouteOverlay'
@@ -106,7 +107,7 @@ export function Map2D() {
   const basemap = useMemo(() => basemapForYear(year), [year])
   const mapCreditTitle = useMemo(() => {
     const license = basemap.license ? `（${basemap.license}）` : ''
-    return `時代底圖：${basemap.credit}${license}。現代東亞地勢，東漢三國與春秋戰國共用，不按時代換古圖。海岸沿底圖陸地收回；內陸界順著黃河、長江、秦嶺、大巴、太行、南嶺的大勢，未能逐縣處為示意；${TK_TERRITORY_NOTE_ZH} ${formatGeometryProvenance(TK_PROVINCE_GEOMETRY)} 具名城邑像素為示意錨點（sidecar coord_confidence），非典籍經緯換算；游標指向城名可見出處。五溪蠻只佔沅水上游山地。塞外部族是活動帶示意，不是郡界。行軍沿黃河、長江、三峽、崤函、祁山。地名用當時稱呼。`
+    return `時代底圖：${basemap.credit}${license}。現代東亞地勢，東漢三國與春秋戰國共用，不按時代換古圖。海岸沿底圖陸地收回；內陸界順著黃河、長江、秦嶺、大巴、太行、南嶺的大勢，未能逐縣處為示意；${TK_TERRITORY_NOTE_ZH} ${formatGeometryProvenance(TK_PROVINCE_GEOMETRY)} 具名城邑像素為示意錨點（座標信度標記），非典籍經緯換算；游標指向城名可見出處。五溪蠻只佔沅水上游山地。塞外部族是活動帶示意，不是郡界。行軍沿黃河、長江、三峽、崤函、祁山。地名用當時稱呼。`
   }, [basemap.credit, basemap.license])
   const shapes = useMemo(() => mergeFactionTerritoriesBasemap(control), [control])
   const shadeRings = useMemo(() => {
@@ -596,17 +597,22 @@ export function Map2D() {
         </div>
 
         <p className="map-2d__basemap-title">
-          {basemap.title} · 疆域示意採 {territoryYear} 年快照 · 滾輪縮放
+          <span className="map-2d__basemap-name">{basemap.title}</span>
+          <span className="map-2d__basemap-meta">
+             · 疆域示意採 {territoryYear} 年快照 ·{' '}
+            <span className="map-2d__hint-desktop">滾輪縮放</span>
+            <span className="map-2d__hint-touch">雙指縮放</span>
+          </span>
         </p>
       </div>
 
-      <p className="map-2d__credit" title={mapCreditTitle}>
+      <MapCredit title={mapCreditTitle}>
         底圖：
         <a href={basemap.commonsUrl} target="_blank" rel="noreferrer" title={mapCreditTitle}>
           {basemap.credit}
         </a>
         {basemap.license ? `（${basemap.license}）` : ''}
-      </p>
+      </MapCredit>
     </div>
   )
 }

@@ -413,6 +413,59 @@ check_route_landmarks.py 嘅 `径`→徑，同埋 src/ 內五處我方敘述用�
   意思係「詞典認得嘅詞全部有去處」，唔等於全庫冇簡體式；新見嘅寫法照舊人手補詞＋連成對探針
   一齊寫。
 
+### 第十三輪（2026-11-23）：`audit:data` 嘅字表混入繁簡同形「西」——誤報嘅閘門會剷走合法內容
+
+- 事故係其他 agent 嘅 commit `2bddae2d` 洩露嘅：佢為「避開 audit:data 簡體字探針」把
+  `readingLayers.ts` 中學生層嘅「為了和東漢、**西漢**區別」刪到剩「和東漢區別」（195→192 字）。
+  查下去：`SIMPLIFIED_ONLY_RE` 入面竟然有「西」——而佢上面句註解就寫住「不含繁簡同形如
+  『表』『西』」。代碼同註解直接矛盾，實測假 warn 30 處（東漢、西漢／巴西／YearScrubber 註解）。
+  **教訓：閘門誤報唔止係噪音——佢會逼到老實人改正文嚟遷就閘門，即係把合法內容剷走。**
+- 修：抽走「西」＋把 `2bddae2d` 刪走嘅「、西漢」復原（大學層同一句一向保留到，兩層終於一致）；
+  順帶把粵語表補「唔」（audit-chars 有、本檔冇；補前實測語料 0 命中，基線唔會升）。
+  warn 49→20，屬口徑修正、準咗。
+- 牙：`audit:data` 之前完全冇 `--teeth`。本輪補**成對**探針（fixture 名單，唔靠生產資料）：
+  簡體表要偵到 U+6C49／東漢／這／說…，繁簡同形「西漢／巴西／西服／表格／東西」唔准誤報；
+  粵語表兩邊都釘（嘅／唔／冇要偵到，其中／來自／矛盾唔准咬）；探針清單有數量斷言。
+  `audit:data:teeth` 入 gates（第 20 條）。突變新增 `data` 組 4 條：抽走「汉」、**加返「西」**
+  （本事故直接回歸）、抽走「嘅」、探針清單抽走一半——4/4 咬到，總數 60；副本靠 symlink 讀真
+  `src/data`（頂層 import 冇得避），`--teeth` 模式行先退出，唔會覆寫 docs/AUDIT.md。
+  ⚠ 突變錨點寫住簡體字照樣俾 audit:chars 咬（本輪硬傷 0→22 又中一次教訓）——一律 `\uXXXX`
+  轉義、由源碼抽出再 esc()，檔案字節唔准出現簡體字。
+- 同日跟住做咗詞典覆蓋率嘅尾數：未分類 10 詞（后命／后奏／后有／后果／后去／后父／后像／
+  里海／征求／余干）逐條查過出處——全部詞界噪聲（太后＋命／皇后＋奏／賈后＋有／巴里＋海峽）、
+  古典本字（后父＝皇后之父）或史料原文（《通鑑》卷226「征求運輸」），**真錯字 0**；按規矩
+  全部寫入 `HARD_WORD_KEEP`（40 條）＋理由，未分類歸零。
+
+### 第十四輪（2026-11-25）：`name: 噶厦` 同時溜過兩支閘門＋C 案以實測閉幕
+
+- **文字側**：全庫 `id` 欄簡體形摸底（後備遷移輪嘅功課）只查出兩支：`並州`（provinces）
+  同 `噶厦`（minguoPack）。`並州` 屬專名異體，照兩用字逐詞裁定慣例**保留**（15 組裁定
+  從來冇收「并」，opencc 噪音名單亦已記錄）。`噶厦` 就係真錯字：`厦` 係「廈」嘅簡體
+  合併形，本庫正文慣用「廈門」（prcPack／yuanMingQingPack／civilWarPack 皆然），正體
+  根本冇「厦」字。佢溜過嘅原因有兩層：覆核工具把 `厦` 列入兩用字噪音名單（豁免過寬＝
+  失明，本專案**第六次**同一根因）；`audit:chars` 嘅 `SKIP_LINE` 把行首 `name:` 整行跳過。
+- 修：敘述欄全部改「噶廈」（note／eraIntro／population／politics／name）；`id` 值照原形
+  保留（改值會斷 snapshots 映射、factionIntros 鍵與深連結），識別碼引用抽做
+  `realmRanges.GAGSHA_ID` 常數，以 `chars-block-start／end` 標記附憑什麼豁免；
+  `audit-chars` 加字級規則 `厦→廈`；覆核工具噪音名單抽走 `厦`（GAGSHA_ID 一行改入
+  `KEEP_PHRASE` 附理由——淨免呢支工具嘅噪音，敘述欄再犯由閘門咬）。
+- 牙：`--teeth` 成對探針（敘述「西藏噶厦」必須咬／`id:` 行照原形唔准咬）＋源碼守門
+  「HARD 表含 厦→廈」（字級規則被刪屬於靜默退化，永遠唔會自己報紅）；突變組加了
+  「HARD 抽走 U+53A6」＝第 61 條。⚠ 新教訓：**覆核工具用「單字鍵＋引號值」regex 解析
+  HARD 表，表區塊內嘅註解一旦出現 `name: '...'` 嗰類格式會被讀成假規則**（我第一版
+  註解注入咗 `e→噶厦`，全庫每個 e 變紅先搵到根因）——表區塊內寫註解一律唔准用嗰個格式。
+  ⚠ 另一教訓：廈 係 **U+5EC8** 唔係 U+5ECA——突變錨點靠記憶寫 codepoint，錨 0 次
+  至露餡；codepoint 一律由源碼 `ord()` 抽出，唔准人肉背。
+- **C 案（側欄抽屜化）閉幕**：2026-11-22 整頁捲動改版後，C 嘅前提（側欄喺 465px 內食
+  1fr）已唔存在——窄屏而家係文件捲動長頁，地圖自成一屏 `clamp(15rem, 40vh, 24rem)`，
+  側欄喺第二屏。本輪用 `scripts/mobile_probe.mjs --narrow`（無頭 Chrome，390×844）實測
+  **29/29 時代全通過**：swipe 全部 300px＋（一指喺地圖上滑真係捲到頁）、地圖面積吞手勢
+  比例 0%、無橫向溢出、分頁列黏頂正常。三層意譯分頁（`.event-detail`／`.level-tabs__btn`）
+  與詳情窗已有窄屏字級與按擊區規則（mobile.css 589／596／667 嗰批）；「深連結分享選單」
+  喺現行代碼已冇對應元件（URL 同步由 `TopicContext`／`timelineUrl` 負責）。**裁定：
+  唔再做底部抽屜**——佢會同文件捲動改版嘅決策打架，而釋放地圖高度嘅目標已由 40vh 限高
+  達成。C 由 backlog 關閉。
+
 ## 修 11：手機橫屏（低視口的觸控裝置）
 
 手機橫屏（844×393、852×393、932×430）的寬度落在平板區間（701px 以上），
@@ -499,3 +552,149 @@ check_route_landmarks.py 嘅 `径`→徑，同埋 src/ 內五處我方敘述用�
   - **後續**（未處理）：`id` 欄內的簡體形（例：`sanguozhi` 的 `tam-噶厦-1751`）是機器
     識別符，改了會斷連結與已存引用，若要清需另做一輪含遷移的改動；`docs/legacy` 內
     引述的證據行若要在文件層統一正體，也要先決定「引證原文」與「我方敘述」的界線。
+
+## 修 14（2026-11-15，PR #175）：首次真瀏覽器視口量測＋彈窗鍵盤出口
+- **量測方法（環境冇視口仿真，要照呢個 harness 做）**：瀏覽器開 `about:blank` tab，
+  注入 393×852 iframe 指 `http://localhost:4270/sanguozhi-3d/?c=china&e=sanguo&y=208`，
+  喺 frame 內 evaluate 量 DOM 幾何；`setVP(w,h)` 改尺寸即食 media query，唔使重載。
+  ⚠ 上一輪「iframe 入面翻去日本戰國」同「y 參數消失」都係 preview 進程死咗嘅假象——
+  而家直接開 deep link 驗證過 URL 保留、range=208、表頭「208年漢建安十三年」。
+  ⚠ 截圖工具喺本環境永遠失敗（冇可見 window），全部用幾何探針；`pointer:coarse`
+  照舊仿真唔到。
+- **量過嘅數字**：393 無爆框、snap y mandatory、era-bar scrollWidth 1994 橫滾、
+  z 階 41/50 實渲染成立、對比度 chip 5.41／scrub 7.31／tick 4.89／year 14.45 全達標；
+  768 雙欄無爆框；1440 表頭 73 地圖 738×502 無退步。
+- **修到嘅缺陷（真測先見到，靜態推導見唔到）**：全站唯一 role=dialog 嘅
+  `.event-detail` 冇任何 Escape 處理（全 repo grep Escape 零命中）、開窗焦點留喺
+  觸發按鈕（Tab 可穿到背景）、容器冇 tabindex。ClassicDetailModal 補：開窗容器
+  （tabIndex=-1）獲得焦點、Esc 關閉、Tab 窗內環圈、關閉還原焦點；onClose 用 ref
+  放 effect 內更新（render 期間寫 ref 會食 lint react(refs) 警告）。七個時代頁共用。
+- **教訓**：`scroll-snap: y mandatory` 之下 `scrollTop=120` 會即刻彈返 0，
+  「捲動隔離」同對照組用 scrollTop 賦值都測唔出——只能靜態查 overscroll-behavior 鏈。
+- PR #167 已合併（維護者逐條收咗），lint 基線而家 74 警告 0 error。
+
+## 修 14 跟進（2026-11-16）：地圖首視口被 credit 蠶食——量咗、收咗一半、留低根治方案
+- **缺陷（七幅圖逐一真測，393×852）**：六幅時代地圖共用嘅 `.map-2d__credit`
+  係 in-flow 排版，窄屏換行之後霸 35–198px 高，直接食地圖：
+  三國 40／西周 146／西漢 146／元明清 93／鎌倉 128／江戶 146／當代 198px；
+  對應 wrap（真正地圖盒）只得 275／192／238／334／316／299／246px。
+  最糟係西周同當代——credit 食咗半幅地圖。呢個先係「首視口地圖細」嘅主因，
+  之前淨係睇三國（40px）當唔到嚴重性。
+- **做過又擰走嘅方案（浮層overlay，記錄以免重蹈）**：將 credit 浮去地圖右下角，
+  三國呢幅短署名（73 字）確實成功（wrap 275→320）。但 A/B 證明另外五幅
+  140–346 字嘅來源說明喺 30% 寬度下會撐到 321–654px 高反蓋全圖；
+  而且日本時代地圖（EraMapView／SengokuMap／JapanEraMap）右下角本有縮放鈕，
+  44×44 撞實。六幅 DOM 結構一樣，冇結構選擇器可以只喺 Map2D 生效，故放棄。
+  ⚠ 順帶發現：多行 inline 連結撳文字字面先中，撳行間空白位會中外層 `<p>`
+  ——屬既有行為，唔係本輪引入。
+- **本輪落盤（零風險排版壓縮）**：窄屏 `.map-2d__credit` 字級 0.75rem/1.4 →
+  0.6875rem/1.3；`.map-2d` gap 0.3→0.2rem、padding 0.3/0.2→0.2/0.15rem。
+  全文照樣完整可見（唔返 ellipsis，授權條款前科見上）。實測回收 +8～+26px／幅
+  （西周 192→200、當代 246→255）——長英文檔案名斷行撐唔到咁多，收益有限。
+- **根治方案（下一輪）**：將 `.map-2d__credit` 喺窄屏改 `<details>` 摺疊
+  （summary 顯示「底圖與疆域說明」，展開先見全文），六檔 JSX 各改一處；
+  要同步睇 `audit_mobile_css.mjs` 入面「credit 唔准 ellipsis」嗰條斷言點計。
+- **教訓**：睇版面缺陷唔可以淨量一幅圖就當代表六幅；同一 class 喺唔同頁
+  內容長度可以差 5 倍，A/B 逐幅量先算數。
+
+## 修 15（2026-11-16）：credit 根治——`<MapCredit>` 摺疊落地
+
+- **做法**：新建共用元件 `src/components/MapCredit.tsx`（受控 `<details>`，
+  `useEffect` 內 `matchMedia` 決定初始展開，`onToggle` 同步回 React），六檔
+  JSX 嘅 `<p className="map-2d__credit">` 一律換做 `<MapCredit>`，內文一字
+  唔動。斷點 `(max-width: 1023px) and (pointer: coarse), (max-width: 700px)`
+  同 mobile.css 收攏塊一模一樣——觸控平板（例如 768px iPad 直向）都收，
+  桌面滑鼠 window 縮窄就全文常開自然換行。
+- **窄屏（393）收起＝得一行 summary**：按擊區 44px（`--tap-min`），＋/－
+  純文字偽元素指示器（冇引入新字型）；展開後全文先佔位。逐幅實測收起
+  creditH／地圖 wrap（對照修 14 基線 wrapH＋creditH−44 全部對數）：
+
+  | 頁 | 收起 credit | wrap（收起） | 展開 body |
+  | --- | --- | --- | --- |
+  | 三國 | 44 | 274 | 37 |
+  | 西周 | 44 | 279 | 94 |
+  | 漢 | 44 | 343 | 108 |
+  | 元明清 | 44 | 387 | 65 |
+  | 鎌倉 | 44 | 404 | 94 |
+  | 戰國 | 44 | 393 | 108 |
+  | 江戶 | 44 | 404 | 94 |
+  | 當代 | 44 | 404 | 137 |
+
+  即係西漢頁地圖由 247px 回返 343px（+39%），當代由 255px 回返 404px。
+- **1440 桌面**：summary `display:none`、全文常開、無 ellipsis（順手消咗
+  「桌面 ellipsis 截斷授權長文」呢個隱患；三國幅 `title` tooltip 照留）。
+- **768 滑鼠**：落桌面分支全文常開（漢 170px／當代 208px 高，資訊可達、
+  wrap 仍有 400px+）；真觸控平板行收攏分支（同一組 CSS，393 已驗證）。
+- **教訓修正**：上節「要同步睇 `audit_mobile_css.mjs` 條『credit 唔准
+  ellipsis』斷言」係誤記——該腳本六條斷言（blowout/mapside-stack/
+  safe-area×2/bare-vh/tap-min）冇一條涉 credit，改 markup 唔觸閘，已親測
+  `audit:mobile` 六項綠＋teeth fail=0。
+- **跟住數住嘅數**：三國頁 summary 44px 比原本 35px 多食 9px（全文太短，
+  收攏冇賺-return）——代價係全站六檔統一語義同桌面 ellipsis 隱患清除，
+  認為值得；如實機嫌三國頁呢 9px，可俾 `MapCredit` 加 `collapsible={false}`。
+
+## 修 16（2026-11-17）：滾動容器連鎖滾動清掃
+
+- 本輪冇瀏覽器工具（環境抽走咗 browser 命名空間），故做純靜態結構掃：
+  python 逐規則 parse 三份 CSS，搵出所有 `overflow(-x)?: auto|scroll` 但
+  同規則冇 `overscroll-behavior` 嘅容器。命中 9 個 selector，處理如下：
+  - **補 containment（7 條，App.css）**：`.collapsible-shell__body`、
+    `.frontier-pop`、`.zhou-dock__body`、`.zhou-faction-card`、
+    `.late-stage-bar__row`（橫軸，用 `-x`）、`.faction-situation`、
+    `.article-panel__body`——全部係帶 max-height／橫向溢出嘅自滾面板，
+    對齊 `.content-dock__body`／`.classic-detail-modal__body`／era-bar
+    既有慣例（「拖到盡頭唔好連鎖滾動整頁」）。
+  - **刻意豁免（2 條，唔改）**：`.map-2d`（佢個 `overflow:auto` 係
+    abs inset:0 固定高嘅防暴框兜底；加 contain 會反效果——喺地圖上 swipe
+    就永遠滾唔動整頁）；`.map-2d__route-legend`（App.css 基底冇，但
+    mobile.css:197 觸控塊已自帶 contain，覆蓋咗真正會發生嘅情境）。
+- **下一輪備忘記**：①`.frontier-pop` 16rem 寬喺 393px 單欄時代（地圖欄
+  得返三成寬）放唔放得落，要靠有瀏覽器嗰輪實測；②SengokuMap.tsx:66
+  react(refs) 警告＝縮放狀態喺渲染期食 ref，可能有「撳咗冇即時更新」
+  類觸控 bug，改法要 live 驗證，唔好靜態改。
+
+## 修 18（2026-11-17）：live 輪——人物想像圖喺 base 部署下全部 404 嘅修正
+
+本輪有瀏覽器工具，將修 17 拉去真環境驗證，即刻抓死一個上游 bug：
+
+- **缺陷**：資料欄位 `portrait: '/portraits/…'` 係根絕對路徑，而頁面部署喺
+  base `/sanguozhi-3d/` 之下（`vite.config` 只有 VERCEL=1 先係 `/`）。
+  實測 preview：`/portraits/sanguozhi/liu-bei.jpg` **404**，加了 base 前綴
+  先 200。即 GitHub Pages 部署上 349 幅人物想像圖由上線首日全部載入失敗，
+  使用者一直淨係睇到首字徽章（onError 退回鏈默默執咗錯）。
+- **修法**（唔動史料檔）：`PersonPortrait.tsx` 渲染層以
+  `import.meta.env.BASE_URL` 解析根絕對路徑，`src` 同縮影 srcset 一律加註
+  前綴；兩種部署通用。
+- **live 驗證（393×852 iframe，?c=china&e=sanguo&y=208）**：
+  - 修正後 `img.currentSrc` ＝ `/sanguozhi-3d/portraits/_thumb/sanguozhi/liu-bei-80.jpg`，
+    兩級 srcset 與 `sizes` 生效；`loading=lazy` 行為正確（視口內自動載入、
+    視口外唔載入）。
+  - **遺留項①解除**：`.frontier-pop` 喺 393 三國頁 DOM 根本唔存在——
+    `Map2D` 只在 `showFrontier && frontierPanel` 先渲染，`frontierPanel`
+    只在 ≥1024px 傳入。唔存在爆框問題，唔使再跟。
+  - 393 基線幾何維持：header 162／era-bar 63／scrubber 210／map 327，
+    `scrollWidth` 無橫向爆框。
+- **遺留項②（SengokuMap.tsx:66 react(refs)）**：本輪未驗證，留待下輪。
+- 口徑修正：縮影 naturalWidth 喺 DPR1 環境回報 40 屬 Chromium 對 srcset
+  候選嘅 presentation 尺寸，檔案實際 80×80（`file` 核實）；唔係缺陷。
+
+## 2026-11-22 整頁捲動改版（手機難上下捲）
+
+實測根因：窄屏 `html/body` 為 `overflow:hidden`，只有 `.app-shell__main` 一個內部捲動容器；
+頁頭、時代列、年代軸、頁腳、底欄固定佔去約 405px，視窗只剩 439px，其中地圖 338px 又是
+`touch-action:none`，一指落在地圖上就只拖地圖、整頁不動。
+
+改法（`src/mobile.css` 修 6b）：
+- 窄屏改由文件本身捲動：html／body／#root 解除高度鎖，`.app-shell` 改 `height:auto`；
+  頁頭、時代列、年代軸隨內容捲走，只剩分頁列黏頂。主區不再 overflow。
+- 地圖未放大時 `touch-action:pan-y`（一指上下滑捲頁，兩指捏合仍由 mapViewport 接管）；
+  放大後（`--zoomed`）才鎖回 `none` 讓單指平移，按「重置」或在地圖外滑動即可繼續捲頁。
+- 行軍路線圖例、戰國／幕末勢力榜（內部可捲動）縮高、捲到盡頭交還頁面。
+- JS 以 `usesDocumentScroll()`（`src/lib/scrollRoot.ts`）判斷捲動容器，`useCollapseOnScroll`、
+  `ContentDock`、`AppSideRail` 隨之改用 `window` 捲動；「時間軸」浮鈕改為平滑捲回頁首。
+- 不再用 `display:none` 收起頁頭列（會令高度突變、捲動位置跳動）；旗標只管底欄與浮鈕。
+- `audit:mobile` 的 mobile-pager 改認「文件捲動」，並新增 map-touch-trap（含 teeth）。
+
+實測（無頭 Chrome 觸控模擬，390×844）：29 個時代上滑手勢均能捲頁；地圖面積中「會吞手勢」
+的比例由 100% 降至 0%（三國系 20%、戰國／幕末約 39%，皆為圖例或勢力榜）；桌面 1440 與
+平板 768 的版面與觸控行為不變。

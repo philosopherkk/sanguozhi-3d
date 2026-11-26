@@ -15,7 +15,7 @@ import { YearProvider, useYear } from './state/YearContext'
 function SanguozhiMain() {
   const { year, setYear, yearMin, yearMax } = useYear()
   return (
-    <div className="app-shell__main app-shell__main--map-side">
+    <main role="main" className="app-shell__main app-shell__main--map-side">
       <MapStage />
       <AppSideRail
         storageKey="sanguozhi-side-rail"
@@ -37,7 +37,7 @@ function SanguozhiMain() {
           />
         }
       />
-    </div>
+    </main>
   )
 }
 

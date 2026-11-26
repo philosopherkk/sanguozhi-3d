@@ -1,4 +1,5 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import { usesDocumentScroll } from '../lib/scrollRoot'
 
 export type ContentDockTab = 'events' | 'people' | 'chengyu'
 
@@ -14,6 +15,8 @@ type ContentDockProps = {
   chengyuLabel?: string
   /** 分頁 id 前綴，避免多個 dock 在同一頁衝突 */
   dockId?: string
+  /** 分頁列右側的操作（例如「顯示地圖」），與分頁同列以保持常駐可見 */
+  trailing?: ReactNode
 }
 
 function buildTabs(
@@ -67,6 +70,7 @@ export function ContentDock({
   peopleLabel = '人物',
   chengyuLabel = '成語',
   dockId,
+  trailing,
 }: ContentDockProps) {
   const [internalTab, setInternalTab] = useState<ContentDockTab>('events')
   const autoId = useId()
@@ -74,31 +78,56 @@ export function ContentDock({
 
   const tab = controlledTab ?? internalTab
   const setTab = onTabChange ?? setInternalTab
+  const bodyRef = useRef<HTMLDivElement | null>(null)
 
   const tabs = buildTabs(eventsLabel, peopleLabel, chengyuLabel, chengyu != null)
 
+  // 切換分頁時回到新分頁的頂端：否則會沿用上一個分頁的捲動位置，
+  // 一按「人物」就落在名單中段。窄屏另把分頁列對齊主區頂端，
+  // 因為那是唯一的捲動容器（桌面的內層捲軸歸零即可）。
+  const selectTab = (next: ContentDockTab) => {
+    if (next === tab) return
+    setTab(next)
+    if (bodyRef.current) bodyRef.current.scrollTop = 0
+    if (usesDocumentScroll()) {
+      const top = bodyRef.current?.closest('.content-dock')?.getBoundingClientRect().top ?? 0
+      if (top < 0) window.scrollBy({ top })
+      return
+    }
+    const scroller = document.querySelector<HTMLElement>('.app-shell__main')
+    if (!scroller || getComputedStyle(scroller).overflowY !== 'auto') return
+    const head = scroller.querySelector<HTMLElement>('.content-dock__head')
+    if (!head) return
+    const offset = head.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+    if (offset < 0) scroller.scrollTop += offset
+  }
+
   return (
     <section className="content-dock" aria-label="紀事、人物與成語">
-      <div className="content-dock__tabs" role="tablist" aria-label="內容切換">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`${idBase}-tab-${t.id}`}
-            aria-selected={tab === t.id}
-            aria-controls={`${idBase}-panel-${t.id}`}
-            className={tab === t.id ? 'content-dock__tab is-active' : 'content-dock__tab'}
-            onClick={() => setTab(t.id)}
-          >
-            {t.label}
-            <span className="content-dock__tab-year">{year}</span>
-          </button>
-        ))}
+      <div className="content-dock__head">
+        <div className="content-dock__tabs" role="tablist" aria-label="內容切換">
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              id={`${idBase}-tab-${t.id}`}
+              aria-selected={tab === t.id}
+              aria-controls={`${idBase}-panel-${t.id}`}
+              className={tab === t.id ? 'content-dock__tab is-active' : 'content-dock__tab'}
+              onClick={() => selectTab(t.id)}
+            >
+              {t.label}
+              <span className="content-dock__tab-year">{year}</span>
+            </button>
+          ))}
+        </div>
+        {trailing ? <div className="content-dock__tools">{trailing}</div> : null}
       </div>
 
       <div
         className="content-dock__body"
+        ref={bodyRef}
         role="tabpanel"
         id={`${idBase}-panel-${tab}`}
         aria-labelledby={`${idBase}-tab-${tab}`}

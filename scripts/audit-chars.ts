@@ -242,7 +242,20 @@ const HARD: Record<string, string> = {
   𣗊: '樠', 𣲘: '潕', 𤞤: '玁', 𥐻: '碙', 𦈏: '緍', 𦈡: '繻', 𪟝: '勣', 𫇭: '蔿',
   𫗵: '饟', 𬘘: '紞', 𬘩: '綎', 𬘭: '綝', 𬩽: '鄩', 𬬮: '鋹', 𬱟: '頠', 𬴊: '驎',
   𬺈: '齮',
-
+  // 2026-11-25 第十四輪：厦＝廈的簡體合併形（廈門／噶廈）。本庫正文慣用廈
+  // （prcPack／yuanMingQingPack／civilWarPack 皆然），但 `name` 欄寫「噶厦」溜過閘門——
+  // ⚠ 呢個區塊內嘅註解唔准出現「單字冒號單引號詞」格式：覆核工具按單字鍵＋引號值
+  //   解析本表，註解入面一個 name 後跟冒號再包單引號嘅詞會被讀成一條假規則，
+  //   令全庫每個該鍵字母變紅（第十四輪實測中過）。
+  // 覆核工具的噪音名單把 厦 當兩用字豁免（豁免範圍太大＝失明，本專案第六次同一根因）。
+  // 厦 不是兩用字：「夏」是另一支字，正體沒有「厦」，字級直接入表；
+  // 識別碼引用改由 GAGSHA_ID 常數＋chars-block 標記照原形豁免。
+  厦: '廈',
+  // 2026-11-25 第十五輪：查 的日本新字形 査（U+67FB）。排程 agent 把「抽查」打成
+  // 「抽査」，一路寫進 commit 標題與 reports/，兩支閘門（本閘門與 agent-selfcheck）
+  // 同時全綠——因為兩邊字表都沒有這支字。判準同補七：該字形只見於日文新字體，
+  // 中文一律用「查」，逐字入表不會誤殺引文（本庫引文與日文原題走『』豁免，不受影響）。
+  査: '查',
 }
 // 簡繁混寫：「關于」此類寫法既非繁體（應作「關於」），亦非簡體（應作「关于」），
 // 多數是把簡體文件標題直接放入繁體句子所留下的殘跡。2026-11-08 查 minguoPack 領海聲明一節時發現。
@@ -367,6 +380,18 @@ const HARD_WORD_KEEP: Array<{ word: string; reason: string }> = [
   { word: '干的', reason: '「互不相干」＋的，「干」＝關涉義本字' },
   { word: '余情', reason: '《花鳥余情》題名，照原形' },
   { word: '余一', reason: '扶余＋一帶，專名' },
+  // ── 2026-11-23 詞典覆蓋率量出來的 10 個未分類詞，逐條查過出處後記錄 ──
+  // 呢批全部係「詞界相連」：前後兩詞剛好夾住兩用字，逐字或逐詞強改會改壞句子。
+  { word: '后命', reason: '「皇太后命郕王監國」太后＋動詞「命」，詞界相連，非「後命」' },
+  { word: '后奏', reason: '「皇后奏以駿輔政」皇后＋動詞「奏」，詞界相連' },
+  { word: '后有', reason: '「賈后有害太子之意」賈后＋動詞「有」，詞界相連' },
+  { word: '后果', reason: '「太后果從皇帝及群臣之請」太后＋「果」（果真），非後果義' },
+  { word: '后去', reason: '「欲廢申后并去太子」后＋動詞「去」，詞界相連' },
+  { word: '后父', reason: '「后父楊堅」皇后之父，古典史文本字（通鑑卷174）' },
+  { word: '后像', reason: '「宋朝帝后像一類」帝后＋名詞「像」（畫像），詞界相連' },
+  { word: '里海', reason: '「巴里海峽」巴里＋海峽，詞界相連；與裏海無涉' },
+  { word: '征求', reason: '《資治通鑑》卷226「征求運輸百役並作」史料原文字形，照原形保留' },
+  { word: '余干', reason: 'scripts/agent-selfcheck.mjs 嘅校準字串「著余干后里台…」，係偵測表唔係敘述文字' },
 ]
 
 // 兩用／視語境：古典引文常合法使用（作藩于外、秦并天下），列 info 不自動改
@@ -444,8 +469,10 @@ const SKIP_LINE = /"name":|^\s*(id|name|label|code):\s*['"]|^\s*\{\s*(id|label|c
 // fail-closed：開始冇結束、段太長、冇理由，一律**照常掃**並報 HARD。
 // 標記用「註釋符開頭 + 行首」判，唔准用 `in`：2026-11-14 在 verify_chars_opencc.py 用 `in`
 // 判標記，常量定義行自己就含標記，令**未突變副本都被斷言咬住**（2/2），所有「咬到」變假。
-const BLOCK_START = /^\s*(?:\/\/|#|\*)\s*chars-block-start\b(.*)$/
-const BLOCK_END = /^\s*(?:\/\/|#|\*)\s*chars-block-end\b/
+// 註釋前綴加 `<!--`：markdown 報告沒有 `//` 也沒有 `#` 註釋。兩支閘門（audit-chars 與
+// agent-selfcheck）必須同一口徑，否則同一對標記一邊豁免、一邊報硬傷。
+const BLOCK_START = /^\s*(?:\/\/|#|\*|<!--)\s*chars-block-start\b(.*)$/
+const BLOCK_END = /^\s*(?:\/\/|#|\*|<!--)\s*chars-block-end\b/
 const BLOCK_MAX_LINES = 80 // qsrc.py 變體字表 8 行、覆核工具三張表 53 行；上限只防默默擴大
 
 // ── JSON 引文／識別碼欄：遮值區段，唔成行跳過 ────────────────────────────
@@ -646,6 +673,16 @@ if (flags.includes('--teeth')) {
         + "察合台西部煙台南部則天皇后接見互不相干的骨幹批准核准后土后妃為后台北受降第一次台海危機';"],
       ['后手', '后下', '若干', '干布', '里子', '余一', '台城', '台中', '台西', '台南',
         '后接', '干的', '后土', '后妃', '為后', '台北', '台海']],
+    // 厦→廈（2026-11-25 第十四輪）：`name: '噶厦'` 曾同時溜過兩支閘門——覆核工具把 厦
+    // 當兩用字豁免、本閘門又冇呢條字級規則。成對寫：敘述必須咬；識別碼引用唔准咬。
+    ['厦必須咬到（簡體合併形，正體無「厦」字）', ['厦'],
+      ["export const p = '西藏噶厦。';"]],
+    ['id 行照原形豁免，唔准咬（識別碼引用 GAGSHA_ID 嗰類）', [],
+      ["  { id: '噶厦', name: '噶廈', color: '#6E6256' }, // 識別碼照原形"], ['厦']],
+    // 査→查（2026-11-25 第十五輪）：排程 agent 的「抽査」同時溜過本閘門與 selfcheck，
+    // 因為兩邊字表都冇呢支日文新字。探針用轉義寫（呢啲係目標字形，唔屬豁免對象）。
+    ['查的日本新字形要咬到（抽査／調査）', ['査'],
+      ["export const p = '覆核抽\u67fb 通過，\u67fb看無誤。';"]],
   ]
   // 控制樣本：這些**不該**報——引文、原典題名、label、URL、短代碼都是機器識別符或原文。
   const control = [
@@ -696,8 +733,10 @@ if (flags.includes('--teeth')) {
   const falseHit = run(control)
   if (falseHit.size) { bad += 1; console.log(`  ✗ 控制樣本誤報：${[...falseHit].join(' ')}（豁免被關掉了？）`) }
   else console.log('  ✓ 控制樣本（引文／原典題名／label／URL／短代碼／同形字）零誤報')
-  // 豁免方向也要驗：粵語口語是**准寫在 agent 產物**裡的（docs/、scripts/、repo 根 *.md）。
+  // 豁免方向也要驗：粵語口語對**存量**是准寫在 agent 產物（docs/、scripts/、repo 根 *.md）的。
   // 這條一旦誤關，docs 與 scripts 現存的 150 處會一夜變紅，所以兩邊都釘死。
+  // 2026-11-25 使用者裁定收緊的是「新增行」，不是存量：新增行由 gate-ci 的 audit:selfcheck
+  // 逐行零容忍（見下方源碼守門），整檔掃描照舊豁免。
   const colloqProbe = "export const p = '嗰啲嘢唔喺度，佢話冇';"
   const exempt: Array<[string, () => Set<string>]> = [
     ['docs/ 下的探针', () => run([colloqProbe], 'docs')],
@@ -841,6 +880,14 @@ if (flags.includes('--teeth')) {
   if (!citeKeysSrc.includes("'source'")) { bad += 1; console.log('  ✗ 搵唔到 CITE_KEYS（欄位豁免名單消失：要嘛改名要嘛移除，兩者都要喺呢度講清楚）') }
   else if (swallowed.length) { bad += 1; console.log(`  ✗ CITE_KEYS 入咗敘述欄 ${swallowed.join(' ')}：欄位豁免會吞到網站可見文字`) }
   else console.log('  ✓ CITE_KEYS 冇敘述欄（note／desc／brief／meaning… 一律照掃）')
+  // 字級表規則屬「靜默退化」類：抽走一條永遠唔會自己報紅（第十三輪抽走副檔名同一課），
+  // 所以要源碼守門。呢度釘第十四輪補入的 厦→廈：抽走佢，上面嘅「厦必須咬到」探針
+  // 由 audit:teeth-mutations 嘅突變接住，但守門先至講得出「邊條規則冇咗」。
+  if (!selfSrc.includes("厦: '廈'")) { bad += 1; console.log('  ✗ HARD 表冇咗 厦→廈（噶厦類錯字會再次溜過：字級規則被刪）') }
+  else console.log('  ✓ HARD 表含 厦→廈（第十四輪補入，源碼守門釘死）')
+  // 同一手法釘第十五輪補入的 査→查：排程 agent 的 commit 標題與 reports/ 就是靠呢條規則先至睇到。
+  if (!selfSrc.includes("査: '查'")) { bad += 1; console.log('  ✗ HARD 表冇咗 査→查（「抽査」類日文新字會再次溜過：字級規則被刪）') }
+  else console.log('  ✓ HARD 表含 査→查（第十五輪補入，源碼守門釘死）')
   // ── 豁免有錨（2026-11-14 第三輪）──────────────────────────────────────
   // 用 fixture allowlist、唔靠生產名單：生產名單點改都唔會影響呢啲斷言，測試先至可信。
   // 成對寫：錨喺呢行必須唔報（唔好誤殺資料集原名）、錨唔喺呢行必須報（豁免唔可以越界）。
@@ -928,6 +975,26 @@ if (flags.includes('--teeth')) {
   const missing = ['src', 'scripts', 'docs'].filter((r) => !rootsSrc?.[1].includes(`'${r}'`))
   if (missing.length) { bad += 1; console.log(`  ✗ 預設掃描根目錄缺少 ${missing.join(' ')}`) }
   else console.log('  ✓ 預設根目錄含 src、scripts、docs')
+  // 字表與「新增行」檢查現在分兩層：audit-chars 管存量、audit:selfcheck 管新增行。
+  // 後者一旦被刪，既有輸出零變化、行為檢查永遠抓不到，只能用源碼守門。
+  let gateSrc = ''
+  try {
+    gateSrc = readFileSync(join(import.meta.dirname, 'gate-ci.mjs'), 'utf8')
+  } catch {
+    bad += 1
+    console.log('  ✗ 讀不到 scripts/gate-ci.mjs（註冊表消失無從驗證，失敗閉環）')
+  }
+  for (const [what, re] of [
+    ['audit:commit-msgs（掃 commit 標題）', /agent-selfcheck\.mjs --commits/],
+    ['audit:selfcheck（掃新增行）', /agent-selfcheck\.mjs origin\/main/],
+  ] as Array<[string, RegExp]>) {
+    if (gateSrc && !re.test(gateSrc)) {
+      bad += 1
+      console.log(`  ✗ gate-ci 已不再註冊 ${what}：拿掉閘門不會讓任何現有輸出變紅，只能在這裡釘死`)
+    } else if (gateSrc) {
+      console.log(`  ✓ gate-ci 仍註冊 ${what}`)
+    }
+  }
   rmSync(dir, { recursive: true, force: true })
   // 這一行是给 scripts/gate-ci.mjs 抓的（抓不到數字一律當失敗），要改格式就一起改那邊。
   console.log(`\naudit:chars --teeth — 失敗 ${bad} 項`)

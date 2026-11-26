@@ -1,6 +1,5 @@
 import { chineseEraLabel } from '../lib/chineseEraLabel'
 import { useYear } from '../state/YearContext'
-import { ReadingControls } from './ReadingControls'
 import { TopicSwitcher } from './TopicSwitcher'
 
 export function AppHeader() {
@@ -33,7 +32,6 @@ export function AppHeader() {
         >
           −
         </button>
-        <ReadingControls />
         <div className="app-header__year" aria-live="polite">
           <span className="app-header__num">{year}</span>
           <span className="app-header__era">年</span>

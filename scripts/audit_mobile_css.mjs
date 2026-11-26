@@ -16,6 +16,7 @@
  *                   實測：全 repo 原本零個 env(safe-area-inset-*)。
  *  4 bare-vh        .app-shell 高度必須用 dvh（行動瀏覽器地址欄會吃掉 vh）
  *  5 tap-min        主要控件在窄屏必須補到 ≥40px 按擊區
+ *  6 map-touch-trap 窄屏地圖未放大時須 touch-action:pan-y，一指上下滑要能捲頁
  *
  * 跑法：node scripts/audit_mobile_css.mjs [--teeth] [--files-root=<目錄>]
  *   --teeth 會把每個缺陷重新注入記憶體中的 CSS，確認規則真的會報（防止閘門
@@ -146,15 +147,46 @@ function check(css) {
     fails.push('mapside-stack')
   }
 
-  // 2b 地圖下方的內容必須翻得到：主區要有垂直整屏翻頁（或等價的可滾動容器）
-  const pager = rules.some(
+  // 2b 地圖下方的內容必須翻得到：主區要是可垂直滾動的容器，且不可再用 scroll-snap
+  //    （收起時間軸會改變主區高度，吸附點跟著變，畫面會在地圖與內容之間來回跳）
+  const pagerRules = rules.filter((r) => narrow(r) && selHas(r, 'app-shell__main'))
+  const mainScrolls = pagerRules.some((r) => declOf(r.body, 'overflow-y') === 'auto')
+  // 現行做法：整份文件捲動——html／body 解除 overflow:hidden，且 .app-shell 高度放開
+  const docOpen = rules.some(
     (r) =>
       narrow(r) &&
-      selHas(r, 'app-shell__main') &&
-      /y/.test(declOf(r.body, 'scroll-snap-type') ?? '') &&
-      declOf(r.body, 'overflow-y') === 'auto',
+      /(^|[\s,])html\s*(,|$)/.test(r.selector) &&
+      declOf(r.body, 'overflow') === 'visible',
   )
-  if (!pager) fails.push('mobile-pager')
+  const shellFree = rules.some(
+    (r) =>
+      narrow(r) &&
+      r.selector.trim() === '.app-shell' &&
+      declOf(r.body, 'height') === 'auto' &&
+      declOf(r.body, 'max-height') === 'none',
+  )
+  const pager = mainScrolls || (docOpen && shellFree)
+  const snaps = pagerRules.some((r) => /y/.test(declOf(r.body, 'scroll-snap-type') ?? ''))
+  if (!pager || snaps) fails.push('mobile-pager')
+
+  // 2c 地圖必須限高：自然捲動版面下，不限高的地圖會佔滿一屏，內容被推到看不見
+  const mapBound = rules.some(
+    (r) =>
+      narrow(r) &&
+      /\.app-shell__main\s*>\s*:first-child/.test(r.selector) &&
+      /(clamp|vh|rem|px)/.test(declOf(r.body, 'height') ?? ''),
+  )
+  if (!mapBound) fails.push('mobile-map-bound')
+
+  // 2d 地圖不可吞掉捲動：窄屏未放大時必須 touch-action:pan-y，否則一指落在地圖上
+  //    （約佔視窗七成）頁面就捲不動
+  const mapPan = rules.some(
+    (r) =>
+      narrow(r) &&
+      r.selector.trim() === '.map-2d__basemap-wrap' &&
+      declOf(r.body, 'touch-action') === 'pan-y',
+  )
+  if (!mapPan) fails.push('map-touch-trap')
 
   // 3 安全區
   for (const cls of ['map-layer-bar', 'app-footer']) {
@@ -202,16 +234,26 @@ if (process.argv.includes('--teeth')) {
           '.app-shell__main {\n',
         ),
     ],
-    ['safe-area', (s) => s.replace(/bottom: calc\(0\.45rem \+ var\(--safe-bottom\)\);/, 'bottom: 0.45rem;')],
-    ['bare-vh', (s) => s.replace(/(\.app-shell \{\n\s*height: )100dvh/, '$1100vh')],
+    ['safe-area', (s) => s.replace(/bottom: calc\(2\.9rem \+ var\(--safe-bottom\)\);/, 'bottom: 2.9rem;')],
+    ['bare-vh', (s) => s.replace(/(\.app-shell \{\n\s*height: calc\()100dvh/, '$1100vh')],
     [
       'mobile-pager',
-      // 模擬有人把整屏翻頁換回不可滾動的版面（地圖下方內容再度翻不到）
+      // 模擬有人把 html／body 換回 overflow:hidden（文件不能捲，地圖下方內容翻不到）
       (s) =>
         s.replace(
-          /display: block;\n\s*overflow-y: auto;\n\s*overscroll-behavior-y: contain;\n\s*scroll-snap-type: y mandatory;/,
-          'display: grid;\n    grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr);',
+          /html,\n\s*body,\n\s*#root \{\n\s*height: auto;\n\s*min-height: 100%;\n\s*overflow: visible;/,
+          'html,\n  body,\n  #root {\n    height: 100%;\n    overflow: hidden;',
         ),
+    ],
+    [
+      'map-touch-trap',
+      // 模擬有人把地圖改回一律 touch-action:none
+      (s) => s.replace(/(\.map-2d__basemap-wrap \{\n\s*touch-action: )pan-y/, '$1none'),
+    ],
+    [
+      'mobile-map-bound',
+      // 模擬有人拿掉地圖限高
+      (s) => s.replace(/height: clamp\(15rem, 40vh, 24rem\);/, 'height: 100%;'),
     ],
     [
       'tap-min',
@@ -243,4 +285,4 @@ if (base.length) {
   console.error('（背景與實測數據見 docs/MOBILE_PLAN.md）')
   process.exit(1)
 }
-console.log('✓ audit:mobile — 6 項結構不變量全部成立')
+console.log('✓ audit:mobile — 8 項結構不變量全部成立')

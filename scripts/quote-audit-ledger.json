@@ -7,607 +7,607 @@
   "src/qinhan/data/timeline.ts#unify": {
     "stamp": "5505f8e6",
     "page": "史記/卷006",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/qinhan/data/timeline.ts#chen-sheng": {
     "stamp": "83bc5a06",
     "page": "史記/卷048",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynasty.ts#xia-yu": {
     "stamp": "f2ec924c",
     "page": "史記/卷002",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynasty.ts#xia-taikang": {
     "stamp": "e3bdb049",
     "page": "史記/卷002",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#xia-jie": {
     "stamp": "cbd2ea8c",
     "page": "史記/卷002",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#shang-tang": {
     "stamp": "18928233",
     "page": "史記/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#shang-pangeng": {
     "stamp": "91874922",
     "page": "史記/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#shang-wuding": {
     "stamp": "9c92c2ad",
     "page": "史記/卷003",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynasty.ts#shang-diyi": {
     "stamp": "6991bf50",
     "page": "史記/卷003",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynasty.ts#zhou-dongzheng": {
-    "stamp": "3477601e",
+    "stamp": "381fa29",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-17"
   },
   "src/zhou/data/earlyDynasty.ts#zhou-zhao": {
     "stamp": "74b04729",
     "page": "史記/卷004",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#zhou-xuan": {
     "stamp": "fc83e766",
     "page": "史記/卷004",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynasty.ts#zhou-you": {
     "stamp": "4440ac9c",
     "page": "史記/卷004",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynastyMore.ts#xia-zhongkang": {
-    "stamp": "fb254d84",
+    "stamp": "aa0cb7a",
     "page": "史記/卷002",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynastyMore.ts#shang-taijia": {
     "stamp": "e6166c79",
     "page": "史記/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynastyMore.ts#shang-taiwu": {
-    "stamp": "4f4a5259",
+    "stamp": "20a5c1d7",
     "page": "史記/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-23"
   },
   "src/zhou/data/earlyDynastyMore.ts#shang-di-yi": {
     "stamp": "58f7c01e",
     "page": "史記/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/zhou/data/earlyDynastyMore.ts#zhou-liyue": {
     "stamp": "a05cc94c",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynastyMore.ts#zhou-chengkang": {
     "stamp": "6b6da677",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynastyMore.ts#zhou-mu-quanrong": {
-    "stamp": "184cb441",
+    "stamp": "dffa7e0",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/earlyDynastyMore.ts#zhou-shenhou": {
     "stamp": "4b1ec83",
     "page": "史記/卷004",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/zhou/data/earlyDynastyMore.ts#zhou-gonghe-jing": {
     "stamp": "3ee15203",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/studentEvents.ts#cefeng-sanjin": {
     "stamp": "c7590aa1",
     "page": "資治通鑑/卷001",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/studentEvents.ts#mengzi-hui": {
-    "stamp": "6d590b1d",
+    "stamp": "4fb24bbc",
     "page": "資治通鑑/卷002",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/studentEvents.ts#wuqi-zeng": {
     "stamp": "6c3ec0bd",
     "page": "史記/卷065",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/studentEvents.ts#lisi-xun": {
     "stamp": "adba90e2",
     "page": "史記/卷087",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/studentEvents.ts#hanfei": {
     "stamp": "40dda1b8",
     "page": "史記/卷063",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/timeline.ts#dongqian": {
     "stamp": "34891ade",
     "page": "史記/卷004",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/timeline.ts#maling": {
     "stamp": "b10821a4",
     "page": "史記/卷065",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/timeline.ts#unify": {
     "stamp": "2ca505ef",
     "page": "史記/卷006",
-    "at": "2026-11-06"
+    "at": "2026-11-18"
   },
   "src/zhou/data/timelineMore.ts#guiling": {
     "stamp": "4b7de027",
     "page": "史記/卷065",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/timelineMore.ts#yique": {
     "stamp": "6d8e115c",
     "page": "史記/卷073",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/zhou/data/timelineMore.ts#yueyi": {
     "stamp": "b50baabd",
     "page": "史記/卷080",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-guandu": {
-    "stamp": "49cc8730",
+    "stamp": "ca137239",
     "page": "資治通鑑/卷063",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-chibi": {
-    "stamp": "3486a3f8",
+    "stamp": "48db3387",
     "page": "資治通鑑/卷065",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-tongguan": {
-    "stamp": "b856793a",
+    "stamp": "85caf741",
     "page": "資治通鑑/卷066",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-xiaoyaotin": {
-    "stamp": "7f7d0ad0",
+    "stamp": "42e2705d",
     "page": "資治通鑑/卷067",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-dingjun": {
-    "stamp": "c447ceca",
+    "stamp": "6118f156",
     "page": "資治通鑑/卷068",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-xiangfan": {
-    "stamp": "76767395",
+    "stamp": "591945a5",
     "page": "資治通鑑/卷068",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-yiling": {
-    "stamp": "2d6b192b",
+    "stamp": "164eca5b",
     "page": "資治通鑑/卷069",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-jieting": {
-    "stamp": "f4f3c837",
+    "stamp": "da0f5b54",
     "page": "資治通鑑/卷071",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-wuzhangyuan": {
-    "stamp": "49b98cca",
+    "stamp": "fd4938c6",
     "page": "資治通鑑/卷072",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-liaodong": {
-    "stamp": "ba42ad80",
+    "stamp": "bdfc211",
     "page": "資治通鑑/卷074",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-yinping": {
-    "stamp": "56dd6b5d",
+    "stamp": "426ac293",
     "page": "資治通鑑/卷078",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-conquest-wu": {
-    "stamp": "4f74fad4",
+    "stamp": "9e1dc24d",
     "page": "資治通鑑/卷081",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-balang": {
-    "stamp": "3f5b652d",
+    "stamp": "48c14abc",
     "page": "資治通鑑/卷065",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-hanzhong-campaign": {
-    "stamp": "54046ef0",
+    "stamp": "beebe13",
     "page": "資治通鑑/卷068",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/battles.json#battle-hefei-253": {
-    "stamp": "5ae31810",
+    "stamp": "c18449b",
     "page": "資治通鑑/卷076",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#cao-cao": {
-    "stamp": "e785a843",
+    "stamp": "48c14abc",
     "page": "三國志/卷01",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#cao-pi": {
-    "stamp": "ef4b7bad",
+    "stamp": "45891d3d",
     "page": "三國志/卷02",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#sima-yi": {
-    "stamp": "fa53409d",
+    "stamp": "58bd0133",
     "page": "晉書/卷001",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#sima-zhao": {
-    "stamp": "e0d217cc",
+    "stamp": "3e0b1055",
     "page": "晉書/卷002",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#sima-yan": {
-    "stamp": "2f7e5815",
+    "stamp": "41433dd4",
     "page": "晉書/卷003",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#liu-bei": {
-    "stamp": "3b247e88",
+    "stamp": "ec2de380",
     "page": "三國志/卷32",
-    "at": "2026-11-06"
+    "at": "2026-11-19"
   },
   "src/data/people.json#liu-shan": {
-    "stamp": "a51d5425",
+    "stamp": "f4007b44",
     "page": "三國志/卷33",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhuge-liang": {
-    "stamp": "c5f8b058",
+    "stamp": "a379b5be",
     "page": "三國志/卷35",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#guan-yu": {
-    "stamp": "ff8d6430",
+    "stamp": "129b6996",
     "page": "三國志/卷36",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhang-fei": {
-    "stamp": "d41a740e",
+    "stamp": "f50e38ed",
     "page": "三國志/卷36",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhao-yun": {
-    "stamp": "5b0765c",
+    "stamp": "e765ca8",
     "page": "三國志/卷36",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#ma-chao": {
-    "stamp": "eac27120",
+    "stamp": "14ed3b2e",
     "page": "三國志/卷36",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#huang-zhong": {
-    "stamp": "e3314dca",
+    "stamp": "16f59200",
     "page": "三國志/卷36",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#pang-tong": {
-    "stamp": "e7dd9bae",
+    "stamp": "17e3c17e",
     "page": "三國志/卷37",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#wei-yan": {
-    "stamp": "fbab4cba",
+    "stamp": "150cefa2",
     "page": "三國志/卷40",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#jiang-wei": {
-    "stamp": "6f919b55",
+    "stamp": "f1abe786",
     "page": "三國志/卷44",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#ma-su": {
-    "stamp": "f3702787",
+    "stamp": "14e2e0ff",
     "page": "三國志/卷39",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#sun-jian": {
-    "stamp": "701b180c",
+    "stamp": "7cba91ff",
     "page": "三國志/卷46",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#sun-ce": {
-    "stamp": "83ab2a80",
+    "stamp": "7cba91ff",
     "page": "三國志/卷46",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#sun-quan": {
-    "stamp": "b915a03e",
+    "stamp": "698729fe",
     "page": "三國志/卷47",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhou-yu": {
-    "stamp": "9e060a60",
+    "stamp": "6a466c74",
     "page": "三國志/卷54",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#lu-su": {
-    "stamp": "8fc34bfa",
+    "stamp": "916ce484",
     "page": "三國志/卷54",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#lu-meng": {
-    "stamp": "99895155",
+    "stamp": "6a76a98b",
     "page": "三國志/卷54",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#lu-xun": {
-    "stamp": "7f6fae61",
+    "stamp": "8ef75084",
     "page": "三國志/卷58",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#sun-hao": {
-    "stamp": "d04332cc",
+    "stamp": "2f0e0a77",
     "page": "三國志/卷48",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#dong-zhuo": {
-    "stamp": "c3601441",
+    "stamp": "56418362",
     "page": "三國志/卷06",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#lu-bu": {
-    "stamp": "46f9bf64",
+    "stamp": "3c0ab191",
     "page": "三國志/卷07",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#yuan-shao": {
-    "stamp": "b6787037",
+    "stamp": "5935b626",
     "page": "三國志/卷06",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#yuan-shu": {
-    "stamp": "badbd5c6",
+    "stamp": "5964efc0",
     "page": "三國志/卷06",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#liu-biao": {
-    "stamp": "463a2dfd",
+    "stamp": "3bcd361d",
     "page": "三國志/卷06",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#gongsun-yuan": {
-    "stamp": "6599e002",
+    "stamp": "88e306a9",
     "page": "三國志/卷08",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhang-liao": {
-    "stamp": "c4b57d74",
+    "stamp": "42e2705d",
     "page": "三國志/卷17",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#xu-huang": {
-    "stamp": "fadd123f",
+    "stamp": "4260ba5f",
     "page": "三國志/卷17",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#zhang-he": {
-    "stamp": "41f2811a",
+    "stamp": "42e39e64",
     "page": "三國志/卷17",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#xiahou-dun": {
-    "stamp": "3c29deec",
+    "stamp": "cadf3f1",
     "page": "三國志/卷09",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#xiahou-yuan": {
-    "stamp": "f6ba9ce3",
+    "stamp": "ce6049f",
     "page": "三國志/卷09",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#guo-jia": {
-    "stamp": "d1adf187",
+    "stamp": "5d2d43e2",
     "page": "三國志/卷14",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#xun-yu": {
-    "stamp": "9c06d151",
+    "stamp": "55d55233",
     "page": "三國志/卷10",
-    "at": "2026-11-06"
+    "at": "2026-11-20"
   },
   "src/data/people.json#jia-xu": {
-    "stamp": "fa21e3c4",
+    "stamp": "5bc62035",
     "page": "三國志/卷10",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#dian-wei": {
-    "stamp": "708ab92e",
+    "stamp": "3b78f6cf",
     "page": "三國志/卷18",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#xu-chu": {
-    "stamp": "68e783c7",
+    "stamp": "5a5521f7",
     "page": "三國志/卷18",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#yu-jin": {
-    "stamp": "5c25108c",
+    "stamp": "395f0b5b",
     "page": "三國志/卷17",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#pang-de": {
-    "stamp": "5b89bd9d",
+    "stamp": "655d20d3",
     "page": "三國志/卷18",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#deng-ai": {
-    "stamp": "d1335110",
+    "stamp": "5e0a2f91",
     "page": "三國志/卷28",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#zhong-hui": {
-    "stamp": "202ef03b",
+    "stamp": "5eddc04d",
     "page": "三國志/卷28",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#huangfu-song": {
-    "stamp": "ba3caad1",
+    "stamp": "a0f7c4a4",
     "page": "後漢書/卷71",
-    "at": "2026-11-06"
+    "at": "2026-11-21"
   },
   "src/data/people.json#emperor-xian": {
-    "stamp": "544cae8a",
+    "stamp": "79d875f",
     "page": "後漢書/卷9",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#zhang-zhao": {
-    "stamp": "bc2d2636",
+    "stamp": "6ff64a32",
     "page": "三國志/卷52",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#gan-ning": {
-    "stamp": "fa4358df",
+    "stamp": "7bcb056f",
     "page": "三國志/卷55",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#taishi-ci": {
-    "stamp": "d032c49b",
+    "stamp": "f7b14014",
     "page": "三國志/卷49",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#huang-gai": {
-    "stamp": "c0a0bb78",
-    "page": "三國志/卷54",
-    "at": "2026-11-06"
+    "stamp": "9352451e",
+    "page": "三國志/卷55",
+    "at": "2026-11-22"
   },
   "src/data/people.json#zhuge-jin": {
-    "stamp": "f15e3ebb",
+    "stamp": "97cf2561",
     "page": "三國志/卷52",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#jiang-wan": {
-    "stamp": "8f3e576d",
+    "stamp": "93eb3ac",
     "page": "三國志/卷44",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#fei-yi": {
-    "stamp": "24709ef8",
+    "stamp": "d7fb7ed",
     "page": "三國志/卷44",
-    "at": "2026-11-06"
+    "at": "2026-11-22"
   },
   "src/data/people.json#yang-hu": {
-    "stamp": "672d59e",
+    "stamp": "4cbcc08a",
     "page": "晉書/卷034",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/data/people.json#du-yu": {
-    "stamp": "5d50c397",
+    "stamp": "3ffd0ad0",
     "page": "晉書/卷034",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/data/people.json#wang-jun": {
-    "stamp": "bdd0187f",
+    "stamp": "46009b7b",
     "page": "晉書/卷042",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/data/people.json#zhang-lu": {
-    "stamp": "dad5824a",
+    "stamp": "43110410",
     "page": "三國志/卷08",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/data/people.json#man-chong": {
-    "stamp": "485eb0c2",
+    "stamp": "4aab71a0",
     "page": "三國志/卷26",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/data/people.json#wang-ping": {
-    "stamp": "f23ea90",
+    "stamp": "ff3c811b",
     "page": "三國志/卷43",
-    "at": "2026-11-06"
+    "at": "2026-11-23"
   },
   "src/imperial/data/jinPack.ts#jin-291": {
-    "stamp": "92b06320",
+    "stamp": "f406d537",
     "page": "資治通鑑/卷082",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/liaosongPack.ts#ls-960": {
     "stamp": "3058ba89",
     "page": "宋史/卷001",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/liaosongPack.ts#ls-1127": {
     "stamp": "ec1c86e3",
     "page": "宋史/卷023",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/suiPack.ts#sui-589": {
     "stamp": "288b3a60",
     "page": "資治通鑑/卷177",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/suiPack.ts#sui-612": {
     "stamp": "9ccdffaa",
     "page": "資治通鑑/卷181",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/tangPack.ts#tang-618": {
     "stamp": "5f355d76",
     "page": "資治通鑑/卷185",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/tangPack.ts#tang-663": {
     "stamp": "c9b1d342",
     "page": "資治通鑑/卷201",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/tangPack.ts#tang-817": {
     "stamp": "2815ba0d",
     "page": "資治通鑑/卷240",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/tangPack.ts#tang-907": {
-    "stamp": "70bd6ebf",
+    "stamp": "23c96a05",
     "page": "資治通鑑/卷266",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/wudaiPack.ts#wd-907": {
-    "stamp": "445c30fc",
+    "stamp": "da2aae47",
     "page": "資治通鑑/卷266",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/wudaiPack.ts#wd-936": {
     "stamp": "d6d63eb1",
     "page": "資治通鑑/卷280",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/imperial/data/wudaiPack.ts#wd-960": {
     "stamp": "5f027837",
     "page": "宋史/卷001",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#fenshu": {
     "stamp": "844730a2",
     "page": "資治通鑑/卷007",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#juliu": {
     "stamp": "ecf3c783",
@@ -617,12 +617,12 @@
   "src/qinhan/data/timeline.ts#ruguan": {
     "stamp": "ff657aa5",
     "page": "史記/卷008",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#pengcheng": {
     "stamp": "d13aec66",
     "page": "資治通鑑/卷009",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#xingyang": {
     "stamp": "4831d3b7",
@@ -642,22 +642,22 @@
   "src/qinhan/data/timeline.ts#qiguo": {
     "stamp": "a2bde9b4",
     "page": "資治通鑑/卷016",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#mobei": {
     "stamp": "816644f5",
     "page": "史記/卷111",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#nanyue": {
     "stamp": "5b9f315d",
     "page": "資治通鑑/卷020",
-    "at": "2026-11-08"
+    "at": "2026-11-24"
   },
   "src/qinhan/data/timeline.ts#kunyang": {
     "stamp": "3a1dae16",
     "page": "資治通鑑/卷039",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/qinhan/data/timeline.ts#hebei": {
     "stamp": "c8751525",
@@ -665,24 +665,24 @@
     "at": "2026-11-11"
   },
   "src/qinhan/data/timeline.ts#jianwu": {
-    "stamp": "cb275324",
+    "stamp": "903529dd",
     "page": "資治通鑑/卷040",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/qinhan/data/timeline.ts#danggu": {
     "stamp": "48a7500b",
     "page": "資治通鑑/卷055",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/qinhan/data/timeline.ts#huangjin-prelude": {
     "stamp": "e1eb2322",
     "page": "資治通鑑/卷058",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/studentEvents.ts#qi-yan-meng": {
-    "stamp": "d34738eb",
+    "stamp": "cd91f4bd",
     "page": "資治通鑑/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timeline.ts#fenjin": {
     "stamp": "25351fb8",
@@ -692,47 +692,47 @@
   "src/zhou/data/timeline.ts#tianqi": {
     "stamp": "ac37eb87",
     "page": "資治通鑑/卷001",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timeline.ts#chu-yue": {
-    "stamp": "ce308877",
+    "stamp": "c0eda275",
     "page": "史記/卷041",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timeline.ts#bashu": {
     "stamp": "a989fdb1",
     "page": "資治通鑑/卷003",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timeline.ts#baying": {
     "stamp": "1760acbb",
     "page": "史記/卷073",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timeline.ts#changping": {
     "stamp": "69578ec4",
     "page": "史記/卷073",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timelineMore.ts#yanyu": {
-    "stamp": "b757e582",
+    "stamp": "82938038",
     "page": "資治通鑑/卷005",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/zhou/data/timelineMore.ts#handan-relief": {
     "stamp": "ef4be723",
     "page": "資治通鑑/卷005",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/data/timelineDetails.ts#184-huangjin": {
     "stamp": "b0f71961",
     "page": "後漢書/卷71",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/data/timelineDetails.ts#189-dongzhuo": {
     "stamp": "1610b72e",
     "page": "後漢書/卷72",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/data/timelineDetails.ts#190-guandong": {
     "stamp": "922c6847",
@@ -742,12 +742,12 @@
   "src/data/timelineDetails.ts#192-dongzhuo-killed": {
     "stamp": "6ba5d51a",
     "page": "後漢書/卷72",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/data/timelineDetails.ts#196-xudu": {
     "stamp": "d2119388",
     "page": "三國志/卷01",
-    "at": "2026-11-08"
+    "at": "2026-11-25"
   },
   "src/data/timelineDetails.ts#200-guandu": {
     "stamp": "c7adcc24",
@@ -890,9 +890,9 @@
     "at": "2026-11-08"
   },
   "src/imperial/data/depthNarrative.ts#nb-439": {
-    "stamp": "ee5a3b4e",
+    "stamp": "64e8db49",
     "page": "資治通鑑/卷123",
-    "at": "2026-11-08"
+    "at": "2026-11-15"
   },
   "src/imperial/data/depthNarrative.ts#nb-548": {
     "stamp": "a5b19a0c",
@@ -1076,7 +1076,7 @@
   },
   "src/qinhan/data/timeline.ts#xin-mang": {
     "stamp": "316f52a5",
-    "page": "",
+    "page": "漢書/卷099上",
     "at": "2026-11-13"
   },
   "src/imperial/data/jinPack.ts#jin-280": {
@@ -1292,7 +1292,7 @@
   "src/data/readingLayers.ts#184-huangjin": {
     "stamp": "c039ce48",
     "page": "後漢書/卷71",
-    "at": "2026-11-12"
+    "at": "2026-11-25"
   },
   "src/data/readingLayers.ts#208-chibi": {
     "stamp": "4179859c",
@@ -1336,12 +1336,12 @@
   },
   "src/imperial/data/liaosongPack.ts#ls-1268": {
     "stamp": "775a3391",
-    "page": "",
+    "page": "元史/卷208",
     "at": "2026-11-12"
   },
   "src/imperial/data/tangPack.ts#tang-755": {
     "stamp": "298a34e5",
-    "page": "",
+    "page": "資治通鑑/卷217",
     "at": "2026-11-12"
   },
   "src/imperial/data/yuanMingQingPack.ts#ymq-1271": {
@@ -1565,7 +1565,7 @@
     "at": "2026-11-13"
   },
   "src/japanEras/packs/edoPack.ts#edo-1639-sakoku": {
-    "stamp": "567e6c7",
+    "stamp": "f726414b",
     "page": "大日本編年史/卷096",
     "at": "2026-11-13"
   },
@@ -1640,7 +1640,7 @@
     "at": "2026-11-15"
   },
   "src/japanEras/packs/modernJapanPack.ts#mj-1933-rehe": {
-    "stamp": "7a5b79c4",
+    "stamp": "d8ee766b",
     "page": "國際聯盟脱退ノ詔書",
     "at": "2026-11-15"
   },
@@ -1648,5 +1648,70 @@
     "stamp": "4d976b91",
     "page": "国の存立を全うし、国民を守るための切れ目のない安全保障法制の整備について",
     "at": "2026-11-15"
+  },
+  "src/bakumatsu/data/history.ts#1858-ansei": {
+    "stamp": "e42d6065",
+    "page": "幽囚録",
+    "at": "2026-11-25"
+  },
+  "src/qinhan/data/chengyuBridge.ts#jiangxianghe": {
+    "stamp": "2bdb715",
+    "page": "史記/卷081",
+    "at": "2026-11-17"
+  },
+  "src/qinhan/data/places.ts#pengcheng": {
+    "stamp": "8d7aab88",
+    "page": "資治通鑑/卷009",
+    "at": "2026-11-24"
+  },
+  "src/qinhan/data/places.ts#kunyang": {
+    "stamp": "f9b87462",
+    "page": "資治通鑑/卷039",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/marchRoutes.ts#chu-yue": {
+    "stamp": "2c8b17fe",
+    "page": "史記/卷041",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/marchRoutes.ts#bashu": {
+    "stamp": "3bf6eebb",
+    "page": "資治通鑑/卷003",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/lateStages.ts#baying": {
+    "stamp": "3f0d4104",
+    "page": "史記/卷073",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/lateStages.ts#changping": {
+    "stamp": "fe0086e2",
+    "page": "史記/卷073",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/lateStages.ts#yanyu": {
+    "stamp": "b56b2f38",
+    "page": "資治通鑑/卷005",
+    "at": "2026-11-25"
+  },
+  "src/zhou/data/marchRoutes.ts#handan-relief": {
+    "stamp": "e64f941f",
+    "page": "資治通鑑/卷005",
+    "at": "2026-11-25"
+  },
+  "src/data/timeline.json#189-dongzhuo": {
+    "stamp": "12b076f8",
+    "page": "後漢書/卷72",
+    "at": "2026-11-25"
+  },
+  "src/data/timeline.json#192-dongzhuo-killed": {
+    "stamp": "56418362",
+    "page": "後漢書/卷72",
+    "at": "2026-11-25"
+  },
+  "src/data/timeline.json#196-xudu": {
+    "stamp": "48c14abc",
+    "page": "三國志/卷01",
+    "at": "2026-11-25"
   }
 }

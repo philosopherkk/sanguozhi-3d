@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
+import { MapCredit } from '../../components/MapCredit'
 import { MapLayerBar } from '../../components/map/MapLayerBar'
 import { MapRouteLegend } from '../../components/map/MapRouteLegend'
 import { RouteOverlay } from '../../components/map/RouteOverlay'
@@ -40,10 +41,6 @@ export function SengokuMap() {
   const { selectedFaction, selectFaction } = useSengokuSelection()
   const rootRef = useRef<HTMLDivElement>(null)
   const [showTerritory, setShowTerritory] = useState(true)
-  // 行軍層預設開啟（2026-11-16 使用者指定三國如此，本槽跟隨）：SENGOKU_MARCH_ROUTES
-  // 已有 22 條路線（1546–1615、19 個年份），預設關閉會像三國一樣令新進使用者看不到。
-  // 其餘有開關的地圖（周、秦漢、9 個中國槽、9 個日本槽）本來就是預設開啟，本槽是唯一
-  // 預設關閉的一個。年份窗口沿用 RouteOverlay 預設（15 年），不另設 SAME_YEAR。
   const [showRoutes, setShowRoutes] = useState(true)
   const [showPlaces, setShowPlaces] = useState(false)
   const view = useMapViewport(SENGOKU_MAP_W, SENGOKU_MAP_H)
@@ -175,18 +172,23 @@ export function SengokuMap() {
           </div>
         ) : null}
         <p className="map-2d__basemap-title">
-          {basemap.title} · 勢力示意採 {territoryYear} 年快照 · 滾輪縮放，拖曳平移
+          <span className="map-2d__basemap-name">{basemap.title}</span>
+          <span className="map-2d__basemap-meta">
+             · 勢力示意採 {territoryYear} 年快照 ·{' '}
+            <span className="map-2d__hint-desktop">滾輪縮放，拖曳平移</span>
+            <span className="map-2d__hint-touch">雙指縮放</span>
+          </span>
         </p>
       </div>
-      <p className="map-2d__credit">
+      <MapCredit>
         底圖：
         <a href={basemap.commonsUrl} target="_blank" rel="noreferrer">
           {basemap.credit}
         </a>
         {basemap.license ? `（${basemap.license}）` : ''}
-        。現代列島地勢，平安、戰國、幕末、江戶共用，不按時代換古圖。域界為 CODH 舊國 mesh（CC BY-NC 4.0）。{SENGOKU_TERRITORY_NOTE}{' '}
+        。現代列島地勢，平安、戰國、幕末、江戶共用，不按時代換古圖。域界為 CODH 舊國境界資料（CC BY-NC 4.0）。{SENGOKU_TERRITORY_NOTE}{' '}
         {formatGeometryProvenance(SENGOKU_TERRITORY_GEOMETRY_PROVENANCE)}大名用漢字。渡海只標文祿。
-      </p>
+      </MapCredit>
     </div>
   )
 }
