@@ -185,18 +185,11 @@ const GATES = [
     cmd: 'npm run audit:event-depth',
     metrics: { gap: /缺口 (\d+)/, padding: /灌水嫌疑 (\d+) 段/, jpGap: /日本三層未達 (\d+)/ },
   },
-  {
-    // 「關鍵事變」：每個改變時代／地圖政權嘅年份要有卡，卡要有 critical: true。
-    // 首版只警告（腳本唔使 --strict 就 exit 0），惡化先紅；指標要錨定 summary 行，
-    // 因為每條槽線都有「缺口」，唔錨定會抽到第一條槽嘅數字。
-    name: 'audit:critical',
-    cmd: 'node scripts/audit_critical.mjs',
-    metrics: {
-      gap: /audit:critical —[^\n]*缺口 (\d+)/,
-      unflagged: /audit:critical —[^\n]*未標 (\d+)/,
-      boundary: /audit:critical —[^\n]*界線 (\d+)/,
-    },
-  },
+  // audit:critical（關鍵事變盤點）唔喺度：佢係 WAVE A 嘅閘門，而家量到
+  // gap 23／未標 146／界線 26。主人 2026-11-27 裁定「先補缺口再上閘門」，
+  // 而 gate-ci 嘅規矩係硬性新指標必須以零值進場，所以本支只帶資料與腳本
+  // （scripts/audit_critical.mjs、reports/critical-incidents.md），閘門由
+  // WAVE A 補齊嗰 23 個缺口之後自己帶入。
 ]
 
 /** audit:geo 需要 Python + numpy；CI runner 未必裝好，缺就跳過而非誤判失敗。 */
