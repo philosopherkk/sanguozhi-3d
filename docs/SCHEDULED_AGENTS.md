@@ -96,7 +96,7 @@ npm run lint           # 0 error
 - 維基連結死活：只信 MediaWiki API `action=query&redirects=1&titles=` 的 `missing` 欄；
   **HTTP 200 不等於條目存在**。
 
-## 4. 四支 agent、職責與檔案擁有權（`agent/ui` 已於 2026-11-22 停用）
+## 4. 五支 agent、職責與檔案擁有權
 
 | Agent (branch) | 任務 | 主要負責檔案 | 主閘門 |
 |---|---|---|---|
@@ -104,6 +104,7 @@ npm run lint           # 0 error
 | `agent/map` | 疆域／版圖精度（示意邊界、era rings、勢力控制幾何、底圖） | `src/geo/**`、`src/data/territory/**`、`src/data/{provinces,basemapProvinces,territoryControl,historicalBasemaps}.ts`、imperial `realmRanges/outerRings/tangRings/yananRing/liaoWest/warlordRanges/modernChina.ts`、sengoku `regions/tracedDomains/codhKokugunMeshes`、bakumatsu 藩域 mesh、`jpDomains.ts` | `audit:war-shape`、`audit:geo`、`audit:ranges` |
 | `agent/march` | 行軍／進軍路線（陸海路徑、箭頭座標、路線年份與事件對齊） | `src/data/marchRoutes.ts`（僅 `CHINA_MARCH_ROUTES` 與型別）、各 `*/data/marchRoutes*.ts`、imperial `routesSuitang/routesNanbei/line/waypoints.ts`、`src/components/map/RouteOverlay.tsx`、`MapRouteLegend.tsx` | `audit:map`（路線海陸與年份一致性） |
 | `agent/accuracy` | 內容正確性查證（引文可核性、出處、年份、數字口徑、死鏈） | 任何資料檔的 `source`／`note`／年份欄與維基連結；**只准三類修改：加出處、降調措辭、修死鏈**；不新增敘事 | `audit:quotes`、`audit:wiki-links` |
+| `agent/ui` | 簡易版「時光機」介面（手機排版、kid 層，工作單在 `docs/plans/<日期>/ui.md`） | `src/kid/{strings.ts,icons.tsx,KidShell.tsx,uiMode.ts,stories.ts,useKidStories.ts}`、`src/lib/timelineBridge.ts`、`scripts/audit_kid_ui.mjs`、`scripts/kid_probe.mjs`；手機整頁捲動規範見本檔 §6 | `audit:kid-ui`、`audit:mobile` |
 
 ### 檔案衝突帶（map 與 march、accuracy 與 enrich 共用檔的協調）
 - `src/data/marchRoutes.ts` 同時含路線（march）與 `FRONTIER_ZONES` 疆域（map）：**march 只動路線與型別、map 只動 `FRONTIER_ZONES`**。
@@ -133,6 +134,17 @@ npm run lint           # 0 error
 每日共 24 輪（舊制 8 輪）。次數按各軌道的存量加權：`enrich`（三層閱讀缺口 354 條＋`audit:critical` 缺口 287 條）最多，依序 `march`（111 條行軍線無地標斷言）、`ui`（簡易版「時光機」計畫 25 條）、`map`（計畫 13 條＋57 個示意框）、`accuracy`（佇列見底，僅餘 `citations` 計畫 11 條）。
 
 改頻率時務必維持兩條：「同一鐘點至多一支起跑」同「同一支不要連續兩個鐘點」。cron 一改，watchdog 才會用新提示重建排程（只改提示文字不會被發現）；改完記得 `sh stage-v2.sh` ＋ `sudo sh /tmp/hf-install-v2/install.sh`，否則 root 登記表仍係舊 cron，watchdog 十分鐘內會把 live 排程改返舊值。
+
+### 每日收割（把五支的成果收成一個 PR）
+
+一天 24 輪，未合併的 commit 累積很快，故每天固定把 `agent/*` 收成一個 PR。指令一律由人工或排程在**任何一支 agent 工作區**執行（預設唯讀，只報告每支領先多少 commit、能否零衝突、各 `hard` 閘門現值）：
+
+- `--apply`：用 `git merge-tree` 在 object DB 內起出合併樹，不佔用工作區、不碰任何 agent 工作區；有衝突即中止。零衝突才建立單一個 commit，**推送前必在合併樹跑 `npm run gates`**，惡化即中止不推，通過才 push `harvest/<日期>` 並開 PR。
+- `gh pr merge --rebase`（人工確認 CI 後執行，保留 PR 紀錄）。
+- `--land=<PR>`：先反查 PR 狀態為已合併，再把 `agent/*` 重建到 main 並 `git worktree repair`。漏跑這一步，下一輪就會由舊基線 rebase，把 main 上的 commit 全部重寫。
+- `--rebuild=<key,key|all>`：補跑被跳過的分支。合併後該支又跑了新一輪（兩棵樹不同）即跳過，留待下一輪收割。
+- 重建的判準是**內容佐證**：`merge-tree(main, agent/<k>)` 的樹 oid 等於 main 的樹 oid，即證明該支內容已全數在 main，此時才 `--force-with-lease`。祖先關係不可作為證據——rebase 式合併重寫 sha，`agent/*` 的 commit 永遠不會成為 main 的祖先。
+- 收割工作區固定在 `../harvest-agents`，隔天以 `checkout -B harvest/<新日期>` 重複使用；每日 06:35 由排程自動化跑一次收割報告。
 
 ### 互斥鎖與自檢工具
 
