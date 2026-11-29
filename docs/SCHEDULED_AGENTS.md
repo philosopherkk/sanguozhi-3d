@@ -146,6 +146,7 @@ npm run lint           # 0 error
 - 報告骨架 `sh scripts/agent-report.sh <key> <BASE>`：數字由指令抓，模型只補文字。
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
+- 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）
