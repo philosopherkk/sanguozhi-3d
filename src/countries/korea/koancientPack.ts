@@ -436,9 +436,9 @@ export const KOANCIENT_PACK: JapanDeepDivePack = {
       { faction: F.cmd, name: '衛右渠', role: '朝鮮侯，守王險城', source: '《史記·朝鮮列傳》；通說整理，非逐字引文' },
     ],
     372: [
-      { faction: F.goguryeo, name: '小獸林王', role: '立太學、受佛像', source: '《三國史記·高句麗本紀》' },
-      { faction: F.baekje, name: '近肖古王', role: '遣使東晉', source: '《三國史記·百濟本紀》' },
-      { faction: F.silla, name: '興德王', role: '新羅王', source: '《三國史記·新羅本紀》' },
+      { faction: F.goguryeo, name: '小獸林王', role: '立太學、受佛像', source: '《三國史記·高句麗本紀》；通說整理，非逐字引文' },
+      { faction: F.baekje, name: '近肖古王', role: '遣使東晉', source: '《三國史記·百濟本紀》；通說整理，非逐字引文' },
+      { faction: F.silla, name: '奈勿尼師今', role: '新羅王（在位356至402，本年當國）', source: '《三國史記·新羅本紀》；在位年數係通說整理，非逐字引文' },
     ],
     660: [
       { faction: F.tang, name: '蘇定方', role: '神丘道行軍大總管', source: '《舊唐書·蘇定方傳》' },
