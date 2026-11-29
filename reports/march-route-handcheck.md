@@ -686,3 +686,34 @@ tmp 之 scan_v.mjs 仍在（v3b，P 表其實自讀 waypoints.ts，不靠外部 
 | scan_v | 未跑：路線幾何零改動（政策檢查為證）；新線兩支折角人手核對 |
 | audit:map / audit:chars / selfcheck | fail 0 warn 0／0 項／命中 0 處 |
 | 指標 | 無斷言佇列 8（不變）；兵事補線候補清檔；四國關鍵卡 60 唯一缺口屬制度類裁定不補 |
+
+---
+
+## 第三十五輪（2026-11-29）
+
+開工位置：rebase 至 origin/main 後 BASE 5588a67b。本輪起 plan 軌道生效：`.agents/skills/hf-plan/SKILL.md` 已存在，先跑 `node scripts/agent-queue.mjs plan --track=march --todo=1`（12 條，檔 docs/plans/2026-11-28/march.md），額度未滿再跑 march 佇列，合計兩項。
+
+### 政策檢查
+
+`git log origin/main --since="2026-11-28 08:12" -G"points:" -- <路線檔目錄（含 src/countries）>` 零命中——其間五個 commit 全部屬簡易版介面與工作單工具，冇動路線幾何，scan_v 照政策唔跑。
+
+### 第一項：計畫第 1 條 ko-1231-goryeo-sea（5e2a73d6）
+
+海路原三點有 2/3 落陸（帳本 sea-route-over-land 存量債）。照計畫行改全水點 P(126.25,37.55)→P(126.32,37.68)→P(126.30,37.70)，端點斷言依計畫行寫入 check_route_landmarks ASSERTS（end＝江華西側渡口外海 126.48,37.74，容差 20 km，實測差 16.4 km 通過），並由 `reports/route-accuracy-allowlist.json` 刪除該 id（避免 route-allowlist-stale）。驗收指令 `audit_map_accuracy --route=… && check_route_landmarks --only=…` 照跑，exit 0；☑ 已標（plan_verify 閘門會重跑同一條覆核）。
+
+**收工前翻轉：☑ 改回 ☐ 並記 blocked。** 閘門 `audit:plans`（plan_verify 重跑每條 ☑ 的「驗收=」）把該條判紅：計畫行反引號收結之後直接貼住全形括號註解「（要 exit 0；修好同時由帳本刪除該 id）」，`acceptance()` 先剝反引號再取行尾，註解因而熔入指令——`python3` 收到多餘參數，checker 將錯 id `ko-1231-goryeo-sea（要` 當未入冊，報「還沒有端點斷言」。手跑同一條指令 exit 0（輸出見上），成果本身正確。照 hf-plan 規則第③條：成果正確而驗收指令本身寫錯者，唔准改指令蒙混，要改回 ☐ 兼喺行末記 `｜ blocked:`，由雲端層修指令。教訓入冊：**plan 行嘅全形括號註解必須同反引號指令隔空格（或移入另一欄），唔准直接貼喺結尾反引號之後**——本檔其餘 11 條同格式嘅行開工時都要先照此自查一次（隔空格者 `sys.argv` 先唔會食落）。
+
+### 第二項：march 佇列 ko-han-land 端點斷言（0779184b）
+
+八條日本無斷言線照前裁唔覆；改挑新入冊四國線之首 ko-han-land（前 108 漢滅衛氏朝鮮陸路）。起點襄平對照今遼陽（wp_coord Liaoyang 123.18,41.28，差 2.8 km）、終點王險城對照今平壤（Pyongyang 125.75,39.02，差 1.1 km），容差各 12 km，`--only` 覆核 exit 0。四國線自此由本軌逐步入冊，其餘 108 條無斷言四國線留待後續輪次同計畫軌道並行。
+
+### 收工記錄（第三十五輪）
+
+| 項目 | 結果 |
+| --- | --- |
+| 本輪 commit | 兩項各一支、本報告一支 |
+| check_route_landmarks | 斷言 184→186 條失敗 0（在冊路線 240，含四國包） |
+| audit:map | fail 0 warn 0（帳本 sea-route-over-land 剩 10 條） |
+| selfcheck / audit:chars | 命中 0 處／0 項 |
+| scan_v | 未跑：無幾何改動（政策檢查為證）；ko-1231 三點直線沿海面，無折角 |
+| 指標 | 無斷言 111→109 條（四國兩線入冊；其餘為八前裁＋四國線＋pack line() 不在冊）；gates 首跑 exit=1（audit:plans fail=1，見上翻轉段），修回後 exit=0；計畫 march 軌 12 條：完成 0、blocked 1（待雲端修指令） |
