@@ -148,6 +148,28 @@
   text-align: center;
 }
 
+/* 三大分頁：等寬三欄，按鈕符合觸控下限。 */
+.kid-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kid-gap);
+  padding: 0 12px;
+}
+
+.kid-tabs [role="tab"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--kid-tap);
+  padding: 8px 12px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  color: inherit;
+  font-size: var(--kid-font);
+}
+
 .kid-machine {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
