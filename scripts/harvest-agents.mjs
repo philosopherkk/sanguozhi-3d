@@ -111,13 +111,23 @@ function mergeTree(a, b) {
     maxBuffer: 256 * 1024 * 1024,
   })
   if (r.status >= 2) return { fatal: (r.stderr || r.stdout || '').trim() }
-  const out = (r.stdout || '').replace(/\s+$/, '')
-  const blank = out.indexOf('\n\n')
-  const tail = blank === -1 ? '' : out.slice(blank + 2)
+  // 實際格式（以 `git merge-tree --write-tree --name-only` 對照實測為準，衝突組與無衝突組各測一次）：
+  //   <樹 oid>                       ← 永遠是第一行
+  //   <衝突檔案>…                    ← 僅在有衝突時出現第二節
+  //   （空行）
+  //   Auto-merging …／CONFLICT …     ← 資訊行，不算檔案
+  // 無衝突時僅輸出一行 oid，第二節與資訊節皆不出現。空行位於衝突檔案之後，
+  // 故不可依賴「搜尋空行」去切割樹 oid。
+  const lines = (r.stdout || '').split('\n')
+  const tree = (lines[0] || '').trim()
+  if (!/^[0-9a-f]{40}$/.test(tree)) {
+    return { fatal: `merge-tree 輸出格式無法辨識（首行不是 40 位 sha）：${JSON.stringify(lines.slice(0, 4))}` }
+  }
+  const blank = lines.findIndex((l, i) => i > 0 && l.trim() === '')
+  const body = blank === -1 ? lines.slice(1) : lines.slice(1, blank)
   return {
-    tree: blank === -1 ? out : out.slice(0, blank),
-    conflicts: tail
-      .split('\n')
+    tree,
+    conflicts: body
       .map((l) => l.trim())
       .filter((l) => l && !/^(Auto-merging|CONFLICT|Recursive)/.test(l)),
   }
