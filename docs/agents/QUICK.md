@@ -20,6 +20,8 @@ node scripts/agent-queue.mjs <key>          # 計畫行做完才回既有佇列�
 計畫行的做法見 `.agents/skills/hf-plan/SKILL.md`：每行已寫好改哪個檔與「驗收」指令，
 驗收通過才能把該行的 `☐` 改成 `☑`。
 
+開工那段 `git rebase origin/main` 若出現衝突：立刻 `git rebase --abort` 還原工作區，本輪只做不依賴 rebase 的工作，並在報告中列明衝突檔名，留待人工處理；不要自行合併兩邊內容，也不要留下半完成的 rebase（下一輪會被卡住）。
+
 ## 每一項的標準節奏
 
 ```sh
