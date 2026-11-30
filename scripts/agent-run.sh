@@ -10,13 +10,14 @@
 # 本機模型一次只載一個，兩支同時跑會互相拖垮或排隊逾時。
 #
 # 活性規則（鎖檔三行：key、開工 epoch 秒、最後心跳 epoch 秒）：
-#   - 開工未滿 BUDGET 分鐘（預設 60）：一定視為仍在跑；
+#   - 開工未滿 BUDGET 分鐘（預設 45）：一定視為仍在跑；
+#     （排程已改每一小時一支，45 分鐘預留 15 分鐘給下一支開工，不會連環 WAIT）
 #   - 滿 BUDGET 但未滿 HARD 分鐘（預設 90）：最後心跳未滿 HB 分鐘（預設 35）才視為仍在跑；
 #   - 滿 HARD 分鐘：一律視為已死，下一支可接手（外部收割程式也會在此時中止該 session）。
 # 心跳只有鎖主自己跑 left <key> 才會刷新。別人誤跑 left 只會收到 NOT_OWNER，不會延長他人的鎖。
 # 鎖檔放在 $HOME，不放 /tmp（沙箱會擋 /tmp）。
 LOCK="${HF_AGENT_LOCK:-$HOME/.historyfirst-agent.lock}"
-BUDGET="${HF_AGENT_BUDGET_MIN:-60}"
+BUDGET="${HF_AGENT_BUDGET_MIN:-45}"
 HARD="${HF_AGENT_HARD_MIN:-90}"
 HB="${HF_AGENT_HB_MIN:-35}"
 WAITSEC="${HF_AGENT_WAIT_SEC:-100}"
