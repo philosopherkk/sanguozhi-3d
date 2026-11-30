@@ -200,7 +200,7 @@ const ROUTES: MarchRoute[] = [
     source:
       '《志願軍抗美援朝戰爭史》：10月19日起自集安、長甸渡鴨綠江，第一、二次戰役反推清川江。' +
       '通說整理，非逐字引文。古今對照：集安即今集安，楚山即今楚山，路線取鴨綠江—清川江間之補給道示意。',
-    points: [P(126.2, 41.1), P(128.2, 41.9), P(127.3, 39.8), P(126.98, 39.0)],
+    points: [P(126.2, 41.1), P(126.40, 41.02), P(127.3, 39.8), P(126.98, 39.0)],
   },
   {
     id: 'ko-1987-gwangju',
@@ -248,7 +248,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     1897: { ko_liaodong: F.qing, ko_north: F.empire, ko_central: F.empire, ko_southwest: F.empire, ko_southeast: F.empire },
     1910: { ko_liaodong: F.qing, ko_north: F.rokers, ko_central: F.rokers, ko_southwest: F.rokers, ko_southeast: F.rokers },
     1950: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central: F.dprk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
-    1987: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central: F.dprk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
+    1987: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central: F.rokkuk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
   },
   keyYears: [1897, 1910, 1950, 1987],
   routes: ROUTES,
@@ -257,7 +257,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     { name: '圜丘壇（塔洞）', x: PX(126.981, 37.553), y: PY(126.981, 37.553) },
     { name: '仁川', x: PX(126.62, 37.46), y: PY(126.62, 37.46) },
     { name: '義州', x: PX(124.4, 40.0), y: PY(124.4, 40.0) },
-    { name: '楚山', x: PX(128.2, 41.9), y: PY(128.2, 41.9) },
+    { name: '楚山', x: PX(126.40, 41.02), y: PY(126.40, 41.02) },
     { name: '平壤', x: PX(125.75, 39.03), y: PY(125.75, 39.03) },
     { name: '開城（板門店）', x: PX(126.55, 37.97), y: PY(126.55, 37.97) },
     { name: '元山', x: PX(128.56, 39.16), y: PY(128.56, 39.16) },
