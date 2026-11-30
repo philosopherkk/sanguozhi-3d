@@ -178,6 +178,8 @@ LaunchAgent `com.historyfirst.strata-keepalive`（300 秒）負責，詳情見 `
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
 - 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--and-land` 讓 `--apply` 等到 CI 綠燈就在同一把鎖下落地，`--selftest` 自檢新邏輯（cron 解析、輪數、告警去重、CI 判讀、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
+- 重建 `agent/*` 的兩條證路（12-01 修）：舊版只認「`merge-tree(main, agent/k)` 嘅樹 oid ＝ main 樹」，但 **squash 式落地之後** append-only 檔（`source-audit`／`quote-audit-ledger`／`citations`／`timeline.json`）必然撞衝突，道門會永久拒絕（當日 enrich 被卡喺舊基線）。故加第二條：把該支改過嘅檔逐行核對 — 新增行要全部喺 main、講好刪走嘅有意義行要唔喺 main — 證明成立先 `force-with-lease`。同一套證明亦用在「工作區未推 N 條」呢道門（cron 係先 rebase 再搶鎖，收到 BUSY 就停工，本地往往領先一條「其實就係 main」嘅 commit）。
+- 判讀 CI 只認 `conclusion` 會出事（12-01 實錄：`--and-land` 空等 20 分鐘不落地）：Vercel 係 **commit status**，喺 `statusCheckRollup` 入面只有 `state` 欄（`SUCCESS`／`PENDING`），無 `status`／`conclusion`；`gh` 間中仲會吐一個全空物件。判讀要三種拼法都讀，空物件當無此檢查。
 - **補跑被吃掉嘅時段** `node scripts/harvest-agents.mjs --catch-up`：模型缺席（Strata 未開）嘅時段
   會照樣報 `fired`、`run_count` 照加而零成果（11-30 實錄：00:06–08:02 八輪全部 `ECONNREFUSED`）。
   本模式喺端點返嚟之後，俾嗰個時段多一次機會：貼一條一分鐘後嘅一次性排程，該輪照搶 `agent-run.sh`
