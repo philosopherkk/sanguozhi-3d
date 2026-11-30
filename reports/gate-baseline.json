@@ -15,8 +15,8 @@
   "audit:portraits": {
     "exit": 0,
     "fail": 0,
-    "linked": 350,
-    "files": 350
+    "linked": 352,
+    "files": 352
   },
   "audit:portraits:teeth": {
     "exit": 0,
@@ -36,6 +36,19 @@
     "errors": 0,
     "warns": 44
   },
+  "audit:credits": {
+    "exit": 0
+  },
+  "audit:credits:selftest": {
+    "exit": 0
+  },
+  "audit:quotes:selftest": {
+    "exit": 0
+  },
+  "audit:plans": {
+    "exit": 0,
+    "fail": 0
+  },
   "audit:chengyu": {
     "exit": 0,
     "fail": 0,
@@ -50,9 +63,21 @@
     "exit": 0,
     "fail": 0
   },
+  "audit:country-rings": {
+    "exit": 0,
+    "fail": 0
+  },
+  "audit:country-rings:teeth": {
+    "exit": 0,
+    "fail": 0
+  },
   "audit:chars": {
     "exit": 0,
     "hard": 0
+  },
+  "verify:chars-coverage": {
+    "exit": 0,
+    "unclassified": 0
   },
   "audit:commit-msgs": {
     "exit": 0,
@@ -116,8 +141,5 @@
   },
   "audit:geo": {
     "exit": 0
-  },
-  "verify:chars-coverage": {
-    "unclassified": 0
   }
 }

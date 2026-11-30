@@ -93,6 +93,7 @@ export const TANG_PACK: ImperialPack = {
     {
       id: 'tang-618',
       year: 618,
+      critical: true,
       title: '唐朝建立',
       desc: '李淵受禪建唐，改元武德。',
       factions: ['唐'],
@@ -416,6 +417,7 @@ export const TANG_PACK: ImperialPack = {
     {
       id: 'tang-755',
       year: 755,
+      critical: true,
       title: '安史之亂起',
       desc: '安祿山自范陽起兵，次年陷洛陽、長安。',
       factions: ['安史', '唐'],
@@ -449,6 +451,7 @@ export const TANG_PACK: ImperialPack = {
       desc: '憲宗朝平淮西，雪夜入蔡州。',
       factions: ['唐', '藩鎮'],
       source: '《舊唐書·李愬傳》',
+      note: '淮西之平為朝廷一時之勝，藩鎮割據未因此而定：色塊與藩鎮歸屬本年不改，非關鍵事變，不標 critical；其後河朔旋降旋叛可證。',
       classicQuote:
         '諸將請所之，愬曰：「入蔡州取吳元濟！」諸將皆失色。監軍哭曰：「果落李祐奸計！」時大風雪，旌旗裂，人馬凍死者相望。……夜半，雪愈甚，行七十里，至州城。近城有鵝鴨池，愬令驚之以混軍聲。自吳少誠拒命，官軍不至蔡州城下三十餘年，故蔡人不為備。壬申，四鼓，愬至城下，無一人知者。……守門卒方熟寐，盡殺之，而留擊柝者，使擊柝如故，遂開門納眾。……元濟始懼，曰：「何等常侍，能至於此！」乃帥左右登牙城拒戰。',
       classicSource: '《資治通鑑》卷二百四十唐憲宗元和十二年（十月）；《舊唐書·李愬傳》。Wikisource 本「钁城先登」者作「李愬」，與他本作「李祐」異，故不引該句',
@@ -502,6 +505,7 @@ export const TANG_PACK: ImperialPack = {
     {
       id: 'tang-907',
       year: 907,
+      critical: true,
       title: '朱溫代唐',
       desc: '哀帝禪位，唐亡，五代開始。',
       factions: ['唐'],

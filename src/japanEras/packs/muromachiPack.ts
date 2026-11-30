@@ -305,6 +305,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
     {
       id: 'mu-1336',
       year: 1336,
+      critical: true,
       title: '足利尊氏開幕府',
       desc: '尊氏入京，後醍醐南走吉野。室町幕府與南北朝並立開始。',
       factions: [F.ashikaga, F.south],
@@ -322,11 +323,12 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本中世史通說',
       disputed: true,
-      note: '擾亂跨多年；此地圖用1350作示意年。',
+      note: '擾亂跨多年；此地圖用1350作示意年。觀應擾亂為幕府內部尊氏與直義之爭，於地圖無政權出現或退出、南北兩朝格局不改，非關鍵事變，不標 critical；畿內動盪之影響見其後條目。',
     },
     {
       id: 'mu-1392',
       year: 1392,
+      critical: true,
       title: '南北朝合一',
       desc: '南朝議和，王朝系統一。幕府權威在義滿時相對高峰。',
       factions: [F.ashikaga, F.south, F.north],

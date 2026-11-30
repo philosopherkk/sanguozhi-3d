@@ -173,6 +173,7 @@ export const YUAN_MING_QING_PACK: ImperialPack = {
     {
       id: 'ymq-1271',
       year: 1271,
+      critical: true,
       title: '元朝國號',
       desc: '忽必烈建國號曰元。',
       factions: ['元'],
@@ -295,6 +296,7 @@ export const YUAN_MING_QING_PACK: ImperialPack = {
     {
       id: 'ymq-1368',
       year: 1368,
+      critical: true,
       title: '明朝建立',
       desc: '朱元璋稱帝，徐達克大都。',
       factions: ['明', '元'],

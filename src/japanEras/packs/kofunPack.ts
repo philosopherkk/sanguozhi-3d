@@ -239,11 +239,13 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本古代史研究通說',
       disputed: true,
-      note: '起始年約數；考古分期與文獻紀年不一致。',
+      critical: true,
+      note: '起始年約數；考古分期與文獻紀年不一致。本槽政權欄四系（ヤマト、九州勢力、出雲系、關東古墳群）與時代界並始於此年，故標 critical。',
     },
     {
       id: 'kf-350',
       year: 350,
+      critical: true,
       title: '大型古墳文化東擴',
       desc: '畿內類型古墳影響可見於東海至關東。是否等於軍事征服，學界有爭議。',
       factions: [F.yamato, F.kanto],
@@ -255,6 +257,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
     {
       id: 'kf-400',
       year: 400,
+      critical: true,
       title: '瀨戶內與九州交流',
       desc: '鐵器、渡來文化經九州、瀨戶內進入畿內。地圖西線只表示交流方向，不是一次行軍。',
       factions: [F.yamato, F.kyushu],
@@ -266,6 +269,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
     {
       id: 'kf-500',
       year: 500,
+      critical: true,
       title: '王權趨向集中',
       desc: '五世紀末至六世紀，畿內王權對地方的統制加強，為飛鳥政治準備條件。',
       factions: [F.yamato],

@@ -344,6 +344,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
     {
       id: 'as-538',
       year: 538,
+      critical: true,
       title: '佛教公傳（一說）',
       desc: '百濟送佛像經論。另有552年說。飛鳥文化展開。',
       factions: [F.soga, F.court],
@@ -356,6 +357,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
     {
       id: 'as-587',
       year: 587,
+      critical: true,
       title: '丁未之亂',
       desc: '蘇我馬子滅物部守屋。佛教與蘇我專權確立。',
       factions: [F.soga, F.mononobe],
@@ -408,6 +410,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
     {
       id: 'as-645',
       year: 645,
+      critical: true,
       title: '大化改新',
       desc: '中大兄皇子與中臣鎌足誅蘇我入鹿，推改新。',
       factions: [F.court, F.soga],
@@ -424,10 +427,12 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       location: '白村江／九州',
       type: 'war',
       source: '《日本書紀》；中國史書相關紀',
+      note: '白村江之敗改變外援與西防之策，然本槽政權欄與色塊本年如舊、無出現或退出，非關鍵事變，不標 critical；防壘之築別見後續條。',
     },
     {
       id: 'as-672',
       year: 672,
+      critical: true,
       title: '壬申之亂',
       desc: '大海人皇子勝，即位為天武天皇，強化皇權。',
       factions: [F.court],

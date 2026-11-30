@@ -308,6 +308,7 @@ export const NARA_PACK: JapanDeepDivePack = {
     {
       id: 'nr-710',
       year: 710,
+      critical: true,
       title: '遷都平城京',
       desc: '和銅三年遷都奈良平城京。律令與佛教並盛。',
       factions: [F.court],
@@ -381,10 +382,12 @@ export const NARA_PACK: JapanDeepDivePack = {
       location: '東大寺',
       type: 'politics',
       source: '《續日本紀》；日本古代史通說',
+      note: '東大寺大佛開眼為鎮國禮儀之事，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'nr-764',
       year: 764,
+      critical: true,
       title: '惠美押勝之亂',
       desc: '藤原仲麻呂起兵失敗被殺，稱德—道鏡政局轉折。',
       factions: [F.fujiwara, F.court],
@@ -395,6 +398,7 @@ export const NARA_PACK: JapanDeepDivePack = {
     {
       id: 'nr-784',
       year: 784,
+      critical: true,
       title: '遷長岡京',
       desc:
         '桓武天皇命遣使赴山背國勘查乙訓郡長岡村之地，同年以藤原種繼等為造長岡宮使，經始都城、' +

@@ -477,24 +477,24 @@ export const THAYUTTHAYA_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     1438: [
-      { faction: F.ayutthaya, name: '波隆摩羅闍二世', role: '乘素可泰統絕而併其地', source: '《阿瑜陀耶編年》；譯名與世系有異說' },
-      { faction: F.sukhothai, name: '素可泰末王', role: '統絕國除之主，編年失其譯名', source: '《阿瑜陀耶編年》' },
-      { faction: F.lanna, name: '清邁之主', role: '守北方山口，與下游互市', source: '《清邁編年史》；世系有異說' },
+      { faction: F.ayutthaya, name: '波隆摩羅闍二世', role: '乘素可泰統絕而併其地', source: '《阿瑜陀耶編年》；譯名與世系有異說；通說整理，非逐字引文' },
+      { faction: F.sukhothai, name: '素可泰末王', role: '統絕國除之主，編年失其譯名', source: '《阿瑜陀耶編年》；通說整理，非逐字引文' },
+      { faction: F.lanna, name: '清邁之主', role: '守北方山口，與下游互市', source: '《清邁編年史》；世系有異說；通說整理，非逐字引文' },
     ],
     1569: [
-      { faction: F.taungoo, name: '莽應里', role: '兩度圍大城之主', source: '《緬甸編年》' },
-      { faction: F.ayutthaya, name: '摩訶坦摩羅闍', role: '城破之後居守大城之附庸王', source: '《阿瑜陀耶編年》；譯名各本不同' },
-      { faction: F.ayutthaya, name: '納黎萱', role: '時為王子，留於勃固', source: '《阿瑜陀耶編年》' },
+      { faction: F.taungoo, name: '莽應里', role: '兩度圍大城之主', source: '《緬甸編年》；通說整理，非逐字引文' },
+      { faction: F.ayutthaya, name: '摩訶坦摩羅闍', role: '城破之後居守大城之附庸王', source: '《阿瑜陀耶編年》；譯名各本不同；通說整理，非逐字引文' },
+      { faction: F.ayutthaya, name: '納黎萱', role: '時為王子，留於勃固', source: '《阿瑜陀耶編年》；通說整理，非逐字引文' },
     ],
     1593: [
-      { faction: F.ayutthaya, name: '納黎萱', role: '復國之主，驅象當敵', source: '《阿瑜陀耶編年》' },
-      { faction: F.taungoo, name: '緬甸太子', role: '統兵南下，斃於象上', source: '《緬甸編年》；譯名各本不同' },
-      { faction: F.lanna, name: '清邁之主', role: '在緬暹之間擇所向', source: '《清邁編年史》' },
+      { faction: F.ayutthaya, name: '納黎萱', role: '復國之主，驅象當敵', source: '《阿瑜陀耶編年》；通說整理，非逐字引文' },
+      { faction: F.taungoo, name: '緬甸太子', role: '統兵南下，斃於象上', source: '《緬甸編年》；譯名各本不同；通說整理，非逐字引文' },
+      { faction: F.lanna, name: '清邁之主', role: '在緬暹之間擇所向', source: '《清邁編年史》；通說整理，非逐字引文' },
     ],
     1767: [
-      { faction: F.konbaung, name: '辛標信', role: '分兵三道圍大城之主', source: '《緬甸編年》；譯名各本不同' },
-      { faction: F.ayutthaya, name: '厄塔瓜特', role: '末王，城破不知所終', source: '《阿瑜陀耶編年》；譯名各本不同' },
-      { faction: F.thonburi, name: '鄭昭', role: '起於尖竹汶，北上河口', source: '《吞武里朝編年》' },
+      { faction: F.konbaung, name: '辛標信', role: '分兵三道圍大城之主', source: '《緬甸編年》；譯名各本不同；通說整理，非逐字引文' },
+      { faction: F.ayutthaya, name: '厄塔瓜特', role: '末王，城破不知所終', source: '《阿瑜陀耶編年》；譯名各本不同；通說整理，非逐字引文' },
+      { faction: F.thonburi, name: '鄭昭', role: '起於尖竹汶，北上河口', source: '《吞武里朝編年》；通說整理，非逐字引文' },
     ],
   },
   shadeNotes: {
