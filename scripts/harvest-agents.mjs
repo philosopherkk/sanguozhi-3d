@@ -23,18 +23,31 @@
  *
  * 補跑（把模型沒開時被吃掉的時段補回來）：
  *   node scripts/harvest-agents.mjs --catch-up
- *      11-30 實錄：Strata 朝早 08:02 才開，00:06–08:02 八輪全部 ECONNREFUSED，
- *      排程仍報「已觸發」，成果為零。本模式在端點復活後，把最近一個
- *      「從未觸發」或「回報 failed」的時段補一次；有觸發但零成果的不補
- *      （那種比較像佇列空了，交給產出哨兵記帳）。
- *      前提兩條：無人持鎖＋模型端點可用，否則只印原因就結束（補跑只是多貼
- *      一條一次性排程，該輪仍要搶 agent 鎖，構造上不會出現兩支同時工作）。
- *      每個時段最多補一次；狀態與紀錄在 ~/.historyfirst-reaper/catch-up.*
- *      --max=N       一輪最多補幾支（預設 1）
- *      --min-age=N   時段過去幾多分鐘才算沒跑成（預設 25）
- *      --cooldown=N  同一支兩次補跑的最小間隔分鐘（預設 180）
- *      --catch-dry   只印「本該補哪一支」，不寫入排程
- *
+ *      11-30 實錄：Strata 朝早 08:02 先開，00:06–08:02 八輪全部 ECONNREFUSED，
+ *      排程仍報「已觸發」、run_count 照加，成果為零。本模式喺端點返嚟之後，
+ *      俾嗰個時段多一次機會：貼一條一分鐘後嘅一次性排程，該輪照搶 agent 鎖，
+ *      構造上唔會出現兩支同時工作。
+ *      判準係睇成果，唔係睇觸發紀錄：該軌道最近一個已過去 --min-age 分鐘嘅時段之後
+ *      冇新 commit 先補（12-01 教訓：模型缺席時 lastRunAt／lastOutcome 照樣報 fired）。
+ *      前提兩條：無人持鎖＋模型端點可用，否則只印原因就結束。
+ *    存在證明＋四道閘（12-01 實錄：23:53 重貼排程令 runCount 歸零，22:10／23:10
+ *      被誤判「從未觸發」，補咗兩輪按 45 分鐘揸鎖，反餓死 01:10 march 同 02:10 ui）：
+ *      1. 存在證明 — 狀態檔記每條自動化 id 首次見到嘅時間與上次 runCount；新 id 或
+ *         runCount 倒退＝啱啱俾人重貼過，「佢嗰時有冇跑」無從證明，一律唔補。
+ *      2. 唔准食咗下一輪 — 距任何一條整點排程不足 --lead 分鐘就唔補（補跑輪預算只有
+ *         --catch-budget 分鐘，寫入鎖檔第四行，agent-run.sh 照嗰行判 TIMEUP）。
+ *      3. 冷卻與上限 — 同一支 --cooldown 分鐘內唔補第二次、24 小時最多 --per-day 次。
+ *      4. 避開每日收割 — --skip-hour 指定嘅鐘頭唔補，唔然會撞入 --apply 揸鎖嘅時段。
+ *      每個時段最多補一次；狀態與報告喺 ~/.historyfirst-reaper/catch-up.*
+ *      --max=N           一輪最多補幾支（預設 1）
+ *      --min-age=N       時段過去幾多分鐘先算冇跑成（預設 25）
+ *      --cooldown=N      同一支兩次補跑嘅最小間隔分鐘（預設 180）
+ *      --lead=N          距下一條排程要預留幾多分鐘（預設 25＝補跑 20＋緩衝 5）
+ *      --catch-budget=N  補跑該輪嘅鎖預算分鐘（預設 20，必須細於 60）
+ *      --per-day=N       同一支 24 小時內最多補幾次（預設 2）
+ *      --skip-hour=H,H   邊幾個鐘頭唔補（預設 6＝每日收割 06:35 嗰個鐘）；空值即關閉
+ *      --catch-dry       只印「本該補哪一支」，唔寫入排程亦唔寫狀態檔
+*
  * 收割期間的互斥：--apply／--land／--rebuild 會先取得 agent 用的鎖檔，
  * 期間五支排程 agent 開工只會收到 BUSY 而跳過，避免在 `--apply` 與 `--land`
  * 尚未收口時插入新的一輪，把 append-only 檔案弄成衝突（11-30 實錄）。
@@ -138,16 +151,40 @@ const ALERT_LOG = alertsArg ? alertsArg.split('=').slice(1).join('=') : join(hom
 const CATCH_UP = args.includes('--catch-up')
 /** 每輪最多補幾多支（預設 1：一次食一啖，下一輪哨兵再補下一支） */
 const CATCH_MAX = numOpt('--max', 1)
-/** 時段過去幾多分鐘先算「肯定冇跑成」；要長過單輪預算 45 分鐘就先會補到喺度跑嘅輪次 */
+/** 時段過去幾多分鐘先算「肯定冇跑成」；要長過補跑輪預算（20 分鐘），先唔會補到仲喺度跑嘅輪次 */
 const CATCH_MIN_AGE = numOpt('--min-age', 25)
 /** 同一支補跑之後嘅冷卻（分鐘），防止佇列真係空咗時每十分鐘打一次 */
 const CATCH_COOLDOWN = numOpt('--cooldown', 180)
+/**
+ * 補跑該輪嘅預算（分鐘）：寫入 `agent-run.sh start <key> <分鐘>`。
+ * 一定要細於整點排程嘅間隔（60 分鐘），否則補跑會霸住鎖餓死下一支（12-01 實錄）。
+ */
+const CATCH_BUDGET = numOpt('--catch-budget', 20)
+/** 距任何一條排程嘅下一檔要預留幾多分鐘先准補（預設 25＝補跑 20＋緩衝 5） */
+const CATCH_LEAD = numOpt('--lead', 25)
+/** 同一支 24 小時內最多補幾多次（防住長期無嘢可做變成每個鐘燒一輪） */
+const CATCH_PER_DAY = numOpt('--per-day', 2)
+/** 呢幾個鐘頭唔補跑（每日收割 06:35 會揸鎖十餘分鐘，撞埋一齊就無 Harvested）；空字串係關閉 */
+const CATCH_SKIP_HOUR = (args.find((a) => a.startsWith('--skip-hour=')) || '--skip-hour=6').split('=')[1]
+
+/** 而家（HKT）係咪喺要迴避嘅鐘頭 */
+function skipHour(date, spec) {
+  const hours = String(spec || '')
+    .split(',')
+    .map((x) => Number(String(x).trim()))
+    .filter(Number.isFinite)
+  if (!hours.length) return false
+  const hh = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', hour12: false }).format(date))
+  return hours.includes(hh)
+}
 const CATCH_DRY = args.includes('--catch-dry')
 const catchLogArg = args.find((a) => a.startsWith('--catch-log='))
 const CATCH_LOG = catchLogArg
   ? catchLogArg.split('=').slice(1).join('=')
   : join(homedir(), '.historyfirst-reaper', 'catch-up.log')
-const CATCH_STATE = `${CATCH_LOG}.state.json`
+const CATCH_STATE = join(dirname(CATCH_LOG), 'catch-up.state.json')
+/** 12-01 之前狀態檔叫 `<log>.state.json`（讀不到就當全新開始，代價只是同一時段多補一次） */
+const CATCH_STATE_OLD = `${CATCH_LOG}.state.json`
 
 /** 主工作區由 common dir 推算：在 agent 工作區裡執行也不會各算各的路徑 */
 const COMMON = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim()
@@ -177,11 +214,15 @@ function die(msg) {
   process.exit(1)
 }
 /**
- * 鎖檔是 agent 開工的坐標（第一行 key、第二行開工 epoch 秒、第三行心跳 epoch 秒），
+ * 鎖檔是 agent 開工的坐標（第一行 key、第二行開工 epoch 秒、第三行心跳 epoch 秒、
+ * 第四行該輪自己宣稱嘅預算分鐘，無則用 BUDGET），
  * 規則與 `scripts/agent-run.sh` 完全一致，兩邊必須同步修改：
- *   - 開工未滿 BUDGET（60）分鐘：視為仍在跑；
- *   - 滿 BUDGET 未滿 HARD（90）：只有最近 HB（35）分鐘內有心跳才算仍在跑；
+ *   - 開工未滿「該輪預算」（鎖檔第四行；預設 BUDGET＝45）分鐘：視為仍在跑；
+ *   - 滿預算未滿 HARD（90）：只有最近 HB（35）分鐘內有心跳才算仍在跑；
  *   - 滿 HARD：一律視為已死。
+ *
+ * 第四行之所以要讀：補跑輪自己講明只跑 20 分鐘，收割程式若仍按 45 分鐘判「仲喺度跑」，
+ * 就會喺下一條整點排程開工前繼續把鎖當成活的（12-01 凌晨 march／ui 兩輪零成果嘅根因之一）。
  *
  * 落地時絕對不能重建「正在跑」那支的遠端分支：它這一輪結束時要 push，
  * 分支被移走就會 non-fast-forward，成果卡在本地。
@@ -193,28 +234,36 @@ function die(msg) {
 const lockPath = () => process.env.HF_AGENT_LOCK || join(homedir(), '.historyfirst-agent.lock')
 const LOCK_KEY = 'harvest'
 /** 三個上限即時讀環境變數：與 agent-run.sh 一樣可被覆寫，selftest 也能改檔測試 */
-const budgetMin = () => numEnv('HF_AGENT_BUDGET_MIN', 60)
+const budgetMin = () => numEnv('HF_AGENT_BUDGET_MIN', 45)
 const hardMin = () => numEnv('HF_AGENT_HARD_MIN', 90)
 const hbMin = () => numEnv('HF_AGENT_HB_MIN', 35)
 
 function readLock() {
   try {
-    const [key, at, hb] = readFileSync(lockPath(), 'utf8').split('\n')
+    const [key, at, hb, budget] = readFileSync(lockPath(), 'utf8').split('\n')
     if (!key) return null
     const atSec = Number(at) || 0
     const hbSec = Number(hb) || atSec
+    const claimed = Number(budget) || 0
     const now = Date.now() / 1000
-    return { key, at: atSec, age: (now - atSec) / 60, hbAge: (now - hbSec) / 60 }
+    return {
+      key,
+      at: atSec,
+      age: (now - atSec) / 60,
+      hbAge: (now - hbSec) / 60,
+      budget: claimed > 0 ? Math.min(claimed, hardMin()) : 0,
+    }
   } catch {
     return null
   }
 }
 
-/** 活性規則與 agent-run.sh 的 alive() 逐條對應 */
+/** 活性規則與 agent-run.sh 的 alive() 逐條對應；預算以鎖檔宣稱為準（無則用 BUDGET） */
 function lockAlive(l) {
   if (!l) return false
+  const budget = l.budget > 0 ? l.budget : budgetMin()
   if (l.age >= hardMin()) return false
-  if (l.age < budgetMin()) return true
+  if (l.age < budget) return true
   return l.hbAge < hbMin()
 }
 
@@ -225,7 +274,7 @@ function lockHolder() {
 
 let lockAt = null
 function writeLock(at, hb) {
-  writeFileSync(lockPath(), `${LOCK_KEY}\n${Math.floor(at)}\n${Math.floor(hb)}\n`)
+  writeFileSync(lockPath(), `${LOCK_KEY}\n${Math.floor(at)}\n${Math.floor(hb)}\n${budgetMin()}\n`)
 }
 /** 長步（閘門、push、合併）前後刷新心跳，避免被 `left` 之外的機制誤判為死鎖 */
 function beat() {
@@ -334,6 +383,7 @@ function cronParse(cron) {
  * dom 與 dow 同時受限時，標準 cron 取「或」；本專案五支只用 `*`，故採「且」。
  */
 function cronAt(cs, ms) {
+  if (!cs || !cs.min) return false // 登記表讀到嘅可能係字串或垃圾，寧可當唔觸發
   const d = new Date(ms)
   return (
     cs.min.has(d.getMinutes()) &&
@@ -401,6 +451,91 @@ function lastSlot(cs, nowMs) {
     if (cronAt(cs, t)) return t
   }
   return 0
+}
+
+/**
+ * 全部軌道之中「下一檔」最快幾多分鐘後到（ms 差值；讀唔到任何 cron 回 Infinity）。
+ * 補跑要留足距離：一次補跑最多 `CATCH_BUDGET` 分鐘，若下一條排程喺預算之內就開工，
+ * 佢一定係嗰陣仲揸住鎖 → 該輪直接 BUSY，等於冇補（12-01 01:10 march／02:10 ui 實錄）。
+ */
+function nextSlotMs(crons, nowMs) {
+  let best = Infinity
+  for (const cs of Object.values(crons || {})) {
+    if (!cs) continue
+    for (let t = Math.floor(nowMs / 60000) * 60000 + 60000; t < nowMs + 3 * 864e5; t += 60000) {
+      if (cronAt(cs, t)) {
+        if (t < best) best = t
+        break
+      }
+    }
+  }
+  return best
+}
+
+/**
+ * 某支 cron「最早一個已經過去 minAge 分鐘」嘅時段（向前逐分鐘掃，最多三天）。
+ * 用 lastSlot 會撞到另一個坑：哨兵喺 :15 檢查時，最後一個時段啱啱先開始 5 分鐘，
+ * min-age 閘永遠擋死 → 永遠補唔到。要搵嘅係「上一個已經結朿嘅時段」。
+ */
+function lastAgedSlot(cs, nowMs, minAgeMin) {
+  if (!cs) return 0
+  const horizon = nowMs - minAgeMin * 60000
+  for (let t = Math.floor(nowMs / 60000) * 60000; t > nowMs - 3 * 864e5; t -= 60000) {
+    if (t <= horizon && cronAt(cs, t)) return t
+  }
+  return 0
+}
+
+/**
+ * 「嗰個時段係咪俾人食咗」需要存在證明，唔可以睇 `runCount`／`lastRunAt`。
+ * 12-01 實錄：`repost-automations.py --apply` 係 delete＋post，新 id 嘅 `runCount` 與
+ * `lastRunAt` 一律歸零，舊 planCatch 就把 22:10／23:10 兩個已過時段判成「從未觸發」，
+ * 貼咗兩條補跑，反過嚟餓死真正排定嘅 01:10 march 同 02:10 ui。而且 Strata 熄咗嗰陣
+ * 呢啲欄位照樣報 `fired`，實證證明會講大話，一概唔再作為依據。
+ * 而家只問兩件事：
+ *   1. 存在證明（本函式，就地寫帳）：第一次見到嘅 id、或 runCount 比上次觀察到嘅仲細
+ *      （即係被人重貼／重置過）→ 佢喺嗰個時段存唔存在根本無從得知 → `known:false`，
+ *      等下一輪再講（到時已有觀察紀錄，判準回到第 2 點）；
+ *   2. 成果證據（planCatch 嘅 `outputAfterSlot`）：該時段之後條分支有冇新 commit。
+ *      冇成果先補，有成果一律唔補 —— 唔使再估「佢有冇跑過」。
+ */
+function automationHistory(ledger, id, runCount, nowMs) {
+  if (!id) return { known: false, reason: '讀唔到自動化 id，無法證明佢嗰時存在' }
+  const now = Math.floor(nowMs / 1000)
+  const seen = ledger[id]
+  const cur = Number(runCount)
+  if (!seen) {
+    ledger[id] = { firstSeen: now, runCount: Number.isFinite(cur) ? cur : 0 }
+    return { known: false, reason: '排程先重貼（首次見到呢條自動化），歷史未知' }
+  }
+  const prev = Number(seen.runCount)
+  if (Number.isFinite(prev) && Number.isFinite(cur) && cur < prev) {
+    seen.runCount = cur
+    seen.resetAt = now
+    return { known: false, reason: `排程先重貼（runCount ${prev} → ${cur}），歷史未知` }
+  }
+  if (Number.isFinite(cur)) seen.runCount = cur
+  seen.seenAt = now
+  return { known: true, reason: '' }
+}
+
+/**
+ * 補跑該輪嘅 prompt：喺原本嘅正式 prompt 上面改兩處 ——
+ * 喺最前加一行「本輪係補跑、預算 N 分鐘」，並將 `agent-run.sh start <key>`
+ * 換成 `agent-run.sh start <key> N`，令鎖檔第四行就寫住 20 分鐘。
+ * 兩邊（agent-run.sh 同本腳本）都讀該行，先至唔會用 45 分鐘去判一輪 20 分鐘嘅補跑。
+ */
+function catchupPrompt(prompt, key, minutes) {
+  const text = String(prompt || '')
+  // 冪等：已經係補跑 prompt 就原樣返回（萬一 live 匹配到補跑條，唔會疊疊加加）
+  if (text.startsWith('【補跑輪】')) return text
+  const head = `【補跑輪】本輪預算 ${minutes} 分鐘：開工要用 sh scripts/agent-run.sh start ${key} ${minutes}，` +
+    `做到 ${minutes} 分鐘（left 印 TIMEUP）或滿 12 項就收工，務必 end 放鎖，唔好阻住下一條整點排程。`
+  const body = text.replace(
+    new RegExp(`(agent-run\\.sh\\s+start\\s+${String(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?!\\s+\\d)`),
+    `$1 ${minutes}`
+  )
+  return `${head}\n${body}`
 }
 
 /** 排程登記表 → 各軌道嘅 sessionID 與 worktree（補跑要用返原本嗰支嘅 session） */
@@ -646,16 +781,17 @@ async function liveAutomation(api, sessionID) {
 }
 
 /**
- * 補跑決策（純函式，`--selftest` 直接驗，不需網路）：
- * 只補「呢個時段確定冇跑成」嘅軌道——從未觸發，或觸發但回報 failed。
- * 「有觸發、回報正常、卻零成果」唔補：嗰個比較似佇列空咗或收到 BUSY，
- * 每十錢鐘重貼一次只會空轉，交由產出哨兵記帳等人睇。
+ * 補跑決策（純函式，`--selftest` 直接驗，不需網路）。
+ * 判準改做**睇成果，唔睇觸發紀錄**：該軌道最近一個已過去嘅時段之後，條分支冇任何新
+ * commit 就先補（12-01 教訓：觸發欄位喺模型缺席時照樣報 fired，靠佢哋一定誤判）。
+ * 四道閘：存在證明（排程啱啱重貼過 → 唔補）、下一條排程要有足夠預留時間、
+ * 同一支冷卻、24 小時上限；再加「嗰個時段已有成果 → 唔補」。
  */
 function planCatch(items, nowMs, opt) {
   const ready = []
   for (const it of items) {
     if (!it.slot) {
-      it.skip = '讀唔到 cron 或三天內冇命中'
+      it.skip = '讀唔到 cron，或三天內冇已過去的時段'
       continue
     }
     if (!it.sessionID) {
@@ -670,28 +806,38 @@ function planCatch(items, nowMs, opt) {
       it.skip = `讀唔到正式排程（${it.apiError}）`
       continue
     }
+    if (it.historyKnown === false) {
+      it.skip = it.historyReason || '排程先重貼，歷史未知'
+      continue
+    }
     if (it.alreadyDone) {
       it.skip = '本時段已補過'
       continue
     }
-    const ageMin = (nowMs - it.slot) / 60000
-    if (ageMin < opt.minAgeMin) {
-      it.skip = `時段先過去 ${Math.round(ageMin)} 分鐘`
+    // 閘一：唔准食咗下一輪 —— 補跑要喺下一條排程開工之前收口放鎖
+    if (it.headroomMin !== undefined && it.headroomMin < opt.leadMin) {
+      it.skip = `下一條排程 ${Math.round(it.headroomMin)} 分鐘後就開工（要預留 ${opt.leadMin} 分鐘）`
       continue
     }
-    const ranAtSlot = it.firedAt && it.firedAt >= it.slot - 60000
-    if (ranAtSlot && it.outcome !== 'failed') {
-      it.skip = '時段有觸發（零成果請查該軌道報告）'
-      continue
-    }
+    // 閘二：冷卻 —— 補咗一次都係零成果，即係嗰條隊真空，唔好再打
     if (it.lastCatch && nowMs - it.lastCatch < opt.cooldownMin * 60000) {
       it.skip = `上輪補跑未過冷卻（${opt.cooldownMin} 分鐘）`
       continue
     }
-    it.reason = ranAtSlot ? '觸發但回報失敗' : '從未觸發'
+    // 閘三：24 小時上限 —— 防住長期無嘢可做變成每個鐘燒一輪
+    if (it.catches24h >= opt.perDayMax) {
+      it.skip = `24 小時內已補 ${it.catches24h} 次（上限 ${opt.perDayMax}）`
+      continue
+    }
+    // 閘四：該時段之後分支有冇新 commit —— 有即係跑過，唔算被吃掉
+    if (it.outputAfterSlot) {
+      it.skip = '該時段之後已有成果，唔算被吃掉'
+      continue
+    }
+    it.reason = '嗰個時段無成果（模型缺席或開工即死）'
     ready.push(it)
   }
-  ready.sort((a, b) => b.due - a.due)
+  ready.sort((a, b) => a.slot - b.slot)
   return ready.slice(0, opt.max)
 }
 
@@ -713,24 +859,82 @@ async function pruneCatchUps(api) {
 }
 
 /** 補跑主流程；回 exit code：0 無事或已補、3 有候選但貼唔落、4 前提唔符 */
+/** 補跑狀態檔：舊版用扁平鍵（`key@分鐘`／`_key`），讀到就搬進新結構，唔使人手清檔 */
+function migrateCatchState(raw) {
+  const st = { slots: {}, tracks: {}, automations: {}, ...raw }
+  st.slots ||= {}
+  st.tracks ||= {}
+  st.automations ||= {}
+  for (const k of Object.keys(st)) {
+    if (k.includes('@')) {
+      const [key, minute] = k.split('@')
+      st.slots[`${key}@${minute}`] = st[k]
+      delete st[k]
+    } else if (k.startsWith('_')) {
+      st.tracks[k.slice(1)] = st[k]
+      delete st[k]
+    }
+  }
+  return st
+}
+
+/** 該軌道 24 小時內已補過幾次（閘三嘅計數，純函式） */
+function catchCount(state, key, nowMs) {
+  const list = (state.tracks[key] || {}).history || []
+  return list.filter((at) => nowMs - at < 864e5).length
+}
+
 async function catchUp(rows, keys, mainSha) {
+  const now = Date.now()
+  const lines = []
+  let headInfo = ''
+  const flush = () => {
+    const text = `# 補跑檢查 ${localStamp(new Date(now))}｜${headInfo}\n` + lines.map((l) => l + '\n').join('')
+    try {
+      writeFileSync(CATCH_LOG, text)
+    } catch (e) {
+      console.log(`⚠ 補跑紀錄寫唔入 ${CATCH_LOG}：${String(e.message || e).slice(0, 60)}`)
+    }
+  }
+  const say = (msg) => {
+    console.log(msg)
+    lines.push(msg.replace(/^\s+/, ''))
+  }
+
   console.log('\n補跑哨兵')
+  // 前提一：唔好同排程 agent 搶同一個時段（喺度跑嘅嗰支收工會自己放鎖）
   const lk = readLock()
   if (lk && lockAlive(lk)) {
+    headInfo = `${lockHolder()} 正在持鎖 → 唔補`
+    flush()
     console.log(`⏸ ${lockHolder()} 正在持鎖 → 呢一刻唔補跑（構造上唔會有兩支同時郁）`)
     return 0
   }
+  // 前提二：模型端點要返嚟，否則補落去都係食 ECONNREFUSED
   const probe = await probeModel()
   if (probe.ok !== true) {
+    headInfo = `模型端點不可達 → 唔補：${probe.note}`
+    flush()
     console.log(`⏸ 本機模型端點仲未可用 → 而家補跑都會食 ECONNREFUSED：${probe.note}`)
     return 0
   }
   const api = opencodeApi()
   if (!api) {
+    headInfo = '搵唔到 OpenCode 背景服務 → 唔補'
+    flush()
     console.log('⚠ 搵唔到 OpenCode 背景服務（lsof 無 opencode 監聽埠，或讀唔到 service.json）→ 無法補跑')
     return 4
   }
+  // 每日收割（預設 06:35）嗰個鐘唔補：一輪補跑 20 分鐘會撞入收割揸鎖嘅時段，成日就冇 Harvested
+  if (skipHour(new Date(now), CATCH_SKIP_HOUR)) {
+    headInfo = `喺每日收割嘅時段（${CATCH_SKIP_HOUR} 點）→ 唔補`
+    flush()
+    console.log(`而家係每日收割嘅時段（${CATCH_SKIP_HOUR} 點）→ 本輪唔補，交返俾 06:35 條排程`)
+    return 0
+  }
   const { crons } = loadCrons(keys)
+  const parsed = {}
+  for (const k of keys) parsed[k] = cronParse(crons[k] || '')
   const harvest = lastOutputByTrack(mainSha, keys)
   let sess = {}
   for (const file of REGISTRY_FILES) {
@@ -741,19 +945,20 @@ async function catchUp(rows, keys, mainSha) {
       /* 呢份讀唔到就試下一份 */
     }
   }
-  let state = {}
+  let state
   try {
-    state = JSON.parse(readFileSync(CATCH_STATE, 'utf8'))
+    state = migrateCatchState(JSON.parse(readFileSync(CATCH_STATE, 'utf8')))
   } catch {
-    state = {}
+    state = migrateCatchState({})
   }
-  const now = Date.now()
+  const headroom = (nextSlotMs(parsed, now) - now) / 60000
+  headInfo = `下一條排程 ${Number.isFinite(headroom) ? Math.round(headroom) + ' 分鐘後' : '未知'}｜模型可達｜預算 ${CATCH_BUDGET} 分鐘`
 
   const items = []
   for (const r of rows) {
     const k = r.key
-    const cs = cronParse(crons[k] || '')
-    const slot = lastSlot(cs, now)
+    const cs = parsed[k]
+    const slot = lastAgedSlot(cs, now, CATCH_MIN_AGE)
     const tip = r.tipCommit || 0
     const last = harvest[k] !== undefined && harvest[k] >= tip ? harvest[k] : tip
     const s = sess[k] || {}
@@ -763,21 +968,22 @@ async function catchUp(rows, keys, mainSha) {
       directory: s.directory || wtOf(k),
       slot,
       lastOut: last,
-      due: cs ? roundsSince(cs, last || now - 864e5, now) : 0,
-      minuteKey: `${k}@${Math.floor(slot / 60000)}`,
-      alreadyDone: !!state[`${k}@${Math.floor(slot / 60000)}`],
-      lastCatch: (state[`_${k}`] || {}).at || 0,
-      firedAt: 0,
-      outcome: '',
+      slotKey: `${k}@${slot ? localStamp(new Date(slot)).slice(0, 16) : 'none'}`,
+      headroomMin: headroom,
+      alreadyDone: false,
+      lastCatch: (state.tracks[k] || {}).at || 0,
+      catches24h: catchCount(state, k, now),
       status: '',
     }
+    item.alreadyDone = slot > 0 && !!state.slots[item.slotKey]
     if (item.sessionID) {
       const got = await liveAutomation(api, item.sessionID)
       if (got.error) item.apiError = got.error
       else if (!got.auto) item.apiError = '無正式排程'
       else {
-        item.firedAt = toMs(got.auto.lastRunAt)
-        item.outcome = got.auto.lastOutcome || ''
+        const h = automationHistory(state.automations, got.auto.id, got.auto.runCount, now)
+        item.historyKnown = h.known
+        item.historyReason = h.reason
         item.status = got.auto.status || ''
         item.autoName = got.auto.name
         item.prompt = got.auto.action.prompt
@@ -785,17 +991,24 @@ async function catchUp(rows, keys, mainSha) {
     }
     items.push(item)
   }
-
-  const picks = planCatch(items, now, { minAgeMin: CATCH_MIN_AGE, cooldownMin: CATCH_COOLDOWN, max: CATCH_MAX })
+  const picks = planCatch(items, now, {
+    cooldownMin: CATCH_COOLDOWN,
+    max: CATCH_MAX,
+    leadMin: CATCH_LEAD,
+    perDayMax: CATCH_PER_DAY,
+  })
   for (const it of items) {
     const slotTxt = it.slot ? localStamp(new Date(it.slot)) : '—'
     const outTxt = it.lastOut ? localStamp(new Date(it.lastOut)) : '無紀錄'
     const flag = picks.includes(it) ? `🟢 補跑（${it.reason}）` : `·  ${it.skip || ''}`
-    console.log(`  ${it.key.padEnd(9)} 最近時段 ${slotTxt}｜上次成果 ${outTxt}｜${flag}`)
+    say(`  ${it.key.padEnd(9)} 最近已過去時段 ${slotTxt}｜上次成果 ${outTxt}｜${flag}`)
   }
-  if (!picks.length) return 0
+  if (!picks.length) {
+    flush()
+    return 0
+  }
   const pruned = await pruneCatchUps(api)
-  if (typeof pruned === 'number' && pruned) console.log(`（清走 ${pruned} 條過期未觸發嘅 catchup-*）`)
+  if (typeof pruned === 'number' && pruned) say(`（清走 ${pruned} 條過期未觸發嘅 catchup-*）`)
 
   let fired = 0
   for (const it of picks) {
@@ -805,41 +1018,59 @@ async function catchUp(rows, keys, mainSha) {
       directory: it.directory,
       name,
       trigger: { type: 'at', at: localIso(new Date(now + 60000)), tz: 'Asia/Hong_Kong' },
-      action: { type: 'prompt', prompt: it.prompt, to: { session: it.sessionID } },
+      action: {
+        type: 'prompt',
+        prompt: catchupPrompt(it.prompt, it.key, CATCH_BUDGET),
+        to: { session: it.sessionID },
+      },
       expires: localIso(new Date(now + 3 * 36e5)),
     }
     if (CATCH_DRY) {
-      console.log(`  （--catch-dry）本該貼 ${name}`)
+      say(`  （--catch-dry）本該貼 ${name}（預算 ${CATCH_BUDGET} 分鐘）`)
       fired++
       continue
     }
     let res = await api.call('POST', '/api/experimental/automation', body)
     if (res.error) res = await api.call('POST', '/api/experimental/automation', { ...body, expires: undefined })
     if (res.error) {
-      console.log(`  🔴 ${it.key} 補跑貼唔落：${res.error}`)
+      say(`  🔴 ${it.key} 補跑貼唔落：${res.error}`)
       continue
     }
     fired++
-    state[it.minuteKey] = { at: now, id: (res.data || {}).id || '' }
-    state[`_${it.key}`] = { at: now, reason: it.reason }
-    const line = `${localStamp()}  🟢 ${it.key}：補跑「${it.autoName}」 missed 時段 ${localStamp(new Date(it.slot))}（${it.reason}）→ ${(res.data || {}).id || ''}`
-    console.log(`  ${line}`)
-    try {
-      appendFileSync(CATCH_LOG, line + '\n')
-    } catch (e) {
-      console.log(`  ⚠ 補跑紀錄寫唔入 ${CATCH_LOG}：${String(e.message || e).slice(0, 60)}`)
+    const at = Date.now()
+    state.slots[it.slotKey] = { at, id: (res.data || {}).id || '' }
+    const track = state.tracks[it.key] || {}
+    track.at = at
+    track.reason = it.reason
+    track.history = [...catchHistory(track), at]
+    state.tracks[it.key] = track
+    say(`  🟢 ${it.key}：補跑「${it.autoName}」時段 ${localStamp(new Date(it.slot))}（${it.reason}）→ 預算 ${CATCH_BUDGET} 分 → ${(res.data || {}).id || ''}`)
+  }
+  // 帳本只留 7 日，唔使自己長
+  for (const bucket of ['slots']) {
+    for (const k of Object.keys(state[bucket])) {
+      if (now - ((state[bucket][k] || {}).at || 0) > 7 * 864e5) delete state[bucket][k]
     }
   }
-  for (const k of Object.keys(state)) {
-    const at = (state[k] || {}).at || 0
-    if (now - at > 7 * 864e5) delete state[k]
+  for (const k of Object.keys(state.tracks)) {
+    const t = state.tracks[k]
+    t.history = catchHistory(t).filter((at) => now - at < 864e5)
+  }
+  for (const id of Object.keys(state.automations)) {
+    if (now - ((state.automations[id] || {}).seenAt || 0) * 1000 > 7 * 864e5) delete state.automations[id]
   }
   try {
     writeFileSync(CATCH_STATE, JSON.stringify(state, null, 2))
   } catch (e) {
     console.log(`⚠ 狀態檔寫唔入 ${CATCH_STATE}：${String(e.message || e).slice(0, 60)}（同一時段可能會再補一次）`)
   }
+  flush()
   return fired ? 0 : 3
+}
+
+/** 帳本裡該軌道嘅歷史時間戳（舊檔可能無呢個欄） */
+function catchHistory(track) {
+  return Array.isArray(track.history) ? track.history.filter((n) => Number.isFinite(n)) : []
 }
 
 /** 哨兵新邏輯的自檢：全部是純函式，不需網路與倉庫狀態 */
@@ -976,6 +1207,7 @@ function selftest() {
     toMs(1796053260000) === 1796053260000 && toMs(1796053260) === 1796053260000 && toMs('2026-11-30T09:00:00+08:00') === base
   )
   ok('補跑：讀唔到嘅時間當 0（唔會變成 1970 觸發）', toMs(undefined) === 0 && toMs('') === 0 && toMs('無此欄位') === 0)
+  // ---- 補跑：判準係「嗰個時段有冇成果」，唔好再信觸發欄位 ----
   const mkIt = (o = {}) =>
     Object.assign(
       {
@@ -983,37 +1215,100 @@ function selftest() {
         sessionID: 'ses_x',
         slot: base - 3 * HOUR,
         lastOut: base - 9 * HOUR,
-        due: 8,
-        minuteKey: 'x@1',
+        slotKey: 'x@2026-11-30 12:00',
+        headroomMin: 55,
         alreadyDone: false,
         lastCatch: 0,
-        firedAt: 0,
-        outcome: '',
+        catches24h: 0,
+        historyKnown: true,
         status: 'active',
       },
       o
     )
-  const OPT = { minAgeMin: 25, cooldownMin: 180, max: 1 }
-  const never = mkIt()
-  ok('補跑：從未觸發又過咗 25 分鐘 → 列為候選', planCatch([never], base, OPT).length === 1 && /從未觸發/.test(never.reason), never.skip)
-  const fired = mkIt({ firedAt: base - 3 * HOUR, outcome: 'fired' })
-  ok('補跑：有觸發又回報正常 → 唔補（零成果交給產出哨兵）', planCatch([fired], base, OPT).length === 0 && /有觸發/.test(fired.skip), fired.skip)
-  const failed = mkIt({ firedAt: base - 3 * HOUR, outcome: 'failed' })
-  ok('補跑：觸發但回報失敗 → 要補', planCatch([failed], base, OPT).length === 1 && /回報失敗/.test(failed.reason), failed.skip)
-  const fresh = mkIt({ slot: base - 10 * 60000 })
-  ok('補跑：時段太新（可能仲喺度跑）→ 唔補', planCatch([fresh], base, OPT).length === 0 && /先過去/.test(fresh.skip), fresh.skip)
+  const OPT = { cooldownMin: 180, max: 1, leadMin: 25, perDayMax: 2 }
+  const dry = mkIt()
+  ok('補跑：嗰個時段無成果 → 列為候補', planCatch([dry], base, OPT).length === 1 && /無成果/.test(dry.reason), dry.skip)
+  const lied = mkIt({ firedAt: base - 3 * HOUR, outcome: 'fired' })
+  ok(
+    '補跑：觸發欄位報 fired 都照補（模型缺席時佢會講大話）',
+    planCatch([lied], base, OPT).length === 1,
+    lied.skip
+  )
+  const hasWork = mkIt({ outputAfterSlot: true })
+  ok('補跑：時段之後已有成果 → 唔補', planCatch([hasWork], base, OPT).length === 0 && /已有成果/.test(hasWork.skip), hasWork.skip)
+  const soon = mkIt({ headroomMin: 15 })
+  ok('補跑：下一條排程 15 分鐘後開工 → 唔補（唔好食咗佢）', planCatch([soon], base, OPT).length === 0 && /分鐘後就開工/.test(soon.skip), soon.skip)
+  const reposted = mkIt({ historyKnown: false, historyReason: '排程先重貼（首次見到呢條自動化），歷史未知' })
+  ok('補跑：排程啱啱重貼 → 唔補（無從證明佢嗰時存在）', planCatch([reposted], base, OPT).length === 0 && /歷史未知/.test(reposted.skip), reposted.skip)
   const twice = mkIt({ alreadyDone: true })
   ok('補跑：同一時段補過一次就夠', planCatch([twice], base, OPT).length === 0 && /已補過/.test(twice.skip), twice.skip)
   const cooling = mkIt({ lastCatch: base - 60 * 60000 })
   ok('補跑：冷卻未過 → 唔補（佇列空時唔會每輪空轉）', planCatch([cooling], base, OPT).length === 0 && /冷卻/.test(cooling.skip), cooling.skip)
+  const greedy = mkIt({ catches24h: 2 })
+  ok('補跑：24 小時補兩次封頂（唔准長期霸位）', planCatch([greedy], base, OPT).length === 0 && /24 小時內/.test(greedy.skip), greedy.skip)
   const paused = mkIt({ status: 'paused' })
   ok('補跑：正式排程被人 pause → 唔補（交看門狗處理）', planCatch([paused], base, OPT).length === 0 && /paused/.test(paused.skip), paused.skip)
   const noid = mkIt({ sessionID: '' })
   ok('補跑：登記表無 sessionID → 唔補', planCatch([noid], base, OPT).length === 0 && /sessionID/.test(noid.skip), noid.skip)
-  const behind = mkIt({ key: 'enrich', due: 9 })
-  const light = mkIt({ key: 'ui', due: 2 })
-  const picked = planCatch([light, behind], base, OPT)
-  ok('補跑：一次一支，食最停擺嗰支', picked.length === 1 && picked[0].key === 'enrich', picked.map((i) => i.key))
+  const older = mkIt({ key: 'enrich', slot: base - 9 * HOUR })
+  const newer = mkIt({ key: 'ui', slot: base - 3 * HOUR })
+  const picked = planCatch([newer, older], base, OPT)
+  ok('補跑：一次一支，由最舊嘅時段補起', picked.length === 1 && picked[0].key === 'enrich', picked.map((i) => i.key))
+  // ---- 存在證明：重貼排程唔准再被當成「被食咗」 ----
+  const ledger = {}
+  const h1 = automationHistory(ledger, 'aut_new', 0, base)
+  ok('存在證明：首次見到嘅 id → 歷史未知', h1.known === false && /歷史未知/.test(h1.reason), h1)
+  const h2 = automationHistory(ledger, 'aut_new', 0, base + HOUR)
+  ok('存在證明：下一輪已觀察過 → 可信', h2.known === true, h2)
+  const h3 = automationHistory(ledger, 'aut_new', 5, base + 2 * HOUR)
+  ok('存在證明：runCount 有升 → 照樣可信', automationHistory(ledger, 'aut_new', 6, base + 3 * HOUR).known === true && h3.known === true)
+  const h4 = automationHistory(ledger, 'aut_new', 1, base + 4 * HOUR)
+  ok('存在證明：runCount 倒退（被人重貼）→ 又變歷史未知', h4.known === false && /重貼/.test(h4.reason), h4)
+  ok('存在證明：無 id → 一樣未知', automationHistory({}, '', 0, base).known === false)
+  // ---- 時段與網格 ----
+  const hourly = cronParse('10 * * * *')
+  const at15 = at('2026-11-30T15:15:00+08:00')
+  ok(
+    '時段：喺 :15 搵嘅係上一個已過去 25 分鐘嘅檔（唔係啱啱開工嗰個）',
+    lastAgedSlot(hourly, at15, 25) === at('2026-11-30T14:10:00+08:00'),
+    new Date(lastAgedSlot(hourly, at15, 25)).toISOString()
+  )
+  ok(
+    '時段：太近嘅一律唔算（可能仲喺度跑）',
+    lastAgedSlot(hourly, at('2026-11-30T14:20:00+08:00'), 25) === at('2026-11-30T13:10:00+08:00')
+  )
+  ok('時段：cron 讀唔到就回 0（唔好猜）', lastAgedSlot(null, at15, 25) === 0)
+  ok(
+    '網格：喺 :15 距下一條整點排程 55 分鐘（夠補跑 20 分鐘）',
+    Math.round((nextSlotMs({ a: hourly, b: cronParse('10 1,5,9 * * *') }, at15) - at15) / 60000) === 55
+  )
+  ok('網格：讀唔到任何 cron 時回 Infinity（寧可不補）', nextSlotMs({}, at15) === Infinity)
+  ok('網格：登記表俾嘅係字串／垃圾都唔會爆（當冇排程）', nextSlotMs({ a: '10 * * * *', b: null }, at15) === Infinity)
+  ok('網格：喺 :55 得返 15 分鐘 → 補跑一定要避開呢個位置', Math.round((nextSlotMs({ a: hourly }, at('2026-11-30T14:55:00+08:00')) - at('2026-11-30T14:55:00+08:00')) / 60000) === 15)
+  // ---- 每日收割時段迴避 ----
+  ok('迴避：06:20 HKT 屬收割時段', skipHour(new Date(at('2026-11-30T06:20:00+08:00')), '6') === true)
+  ok('迴避：07:20 唔係', skipHour(new Date(at('2026-11-30T07:20:00+08:00')), '6') === false)
+  ok('迴避：清空 spec 即關閉', skipHour(new Date(at('2026-11-30T06:20:00+08:00')), '') === false)
+  // ---- 補跑輪嘅預算要寫入鎖檔第四行 ----
+  const real = '第一步：sh scripts/agent-run.sh start ui\n做完一樣嘢就跑 sh scripts/agent-run.sh left ui'
+  const patched = catchupPrompt(real, 'ui', 20)
+  ok('補跑 prompt：start ui 變 start ui 20', /agent-run\.sh start ui 20/.test(patched), patched.split('\n')[1])
+  ok('補跑 prompt：冪等（再過一次原樣返回，唔會疊疊加加）', catchupPrompt(patched, 'ui', 20) === patched)
+  ok(
+    '補跑 prompt：原 prompt 得一個 start，改完都係一個',
+    (patched.split('\n').slice(1).join('\n').match(/start ui(?!\s*\d)/g) || []).length === 0,
+    patched.split('\n').slice(1).join('\n')
+  )
+  ok('補跑 prompt：唔郁 left／其他支嘅 start', /left ui$/.test(patched.split('\n')[1]) === false && /left ui/.test(patched))
+  ok('補跑 prompt：頭一行寫明預算與放鎖', /補跑輪/.test(patched) && /20 分鐘/.test(patched) && /end/.test(patched))
+  // ---- 狀態檔遷移（舊版扁平鍵） ----
+  const migrated = migrateCatchState({ 'ui@202611302210': { at: 1 }, _ui: { at: 2, reason: 'x' }, other: { at: 3 } })
+  ok(
+    '狀態檔：舊鍵搬入新結構（唔使人手清檔）',
+    !!migrated.slots['ui@202611302210'] && migrated.tracks.ui.at === 2 && migrated.other.at === 3,
+    JSON.stringify(migrated)
+  )
+  ok('狀態檔：24 小時計數只算最近一日', catchCount({ tracks: { ui: { history: [base - 3600e3, base - 30 * 864e5] } } }, 'ui', base) === 1)
   // ---- 同步寫入：pipe 滿（EAGAIN）唔准令報告崩潰 ----
   const nine = Buffer.from('一二三四五六七八九十')
   const offs = []
