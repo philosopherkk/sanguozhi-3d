@@ -415,13 +415,13 @@ export const KOGORYEO_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     676: [
-      { faction: F.silla, name: '文武王（金法敏）', role: '與唐爭衡', source: '《三國史記·新羅本紀》' },
-      { faction: F.tang, name: '李治', role: '唐高宗', source: '《舊唐書·高宗本紀》' },
+      { faction: F.silla, name: '文武王（金法敏）', role: '與唐爭衡', source: '《三國史記·新羅本紀》；通說整理，非逐字引文' },
+      { faction: F.tang, name: '李治', role: '唐高宗', source: '《舊唐書·高宗本紀》；通說整理，非逐字引文' },
     ],
     918: [
-      { faction: F.goryeo, name: '王建', role: '高麗太祖', source: '《高麗史·太祖世家》' },
-      { faction: F.taebong, name: '弓裔', role: '泰封之主', source: '《三國遺事》' },
-      { faction: F.hubaekje, name: '甄萱', role: '後百濟之主', source: '《三國史記》' },
+      { faction: F.goryeo, name: '王建', role: '高麗太祖', source: '《高麗史·太祖世家》；通說整理，非逐字引文' },
+      { faction: F.taebong, name: '弓裔', role: '泰封之主', source: '《三國遺事》；通說整理，非逐字引文' },
+      { faction: F.hubaekje, name: '甄萱', role: '後百濟之主', source: '《三國史記》；通說整理，非逐字引文' },
     ],
     1231: [
       { faction: F.goryeo, name: '高宗（王晧）', role: '移御江華', source: '《高麗史·高宗世家》' },
