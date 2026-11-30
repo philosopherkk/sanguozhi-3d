@@ -159,7 +159,7 @@ npm run lint           # 0 error
 
 ### 互斥鎖與自檢工具
 
-- `sh scripts/agent-run.sh start|left|end <key>`：鎖檔 `$HOME/.historyfirst-agent.lock`，`start` 印 `GO`、`WAIT` 或 `BUSY`，`left` 印 `LEFT`、`TIMEUP`、`STOP` 或 `NOT_OWNER`。活性規則是「未滿 60 分鐘算在跑；60—90 分鐘要看 35 分鐘內有無心跳；滿 90 分鐘一律已死」，`scripts/harvest-agents.mjs` 讀同一份規則（改一邊要改另一邊，`--selftest` 會用 `agent-run.sh left` 實測兩邊判定是否一致）。
+- `sh scripts/agent-run.sh start|left|end <key>`：鎖檔 `$HOME/.historyfirst-agent.lock`，`start` 印 `GO`、`WAIT` 或 `BUSY`，`left` 印 `LEFT`、`TIMEUP`、`STOP` 或 `NOT_OWNER`。活性規則是「未滿 45 分鐘算在跑；45—90 分鐘要看 35 分鐘內有無心跳；滿 90 分鐘一律已死」，`scripts/harvest-agents.mjs` 讀同一份規則（改一邊要改另一邊，`--selftest` 會用 `agent-run.sh left` 實測兩邊判定是否一致）。
 - 收割程式 `~/.historyfirst-reaper/reap.py`（使用者層 launchd，每 10 分鐘）：鎖開工滿 90 分鐘就呼叫 `/api/session/<id>/interrupt` 中止鎖主，把該 worktree 未 commit 的改動以 `git stash push -u` 保存（避免下一輪因工作區不乾淨而停擺），再刪鎖。紀錄在 `~/.historyfirst-reaper/reaper.log`。。
 - `node scripts/agent-selfcheck.mjs [base]`：查新增行的簡體字、粵語虛詞（`src/`）、拉丁亂碼、工具呼叫殘骸、衝突標記，並列出新漢字供人工核對。只看已追蹤或已 `git add` 的檔案。
 - 快速卡 `docs/agents/QUICK.md`（約 45 行）：**每輪唯一必讀**，已寫進五支排程 prompt 的第 6 步；完整手冊只在 QUICK 講不清楚時讀開頭「速查」段（最多 30 行），不整檔讀入。
@@ -170,6 +170,11 @@ npm run lint           # 0 error
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
 - 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--and-land` 讓 `--apply` 等到 CI 綠燈就在同一把鎖下落地，`--selftest` 自檢新邏輯（cron 解析、輪數、告警去重、CI 判讀、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
+- **補跑被吃掉嘅時段** `node scripts/harvest-agents.mjs --catch-up`：只補「從未觸發」或
+  「回報 failed」嘅時段（有觸發但零成果＝佇列空，交產出哨兵記帳），前提無人持鎖＋本機模型端點可用。
+  做法係貼一條 2 分鐘後嘅一次性排程，該輪照搶 `agent-run.sh` 鎖，構造上唔會造成重疊。
+  根據：11-30 本機模型未開，00:06–08:02 八輪全部 `ECONNREFUSED`，而排程仍報「已觸發」、
+  `run_count` 照加、成果為零 — 「排程正常」唔等於有產出。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）
