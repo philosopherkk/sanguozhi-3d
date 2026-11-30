@@ -1548,8 +1548,8 @@ function containmentFromDiff(diffText, mainHas) {
     if (line.startsWith('-')) {
       const t = line.slice(1).trim()
       // 純符號行（`}`、`},`）喺任何檔都一定搵到第二個，用佢哋證明「已刪走」會永遠失敗，
-      // 所以得對有意義嘅行做刪除核對（宁可保守：證唔到就交人工）。
-      // ⚠ 唔好用「長度 < 12」嚢判有意義：中文句子動輒只有六七個字，會一齊俾人當符號行跳過。
+      // 所以得對有意義嘅行做刪除核對（寧可保守：證唔到就交人工）。
+      // ⚠ 唔好用「長度 < 12」嚟判有意義：中文句子動輒只有六七個字，會一齊俾人當符號行跳過。
       if (t.length < 3 || /^[\p{P}\p{S}\s]+$/u.test(t)) continue
       removed += 1
       if (mainHas(t)) missing.push(`（應已刪走但 main 仍有）${t.slice(0, 60)}`)
