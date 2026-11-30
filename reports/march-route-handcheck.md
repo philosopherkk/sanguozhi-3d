@@ -717,3 +717,40 @@ tmp 之 scan_v.mjs 仍在（v3b，P 表其實自讀 waypoints.ts，不靠外部 
 | selfcheck / audit:chars | 命中 0 處／0 項 |
 | scan_v | 未跑：無幾何改動（政策檢查為證）；ko-1231 三點直線沿海面，無折角 |
 | 指標 | 無斷言 111→109 條（四國兩線入冊；其餘為八前裁＋四國線＋pack line() 不在冊）；gates 首跑 exit=1（audit:plans fail=1，見上翻轉段），修回後 exit=0；計畫 march 軌 12 條：完成 0、blocked 1（待雲端修指令） |
+
+---
+
+## 第三十六輪（2026-11-29）
+
+開工位置：BASE 3d6505cd（上輪成果已入 main，分支常態同步）。本輪兩項全走 march 佇列——計畫軌十二條全線 blocked，詳見下。
+
+### 政策檢查
+
+`git log origin/main --since="2026-11-29 08:12" -G"points:"` 命中一個合併 commit（ce902178 併入 map／accuracy／ui／march／enrich）；逐檔核對 `git diff 5588a67b origin/main`，路線檔目錄內 `points:` 改動只有 ko-1231 一處（即上輪本軌自己的改線），其餘 帶入的 korea／thailand／zhou 檔改動全部屬欄位文字，冇新幾何。scan_v 照政策唔跑。
+
+### 計畫軌：全線 blocked（零項）
+
+`node scripts/agent-queue.mjs plan --track=march --todo=1` 仍印第 1 條（march.md:39，連上輪所記 blocked 註）。查雲端冇動過 `plan_verify.mjs` 的 `acceptance()`（唔剝行尾全形括號），再逐條核對 march.md 其餘十一條 `☐` 行尾——**十二條全部同一個坑**：結尾反引號之後直接貼住「（要 exit 0；修好同時由帳本刪除該 id）」，plan_verify 重跑時括號熔入指令，checker 食錯 id 必然報紅。據 hf-plan 規則唔准自己改計畫行或驗收指令，本輪照樣逐條跑唔到，全線等雲端修指令（或改 acceptance() 剝行尾全形括號註解）。**下輪開工先查呢點，未修就照跳。**
+
+### 第一項：ko-660-silla-land 起訖斷言入冊（716f8615）
+
+660 年金庾信越炭峴趨泗沘（《三國史記·金庾信傳》，本檔 source 標明通說整理）。source 古今對照明文：起點金城即今慶州（英文維基 Gyeongju 條 129.22,35.85，與節點重合 0.0 km，容差 12 km）；終點泗沘即今扶余——泗沘故址無自帶座標條（zh 泗沘 Redirect 至扶餘郡條無座標、ja 泗沘條無座標、en Buyeo County 代表點喺郡域西部），依 hefei-newcity 前例取郡代表點（126.91,36.28）為錨，與 Gongju 條方位交叉核對相符，終點節點距錨 35.0 km，容差放至 40 km，註明後續抽查按容異說剔除。`--only` exit 0。
+
+### 第二項：ko-372-nansub 起點斷言入冊（33c75b22）
+
+372 高句麗南壓新羅七城（《三國史記·高句麗本紀》小獸林王二年，通說整理）。起點王城平壤依英文維基 Pyongyang 條（125.75,39.02，節點距錨 1.1 km，容差 12 km，與 ko-han-land 終點錨同源）；本檔 source 字面「路線取大同江谷地西南下」佐證起點。七城名無考，終點屬示意不作斷言（註明喺斷言欄）。`--only` exit 0。
+
+### 教訓（第十一、十二次同型）
+
+自己輸出又中招兩次：① 斷言註文抽查句末字誤用錯形（U+67FB，第四次），sc exit=1 即刻停手，用 codepoint 正則替換補救；② 防錯自加嘅掃描表自己寫錯——把正體「補」U+88DC 當錯形加入（簡體先係 U+8865），攔低一啖真係正確嘅 commit 訊息。鐵律照舊：**掃描表本身都要校碼位**，正體常用字（補 U+88DC 唔係錯形；查字錯形要逐個睇清楚 U+67FB／U+67E5）入表前逐個核。
+
+### 收工記錄（第三十六輪）
+
+| 項目 | 結果 |
+| --- | --- |
+| 本輪 commit | 716f8615／33c75b22／本報告一支 |
+| check_route_landmarks | 斷言 186→189 條失敗 0（在冊路線 240）；無斷言 109→107 |
+| audit:map / audit:chars / selfcheck | fail 0 warn 0 ／ 0 項 ／ --commits 命中 0（2 commit） |
+| scan_v | 未跑：main 零新幾何（政策檢查逐檔為證） |
+| 計畫軌 | 12 條全線 blocked（acceptance() 括號熔入指令，待雲端修） |
+| 指標 | ko 線累計入冊四條（han-land／han-sea 除外：sea 兩條與 660-tang-sea 未覆，留待下輪揀史料明確者） |

@@ -170,6 +170,40 @@
   font-size: var(--kid-font);
 }
 
+/* 左上角出入口：回首頁與返回，按鈕符合觸控下限。 */
+.kid-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--kid-gap);
+}
+
+.kid-nav button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--kid-tap);
+  min-width: var(--kid-tap);
+  padding: 8px 14px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  color: inherit;
+  font-size: var(--kid-font);
+}
+
+/* 簡易版下視覺隱藏舊介面：保留在 DOM（年份橋與手機閘門需要），只做視覺剔除。 */
+html[data-ui='kid'] .app-header,
+html[data-ui='kid'] .era-bar,
+html[data-ui='kid'] .year-scrubber,
+html[data-ui='kid'] .bottom-bar,
+html[data-ui='kid'] .map-layer-bar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .kid-machine {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
