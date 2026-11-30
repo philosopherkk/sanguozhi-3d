@@ -41,10 +41,18 @@ sh scripts/agent-run.sh left <key>          # LEFT 繼續；TIMEUP／STOP／NOT_
 - 不用內嵌 Python 印明細；檢查與報告一律用現成腳本：`scripts/agent-queue.mjs`、`scripts/agent-report.sh`。
 - 手冊與報告只讀相關段落；一次讀入超過 40 行就是浪費。
 
-## 工作量上限
+## 工作量上限（限時式，2026-11-30 改）
 
-**一輪最多做 4 項**，做完就收工，不要為跑滿 60 分鐘預算而繼續找事。
-早點收工比晚點亂做更好；剩下的寫進報告「下輪建議」。
+**一輪做到鎖的預算用完為止**，不是做滿 4 項就停。規則很簡單：
+
+1. 每完成一項（已 commit）就跑 `sh scripts/agent-run.sh left <key>`。
+2. 印 `LEFT`＝預算還有很多，**立刻領下一項繼續做**，不要提早收工。
+3. 印 `TIMEUP`／`STOP`／`NOT_OWNER`＝開始收尾（跑全量閘門、push、報告、`end <key>`）。
+4. 單輪預算 45 分鐘（`HF_AGENT_BUDGET_MIN`）；排程是每一小時一支，留 15 分鐘讓下一支準時開工。
+5. 單輪上限 12 項；同一個檔連續失敗兩次就記 blocked，換下一項。
+
+**唯一可以提早收工的情況**：佇列真的空了（`agent-queue.mjs` 印「待辦 0 條」、或 plan 剩 0 條）。
+這種情況照流程收工，並在報告第一行寫 `QUEUE_EMPTY`；不准自己捏造工作來湊時數。
 
 ## 收工
 
