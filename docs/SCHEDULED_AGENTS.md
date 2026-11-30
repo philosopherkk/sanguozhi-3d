@@ -146,6 +146,7 @@ npm run lint           # 0 error
 - 重建的判準是**內容佐證**：`merge-tree(main, agent/<k>)` 的樹 oid 等於 main 的樹 oid，即證明該支內容已全數在 main，此時才 `--force-with-lease`。祖先關係不可作為證據——rebase 式合併重寫 sha，`agent/*` 的 commit 永遠不會成為 main 的祖先。
 - 收割工作區固定在 `../harvest-agents`，隔天以 `checkout -B harvest/<新日期>` 重複使用；每日 06:35 由排程自動化跑一次收割報告。
 - 寫入模式（`--apply`／`--land`／`--rebuild`）會先取得同一把互斥鎖（鎖主記作 `harvest`）：收割要起工作區、跑完整閘門、開 PR，前後可達十餘分鐘；期間若讓 `:10` 的排程開工，對方會以舊 main rebase，等 PR 落地後必在 append-only 檔案（`reports/source-audit.md`、`scripts/quote-audit-ledger.json`、工作單）撞衝突（11-30 實錄）。有人持鎖時預設立即放棄（exit 6），`--wait=<分鐘>` 可改等。被擋的 agent 依 `BUSY` 指示回報「因 harvest 仍在執行而跳過」即可，不算故障。
+- `--apply` 與 `--land` 是兩次執行，中間的 CI 空檔（實測約四分鐘）鎖是放開的，`:10` 的排程仍可能插隊開工，等 `--land` 把 `agent/*` 重建到 main 時，那一輪就落在舊基線上（11-30 21:10 的 enrich 正是這樣插進來）。要一次做完用 `--apply --and-land`：腳本自己輪詢 `statusCheckRollup` 等到綠燈再落地，全程不放手（每 20 秒刷新心跳，`--ci-wait=<分鐘>` 預設 20）。判讀只看 `conclusion`：Vercel 的「Deployment rate limited」是額度不是程式碼，列為可忽略並印提示；真紅燈則不落地（exit 4），PR 留著人工處理。
 
 ### 產出哨兵（零產出偵測）
 
@@ -168,7 +169,7 @@ npm run lint           # 0 error
 - 報告骨架 `sh scripts/agent-report.sh <key> <BASE>`：數字由指令抓，模型只補文字。
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
-- 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--selftest` 自檢哨兵新邏輯（cron 解析、輪數、告警去重、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
+- 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--and-land` 讓 `--apply` 等到 CI 綠燈就在同一把鎖下落地，`--selftest` 自檢新邏輯（cron 解析、輪數、告警去重、CI 判讀、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）

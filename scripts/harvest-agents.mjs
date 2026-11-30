@@ -42,6 +42,7 @@ import { execFileSync, spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 /**
  * 這個腳本的輸出就是給排程讀的報告，但 stdout 接到 pipe（automation、cron 都是）時
@@ -66,11 +67,14 @@ const REBUILD = rebuildArg ? (rebuildArg.split('=')[1] || 'all') : null
 const SELFTEST = args.includes('--selftest')
 const CHECK_ONLY = args.includes('--check-output')
 const NO_PROBE = args.includes('--no-probe')
+/** `--apply --and-land`：同一把鎖之內等到 CI 綠燈就落地，中途不放手 */
+const AND_LAND = args.includes('--and-land')
 const numOpt = (name, dflt) => {
   const a = args.find((x) => x.startsWith(`${name}=`))
   const n = a ? Number(a.split('=')[1]) : NaN
   return Number.isFinite(n) && n >= 0 ? n : dflt
 }
+const ciWaitMin = numOpt('--ci-wait', 20)
 /** 環境變數版：讀不到或非正數就用預設（與 agent-run.sh 的 shell 預設同步） */
 const numEnv = (name, dflt) => {
   const n = Number(process.env[name])
@@ -532,6 +536,34 @@ function selftest() {
     [...harvestedKeys('chore: harvest', '其他說明\n收割分支：map,march')].sort().join(',') === 'map,march'
   )
   ok('非收割 commit 不應誤認', harvestedKeys('feat(kid): 卡片骨架', '').size === 0)
+  // CI 判讀：只看 conclusion，並把 Vercel 額度型失敗與程式碼紅燈分開（實錄 11-29）
+  const roll = [
+    { name: 'build-and-audit', status: 'COMPLETED', conclusion: 'SUCCESS' },
+    { name: 'Vercel', status: 'COMPLETED', conclusion: 'SUCCESS' },
+  ]
+  ok('CI 全綠：可落地', ciVerdict(roll).pending.length === 0 && ciVerdict(roll).failed.length === 0, roll)
+  ok(
+    'CI 未結：要繼續等（不看 conclusion 空值就落地）',
+    ciVerdict([{ name: 'build-and-audit', status: 'IN_PROGRESS' }]).pending.length === 1
+  )
+  ok(
+    'CI 紅燈：判失敗（不能因 state 是 COMPLETED 就放過）',
+    ciVerdict([{ name: 'build-and-audit', status: 'COMPLETED', conclusion: 'FAILURE' }]).failed.length === 1
+  )
+  ok(
+    'Vercel 額度受限：屬計費非程式碼，列可忽略不算紅',
+    ciVerdict([
+      { name: 'Vercel', status: 'COMPLETED', conclusion: 'FAILURE', description: 'Deployment rate limited' },
+    ]).ignorable.length === 1,
+    '實錄：state 照樣 FAILURE'
+  )
+  ok(
+    'SKIPPED／NEUTRAL 不判紅',
+    ciVerdict([
+      { name: 'a', status: 'COMPLETED', conclusion: 'SKIPPED' },
+      { name: 'b', status: 'COMPLETED', conclusion: 'NEUTRAL' },
+    ]).failed.length === 0
+  )
   const mk = (ageMin, hbAgeMin) => ({ key: 'enrich', at: Date.now() / 1000 - ageMin * 60, age: ageMin, hbAge: hbAgeMin })
   ok('鎖活性：未滿預算 → 仍在跑', lockAlive(mk(30, 30)))
   ok('鎖活性：超預算但心跳新 → 仍在跑', lockAlive(mk(70, 10)))
@@ -551,7 +583,7 @@ function selftest() {
     ok('鎖格式：心跳新於門檻 → 判為仍在跑（agent 會收到 BUSY）', lockAlive(mine))
     process.env.HF_AGENT_HB_MIN = '2'
     ok('鎖格式：心跳過舊 → 判為已死（agent 可接手）', lockAlive(readLock()) === false)
-    const shPath = join(MAIN, 'scripts', 'agent-run.sh')
+    const shPath = join(dirname(fileURLToPath(import.meta.url)), 'agent-run.sh')
     if (existsSync(shPath)) {
       const r = spawnSync('sh', [shPath, 'left', 'ui'], { encoding: 'utf8', env: { ...process.env, HF_AGENT_LOCK: tmp } })
       const out = `${r.stdout || ''}${r.stderr || ''}`
@@ -744,31 +776,103 @@ function keysOfBody(body) {
 
 /* ---------------- 2b. --land / --rebuild ---------------- */
 
-if (LAND) {
-  acquireLock('--land')
+/**
+ * 判 PR 的 CI 能否落地。**要看 `conclusion` 而不是 `state`**：Vercel 的
+ * 「Deployment rate limited」是額度問題（11-29 記過），state 照樣是 FAILURE，
+ * 當程式碼紅燈處理會讓收割無故卡死，故只有這種情況放寬為「可忽略」並印提示。
+ * @returns {{ pending: string[], failed: string[], ignorable: string[], total: number }}
+ */
+function ciVerdict(rollup) {
+  const pending = []
+  const failed = []
+  const ignorable = []
+  for (const c of rollup || []) {
+    const name = c.name || c.context || '未命名檢查'
+    const status = (c.status || '').toUpperCase()
+    const concl = (c.conclusion || '').toUpperCase()
+    if ((status && status !== 'COMPLETED') || !concl) {
+      pending.push(name)
+      continue
+    }
+    if (['SUCCESS', 'SKIPPED', 'NEUTRAL'].includes(concl)) continue
+    if (/vercel/i.test(name) && /rate.?limit/i.test(c.description || '')) {
+      ignorable.push(name)
+      continue
+    }
+    failed.push(name)
+  }
+  return { pending, failed, ignorable, total: (rollup || []).length }
+}
+
+/** 同步等 N 秒（本腳本全程同步，不能用 setTimeout）。 */
+function sleepSec(sec) {
+  spawnSync('sleep', [String(sec)])
+}
+
+/**
+ * 等 CI 轉綠，期間每 20 秒刷新鎖心跳。紅燈或逾時不 die()：PR 已經在那裡，
+ * 人工看完仍可自行 `--land`，這裡只負責不在紅燈時落地。
+ * @returns {boolean} 綠燈（或只剩可忽略項）→ true
+ */
+function waitForCi(num) {
+  const deadline = Date.now() + ciWaitMin * 60_000
+  console.log(`\n等 CI（最多 ${ciWaitMin} 分鐘）。鎖仍在手上，其間五支排程開工只會收到 BUSY。`)
+  let last = ''
+  while (Date.now() < deadline) {
+    beat()
+    let rollup = []
+    try {
+      rollup = JSON.parse(gh(['pr', 'view', num, '--json', 'statusCheckRollup'])).statusCheckRollup || []
+    } catch (e) {
+      console.log(`⚠ 讀 CI 失敗，稍後重試：${String(e.stderr || e).trim().slice(0, 120)}`)
+    }
+    const v = ciVerdict(rollup)
+    const line =
+      `  ${new Date().toTimeString().slice(0, 8)} CI ${v.total - v.pending.length}/${v.total} 完成` +
+      (v.pending.length ? `（未結：${v.pending.join('、')}）` : '')
+    if (line !== last) {
+      console.log(line)
+      last = line
+    }
+    if (!v.pending.length) {
+      if (v.failed.length) {
+        console.log(`✗ CI 紅燈：${v.failed.join('、')}，不落地。PR #${num} 留著，處理後跑 --land=${num}`)
+        return false
+      }
+      for (const n of v.ignorable) console.log(`⚠ ${n} 因額度（rate limited）失敗，屬計費非程式碼，忽略`)
+      return true
+    }
+    sleepSec(20)
+  }
+  console.log(`✗ CI 在 ${ciWaitMin} 分鐘內未結，不落地；稍後手跑 --land=${num}`)
+  return false
+}
+
+/** 併入收割 PR 並重建 agent/*。呼叫者必須已持鎖（--land 或 --apply --and-land）。 */
+function landPullRequest(num) {
   let info
   try {
-    info = JSON.parse(gh(['pr', 'view', LAND, '--json', 'headRefName,state,body']))
+    info = JSON.parse(gh(['pr', 'view', num, '--json', 'headRefName,state,body']))
   } catch (e) {
-    die(`讀不到 PR #${LAND}：${String(e.stderr || e).trim()}`)
+    die(`讀不到 PR #${num}：${String(e.stderr || e).trim()}`)
   }
   if (info.state === 'MERGED') {
-    console.log(`PR #${LAND} 已是 MERGED，直接重建 agent/*`)
+    console.log(`PR #${num} 已是 MERGED，直接重建 agent/*`)
   } else if (info.state !== 'OPEN') {
-    die(`PR #${LAND} 為 ${info.state}，不處理`)
+    die(`PR #${num} 為 ${info.state}，不處理`)
   } else {
-    if (!keysOfBody(info.body).length) die(`PR #${LAND} 內文沒有「收割分支：」一行，不敢重建 agent/*`)
-    console.log(`\n併入 PR #${LAND}（rebase）`)
+    if (!keysOfBody(info.body).length) die(`PR #${num} 內文沒有「收割分支：」一行，不敢重建 agent/*`)
+    console.log(`\n併入 PR #${num}（rebase）`)
     let mergeOut = ''
     try {
-      mergeOut = gh(['pr', 'merge', LAND, '--rebase'])
+      mergeOut = gh(['pr', 'merge', num, '--rebase'])
     } catch (e) {
       mergeOut = String(e.stdout || '') + String(e.stderr || e)
     }
     process.stdout.write(mergeOut)
-    const state = JSON.parse(gh(['pr', 'view', LAND, '--json', 'state'])).state
+    const state = JSON.parse(gh(['pr', 'view', num, '--json', 'state'])).state
     if (state !== 'MERGED') {
-      die(`PR #${LAND} 合併後狀態為 ${state}，故不重建 agent/*。gh 輸出：\n${mergeOut.slice(0, 600)}`)
+      die(`PR #${num} 合併後狀態為 ${state}，故不重建 agent/*。gh 輸出：\n${mergeOut.slice(0, 600)}`)
     }
   }
   console.log('\n重建 agent/* 到 main（只動內容已全數在 main 的分支）')
@@ -781,6 +885,11 @@ if (LAND) {
       console.log(`⚠ 未能刪遠端 ${info.headRefName}（可能已刪，手工清理即可）`)
     }
   }
+}
+
+if (LAND) {
+  acquireLock('--land')
+  landPullRequest(LAND)
   process.exit(0)
 }
 
@@ -880,6 +989,8 @@ const body = [
   '```',
   '',
   '它會把遠端 `agent/*` 重建到 main 並 `git worktree repair`；漏跑令下一輪 cron 由舊基線 rebase。',
+  '',
+  '下次想一次做完（鎖從頭握到尾、不給 `:10` 的排程插隊）：`node scripts/harvest-agents.mjs --apply --and-land`。',
 ].join('\n')
 
 sh(['push', '-q', '-u', 'origin', prBranch])
@@ -892,4 +1003,11 @@ const num = url.split('/').pop()
 writeFileSync(file, body.replace('{{PR}}', num))
 gh(['pr', 'edit', num, '--body-file', file])
 console.log(`\n已開 PR #${num}：${url}`)
-console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
+if (!AND_LAND) {
+  console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
+  console.log('⚠ 本進程一退出就放手，到 --land 之間排程可能插隊開工；一次做完請加 --and-land')
+} else if (waitForCi(num)) {
+  landPullRequest(num)
+} else {
+  process.exit(4)
+}
