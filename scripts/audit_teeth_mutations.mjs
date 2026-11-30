@@ -12,8 +12,11 @@
  * 變橡皮章而照樣全綠（本專案已記過五次同一根因）。
  * 唯一嘅證法係主動破壞規則本身，睇 teeth 會唔會叫。
  *
- * 安全設計（硬性要求）：**永遠唔改 tracked 檔**。所有突變都發生喺 mkdtemp 嘅副本上，
- * 跑完再用 `git status --porcelain` 前後對照，repo 一旦有變化就當本次失敗。
+ * 安全設計（硬性要求）：**永遠唔改 tracked 檔**。所有突變都發生喺 mkdtemp 的副本上。
+ * 收工時逐檔比對「我哋抄落嘅原文」：內容等於我哋寫過嘅突變本＝洩漏（硬紅）；
+ * 其他改動一律當外部（第二個 process 同時喺呢支工作區落盤），只提示唔判紅。
+ *   （12-01 改：舊版用全倉 `git status --porcelain` 前後對照，代理喺同一支工作區
+ *     commit 就會把佢嘅改動算到本閘門頭上 → 假紅。判「邊個改嘅」應該用內容，唔好用地圖。）
  *   （教訓：之前 temp 目錄嗰支 python 版係直接改 scripts/audit_map_accuracy.mjs，
  *     中途斷喺會留低半改狀態；teeth_chars.py 更係喺 src/ 落盤注入檔，會被 `git add -A` 誤收。）
  *
@@ -23,7 +26,7 @@
  * 口徑：末行 `audit:teeth-mutations — 失敗 N 項` 係 scripts/gate-ci.mjs 抓嘅指標，改格式要一起改。
  */
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, sep } from 'node:path'
 import { tmpdir } from 'node:os'
 import { spawnSync } from 'node:child_process'
 
@@ -31,10 +34,25 @@ const ROOT = process.cwd()
 const argv = process.argv.slice(2)
 const ONLY = (argv.find((a) => a.startsWith('--only=')) ?? `--only=all`).slice('--only='.length)
 
-const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
+/**
+ * 我哋抄入副本嘅原文（rel → 內容）同寫過嘅全部突變本。收工時靠呢兩份嘢判「髒係邊個整嘅」，
+ * 唔好再靠全倉 porcelain 前後對照——嗰種判法會因為第二個 process 同時喺呢個 worktree 落盤
+ * 而假紅（11-30 實錄：代理喺同一支工作區 commit，本閘門把佢嘅改動算到我哋頭上）。
+ * 本腳本永遠只寫 mkdtemp 副本，所以「邊個改嘅」是可以準則判出嚟嘅：
+ * 內容等於我哋寫過嘅突變本＝我哋洩漏（硬紅）；其他改動＝外部，只提示。
+ */
+const pristine = new Map()
+const mutatedTexts = new Set()
+let dirPrefix = ''
+const read = (rel) => {
+  const text = readFileSync(join(ROOT, rel), 'utf8')
+  if (!pristine.has(rel)) pristine.set(rel, text)
+  return text
+}
 const write = (abs, text) => {
   mkdirSync(dirname(abs), { recursive: true })
   writeFileSync(abs, text, 'utf8')
+  if (dirPrefix && abs.startsWith(dirPrefix)) mutatedTexts.add(text)
 }
 
 /**
@@ -336,6 +354,7 @@ const SUITES = [
 ]
 
 const dir = mkdtempSync(join(tmpdir(), 'teeth-mut-'))
+dirPrefix = `${dir}${sep}`
 let bad = 0
 let ran = 0
 const before = gitStatus()
@@ -385,10 +404,36 @@ try {
     }
   }
 
-  const after = gitStatus()
-  if (after !== before) {
+  // 有冇落盤：先按內容判「邊個改嘅」，再睇 porcelain。舊版淨係比對全倉 porcelain，
+  // 第二個 process（例如同一支工作區嘅排程代理）一改檔就假紅（11-30 實錄）。
+  const leaks = []
+  const external = []
+  for (const [rel, srcText] of pristine) {
+    let now
+    try {
+      now = readFileSync(join(ROOT, rel), 'utf8')
+    } catch {
+      now = null
+    }
+    if (now === srcText) continue
+    if (now !== null && mutatedTexts.has(now)) leaks.push(`${rel}（內容正正係我哋寫入副本嘅突變本）`)
+    else if (now === null) leaks.push(`${rel} 喺覆核期間俾人刪咗`)
+    else external.push(rel)
+  }
+  if (leaks.length) {
     bad += 1
-    console.log(`\n  ✗ harness 喺 repo 落咗盤（本支腳本硬性禁止改 tracked 檔）：\n${after}`)
+    console.log(`\n  ✗ harness 喺 repo 落咗盤（本支腳本硬性禁止改 tracked 檔）：\n    ${leaks.join('\n    ')}`)
+  }
+  const after = gitStatus()
+  const dirty = (s) => new Set(s.split('\n').filter(Boolean).map((l) => l.slice(3).trim()))
+  const d0 = dirty(before)
+  const newDirty = [...dirty(after)].filter((p) => !d0.has(p)).filter((p) => pristine.has(p))
+  if (newDirty.length) {
+    bad += 1
+    console.log(`\n  ✗ 本腳本抄過嘅檔變髒：${newDirty.join('、')}`)
+  }
+  if (external.length) {
+    console.log(`\n  ‼ 覆核期間呢啲 tracked 檔被外部改動（唔係本腳本所為：我哋只寫 mkdtemp 副本）：${external.join('、')}`)
   }
 } finally {
   rmSync(dir, { recursive: true, force: true })
