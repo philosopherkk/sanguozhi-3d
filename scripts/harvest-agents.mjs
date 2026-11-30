@@ -21,6 +21,20 @@
  *      --silent=N  判準：距上一次成果期間「應已觸發」幾輪才算靜默（預設 2）
  *      --no-probe  不探測本機模型端點（靜默時無法區分「沒工作可做」與「模型沒開」）
  *
+ * 補跑（把模型沒開時被吃掉的時段補回來）：
+ *   node scripts/harvest-agents.mjs --catch-up
+ *      11-30 實錄：Strata 朝早 08:02 才開，00:06–08:02 八輪全部 ECONNREFUSED，
+ *      排程仍報「已觸發」，成果為零。本模式在端點復活後，把最近一個
+ *      「從未觸發」或「回報 failed」的時段補一次；有觸發但零成果的不補
+ *      （那種比較像佇列空了，交給產出哨兵記帳）。
+ *      前提兩條：無人持鎖＋模型端點可用，否則只印原因就結束（補跑只是多貼
+ *      一條一次性排程，該輪仍要搶 agent 鎖，構造上不會出現兩支同時工作）。
+ *      每個時段最多補一次；狀態與紀錄在 ~/.historyfirst-reaper/catch-up.*
+ *      --max=N       一輪最多補幾支（預設 1）
+ *      --min-age=N   時段過去幾多分鐘才算沒跑成（預設 25）
+ *      --cooldown=N  同一支兩次補跑的最小間隔分鐘（預設 180）
+ *      --catch-dry   只印「本該補哪一支」，不寫入排程
+ *
  * 收割期間的互斥：--apply／--land／--rebuild 會先取得 agent 用的鎖檔，
  * 期間五支排程 agent 開工只會收到 BUSY 而跳過，避免在 `--apply` 與 `--land`
  * 尚未收口時插入新的一輪，把 append-only 檔案弄成衝突（11-30 實錄）。
@@ -45,15 +59,45 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 /**
- * 這個腳本的輸出就是給排程讀的報告，但 stdout 接到 pipe（automation、cron 都是）時
- * console.log 是異步寫入，`process.exit()` 會把還沒送出的行整段截掉
- * （實錄：模型端點與告警那幾行整個消失，只剩上面的表格——最需要看的部分）。
- * 非 TTY 時一律同步寫 fd，報告才有保證；TTY 保留原生實作。
+ * 寫 stdout／stderr 給非 TTY 讀者（automation、`| tail`）用的同步寫入。
+ * 兩個坑：
+ *   1. console.log 接到 pipe 時是異步寫，`process.exit()` 會截走未送出的行；
+ *   2. 讀者一時唔讀，pipe 滿，`writeSync` 直接擲 EAGAIN
+ *      （實錄：補跑報告印到一半整支程式死喺 node:fs）。
+ * 所以要同步等：用 Atomics.wait 阻塞 50 毫秒再試（呢個腳本唔靠事件循環，
+ * 阻塞無害），最多等十秒；寫不入就放棄嗰行，令報告崩潰係更差嘅結果。
+ * 一律先轉 Buffer：部分寫入時先可以逐 byte 續位，唔會切爛中文。
  */
+const PARK = new Int32Array(new SharedArrayBuffer(4))
+
+function syncWrite(write, bytes, maxWaitMs = 10000) {
+  let off = 0
+  let waited = 0
+  for (;;) {
+    let n = 0
+    try {
+      n = write(bytes, off)
+    } catch (e) {
+      if (!e || e.code !== 'EAGAIN') return { ok: false, off, waited, err: (e && e.code) || 'ERR' }
+      n = 0
+    }
+    if (typeof n !== 'number' || n < 0) n = 0
+    off += n
+    if (off >= bytes.length) return { ok: true, off, waited }
+    if (waited >= maxWaitMs) return { ok: false, off, waited, err: n ? 'SHORT' : 'EAGAIN' }
+    Atomics.wait(PARK, 0, 0, 50)
+    waited += 50
+  }
+}
+
+function writeOut(fd, text) {
+  return syncWrite((buf, off) => writeSync(fd, buf, off), Buffer.from(text))
+}
+
 if (!process.stdout.isTTY) {
   const fmt = (v) => (typeof v === 'string' ? v : v instanceof Error ? v.stack : String(v))
-  console.log = (...a) => writeSync(1, a.map(fmt).join(' ') + '\n')
-  console.error = (...a) => writeSync(2, a.map(fmt).join(' ') + '\n')
+  console.log = (...a) => writeOut(1, a.map(fmt).join(' ') + '\n')
+  console.error = (...a) => writeOut(2, a.map(fmt).join(' ') + '\n')
 }
 
 const args = process.argv.slice(2)
@@ -84,6 +128,26 @@ const SILENT_ROUNDS = numOpt('--silent', 2)
 const WAIT_MIN = numOpt('--wait', 0)
 const alertsArg = args.find((a) => a.startsWith('--alerts='))
 const ALERT_LOG = alertsArg ? alertsArg.split('=').slice(1).join('=') : join(homedir(), '.historyfirst-reaper', 'harvest-alerts.log')
+
+/**
+ * 補跑（catch-up）：11-30 實錄，Strata 模型端點朝早 08:02 先開，00:06–08:02 之間
+ * 八個時段全部 `ECONNREFUSED`，排程照樣 `lastOutcome=fired`，成果卻係零。
+ * 本模式喺「端點返咗嚟」之後，把最近一個確定冇跑成嘅時段補一次（一個時段只補一次）。
+ * 只係多貼一條一次性排程，改動仍然要經過 agent 鎖，所以唔會造成兩支同時郁。
+ */
+const CATCH_UP = args.includes('--catch-up')
+/** 每輪最多補幾多支（預設 1：一次食一啖，下一輪哨兵再補下一支） */
+const CATCH_MAX = numOpt('--max', 1)
+/** 時段過去幾多分鐘先算「肯定冇跑成」；要長過單輪預算 45 分鐘就先會補到喺度跑嘅輪次 */
+const CATCH_MIN_AGE = numOpt('--min-age', 25)
+/** 同一支補跑之後嘅冷卻（分鐘），防止佇列真係空咗時每十分鐘打一次 */
+const CATCH_COOLDOWN = numOpt('--cooldown', 180)
+const CATCH_DRY = args.includes('--catch-dry')
+const catchLogArg = args.find((a) => a.startsWith('--catch-log='))
+const CATCH_LOG = catchLogArg
+  ? catchLogArg.split('=').slice(1).join('=')
+  : join(homedir(), '.historyfirst-reaper', 'catch-up.log')
+const CATCH_STATE = `${CATCH_LOG}.state.json`
 
 /** 主工作區由 common dir 推算：在 agent 工作區裡執行也不會各算各的路徑 */
 const COMMON = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim()
@@ -327,6 +391,30 @@ function loadCrons(keys) {
   return { crons: out, source }
 }
 
+/**
+ * 某支 cron 最近一次（含現在這一刻）應該觸發的分鐘，回 ms；找不到（解析失敗或
+ * 三天內冇命中）回 0。向後逐分鐘掃，最多三天，避免整年掃描。
+ */
+function lastSlot(cs, nowMs) {
+  if (!cs) return 0
+  for (let t = Math.floor(nowMs / 60000) * 60000; t > nowMs - 3 * 864e5; t -= 60000) {
+    if (cronAt(cs, t)) return t
+  }
+  return 0
+}
+
+/** 排程登記表 → 各軌道嘅 sessionID 與 worktree（補跑要用返原本嗰支嘅 session） */
+function parseSessions(doc, keys) {
+  const out = {}
+  const raw = (doc || {}).agents || doc || {}
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ key: k, ...(v || {}) }))
+  for (const a of list) {
+    const k = a.key || String(a.name || '').split(/[-—]/)[0]
+    if (a.sessionID && keys.includes(k)) out[k] = { sessionID: a.sessionID, directory: a.worktree || '' }
+  }
+  return out
+}
+
 /** 探測本機模型端點；回 ok=false 代表排程這段時間一定做不成事 */
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
@@ -475,6 +563,285 @@ async function checkOutput(rows, keys, mainSha) {
   return { silent, probe }
 }
 
+/* ---------------- 補跑（catch-up） ---------------- */
+
+/** 本地牆鐘 `YYYY-MM-DDTHH:MM`（排程 API 收的呢個格式一律按本機時區＝Asia/Hong_Kong） */
+function localIso(d) {
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
+}
+
+/**
+ * OpenCode 背景服務的 HTTP API（Basic 驗證，同看門狗同一條路）。
+ * 監聽埠每次開 app 都會換，所以即時用 lsof 搵；讀不到就回 null，
+ * 讓補跑自己講「做唔到」，不要把例外拋出去把整個哨兵弄死。
+ */
+function opencodeApi() {
+  let out = ''
+  try {
+    out = execFileSync('lsof', ['-nP', '-iTCP', '-sTCP:LISTEN'], { encoding: 'utf8' })
+  } catch {
+    return null
+  }
+  let port = 0
+  for (const line of out.split('\n')) {
+    const head = (line.split(/\s+/)[0] || '')
+    if (!head.startsWith('opencode')) continue
+    const m = line.match(/127\.0\.0\.1:(\d+)/)
+    if (m) {
+      port = Number(m[1])
+      break
+    }
+  }
+  if (!port) return null
+  let pw = ''
+  try {
+    pw = JSON.parse(readFileSync(join(homedir(), '.config', 'opencode', 'service.json'), 'utf8')).password || ''
+  } catch {
+    return null
+  }
+  if (!pw) return null
+  const auth = Buffer.from(`opencode:${pw}`).toString('base64')
+  const call = async (method, path, body) => {
+    try {
+      const res = await fetch(`http://127.0.0.1:${port}${path}`, {
+        method,
+        headers: { Authorization: `Basic ${auth}`, 'content-type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body),
+        signal: AbortSignal.timeout(20000),
+      })
+      const text = await res.text()
+      if (!res.ok) return { error: `HTTP ${res.status} ${text.slice(0, 140)}` }
+      return { data: text.trim() ? JSON.parse(text).data : null }
+    } catch (e) {
+      return { error: `${typeOf(e)}：${String(e && e.message ? e.message : e).slice(0, 120)}` }
+    }
+  }
+  return { port, call }
+}
+
+function typeOf(e) {
+  return (e && e.constructor && e.constructor.name) || 'Error'
+}
+
+/** 排程 API 嘅時間欄位可能是 epoch ms、epoch 秒或 ISO 字串；一律換成 ms，讀唔到當 0 */
+function toMs(v) {
+  if (typeof v === 'number' && Number.isFinite(v)) return v > 1e11 ? v : v * 1000
+  if (typeof v === 'string') {
+    const t = Date.parse(v)
+    if (Number.isFinite(t)) return t
+    const n = Number(v)
+    if (Number.isFinite(n)) return n > 1e11 ? n : n * 1000
+  }
+  return 0
+}
+
+/** 該 session 的正式排程（排除本腳本貼的 catchup-*）；id 前綴帶時間序，取最新一條 */
+async function liveAutomation(api, sessionID) {
+  const r = await api.call('GET', `/api/experimental/automation?sessionID=${encodeURIComponent(sessionID)}`)
+  if (r.error) return { error: r.error }
+  const list = (r.data || []).filter((a) => a && a.action && a.action.type === 'prompt' && !/^catchup-/.test(a.name || ''))
+  list.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')))
+  return { auto: list[0] || null }
+}
+
+/**
+ * 補跑決策（純函式，`--selftest` 直接驗，不需網路）：
+ * 只補「呢個時段確定冇跑成」嘅軌道——從未觸發，或觸發但回報 failed。
+ * 「有觸發、回報正常、卻零成果」唔補：嗰個比較似佇列空咗或收到 BUSY，
+ * 每十錢鐘重貼一次只會空轉，交由產出哨兵記帳等人睇。
+ */
+function planCatch(items, nowMs, opt) {
+  const ready = []
+  for (const it of items) {
+    if (!it.slot) {
+      it.skip = '讀唔到 cron 或三天內冇命中'
+      continue
+    }
+    if (!it.sessionID) {
+      it.skip = '登記表無 sessionID'
+      continue
+    }
+    if (it.status === 'paused') {
+      it.skip = '正式排程係 paused'
+      continue
+    }
+    if (it.apiError) {
+      it.skip = `讀唔到正式排程（${it.apiError}）`
+      continue
+    }
+    if (it.alreadyDone) {
+      it.skip = '本時段已補過'
+      continue
+    }
+    const ageMin = (nowMs - it.slot) / 60000
+    if (ageMin < opt.minAgeMin) {
+      it.skip = `時段先過去 ${Math.round(ageMin)} 分鐘`
+      continue
+    }
+    const ranAtSlot = it.firedAt && it.firedAt >= it.slot - 60000
+    if (ranAtSlot && it.outcome !== 'failed') {
+      it.skip = '時段有觸發（零成果請查該軌道報告）'
+      continue
+    }
+    if (it.lastCatch && nowMs - it.lastCatch < opt.cooldownMin * 60000) {
+      it.skip = `上輪補跑未過冷卻（${opt.cooldownMin} 分鐘）`
+      continue
+    }
+    it.reason = ranAtSlot ? '觸發但回報失敗' : '從未觸發'
+    ready.push(it)
+  }
+  ready.sort((a, b) => b.due - a.due)
+  return ready.slice(0, opt.max)
+}
+
+/** 清走過期未觸發嘅 catchup-*（例如貼落去嗰陣 app 熄緊）；只刪自己命名嘅嘢 */
+async function pruneCatchUps(api) {
+  const r = await api.call('GET', '/api/experimental/automation')
+  if (r.error) return r.error
+  const now = Date.now()
+  let n = 0
+  for (const a of r.data || []) {
+    if (!/^catchup-/.test(a.name || '')) continue
+    const created = (a.time && a.time.created) || 0
+    if (a.status === 'done' || (!a.status && now - created > 6 * 36e5)) {
+      const del = await api.call('DELETE', `/api/experimental/automation/${a.id}`)
+      if (!del.error) n++
+    }
+  }
+  return n
+}
+
+/** 補跑主流程；回 exit code：0 無事或已補、3 有候選但貼唔落、4 前提唔符 */
+async function catchUp(rows, keys, mainSha) {
+  console.log('\n補跑哨兵')
+  const lk = readLock()
+  if (lk && lockAlive(lk)) {
+    console.log(`⏸ ${lockHolder()} 正在持鎖 → 呢一刻唔補跑（構造上唔會有兩支同時郁）`)
+    return 0
+  }
+  const probe = await probeModel()
+  if (probe.ok !== true) {
+    console.log(`⏸ 本機模型端點仲未可用 → 而家補跑都會食 ECONNREFUSED：${probe.note}`)
+    return 0
+  }
+  const api = opencodeApi()
+  if (!api) {
+    console.log('⚠ 搵唔到 OpenCode 背景服務（lsof 無 opencode 監聽埠，或讀唔到 service.json）→ 無法補跑')
+    return 4
+  }
+  const { crons } = loadCrons(keys)
+  const harvest = lastOutputByTrack(mainSha, keys)
+  let sess = {}
+  for (const file of REGISTRY_FILES) {
+    try {
+      Object.assign(sess, parseSessions(JSON.parse(readFileSync(file, 'utf8')), keys))
+      if (Object.keys(sess).length) break
+    } catch {
+      /* 呢份讀唔到就試下一份 */
+    }
+  }
+  let state = {}
+  try {
+    state = JSON.parse(readFileSync(CATCH_STATE, 'utf8'))
+  } catch {
+    state = {}
+  }
+  const now = Date.now()
+
+  const items = []
+  for (const r of rows) {
+    const k = r.key
+    const cs = cronParse(crons[k] || '')
+    const slot = lastSlot(cs, now)
+    const tip = r.tipCommit || 0
+    const last = harvest[k] !== undefined && harvest[k] >= tip ? harvest[k] : tip
+    const s = sess[k] || {}
+    const item = {
+      key: k,
+      sessionID: s.sessionID || '',
+      directory: s.directory || wtOf(k),
+      slot,
+      lastOut: last,
+      due: cs ? roundsSince(cs, last || now - 864e5, now) : 0,
+      minuteKey: `${k}@${Math.floor(slot / 60000)}`,
+      alreadyDone: !!state[`${k}@${Math.floor(slot / 60000)}`],
+      lastCatch: (state[`_${k}`] || {}).at || 0,
+      firedAt: 0,
+      outcome: '',
+      status: '',
+    }
+    if (item.sessionID) {
+      const got = await liveAutomation(api, item.sessionID)
+      if (got.error) item.apiError = got.error
+      else if (!got.auto) item.apiError = '無正式排程'
+      else {
+        item.firedAt = toMs(got.auto.lastRunAt)
+        item.outcome = got.auto.lastOutcome || ''
+        item.status = got.auto.status || ''
+        item.autoName = got.auto.name
+        item.prompt = got.auto.action.prompt
+      }
+    }
+    items.push(item)
+  }
+
+  const picks = planCatch(items, now, { minAgeMin: CATCH_MIN_AGE, cooldownMin: CATCH_COOLDOWN, max: CATCH_MAX })
+  for (const it of items) {
+    const slotTxt = it.slot ? localStamp(new Date(it.slot)) : '—'
+    const outTxt = it.lastOut ? localStamp(new Date(it.lastOut)) : '無紀錄'
+    const flag = picks.includes(it) ? `🟢 補跑（${it.reason}）` : `·  ${it.skip || ''}`
+    console.log(`  ${it.key.padEnd(9)} 最近時段 ${slotTxt}｜上次成果 ${outTxt}｜${flag}`)
+  }
+  if (!picks.length) return 0
+  const pruned = await pruneCatchUps(api)
+  if (typeof pruned === 'number' && pruned) console.log(`（清走 ${pruned} 條過期未觸發嘅 catchup-*）`)
+
+  let fired = 0
+  for (const it of picks) {
+    const name = `catchup-${it.key}-${localStamp(new Date(it.slot)).replace(/[- :]/g, '')}`
+    const body = {
+      sessionID: it.sessionID,
+      directory: it.directory,
+      name,
+      trigger: { type: 'at', at: localIso(new Date(now + 60000)), tz: 'Asia/Hong_Kong' },
+      action: { type: 'prompt', prompt: it.prompt, to: { session: it.sessionID } },
+      expires: localIso(new Date(now + 3 * 36e5)),
+    }
+    if (CATCH_DRY) {
+      console.log(`  （--catch-dry）本該貼 ${name}`)
+      fired++
+      continue
+    }
+    let res = await api.call('POST', '/api/experimental/automation', body)
+    if (res.error) res = await api.call('POST', '/api/experimental/automation', { ...body, expires: undefined })
+    if (res.error) {
+      console.log(`  🔴 ${it.key} 補跑貼唔落：${res.error}`)
+      continue
+    }
+    fired++
+    state[it.minuteKey] = { at: now, id: (res.data || {}).id || '' }
+    state[`_${it.key}`] = { at: now, reason: it.reason }
+    const line = `${localStamp()}  🟢 ${it.key}：補跑「${it.autoName}」 missed 時段 ${localStamp(new Date(it.slot))}（${it.reason}）→ ${(res.data || {}).id || ''}`
+    console.log(`  ${line}`)
+    try {
+      appendFileSync(CATCH_LOG, line + '\n')
+    } catch (e) {
+      console.log(`  ⚠ 補跑紀錄寫唔入 ${CATCH_LOG}：${String(e.message || e).slice(0, 60)}`)
+    }
+  }
+  for (const k of Object.keys(state)) {
+    const at = (state[k] || {}).at || 0
+    if (now - at > 7 * 864e5) delete state[k]
+  }
+  try {
+    writeFileSync(CATCH_STATE, JSON.stringify(state, null, 2))
+  } catch (e) {
+    console.log(`⚠ 狀態檔寫唔入 ${CATCH_STATE}：${String(e.message || e).slice(0, 60)}（同一時段可能會再補一次）`)
+  }
+  return fired ? 0 : 3
+}
+
 /** 哨兵新邏輯的自檢：全部是純函式，不需網路與倉庫狀態 */
 function selftest() {
   let bad = 0
@@ -597,6 +964,88 @@ function selftest() {
     else process.env.HF_AGENT_HB_MIN = savedHbEnv
     rmSync(tmp, { force: true })
   }
+  // ---- 補跑（11-30 夜八輪 ECONNREFUSED 嘅教訓：模型返嚟之後要補得返）----
+  const HOUR = 36e5
+  const base = at('2026-11-30T09:00:00+08:00')
+  const every10 = cronParse('10 * * * *')
+  ok('補跑：最近時段取上一個觸發分鐘', lastSlot(every10, base) === base - 50 * 60000, lastSlot(every10, base) - base)
+  ok('補跑：cron 讀唔到就回 0（唔好猜時段）', lastSlot(null, base) === 0)
+  ok('補跑：本機牆鐘字串可還原（時區無關）', new Date(localIso(new Date(base))).getTime() === base, localIso(new Date(base)))
+  ok(
+    '補跑：epoch ms／epoch 秒／ISO 三種時間都讀到',
+    toMs(1796053260000) === 1796053260000 && toMs(1796053260) === 1796053260000 && toMs('2026-11-30T09:00:00+08:00') === base
+  )
+  ok('補跑：讀唔到嘅時間當 0（唔會變成 1970 觸發）', toMs(undefined) === 0 && toMs('') === 0 && toMs('無此欄位') === 0)
+  const mkIt = (o = {}) =>
+    Object.assign(
+      {
+        key: 'x',
+        sessionID: 'ses_x',
+        slot: base - 3 * HOUR,
+        lastOut: base - 9 * HOUR,
+        due: 8,
+        minuteKey: 'x@1',
+        alreadyDone: false,
+        lastCatch: 0,
+        firedAt: 0,
+        outcome: '',
+        status: 'active',
+      },
+      o
+    )
+  const OPT = { minAgeMin: 25, cooldownMin: 180, max: 1 }
+  const never = mkIt()
+  ok('補跑：從未觸發又過咗 25 分鐘 → 列為候選', planCatch([never], base, OPT).length === 1 && /從未觸發/.test(never.reason), never.skip)
+  const fired = mkIt({ firedAt: base - 3 * HOUR, outcome: 'fired' })
+  ok('補跑：有觸發又回報正常 → 唔補（零成果交給產出哨兵）', planCatch([fired], base, OPT).length === 0 && /有觸發/.test(fired.skip), fired.skip)
+  const failed = mkIt({ firedAt: base - 3 * HOUR, outcome: 'failed' })
+  ok('補跑：觸發但回報失敗 → 要補', planCatch([failed], base, OPT).length === 1 && /回報失敗/.test(failed.reason), failed.skip)
+  const fresh = mkIt({ slot: base - 10 * 60000 })
+  ok('補跑：時段太新（可能仲喺度跑）→ 唔補', planCatch([fresh], base, OPT).length === 0 && /先過去/.test(fresh.skip), fresh.skip)
+  const twice = mkIt({ alreadyDone: true })
+  ok('補跑：同一時段補過一次就夠', planCatch([twice], base, OPT).length === 0 && /已補過/.test(twice.skip), twice.skip)
+  const cooling = mkIt({ lastCatch: base - 60 * 60000 })
+  ok('補跑：冷卻未過 → 唔補（佇列空時唔會每輪空轉）', planCatch([cooling], base, OPT).length === 0 && /冷卻/.test(cooling.skip), cooling.skip)
+  const paused = mkIt({ status: 'paused' })
+  ok('補跑：正式排程被人 pause → 唔補（交看門狗處理）', planCatch([paused], base, OPT).length === 0 && /paused/.test(paused.skip), paused.skip)
+  const noid = mkIt({ sessionID: '' })
+  ok('補跑：登記表無 sessionID → 唔補', planCatch([noid], base, OPT).length === 0 && /sessionID/.test(noid.skip), noid.skip)
+  const behind = mkIt({ key: 'enrich', due: 9 })
+  const light = mkIt({ key: 'ui', due: 2 })
+  const picked = planCatch([light, behind], base, OPT)
+  ok('補跑：一次一支，食最停擺嗰支', picked.length === 1 && picked[0].key === 'enrich', picked.map((i) => i.key))
+  // ---- 同步寫入：pipe 滿（EAGAIN）唔准令報告崩潰 ----
+  const nine = Buffer.from('一二三四五六七八九十')
+  const offs = []
+  const fake = (steps) => (buf, off) => {
+    const step = steps.length ? steps.shift() : 'again'
+    offs.push(off)
+    if (step === 'again') {
+      const e = new Error('resource temporarily unavailable')
+      e.code = 'EAGAIN'
+      throw e
+    }
+    if (step === 'boom') {
+      const e = new Error('broken pipe')
+      e.code = 'EPIPE'
+      throw e
+    }
+    return step
+  }
+  let r = syncWrite(fake(['again', 'again', nine.length]), nine, 1000)
+  ok('同步寫：EAGAIN 重試到寫完（唔會擲出去弄死報告）', r.ok && r.off === nine.length && r.waited >= 100 && offs.join(',') === '0,0,0', {
+    r,
+    offs,
+  })
+  offs.length = 0
+  r = syncWrite(fake([3, 5, nine.length - 8]), nine, 1000)
+  ok('同步寫：部分寫入逐 byte 續位（唔會重寫或切爛中文）', r.ok && offs.join(',') === '0,3,8', offs)
+  offs.length = 0
+  r = syncWrite(fake(['boom', 99]), nine, 1000)
+  ok('同步寫：EPIPE 即刻認輸（唔好空等十秒）', !r.ok && r.err === 'EPIPE' && r.waited === 0, r)
+  offs.length = 0
+  r = syncWrite(fake([]), nine, 100)
+  ok('同步寫：讀者一直唔讀 → 逾時放棄嗰行，唔好無限迴圈', !r.ok && r.err === 'EAGAIN' && r.waited >= 100, r)
   console.log(bad ? `✗ selftest 失敗 ${bad} 項` : 'selftest 全過')
   return bad === 0
 }
@@ -683,6 +1132,8 @@ console.log('軌道       領先  改檔  遠端 sha   工作區')
 for (const r of rows) {
   console.log(`${r.key.padEnd(9)} ${String(r.ahead ?? '—').padStart(4)}  ${String(r.files ?? '—').padStart(4)}  ${(r.sha || '—').slice(0, 8).padEnd(9)}  ${r.local || ''} ${r.note || ''}`)
 }
+
+if (CATCH_UP) process.exit(await catchUp(rows, keys, mainSha))
 
 const sent = await checkOutput(rows, keys, mainSha)
 if (CHECK_ONLY) process.exit(sent.silent.length ? 3 : 0)
