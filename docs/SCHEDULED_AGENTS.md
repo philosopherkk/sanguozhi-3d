@@ -199,6 +199,10 @@ LaunchAgent `com.historyfirst.strata-keepalive`（300 秒）負責，詳情見 `
      嘅時段，成日就冇 Harvested。
   狀態與報告喺 `~/.historyfirst-reaper/catch-up.state.json`／`catch-up.log`（後者係每次 tick 嘅快照，
   首行寫住「下一條排程幾多分鐘後」）。12-01 之前嘅狀態檔名與鍵格式已唔同，舊檔會自然廢止。
+- 早期收工都要記帳（12-01 修）：有人揸鎖、模型唔通呢兩個 return 之前，先把五條自動化寫入狀態檔。
+  存在證明係由「首次見到」開始累積，如果連食幾輪早收都唔寫檔，狀態檔永遠建唔起來，到真需要補跑
+  嗰陣就一律判「歷史未知」而補唔到。首行亦會寫明邊支揸鎖、仲要等幾多分鐘先放鎖（之前係
+  `[object Object] 正在持鎖`，睇 log 嘅人無從判斷）。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）
