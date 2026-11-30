@@ -267,9 +267,13 @@ function lockAlive(l) {
   return l.hbAge < hbMin()
 }
 
+/** 邊個揸鎖（字串，可以直接塞入 log）。實錄 12-01：回傳物件令 catch-up.log 印出
+ *  「[object Object] 正在持鎖」，睇log 嘅人根本唔知係邊支、仲要等幾耐。 */
 function lockHolder() {
   const l = readLock()
-  return lockAlive(l) ? { key: l.key, age: Math.round(l.age) } : null
+  if (!lockAlive(l)) return null
+  const left = Math.max(0, Math.round((l.budget || budgetMin()) - l.age))
+  return `${l.key}（已跑 ${Math.round(l.age)} 分／預算 ${l.budget || budgetMin()} 分，最遲 ${left} 分後放鎖）`
 }
 
 let lockAt = null
@@ -884,6 +888,54 @@ function catchCount(state, key, nowMs) {
   return list.filter((at) => nowMs - at < 864e5).length
 }
 
+/** 由 root／v2 登記表攞五支嘅 session 與 worktree（補跑要照佢哋嘅 session 貼排程）。 */
+function registrySessions(keys) {
+  let sess = {}
+  for (const file of REGISTRY_FILES) {
+    try {
+      Object.assign(sess, parseSessions(JSON.parse(readFileSync(file, 'utf8')), keys))
+      if (Object.keys(sess).length) break
+    } catch {
+      /* 呢份讀唔到就試下一份 */
+    }
+  }
+  return sess
+}
+
+/**
+ * 早期收工（有人揸鎖／模型唔通）都要記帳。實錄 12-01 06:15：哨兵連續幾輪喺鎖檢查就 return，
+ * `catch-up.state.json` 一直建唔起來 → 「首次見到呢條自動化」永遠判「歷史未知」，
+ * 到真需要補跑嗰陣反而補唔到（存在證明由首次見到先開始累積）。
+ * @returns {number} 本次 touched 咗幾多條自動化
+ */
+async function recordSeenAutomations(keys, now) {
+  const api = opencodeApi()
+  if (!api) return 0
+  let state
+  try {
+    state = migrateCatchState(JSON.parse(readFileSync(CATCH_STATE, 'utf8')))
+  } catch {
+    state = migrateCatchState({})
+  }
+  const sess = registrySessions(keys)
+  let touched = 0
+  for (const k of keys) {
+    const sid = (sess[k] || {}).sessionID
+    if (!sid) continue
+    const got = await liveAutomation(api, sid)
+    if (!got.auto) continue
+    const before = state.automations[got.auto.id] === undefined
+    automationHistory(state.automations, got.auto.id, got.auto.runCount, now)
+    if (before) touched += 1
+  }
+  try {
+    writeFileSync(CATCH_STATE, JSON.stringify(state, null, 2))
+  } catch (e) {
+    console.log(`⚠ 記帳寫唔入 ${CATCH_STATE}：${String(e.message || e).slice(0, 60)}`)
+  }
+  return touched
+}
+
 async function catchUp(rows, keys, mainSha) {
   const now = Date.now()
   const lines = []
@@ -905,7 +957,8 @@ async function catchUp(rows, keys, mainSha) {
   // 前提一：唔好同排程 agent 搶同一個時段（喺度跑嘅嗰支收工會自己放鎖）
   const lk = readLock()
   if (lk && lockAlive(lk)) {
-    headInfo = `${lockHolder()} 正在持鎖 → 唔補`
+    const seen = await recordSeenAutomations(keys, now)
+    headInfo = `${lockHolder()} 正在持鎖 → 唔補${seen ? `｜記帳 ${seen} 條自動化` : ''}`
     flush()
     console.log(`⏸ ${lockHolder()} 正在持鎖 → 呢一刻唔補跑（構造上唔會有兩支同時郁）`)
     return 0
@@ -913,7 +966,8 @@ async function catchUp(rows, keys, mainSha) {
   // 前提二：模型端點要返嚟，否則補落去都係食 ECONNREFUSED
   const probe = await probeModel()
   if (probe.ok !== true) {
-    headInfo = `模型端點不可達 → 唔補：${probe.note}`
+    const seen = await recordSeenAutomations(keys, now)
+    headInfo = `模型端點不可達 → 唔補：${probe.note}${seen ? `｜記帳 ${seen} 條自動化` : ''}`
     flush()
     console.log(`⏸ 本機模型端點仲未可用 → 而家補跑都會食 ECONNREFUSED：${probe.note}`)
     return 0
@@ -936,15 +990,7 @@ async function catchUp(rows, keys, mainSha) {
   const parsed = {}
   for (const k of keys) parsed[k] = cronParse(crons[k] || '')
   const harvest = lastOutputByTrack(mainSha, keys)
-  let sess = {}
-  for (const file of REGISTRY_FILES) {
-    try {
-      Object.assign(sess, parseSessions(JSON.parse(readFileSync(file, 'utf8')), keys))
-      if (Object.keys(sess).length) break
-    } catch {
-      /* 呢份讀唔到就試下一份 */
-    }
-  }
+  const sess = registrySessions(keys)
   let state
   try {
     state = migrateCatchState(JSON.parse(readFileSync(CATCH_STATE, 'utf8')))
@@ -1213,6 +1259,11 @@ function selftest() {
       const r = spawnSync('sh', [shPath, 'left', 'ui'], { encoding: 'utf8', env: { ...process.env, HF_AGENT_LOCK: tmp } })
       const out = `${r.stdout || ''}${r.stderr || ''}`
       ok('跨工具：agent-run.sh 讀到我方鎖並回 NOT_OWNER（不會誤當自己人）', /NOT_OWNER/.test(out) && r.status === 5, { status: r.status, out: out.trim().slice(0, 80) })
+      // catch-up.log 直接字串插值：lockHolder() 回物件就會印「[object Object] 正在持鎖」
+      const freshNow = Math.floor(Date.now() / 1000)
+      writeLock(freshNow - 4 * 60, freshNow) // 上面嗰把鎖已被判死，用一把新嘅先測到「正在持鎖」
+      const holder = String(lockHolder())
+      ok('鎖持有者：印成人讀得明嘅字串（邊支＋幾耐＋幾時放鎖）', /harvest（已跑 4 分／預算 45 分，最遲 41 分後放鎖）/.test(holder), holder)
     } else {
       console.log('  – 跳過跨工具項：找不到 scripts/agent-run.sh')
     }
