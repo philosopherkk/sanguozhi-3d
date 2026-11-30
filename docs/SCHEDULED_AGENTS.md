@@ -145,10 +145,20 @@ npm run lint           # 0 error
 - `--rebuild=<key,key|all>`：補跑被跳過的分支。合併後該支又跑了新一輪（兩棵樹不同）即跳過，留待下一輪收割。
 - 重建的判準是**內容佐證**：`merge-tree(main, agent/<k>)` 的樹 oid 等於 main 的樹 oid，即證明該支內容已全數在 main，此時才 `--force-with-lease`。祖先關係不可作為證據——rebase 式合併重寫 sha，`agent/*` 的 commit 永遠不會成為 main 的祖先。
 - 收割工作區固定在 `../harvest-agents`，隔天以 `checkout -B harvest/<新日期>` 重複使用；每日 06:35 由排程自動化跑一次收割報告。
+- 寫入模式（`--apply`／`--land`／`--rebuild`）會先取得同一把互斥鎖（鎖主記作 `harvest`）：收割要起工作區、跑完整閘門、開 PR，前後可達十餘分鐘；期間若讓 `:10` 的排程開工，對方會以舊 main rebase，等 PR 落地後必在 append-only 檔案（`reports/source-audit.md`、`scripts/quote-audit-ledger.json`、工作單）撞衝突（11-30 實錄）。有人持鎖時預設立即放棄（exit 6），`--wait=<分鐘>` 可改等。被擋的 agent 依 `BUSY` 指示回報「因 harvest 仍在執行而跳過」即可，不算故障。
+
+### 產出哨兵（零產出偵測）
+
+排程「正常觸發」與「有成果」是兩件事，而排程側永遠報正常。11-29 夜至 11-30 晨，本機模型（Strata.app 傾聽 `127.0.0.1:47831`）停擺，五支 automation 全部 `last_outcome=fired`、`failures=0`、`run_count` 照加，整晚卻零 commit；事後只能靠 watchdog log 的連環「本機模型 endpoint 不可用」與分支頭時間才看得出。判測因此寫進收割報告（唯讀報告自帶，`--check-output` 為只看哨兵、靜默時 exit 3 的形態）：
+
+- 判準：由排程登記表（root 的 `schedule-registry.json` 為準，讀不到退回內建值）取各支 cron，數「距上一次成果至今應已觸發幾多輪」，達到門檻（`--silent=N`，預設 2 輪）即判靜默。上次成果以**主線上的收割 commit** 為主來源（`--land` 會把每支分支頭指回 main，只看分支頭會讓一支停擺被其他支掩蓋），查無紀錄才退回分支頭時間，報告會註明用的是哪個。
+- 靜默時自動探測本機模型端點（`~/.config/opencode/opencode.json` 的 strata `baseURL`／`apiKey`）：`🔴 端點不可用`＝靜默失敗，要立刻修（把 Strata.app 開回來）；`🟠 端點正常`＝可能只是佇列已空或每輪都被 BUSY 擋，查該軌道的 agent 報告即可。`--no-probe` 可關掉探測。
+- 同一種靜默每 6 小時只記帳一次到 `~/.historyfirst-reaper/harvest-alerts.log`（判準是「上次報過的那次靜默之後有沒有出新成果」，出新成果就會再報），避免 06:35 排程與人工重跑把同一件事寫好幾遍。
+- 五支同時靜默會另印一行提示：那通常是排程側或模型側整體故障，不是五支剛好同時沒事做。
 
 ### 互斥鎖與自檢工具
 
-- `sh scripts/agent-run.sh start|left|end <key>`：鎖檔 `$HOME/.historyfirst-agent.lock`，`start` 印 `GO`、`WAIT` 或 `BUSY`，`left` 印 `LEFT`、`TIMEUP`、`STOP` 或 `NOT_OWNER`。
+- `sh scripts/agent-run.sh start|left|end <key>`：鎖檔 `$HOME/.historyfirst-agent.lock`，`start` 印 `GO`、`WAIT` 或 `BUSY`，`left` 印 `LEFT`、`TIMEUP`、`STOP` 或 `NOT_OWNER`。活性規則是「未滿 60 分鐘算在跑；60—90 分鐘要看 35 分鐘內有無心跳；滿 90 分鐘一律已死」，`scripts/harvest-agents.mjs` 讀同一份規則（改一邊要改另一邊，`--selftest` 會用 `agent-run.sh left` 實測兩邊判定是否一致）。
 - 收割程式 `~/.historyfirst-reaper/reap.py`（使用者層 launchd，每 10 分鐘）：鎖開工滿 90 分鐘就呼叫 `/api/session/<id>/interrupt` 中止鎖主，把該 worktree 未 commit 的改動以 `git stash push -u` 保存（避免下一輪因工作區不乾淨而停擺），再刪鎖。紀錄在 `~/.historyfirst-reaper/reaper.log`。。
 - `node scripts/agent-selfcheck.mjs [base]`：查新增行的簡體字、粵語虛詞（`src/`）、拉丁亂碼、工具呼叫殘骸、衝突標記，並列出新漢字供人工核對。只看已追蹤或已 `git add` 的檔案。
 - 快速卡 `docs/agents/QUICK.md`（約 45 行）：**每輪唯一必讀**，已寫進五支排程 prompt 的第 6 步；完整手冊只在 QUICK 講不清楚時讀開頭「速查」段（最多 30 行），不整檔讀入。
@@ -158,7 +168,7 @@ npm run lint           # 0 error
 - 報告骨架 `sh scripts/agent-report.sh <key> <BASE>`：數字由指令抓，模型只補文字。
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
-- 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
+- 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--selftest` 自檢哨兵新邏輯（cron 解析、輪數、告警去重、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）

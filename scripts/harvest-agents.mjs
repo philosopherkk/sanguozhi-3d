@@ -14,6 +14,20 @@
  *
  *   node scripts/harvest-agents.mjs --rebuild=ui 只重建指定分支（--rebuild=all 全部）
  *
+ * 產出哨兵（零產出偵測）：
+ *   node scripts/harvest-agents.mjs --check-output
+ *      只查「排程照觸發、分支卻沒有成果」，靜默時 exit 3，否則 exit 0。
+ *      唯讀報告裡預設也會跑一次（只印結果，不影響 exit code）。
+ *      --silent=N  判準：距上一次成果期間「應已觸發」幾輪才算靜默（預設 2）
+ *      --no-probe  不探測本機模型端點（靜默時無法區分「沒工作可做」與「模型沒開」）
+ *
+ * 收割期間的互斥：--apply／--land／--rebuild 會先取得 agent 用的鎖檔，
+ * 期間五支排程 agent 開工只會收到 BUSY 而跳過，避免在 `--apply` 與 `--land`
+ * 尚未收口時插入新的一輪，把 append-only 檔案弄成衝突（11-30 實錄）。
+ * 有人持鎖時預設立即放棄；--wait=20 表示最多等 20 分鐘。
+ *
+ *   node scripts/harvest-agents.mjs --selftest  新邏輯（cron／靜默／鎖）的自檢
+ *
  * 三道安全閘：
  *   1. 合併用 `git merge-tree` 在物件庫裡算，完全不碰任何工作區；
  *   2. 推之前必在 harvest 工作區跑完整 `npm run gates`，閘門惡化即拒絕推；
@@ -25,9 +39,21 @@
  * 合併之後又跑了新一輪的分支會被跳過，並在報告裡給出補跑指令。
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readFileSync, writeFileSync, symlinkSync } from 'node:fs'
+import { appendFileSync, existsSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+
+/**
+ * 這個腳本的輸出就是給排程讀的報告，但 stdout 接到 pipe（automation、cron 都是）時
+ * console.log 是異步寫入，`process.exit()` 會把還沒送出的行整段截掉
+ * （實錄：模型端點與告警那幾行整個消失，只剩上面的表格——最需要看的部分）。
+ * 非 TTY 時一律同步寫 fd，報告才有保證；TTY 保留原生實作。
+ */
+if (!process.stdout.isTTY) {
+  const fmt = (v) => (typeof v === 'string' ? v : v instanceof Error ? v.stack : String(v))
+  console.log = (...a) => writeSync(1, a.map(fmt).join(' ') + '\n')
+  console.error = (...a) => writeSync(2, a.map(fmt).join(' ') + '\n')
+}
 
 const args = process.argv.slice(2)
 const APPLY = args.includes('--apply')
@@ -37,6 +63,23 @@ const onlyArg = args.find((a) => a.startsWith('--only='))
 const ONLY = onlyArg ? onlyArg.split('=').slice(1).join('=').split(',').map((s) => s.trim()).filter(Boolean) : null
 const rebuildArg = args.find((x) => x.startsWith('--rebuild'))
 const REBUILD = rebuildArg ? (rebuildArg.split('=')[1] || 'all') : null
+const SELFTEST = args.includes('--selftest')
+const CHECK_ONLY = args.includes('--check-output')
+const NO_PROBE = args.includes('--no-probe')
+const numOpt = (name, dflt) => {
+  const a = args.find((x) => x.startsWith(`${name}=`))
+  const n = a ? Number(a.split('=')[1]) : NaN
+  return Number.isFinite(n) && n >= 0 ? n : dflt
+}
+/** 環境變數版：讀不到或非正數就用預設（與 agent-run.sh 的 shell 預設同步） */
+const numEnv = (name, dflt) => {
+  const n = Number(process.env[name])
+  return Number.isFinite(n) && n > 0 ? n : dflt
+}
+const SILENT_ROUNDS = numOpt('--silent', 2)
+const WAIT_MIN = numOpt('--wait', 0)
+const alertsArg = args.find((a) => a.startsWith('--alerts='))
+const ALERT_LOG = alertsArg ? alertsArg.split('=').slice(1).join('=') : join(homedir(), '.historyfirst-reaper', 'harvest-alerts.log')
 
 /** 主工作區由 common dir 推算：在 agent 工作區裡執行也不會各算各的路徑 */
 const COMMON = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { encoding: 'utf8' }).trim()
@@ -45,11 +88,13 @@ const HARVEST = join(dirname(MAIN), 'harvest-agents')
 const REGISTRY = join(homedir(), '.historyfirst-reaper', 'agents.json')
 
 function sh(a, cwd = MAIN) {
-  return execFileSync('git', ['-C', cwd, ...a], {
+  const out = execFileSync('git', ['-C', cwd, ...a], {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
   }).trim()
+  beat() // 每一步順帶刷新心跳：收割跑得再久也不會被當成死鎖
+  return out
 }
 /** git 找不到匹配會回非零（例如 grep 無命中），此處視作「空結果」 */
 function shOrEmpty(a, cwd = MAIN) {
@@ -64,21 +109,90 @@ function die(msg) {
   process.exit(1)
 }
 /**
- * 鎖檔係 agent 自己的坐標（第一行 key、第二行開工、第三行心跳）。
+ * 鎖檔是 agent 開工的坐標（第一行 key、第二行開工 epoch 秒、第三行心跳 epoch 秒），
+ * 規則與 `scripts/agent-run.sh` 完全一致，兩邊必須同步修改：
+ *   - 開工未滿 BUDGET（60）分鐘：視為仍在跑；
+ *   - 滿 BUDGET 未滿 HARD（90）：只有最近 HB（35）分鐘內有心跳才算仍在跑；
+ *   - 滿 HARD：一律視為已死。
+ *
  * 落地時絕對不能重建「正在跑」那支的遠端分支：它這一輪結束時要 push，
  * 分支被移走就會 non-fast-forward，成果卡在本地。
+ *
+ * 反過來，寫入模式（--apply／--land／--rebuild）自己也要取得同一把鎖：
+ * 收割要跑閘門與合併，前後可達十餘分鐘；期間若讓 :10 的排程開工，對方會
+ * 以舊 main rebase，等收割把 PR 落地後必然在 append-only 檔案撞衝突。
  */
-function lockHolder() {
+const lockPath = () => process.env.HF_AGENT_LOCK || join(homedir(), '.historyfirst-agent.lock')
+const LOCK_KEY = 'harvest'
+/** 三個上限即時讀環境變數：與 agent-run.sh 一樣可被覆寫，selftest 也能改檔測試 */
+const budgetMin = () => numEnv('HF_AGENT_BUDGET_MIN', 60)
+const hardMin = () => numEnv('HF_AGENT_HARD_MIN', 90)
+const hbMin = () => numEnv('HF_AGENT_HB_MIN', 35)
+
+function readLock() {
   try {
-    const [key, at, hb] = readFileSync(join(homedir(), '.historyfirst-agent.lock'), 'utf8').split('\n')
+    const [key, at, hb] = readFileSync(lockPath(), 'utf8').split('\n')
+    if (!key) return null
+    const atSec = Number(at) || 0
+    const hbSec = Number(hb) || atSec
     const now = Date.now() / 1000
-    const age = (now - Number(at)) / 60
-    const hbAge = (now - Number(hb || at)) / 60
-    if (!key || !Number.isFinite(age)) return null
-    return age < 90 && (age < 60 || hbAge < 35) ? { key, age: Math.round(age) } : null
+    return { key, at: atSec, age: (now - atSec) / 60, hbAge: (now - hbSec) / 60 }
   } catch {
     return null
   }
+}
+
+/** 活性規則與 agent-run.sh 的 alive() 逐條對應 */
+function lockAlive(l) {
+  if (!l) return false
+  if (l.age >= hardMin()) return false
+  if (l.age < budgetMin()) return true
+  return l.hbAge < hbMin()
+}
+
+function lockHolder() {
+  const l = readLock()
+  return lockAlive(l) ? { key: l.key, age: Math.round(l.age) } : null
+}
+
+let lockAt = null
+function writeLock(at, hb) {
+  writeFileSync(lockPath(), `${LOCK_KEY}\n${Math.floor(at)}\n${Math.floor(hb)}\n`)
+}
+/** 長步（閘門、push、合併）前後刷新心跳，避免被 `left` 之外的機制誤判為死鎖 */
+function beat() {
+  if (lockAt === null) return
+  try {
+    writeLock(lockAt, Date.now() / 1000)
+  } catch {
+    /* 寫不進去就當作沒鎖，不影響正在跑的收割 */
+  }
+}
+function releaseLock() {
+  if (lockAt === null) return
+  const cur = readLock()
+  if (cur && cur.key === LOCK_KEY && Math.round(cur.at) === lockAt) rmSync(lockPath(), { force: true })
+  lockAt = null
+}
+/** 取得鎖；他人持有時依 --wait 決定放棄或等待（等待超時 exit 6，與 agent-run.sh 的 WAIT 同碼） */
+function acquireLock(mode) {
+  const deadline = Date.now() + WAIT_MIN * 60000
+  for (;;) {
+    const cur = readLock()
+    if (!cur || cur.key === LOCK_KEY || !lockAlive(cur)) break
+    if (Date.now() >= deadline) {
+      console.error(`✗ ${cur.key} 仍在執行（開工 ${Math.round(cur.age)} 分鐘、心跳 ${Math.round(cur.hbAge)} 分鐘前），${mode} 不做任何事。`)
+      console.error(`  等它收工後再跑，或加 --wait=<分鐘>；鎖檔 ${lockPath()}`)
+      process.exit(6)
+    }
+    console.log(`… ${cur.key} 仍在執行（開工 ${Math.round(cur.age)} 分鐘前），等待中（最多 ${WAIT_MIN} 分鐘）`)
+    spawnSync('sleep', ['15'])
+  }
+  const now = Math.floor(Date.now() / 1000)
+  lockAt = now
+  writeLock(now, now)
+  process.on('exit', releaseLock)
+  console.log(`已握鎖（${LOCK_KEY}）：期間五支排程 agent 開工只會收到 BUSY 而跳過本輪。`)
 }
 function gh(argv) {
   return execFileSync('gh', argv, {
@@ -88,6 +202,374 @@ function gh(argv) {
     stdio: ['ignore', 'pipe', 'pipe'],
   })
 }
+
+/* ---------------- 0b. 產出哨兵（零產出偵測） ---------------- */
+
+/**
+ * 排程照觸發、分支卻沒有成果，是本專案最難看見的故障：11-29 夜至 11-30 晨，
+ * 本機模型（Strata.app 於 127.0.0.1:47831）停擺，五支 automation 全部
+ * `last_outcome=fired`、`failures=0`、`run_count` 照加，卻整晚零 commit。
+ * 排程側永遠說「正常」，所以把判測寫進收割報告：以排程登記表的 cron 推算
+ * 「距上一次成果期間應該觸發幾多輪」，超過門檻就告警，並探測模型端點，
+ * 分辨「模型沒開」（必須立刻修）與「佇列已空」（可以慢慢來）。
+ */
+const DEFAULT_CRONS = {
+  accuracy: '10 8,16,22 * * *',
+  enrich: '10 0,3,7,11,14,18,21 * * *',
+  map: '10 4,12,20,23 * * *',
+  march: '10 1,5,9,13,17 * * *',
+  ui: '10 2,6,10,15,19 * * *',
+}
+/** 排程登記表：root 那份是看門狗讀的權威，v2 那份是來源；兩個位置都試，讀不到才退回內建值 */
+const REGISTRY_FILES = [
+  process.env.HF_SCHEDULE_REGISTRY,
+  '/Library/Application Support/historyfirst/schedule-registry.json',
+  join(homedir(), 'Documents/my-project/.agent-runtime/v2/schedule-registry.json'),
+].filter(Boolean)
+
+/** 五欄 cron 的單欄解析：`*`、`a`、`a-b`、`*\/N`、`a-b/N`、`a,b`；不合法回 null */
+function cronField(spec, min, max) {
+  const out = new Set()
+  for (const raw of String(spec).split(',')) {
+    const m = raw.trim().match(/^(\*|\d+(?:-\d+)?)(?:\/(\d+))?$/)
+    if (!m) return null
+    const step = m[2] ? Number(m[2]) : 1
+    let lo = min
+    let hi = max
+    if (m[1] !== '*') {
+      const parts = m[1].split('-').map(Number)
+      lo = parts[0]
+      hi = parts.length > 1 ? parts[1] : parts[0]
+    }
+    if (!Number.isInteger(step) || step < 1 || lo < min || hi > max || lo > hi) return null
+    for (let v = lo; v <= hi; v += step) out.add(v)
+  }
+  return out
+}
+
+/** 回傳五欄的命中集合；格式不對回 null（呼叫端要顯示「無法判測」而不是假裝正常） */
+function cronParse(cron) {
+  const f = String(cron || '').trim().split(/\s+/)
+  if (f.length !== 5) return null
+  const min = cronField(f[0], 0, 59)
+  const hour = cronField(f[1], 0, 23)
+  const dom = cronField(f[2], 1, 31)
+  const mon = cronField(f[3], 1, 12)
+  const dowRaw = cronField(f[4], 0, 7)
+  if (!min || !hour || !dom || !mon || !dowRaw) return null
+  const dow = new Set([...dowRaw].map((v) => (v === 7 ? 0 : v)))
+  return { min, hour, dom, mon, dow, dowStar: /^\*(\/\d+)?$/.test(f[4].trim()) }
+}
+
+/**
+ * 本機時區假設：cron 與這台機器都是 Asia/Hong_Kong，故直接用本地時間比較。
+ * dom 與 dow 同時受限時，標準 cron 取「或」；本專案五支只用 `*`，故採「且」。
+ */
+function cronAt(cs, ms) {
+  const d = new Date(ms)
+  return (
+    cs.min.has(d.getMinutes()) &&
+    cs.hour.has(d.getHours()) &&
+    cs.dom.has(d.getDate()) &&
+    cs.mon.has(d.getMonth() + 1) &&
+    (cs.dowStar || cs.dow.has(d.getDay()))
+  )
+}
+
+/**
+ * 數 (fromMs, toMs] 之間 cron 會觸發幾多輪；上限 14 天，避免整年掃描。
+ * 起點那一刻不算：會在那一刻產出成果的正是上一輪自己，把它算進去等於永遠多算一輪。
+ */
+function roundsSince(cs, fromMs, toMs) {
+  const start = Math.max(fromMs, toMs - 14 * 864e5)
+  let n = 0
+  for (let t = Math.floor(start / 60000) * 60000 + 60000; t <= toMs; t += 60000) {
+    if (cronAt(cs, t)) n++
+  }
+  return n
+}
+
+/** 排程登記表有兩種形態（agents 是 list 或以 key 為索引的 dict），都要讀到 */
+function parseRegistry(doc, keys) {
+  const out = {}
+  const raw = (doc || {}).agents || doc || {}
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ key: k, ...(v || {}) }))
+  for (const a of list) {
+    const k = a.key || String(a.name || '').split(/[-—]/)[0]
+    if (a.cron && keys.includes(k)) out[k] = a.cron
+  }
+  return out
+}
+
+/** 由排程登記表取各軌道 cron；讀不到（例如權限問題）就退回內建值，不讓哨兵本身變成故障點 */
+function loadCrons(keys) {
+  const out = {}
+  let source = '內建預設'
+  for (const file of REGISTRY_FILES) {
+    let doc
+    try {
+      doc = JSON.parse(readFileSync(file, 'utf8'))
+    } catch {
+      continue
+    }
+    const hit = parseRegistry(doc, keys)
+    if (Object.keys(hit).length) {
+      Object.assign(out, hit)
+      source = file
+      break
+    }
+  }
+  for (const k of keys) if (!out[k]) out[k] = DEFAULT_CRONS[k]
+  return { crons: out, source }
+}
+
+/** 探測本機模型端點；回 ok=false 代表排程這段時間一定做不成事 */
+async function probeModel() {
+  const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
+  let cfg
+  try {
+    cfg = JSON.parse(readFileSync(file, 'utf8'))
+  } catch {
+    return { ok: null, note: `讀不到 ${file}` }
+  }
+  const st = ((cfg.providers || {}).strata || {}).settings || {}
+  const base = st.baseURL || 'http://127.0.0.1:47831/v1'
+  try {
+    const res = await fetch(`${base.replace(/\/$/, '')}/models`, {
+      headers: { Authorization: `Bearer ${st.apiKey || ''}` },
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return { ok: false, note: `${base} 回 HTTP ${res.status}` }
+    const body = await res.json()
+    const ids = (body.data || []).map((m) => m.id)
+    return { ok: ids.some((i) => String(i || '').includes('unsloth')), note: `${base} → ${JSON.stringify(ids)}` }
+  } catch (e) {
+    return { ok: false, note: `${base}：${String(e.message || e).slice(0, 60)}` }
+  }
+}
+
+/**
+ * 同一种靜默狀態每 6 小時只記帳一次，免得 06:35 與人工重跑把同一件事重複寫入
+ * 告警檔；但「上次報的靜默之後又出過成果、現在再度靜默」要能再報一次。
+ * 判準抽成純函式，方便 --selftest 驗。
+ */
+function shouldAlert(prev, nowMs, lastMs, cooldownMs) {
+  if (!prev) return true
+  if (Number(prev.last) !== lastMs) return true
+  return nowMs - Number(prev.at) >= cooldownMs
+}
+const ALERT_COOLDOWN_MS = 6 * 3600e3
+
+/**
+ * 報告與告警檔都是本機（Asia/Hong_Kong）讀的，cron 也按本機時區觸發，
+ * 所以時間一律顯示本機時間；UTC 與本機差八小時，判讀「哪一輪該觸發」時容易錯位。
+ */
+function localStamp(d = new Date()) {
+  const p = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+}
+
+/** 從收割 commit 的標題與內文抓出它包含哪幾支（兩者都要認：腳本開的寫標題與內文，人工開的可能只寫其中一樣） */
+function harvestedKeys(subject, body) {
+  const named = new Set()
+  const t = String(subject || '').match(/合併 ([^（(]*)分支成果/)
+  if (t) for (const k of t[1].split(/[、,，]/)) named.add(k.trim())
+  const b = String(body || '').match(/收割分支：(.+)/)
+  if (b) for (const k of b[1].split(/[、,，]/)) named.add(k.trim())
+  return named
+}
+
+/**
+ * 各軌道「最近一次有成果落地」的時刻。主來源是主線上的收割 commit：
+ * 標題「合併 a、b、… 分支成果（日期）」與內文「收割分支：a,b」都寫明包含哪幾支。
+ * 為什麼不直接用分支頭的時間：`--land` 會把每一支都指回 main，分支頭因此
+ * 永遠是最新的，單支停擺會被其他支的落地掩蓋（實測過這種掩蓋）。
+ * 主線查不到紀錄時才退回分支頭時間，並在報告裡註明來源。
+ */
+function lastOutputByTrack(mainSha, keys) {
+  const raw = shOrEmpty(['log', mainSha, '--since=60.days', '--format=%ct%x1f%s%x1f%b%x1e'])
+  const hits = {}
+  for (const rec of raw.split('\x1e')) {
+    const [ctStr, subject, body] = rec.split('\x1f')
+    if (!ctStr) continue
+    const ms = Number(ctStr) * 1000
+    if (!Number.isFinite(ms)) continue
+    for (const k of harvestedKeys(subject, body)) if (keys.includes(k) && !(hits[k] > ms)) hits[k] = ms
+  }
+  return hits
+}
+
+/** 逐軌道判靜默；回 { silent, probe } 供報告與 exit code 使用 */
+async function checkOutput(rows, keys, mainSha) {
+  const { crons, source } = loadCrons(keys)
+  const harvest = lastOutputByTrack(mainSha, keys)
+  const now = Date.now()
+  const lines = []
+  const silent = []
+  let judged = 0
+  for (const r of rows) {
+    const k = r.key
+    const cs = cronParse(crons[k] || '')
+    if (!cs) {
+      lines.push(`  ${k.padEnd(9)} cron「${crons[k]}」無法解析 — 無法判測`)
+      continue
+    }
+    if (!r.tipCommit) {
+      lines.push(`  ${k.padEnd(9)} 讀不到分支頭時間（分支缺失？）— 無法判測`)
+      continue
+    }
+    const fromHarvest = harvest[k] !== undefined && harvest[k] >= r.tipCommit
+    const last = fromHarvest ? harvest[k] : r.tipCommit
+    const agoH = (now - last) / 36e5
+    const due = roundsSince(cs, last, now)
+    const bad = due >= SILENT_ROUNDS
+    if (bad) silent.push({ key: k, due, agoH, last })
+    judged++
+    lines.push(
+      `  ${k.padEnd(9)} 上次成果 ${localStamp(new Date(last))}（${agoH.toFixed(1)} 小時前，${fromHarvest ? '收割紀錄' : '分支頭'}）` +
+        `｜應已觸發 ${due} 輪 ${bad ? `🔴 靜默（門檻 ${SILENT_ROUNDS}）` : '✓'}`
+    )
+  }
+  const probe = silent.length && !NO_PROBE ? await probeModel() : null
+  console.log(`\n產出哨兵（判準：距上一次成果期間應觸發 ≥ ${SILENT_ROUNDS} 輪卻無 commit；cron 來源 ${source}）`)
+  console.log(lines.join('\n'))
+  if (silent.length) {
+    if (silent.length === judged) {
+      console.log('🔴 全部軌道同時靜默 → 高度疑似排程側或模型側整體故障（11-29 夜至 11-30 晨即此模式）')
+    }
+    if (probe && probe.ok === false) {
+      console.log(`🔴 本機模型端點不可用 → 這些輪次是「靜默失敗」，不是沒有工作：\n   ${probe.note}`)
+    } else if (probe && probe.ok === true) {
+      console.log(`🟠 模型端點正常（${probe.note}）→ 可能是佇列已空，或每輪都收到 BUSY；要查該軌道的 agent 報告`)
+    }
+    const stateFile = `${ALERT_LOG}.state.json`
+    let state = {}
+    try {
+      state = JSON.parse(readFileSync(stateFile, 'utf8'))
+    } catch {
+      state = {}
+    }
+    const stamp = localStamp()
+    const fresh = silent.filter((s) => shouldAlert(state[s.key], now, s.last, ALERT_COOLDOWN_MS))
+    if (fresh.length) {
+      const why = probe && probe.ok === false ? '本機模型端點不可用' : probe && probe.ok === true ? '模型正常，疑似無成果可交' : '未探測'
+      try {
+        appendFileSync(
+          ALERT_LOG,
+          fresh.map((s) => `${stamp}  🔴 ${s.key}：距上次成果 ${s.agoH.toFixed(1)} 小時、期間應觸發 ${s.due} 輪｜${why}`).join('\n') + '\n'
+        )
+        for (const s of fresh) state[s.key] = { at: now, last: s.last }
+        writeFileSync(stateFile, JSON.stringify(state, null, 2))
+        console.log(`已記帳 ${fresh.length} 條 → ${ALERT_LOG}`)
+      } catch (e) {
+        console.log(`⚠ 告警檔寫不入（${String(e.message || e).slice(0, 60)}）；以上結論仍有效`)
+      }
+    } else {
+      console.log(`（同狀態已在前 ${ALERT_COOLDOWN_MS / 36e5} 小時內記帳過，不重複寫檔）`)
+    }
+  }
+  return { silent, probe }
+}
+
+/** 哨兵新邏輯的自檢：全部是純函式，不需網路與倉庫狀態 */
+function selftest() {
+  let bad = 0
+  const ok = (name, cond, got) => {
+    if (cond) console.log(`  ✓ ${name}`)
+    else {
+      bad++
+      console.log(`  ✗ ${name}${got === undefined ? '' : ` → 實得 ${JSON.stringify(got)}`}`)
+    }
+  }
+  const cs = cronParse('10 0,3,7,11,14,18,21 * * *')
+  ok('cron 解析：列表時段', cs && cs.hour.size === 7 && cs.hour.has(0) && cs.hour.has(21) && !cs.hour.has(1), cs && [...cs.hour])
+  ok('cron 解析：星期星號＝萬用', cs && cs.dowStar === true)
+  ok('cron 解析：範圍與步長', !!cronParse('*/15 9-17/2 1,15 1 */2'))
+  ok('cron 解析：越界要拒絕', cronParse('60 0 * * *') === null && cronParse('* 24 * * *') === null && cronParse('a 0 * * *') === null)
+  ok('cron 解析：欄數不對要拒絕', cronParse('10 8 * *') === null)
+  const at = (iso) => new Date(iso).getTime()
+  ok('cron 命中：正點觸發', cronAt(cs, at('2026-11-30T11:10:00+08:00')))
+  ok('cron 命中：錯過的分鐘不觸發', !cronAt(cs, at('2026-11-30T11:11:00+08:00')))
+  const six = cronParse('10 * * * *')
+  // 視窗是左開右閉的「上一輪成果之後、現在為止」：00:10 那輪已交貨，所以不算；到 06:09 只數到 05:10
+  ok(
+    '輪數計算：六小時窗口 → 5 輪（起點那輪不計）',
+    roundsSince(six, at('2026-11-30T00:10:00+08:00'), at('2026-11-30T06:09:59+08:00')) === 5,
+    roundsSince(six, at('2026-11-30T00:10:00+08:00'), at('2026-11-30T06:09:59+08:00'))
+  )
+  ok(
+    '輪數計算：窗口剛好含 06:10 → 6 輪',
+    roundsSince(six, at('2026-11-30T00:10:00+08:00'), at('2026-11-30T06:10:00+08:00')) === 6
+  )
+  ok('輪數計算：起點同刻不計', roundsSince(six, at('2026-11-30T03:10:00+08:00'), at('2026-11-30T03:10:00+08:00')) === 0)
+  ok('輪數計算：終點同刻要計', roundsSince(six, at('2026-11-30T03:10:00+08:00'), at('2026-11-30T04:10:00+08:00')) === 1)
+  ok('輪數計算：14 天上限（不爆數字）', roundsSince(cs, at('2020-01-01T00:00:00+08:00'), at('2026-11-30T09:00:00+08:00')) <= 14 * 7 * 7)
+  const cooldown = 6 * 3600e3
+  const t0 = at('2026-11-30T09:00:00+08:00')
+  ok('告警去重：首次要記帳', shouldAlert(undefined, t0, 1, cooldown) === true)
+  ok('告警去重：同一次靜默不重複', shouldAlert({ at: t0 - 3600e3, last: 1 }, t0, 1, cooldown) === false)
+  ok('告警去重：滿 6 小時要再記', shouldAlert({ at: t0 - 7 * 3600e3, last: 1 }, t0, 1, cooldown) === true)
+  ok('告警去重：出過新成果後再靜默要再記', shouldAlert({ at: t0 - 60e3, last: 777 }, t0, 888, cooldown) === true)
+  ok('時間戳用本機時間且補零（月份不是 0 基）', localStamp(new Date(2026, 10, 30, 20, 5)) === '2026-11-30 20:05', localStamp(new Date(2026, 10, 30, 20, 5)))
+  const ks = ['accuracy', 'ui']
+  ok(
+    '登記表 list 形態：只取指定軌道',
+    JSON.stringify(parseRegistry({ agents: [{ key: 'ui', cron: '10 2 * * *' }, { key: 'x', cron: '0 1 * * *' }] }, ks)) ===
+      JSON.stringify({ ui: '10 2 * * *' })
+  )
+  ok(
+    '登記表 dict 形態：以 key 為索引',
+    parseRegistry({ agents: { accuracy: { cron: '10 8 * * *' } } }, ks).accuracy === '10 8 * * *'
+  )
+  ok('登記表缺 cron：不寫入（讓 loadCrons 補內建值）', Object.keys(parseRegistry({ agents: [{ key: 'ui' }] }, ks)).length === 0)
+  ok('內建 cron 全部可解析', Object.values(DEFAULT_CRONS).every((c) => cronParse(c) !== null), DEFAULT_CRONS)
+  ok(
+    '收割 commit 標題解析：認得出包含哪幾支',
+    [...harvestedKeys('合併 accuracy、ui 分支成果（2026-11-30）', '')].sort().join(',') === 'accuracy,ui'
+  )
+  ok(
+    '收割 commit 內文解析：只有「收割分支：」也要認',
+    [...harvestedKeys('chore: harvest', '其他說明\n收割分支：map,march')].sort().join(',') === 'map,march'
+  )
+  ok('非收割 commit 不應誤認', harvestedKeys('feat(kid): 卡片骨架', '').size === 0)
+  const mk = (ageMin, hbAgeMin) => ({ key: 'enrich', at: Date.now() / 1000 - ageMin * 60, age: ageMin, hbAge: hbAgeMin })
+  ok('鎖活性：未滿預算 → 仍在跑', lockAlive(mk(30, 30)))
+  ok('鎖活性：超預算但心跳新 → 仍在跑', lockAlive(mk(70, 10)))
+  ok('鎖活性：超預算且心跳舊 → 已死', !lockAlive(mk(70, 40)))
+  ok('鎖活性：滿硬上限 → 一律已死', !lockAlive(mk(95, 0)))
+  ok('鎖活性：無鎖 → false', lockAlive(null) === false)
+  // 跨工具相容：本腳本寫的鎖檔必須能被 agent-run.sh 讀懂（它讀不懂就會當作無鎖，互斥失效）
+  const tmp = join(tmpdir(), `hf-lock-selftest-${process.pid}.lock`)
+  const savedLockEnv = process.env.HF_AGENT_LOCK
+  const savedHbEnv = process.env.HF_AGENT_HB_MIN
+  process.env.HF_AGENT_LOCK = tmp
+  try {
+    const at = Math.floor(Date.now() / 1000 - 70 * 60)
+    writeLock(at, at + 65 * 60)
+    const mine = readLock()
+    ok('鎖格式：寫出三行且可讀回（key／年齡／心跳）', !!mine && mine.key === LOCK_KEY && Math.abs(mine.age - 70) < 1 && Math.abs(mine.hbAge - 5) < 1, mine)
+    ok('鎖格式：心跳新於門檻 → 判為仍在跑（agent 會收到 BUSY）', lockAlive(mine))
+    process.env.HF_AGENT_HB_MIN = '2'
+    ok('鎖格式：心跳過舊 → 判為已死（agent 可接手）', lockAlive(readLock()) === false)
+    const shPath = join(MAIN, 'scripts', 'agent-run.sh')
+    if (existsSync(shPath)) {
+      const r = spawnSync('sh', [shPath, 'left', 'ui'], { encoding: 'utf8', env: { ...process.env, HF_AGENT_LOCK: tmp } })
+      const out = `${r.stdout || ''}${r.stderr || ''}`
+      ok('跨工具：agent-run.sh 讀到我方鎖並回 NOT_OWNER（不會誤當自己人）', /NOT_OWNER/.test(out) && r.status === 5, { status: r.status, out: out.trim().slice(0, 80) })
+    } else {
+      console.log('  – 跳過跨工具項：找不到 scripts/agent-run.sh')
+    }
+  } finally {
+    process.env.HF_AGENT_LOCK = savedLockEnv
+    if (savedHbEnv === undefined) delete process.env.HF_AGENT_HB_MIN
+    else process.env.HF_AGENT_HB_MIN = savedHbEnv
+    rmSync(tmp, { force: true })
+  }
+  console.log(bad ? `✗ selftest 失敗 ${bad} 項` : 'selftest 全過')
+  return bad === 0
+}
+
+if (SELFTEST) process.exit(selftest() ? 0 : 1)
 
 const IDENT = [
   '-c',
@@ -153,6 +635,7 @@ for (const k of keys) {
   }
   b.ahead = Number(sh(['rev-list', '--count', `origin/main..origin/${branch}`]))
   b.files = sh(['diff', '--name-only', `origin/main...${b.sha}`]).split('\n').filter(Boolean).length
+  b.tipCommit = Number(shOrEmpty(['log', '-1', '--format=%ct', `origin/${branch}`])) * 1000 || 0
   if (existsSync(wtOf(k))) {
     const dirty = sh(['status', '--porcelain'], wtOf(k)).split('\n').filter(Boolean).length
     const unpushed = sh(['rev-list', '--count', `origin/${branch}..HEAD`], wtOf(k))
@@ -168,6 +651,9 @@ console.log('軌道       領先  改檔  遠端 sha   工作區')
 for (const r of rows) {
   console.log(`${r.key.padEnd(9)} ${String(r.ahead ?? '—').padStart(4)}  ${String(r.files ?? '—').padStart(4)}  ${(r.sha || '—').slice(0, 8).padEnd(9)}  ${r.local || ''} ${r.note || ''}`)
 }
+
+const sent = await checkOutput(rows, keys, mainSha)
+if (CHECK_ONLY) process.exit(sent.silent.length ? 3 : 0)
 
 /* ---------------- 2. 重建 agent/* 到 main ---------------- */
 
@@ -222,6 +708,8 @@ function rebuildOne(k, mainTree) {
 function rebuildAll(list) {
   sh(['fetch', 'origin', '--prune'])
   const mainTree = sh(['rev-parse', 'origin/main^{tree}'])
+  // 只認「鎖主就是這支軌道」；我方自己以 harvest 為 key 持鎖時必然不相等，
+  // 表示此刻確實沒有人正在跑（其他軌道已被 BUSY 擋在門外），可以重建。
   const holder = lockHolder()
   const done = []
   const skipped = []
@@ -257,6 +745,7 @@ function keysOfBody(body) {
 /* ---------------- 2b. --land / --rebuild ---------------- */
 
 if (LAND) {
+  acquireLock('--land')
   let info
   try {
     info = JSON.parse(gh(['pr', 'view', LAND, '--json', 'headRefName,state,body']))
@@ -296,6 +785,7 @@ if (LAND) {
 }
 
 if (REBUILD) {
+  acquireLock('--rebuild')
   const list = !REBUILD || REBUILD === 'all' ? keys : REBUILD.split(',').map((s) => s.trim()).filter(Boolean)
   console.log(`\n重建 agent/* 到 main：${list.join('、')}`)
   const { done, skipped } = rebuildAll(list)
@@ -304,6 +794,7 @@ if (REBUILD) {
 
 /* ---------------- 3. 合併樹（純物件庫） ---------------- */
 
+if (APPLY) acquireLock('--apply')
 const todo = rows.filter((r) => r.sha && r.ahead > 0).sort((a, b) => a.files - b.files)
 if (!todo.length) {
   console.log('\n五支分支皆不比主線領先，無需收割。')
@@ -354,7 +845,9 @@ if (markers) die('合併樹殘留衝突標記：\n' + markers.slice(0, 2000))
 
 if (!existsSync(join(HARVEST, 'node_modules'))) symlinkSync(join(MAIN, 'node_modules'), join(HARVEST, 'node_modules'), 'dir')
 console.log('跑完整閘門 npm run gates（數分鐘）…')
+beat() // 閘門是唯一會超過心跳間距的步驟：進出各刷新一次
 const g = spawnSync('npm', ['run', 'gates'], { cwd: HARVEST, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 })
+beat()
 const out = (g.stdout || '') + (g.stderr || '')
 if (g.status !== 0) {
   console.error('✗ 合併樹閘門未過，拒絕推分支。摘要：')
