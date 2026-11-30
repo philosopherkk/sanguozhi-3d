@@ -274,14 +274,14 @@ export const THCHAKRI_PACK: JapanDeepDivePack = {
     1893: {
       th_north: F.chakri,
       th_central: F.chakri,
-      th_isan: F.france,
+      th_isan: F.chakri,
       th_south: F.chakri,
     },
     1909: {
       th_north: F.chakri,
       th_central: F.chakri,
       th_isan: F.chakri,
-      th_south: F.malay,
+      th_south: F.chakri,
     },
   },
   keyYears: [1782, 1855, 1868, 1893, 1909],
@@ -498,29 +498,29 @@ export const THCHAKRI_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     1782: [
-      { faction: F.chakri, name: '通翁', role: '自柬返師而代立，新朝之祖', source: '《曼谷朝廷之編年》' },
-      { faction: F.chakri, name: '鄭昭', role: '吞武里之君，是歲被廢', source: '《吞武里朝編年》' },
-      { faction: F.konbaung, name: '孟雲（新立之主）', role: '其後分道來犯，諸道皆卻之', source: '《緬甸編年》；譯名各本不同' },
+      { faction: F.chakri, name: '通翁', role: '自柬返師而代立，新朝之祖', source: '《曼谷朝廷之編年》；通說整理，非逐字引文' },
+      { faction: F.chakri, name: '鄭昭', role: '吞武里之君，是歲被廢', source: '《吞武里朝編年》；通說整理，非逐字引文' },
+      { faction: F.konbaung, name: '孟雲（新立之主）', role: '其後分道來犯，諸道皆卻之', source: '《緬甸編年》；譯名各本不同；通說整理，非逐字引文' },
     ],
     1855: [
-      { faction: F.chakri, name: '蒙固', role: '受約之王', source: '《曼谷朝廷之編年》' },
-      { faction: F.britain, name: '寶寧', role: '英方全權大臣', source: '《英國外交文書》' },
-      { faction: F.chakri, name: '昭披耶·帕克底', role: '主外部之大臣，與英使往復', source: '《曼谷朝廷之編年》；譯名各本不同' },
+      { faction: F.chakri, name: '蒙固', role: '受約之王', source: '《曼谷朝廷之編年》；通說整理，非逐字引文' },
+      { faction: F.britain, name: '寶寧', role: '英方全權大臣', source: '《英國外交文書》；通說整理，非逐字引文' },
+      { faction: F.chakri, name: '昭披耶·帕克底', role: '主外部之大臣，與英使往復', source: '《曼谷朝廷之編年》；譯名各本不同；通說整理，非逐字引文' },
     ],
     1868: [
-      { faction: F.chakri, name: '朱拉隆功', role: '新立之王，年甫十五', source: '《曼谷朝廷之編年》' },
-      { faction: F.chakri, name: '昭披耶·斯里·素拉西', role: '攝政之臣，主國政於其初年', source: '《曼谷朝廷之編年》；譯名各本不同' },
-      { faction: F.britain, name: '英領事', role: '主條約之執行與商訟', source: '《英國外交文書》' },
+      { faction: F.chakri, name: '朱拉隆功', role: '新立之王，年甫十五', source: '《曼谷朝廷之編年》；通說整理，非逐字引文' },
+      { faction: F.chakri, name: '昭披耶·斯里·素拉西', role: '攝政之臣，主國政於其初年', source: '《曼谷朝廷之編年》；譯名各本不同；通說整理，非逐字引文' },
+      { faction: F.britain, name: '英領事', role: '主條約之執行與商訟', source: '《英國外交文書》；通說整理，非逐字引文' },
     ],
     1893: [
-      { faction: F.chakri, name: '朱拉隆功', role: '當危機之主，廷議不能主戰', source: '《暹羅官方文書》' },
-      { faction: F.france, name: '勒米爾·德·維勒', role: '主最後通牒之全權大臣', source: '《法國外交文書》' },
-      { faction: F.france, name: '河艦之管帶', role: '闖入河口砲台之前', source: '《法國外交文書》；譯名各本不同' },
+      { faction: F.chakri, name: '朱拉隆功', role: '當危機之主，廷議不能主戰', source: '《暹羅官方文書》；通說整理，非逐字引文' },
+      { faction: F.france, name: '勒米爾·德·維勒', role: '主最後通牒之全權大臣', source: '《法國外交文書》；通說整理，非逐字引文' },
+      { faction: F.france, name: '河艦之管帶', role: '闖入河口砲台之前', source: '《法國外交文書》；譯名各本不同；通說整理，非逐字引文' },
     ],
     1909: [
-      { faction: F.chakri, name: '朱拉隆功', role: '在位之末定南界', source: '《暹羅官方文書》' },
-      { faction: F.britain, name: '愛德華·格雷', role: '英方主約之外部大臣', source: '《英國外交文書》' },
-      { faction: F.malay, name: '吉打之蘇丹', role: '四邦之首，別與英人定約', source: '《馬來諸邦紀年》' },
+      { faction: F.chakri, name: '朱拉隆功', role: '在位之末定南界', source: '《暹羅官方文書》；通說整理，非逐字引文' },
+      { faction: F.britain, name: '愛德華·格雷', role: '英方主約之外部大臣', source: '《英國外交文書》；通說整理，非逐字引文' },
+      { faction: F.malay, name: '吉打之蘇丹', role: '四邦之首，別與英人定約', source: '《馬來諸邦紀年》；通說整理，非逐字引文' },
     ],
   },
   shadeNotes: {
@@ -535,12 +535,13 @@ export const THCHAKRI_PACK: JapanDeepDivePack = {
       '本包之年界始1782而終1909，此年中點之歲也：五世新立，攝政主國，四域一色如舊。' +
       '其後官制、軍制與測地之局皆起於其世，至1893年之危機而益急，故此年但示改革之將興，非疆界之改。',
     1893:
-      '東北部作法國之色，以其時法軍據廊開、洛川諸地以為質，而湄公河以東之封貢諸鎮盡入其保護之界；' +
-      '本域之高原本身未割，色塊所示者為佔領與保護所及之勢，非謂此四域之地盡歸法國。' +
+      '此年東界以湄公河為線，所割者河東老撾諸鎮，皆在本包四域之外，故四域仍一色，不復以東北作法國之色。' +
+      '法軍暫據廊開、洛川諸地以為質，係一時之佔領而非疆土之割，高原本身未割，故不別設色塊。' +
       '尖竹汶之暫佔在東南，亦約中之事，1907年乃贖回。',
     1909:
-      '南部作馬來諸邦之色，示吉打、吉蘭丹、玻璃市與登嘉樓四邦入英屬馬來亞，暹羅之南界北退；' +
-      '北大年、洛坤諸地仍入版籍，故一域之內兩色相接者，取其界線之新移，非謂全域易主。' +
+      '四邦入英，其地本在色塊之外：吉打（亞羅士打 100.37E,6.12N）、玻璃市（加央 100.20E,6.43N）在泰南地峽色塊南緣之外，' +
+      '吉蘭丹（哥打巴魯 102.25E,6.13N）、登嘉樓（瓜拉登嘉樓 103.14E,5.33N）在其東緣之外，皆經座標核對；' +
+      '北大年、洛坤諸地仍入版籍，故南部仍作暹羅之色，不別設易主之塊。' +
       '此色截至本包之年界，其後之界不在此圖。',
   },
   emptyHint: '此年無登錄專條。試 1782、1855、1893、1909。',

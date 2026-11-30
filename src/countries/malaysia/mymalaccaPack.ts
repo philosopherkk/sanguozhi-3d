@@ -241,8 +241,8 @@ export const MYMALACCA_PACK: JapanDeepDivePack = {
   territoryByYear: {
     1400: { my_peninsula: F.minor, my_singapore: F.minor, my_sarawak: F.minor, my_sabah: F.minor },
     1409: { my_peninsula: F.malacca, my_singapore: F.malacca, my_sarawak: F.minor, my_sabah: F.minor },
-    1446: { my_peninsula: F.malacca, my_singapore: F.malacca, my_sarawak: F.malacca, my_sabah: F.minor },
-    1489: { my_peninsula: F.malacca, my_singapore: F.malacca, my_sarawak: F.malacca, my_sabah: F.minor },
+    1446: { my_peninsula: F.malacca, my_singapore: F.malacca, my_sarawak: F.minor, my_sabah: F.minor },
+    1489: { my_peninsula: F.malacca, my_singapore: F.malacca, my_sarawak: F.minor, my_sabah: F.minor },
     1511: { my_peninsula: F.portuguese, my_singapore: F.johor, my_sarawak: F.minor, my_sabah: F.minor },
   } as Record<number, Record<string, string>>,
   places: [
@@ -468,8 +468,9 @@ export const MYMALACCA_PACK: JapanDeepDivePack = {
       '馬六甲之立寨不過諸河口之一。本年之色但示其類而非其國；砂拉越與北婆羅洲另有所屬，不著此色，' +
       '以其不在海峽之樞。',
     1446:
-      '半島與淡馬錫作馬六甲之色，砂拉越亦之，示政制與官號已成、諸邦受封而貢。此色示政令與市道所及，' +
-      '不謂其地盡入版圖：諸邦之長內政自專，朝廷之官不行於山內。北婆羅洲不著色，以其時未有可考之歸屬。',
+      '半島與淡馬錫作馬六甲之色，示政制與官號已成、諸邦受封而貢。此色示政令與市道所及，' +
+      '不謂其地盡入版圖：諸邦之長內政自專，朝廷之官不行於山內。砂拉越與北婆羅洲皆不著色，' +
+      '馬六甲未轄婆羅洲之地，其時二域亦無可考之歸屬。',
     1511:
       '半島作葡萄牙之色，淡馬錫作柔佛之色，示一城入於遠人之手而王統退於河口。此色最當細讀：' +
       '葡人所能有者一城一關，海上之舟仍出柔佛與群島，故半島一色是關稅之色而非政令之色。' +

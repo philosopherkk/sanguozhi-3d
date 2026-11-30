@@ -43,6 +43,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: 'heian-794-kyoto',
     year: 794,
+    critical: true,
     title: '遷都平安京',
     desc: '延曆十三年（794），桓武天皇把都城從長岡遷到山背的新京，同年改山背國為山城國，時人稱為平安京。這是本站「平安時代」的起點，但不是東北戰事的終點：同年的《日本後紀》逸文裡，遷都詔與征夷的奏聞並見；對陸奧、出羽的經營，通說要到弘仁二年（811）前後才告一段落。遷都的直接背景，是延曆三年（784）先遷長岡、營建十年而政治與工程都出問題；更深的原因，是要離開平城京周圍的南都寺院與舊貴族網絡。後世把災異、死喪與怨靈聯在一起，那是解釋框架，不是《日本後紀》能逐字證明的動機。請把「遷都」和「征夷」看成桓武朝並行的兩件大事，不要寫成「打完蝦夷才搬到京都」。',
     factions: ['朝廷'],
@@ -380,6 +381,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1156-hogen',
     year: 1156,
+      critical: true,
     title: '保元之亂',
     desc: '京都宮廷分裂。平清盛與源義朝都站在後白河一邊，打敗崇德一方。這還不是源平對打。',
     factions: ['平氏', '源氏', '朝廷'],
@@ -392,6 +394,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1159-heiji',
     year: 1159,
+      critical: true,
     title: '平治之亂',
     desc: '源義朝在京都起事，平清盛回軍平定。義朝東走後被殺，平氏從此獨掌朝廷的軍事。',
     factions: ['平氏', '源氏'],
@@ -404,6 +407,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1180-ishibashi',
     year: 1180,
+      critical: true,
     title: '石橋山',
     desc: '以仁王令旨之後，源賴朝在伊豆起兵，石橋山戰敗，退走安房，再站穩關東。',
     factions: ['源氏', '平氏'],
@@ -428,6 +432,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1183-kurikara',
     year: 1183,
+      critical: true,
     title: '俱利伽羅',
     desc: '源義仲自信濃越北陸，在俱利伽羅峠破平氏，隨後進入京都。平氏帶著安德天皇西走。',
     factions: ['源氏', '平氏'],
@@ -438,6 +443,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1184-uji',
     year: 1184,
+      critical: true,
     title: '宇治川',
     desc: '源義經、源範賴奉賴朝之命攻義仲。義仲敗死。源氏內部的京都爭奪告一段落。',
     factions: ['源氏'],
@@ -469,6 +475,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
   {
     id: '1185-dannoura',
     year: 1185,
+      critical: true,
     title: '壇之浦',
     desc: '源氏水軍與平氏在長門壇之浦決戰。安德天皇入水，平氏滅亡。',
     factions: ['源氏', '平氏', '朝廷'],

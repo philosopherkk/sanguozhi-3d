@@ -117,6 +117,7 @@ export const WUDAI_PACK: ImperialPack = {
     {
       id: 'wd-907',
       year: 907,
+      critical: true,
       title: '朱溫建後梁',
       desc: '唐亡，五代開始；南方十國並立。',
       factions: ['後梁', '前蜀', '吳', '楚', '南漢'],
@@ -168,6 +169,7 @@ export const WUDAI_PACK: ImperialPack = {
     {
       id: 'wd-936',
       year: 936,
+      critical: true,
       title: '幽雲十六州',
       desc: '石敬瑭割讓燕雲，契丹勢力深入華北。',
       factions: ['後晉', '契丹'],
@@ -277,6 +279,7 @@ export const WUDAI_PACK: ImperialPack = {
     {
       id: 'wd-960',
       year: 960,
+      critical: true,
       title: '陳橋兵變',
       desc: '趙匡胤建宋，五代結束。',
       factions: ['後周'],

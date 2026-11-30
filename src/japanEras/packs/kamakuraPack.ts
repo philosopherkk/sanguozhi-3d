@@ -364,6 +364,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
     {
       id: 'km-1185',
       year: 1185,
+      critical: true,
       title: '平氏滅亡，武家抬頭',
       desc: '壇之浦後源賴朝掌握東國軍事。鎌倉幕府體制其後成形。',
       factions: [F.bakufu, F.court],
@@ -418,6 +419,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
     {
       id: 'km-1221',
       year: 1221,
+      critical: true,
       title: '承久之亂',
       desc: '後鳥羽上皇討幕失敗，幕府處置京都，皇權受挫。',
       factions: [F.bakufu, F.court],
@@ -430,6 +432,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
     {
       id: 'km-1274',
       year: 1274,
+      critical: true,
       title: '文永之役',
       desc: '元與高麗聯軍攻九州。幕府與御家人體制受衝擊。',
       factions: [F.bakufu, F.yuan],
@@ -442,6 +445,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
     {
       id: 'km-1281',
       year: 1281,
+      critical: true,
       title: '弘安之役',
       desc: '元軍再至。防禦耗費加深幕府與御家人之間的矛盾。',
       factions: [F.bakufu, F.yuan],
@@ -469,6 +473,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
     {
       id: 'km-1333',
       year: 1333,
+      critical: true,
       title: '鎌倉幕府滅亡',
       desc: '新田義貞等攻陷鎌倉，執權政治結束。',
       factions: [F.court, F.bakufu],

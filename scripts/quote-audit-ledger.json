@@ -2028,5 +2028,15 @@
     "stamp": "f13eb65a",
     "page": "朝鮮王朝實錄/太祖實錄/元年",
     "at": "2026-11-30"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-m111": {
+    "stamp": "b8350fc6",
+    "page": "史記/卷113",
+    "at": "2026-11-30"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-40": {
+    "stamp": "687b2336",
+    "page": "後漢書/卷24",
+    "at": "2026-11-30"
   }
 }

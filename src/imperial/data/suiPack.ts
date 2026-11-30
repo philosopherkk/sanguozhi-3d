@@ -55,6 +55,7 @@ export const SUI_PACK: ImperialPack = {
     {
       id: 'sui-581',
       year: 581,
+      critical: true,
       title: '隋受禪',
       desc: '開皇元年二月，楊堅受周禪即皇帝位，國號隋。北朝歸於一姓；陳仍在江南，滅陳在589年。',
       factions: ['隋'],
@@ -98,6 +99,7 @@ export const SUI_PACK: ImperialPack = {
     {
       id: 'sui-589',
       year: 589,
+      critical: true,
       title: '隋滅陳',
       desc: '韓擒虎、賀若弼渡江，陳亡，南北再統一。',
       factions: ['隋', '陳'],
@@ -207,6 +209,7 @@ export const SUI_PACK: ImperialPack = {
       desc: '煬帝親征，師老無功，國內動盪加劇。',
       factions: ['隋'],
       source: '《隋書·煬帝紀》',
+      note: '本年只示親征路線與規模量級，色塊仍標隋、於地圖無政權進退，非關鍵事變，不標 critical；動盪之始已在敘事，諸政權進退在後數年。',
       classicQuote:
         '壬午，下詔討高麗。敕幽州總管元弘嗣往東萊海口造船三百艘，官吏督役，晝夜立水中，略不敢息，自腰以下皆生蛆，死者什三四。……發江、淮以南民夫及船運黎陽及洛口諸倉米至涿郡，舳艫相次千餘里……往還在道常數十萬人，填咽於道，晝夜不絕，死者相枕，臭穢盈路，天下騷動。',
       classicSource: '《資治通鑑》卷一百八十一隋煬帝大業七年（動員、轉運之語；親征與遼東之敗在大業八年）；《隋書·煬帝紀》《高麗傳》',
@@ -225,6 +228,7 @@ export const SUI_PACK: ImperialPack = {
     {
       id: 'sui-617',
       year: 617,
+      critical: true,
       title: '李淵入長安',
       desc: '唐國公李淵自晉陽入關，立代王，次年受禪。',
       factions: ['唐', '隋'],

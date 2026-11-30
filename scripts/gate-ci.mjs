@@ -102,6 +102,20 @@ const GATES = [
     cmd: 'npm run audit:map -- --teeth',
     metrics: { fail: /audit:map --teeth — 失敗 (\d+) 項/ },
   },
+  // 2026-12-01 補（2026-11-28 map 計畫「接入閘門」行）：四國色塊（朝鮮／泰國／
+  // 越南／馬來）56 條地標斷言入閘。進場條件照計畫行：boundary 五行的 13 條失敗
+  // 已全數改好、全量 0 失敗先入場（硬性新閘門零值進場）。腳本只用 python3 標準庫
+  // （math/re/sys/pathlib），不需要 numpy，故不設跳過分支（不同 audit:geo）。
+  {
+    name: 'audit:country-rings',
+    cmd: 'npm run audit:country-rings',
+    metrics: { fail: /check_country_ring_landmarks —[^\n]*失敗 (\d+) 條/ },
+  },
+  {
+    name: 'audit:country-rings:teeth',
+    cmd: 'npm run audit:country-rings:teeth',
+    metrics: { fail: /check_country_ring_landmarks --teeth — 失敗 (\d+) 項/ },
+  },
   { name: 'audit:chars', cmd: 'npm run audit:chars', metrics: { hard: /硬傷 (\d+)/ } },
   // 2026-11-27 批次 6 補：覆核工具嘅「詞典覆蓋率」一直只係口頭規矩（未分類必須 0）。
   // 未分類＝冇人判過嘅詞，唔係「opencc 誤報」嘅證明；同 audit:chars 一樣要數字入閘，

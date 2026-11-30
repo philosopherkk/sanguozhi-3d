@@ -402,25 +402,25 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     1897: [
-      { faction: F.empire, name: '高宗（李熙）', role: '大韓皇帝', source: '《高宗純宗實錄》' },
-      { faction: F.empire, name: '李範晉', role: '議政府贊政', source: '《高宗純宗實錄》' },
-      { faction: F.qing, name: '光緒帝', role: '名目上國', source: '《清德宗實錄》' },
+      { faction: F.empire, name: '高宗（李熙）', role: '大韓皇帝', source: '《高宗純宗實錄》；通說整理，非逐字引文' },
+      { faction: F.empire, name: '李範晉', role: '議政府贊政', source: '《高宗純宗實錄》；通說整理，非逐字引文' },
+      { faction: F.qing, name: '光緒帝', role: '名目上國', source: '《清德宗實錄》；通說整理，非逐字引文' },
     ],
     1910: [
-      { faction: F.empire, name: '純宗（李坧）', role: '禪位之皇帝', source: '《純宗孝文皇帝實錄》' },
-      { faction: F.rokers, name: '寺內正毅', role: '末代統監、初代總督', source: '《統監府文書》' },
-      { faction: F.rokers, name: '李完用', role: '內閣總理大臣', source: '《純宗孝文皇帝實錄》' },
+      { faction: F.empire, name: '純宗（李坧）', role: '禪位之皇帝', source: '《純宗孝文皇帝實錄》；通說整理，非逐字引文' },
+      { faction: F.rokers, name: '寺內正毅', role: '末代統監、初代總督', source: '《統監府文書》；通說整理，非逐字引文' },
+      { faction: F.rokers, name: '李完用', role: '內閣總理大臣', source: '《純宗孝文皇帝實錄》；通說整理，非逐字引文' },
     ],
     1950: [
-      { faction: F.dprk, name: '金日成', role: '首相', source: '《朝鮮中央年鑑》' },
-      { faction: F.rokkuk, name: '李承晚', role: '總統', source: '《韓國戰史》' },
-      { faction: F.un, name: '麥克阿瑟', role: '聯合國軍總司令', source: '《美國陸軍朝鮮戰史》' },
-      { faction: F.pva, name: '彭德懷', role: '志願軍司令員', source: '《志願軍抗美援朝戰爭史》' },
+      { faction: F.dprk, name: '金日成', role: '首相', source: '《朝鮮中央年鑑》；通說整理，非逐字引文' },
+      { faction: F.rokkuk, name: '李承晚', role: '總統', source: '《韓國戰史》；通說整理，非逐字引文' },
+      { faction: F.un, name: '麥克阿瑟', role: '聯合國軍總司令', source: '《美國陸軍朝鮮戰史》；通說整理，非逐字引文' },
+      { faction: F.pva, name: '彭德懷', role: '志願軍司令員', source: '《志願軍抗美援朝戰爭史》；通說整理，非逐字引文' },
     ],
     1987: [
-      { faction: F.rokkuk, name: '全斗煥', role: '第五共和國總統', source: '《六月抗爭資料集》' },
-      { faction: F.rokkuk, name: '盧泰愚', role: '6·29宣言與第六共和國總統', source: '《六月抗爭資料集》' },
-      { faction: F.rokkuk, name: '金大中', role: '在野領袖', source: '《金大中自傳》' },
+      { faction: F.rokkuk, name: '全斗煥', role: '第五共和國總統', source: '《六月抗爭資料集》；通說整理，非逐字引文' },
+      { faction: F.rokkuk, name: '盧泰愚', role: '6·29宣言與第六共和國總統', source: '《六月抗爭資料集》；通說整理，非逐字引文' },
+      { faction: F.rokkuk, name: '金大中', role: '在野領袖', source: '《金大中自傳》；通說整理，非逐字引文' },
     ],
   },
   shadeNotes: {
