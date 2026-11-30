@@ -1162,6 +1162,33 @@ function selftest() {
       { name: 'b', status: 'COMPLETED', conclusion: 'NEUTRAL' },
     ]).failed.length === 0
   )
+  // Vercel 係 commit status：得返 state，無 status／conclusion。12-01 實錄：舊判讀把
+  // 空 conclusion 當「未結」，--and-land 喺 CI 已綠之後空等 20 分鐘不落地。
+  const vroll = [
+    { name: 'build-and-audit', status: 'COMPLETED', conclusion: 'SUCCESS' },
+    { __typename: 'StatusContext', context: 'Vercel', state: 'SUCCESS' },
+    { name: 'Vercel Preview Comments', status: 'COMPLETED', conclusion: 'SUCCESS' },
+  ]
+  ok(
+    'commit status（Vercel）只有 state 也讀到，唔會變無限等',
+    ciVerdict(vroll).pending.length === 0 && ciVerdict(vroll).failed.length === 0 && ciVerdict(vroll).total === 3,
+    vroll
+  )
+  ok('commit status 仲喺度排：照樣算未結', ciVerdict([{ context: 'Vercel', state: 'PENDING' }]).pending.length === 1)
+  ok('commit status 失敗：判紅', ciVerdict([{ context: 'Vercel', state: 'FAILURE' }]).failed.length === 1)
+  ok('gh 吐全空物件：當無此檢查（唔好當未結）', ciVerdict([{ __typename: 'StatusContext' }]).total === 0)
+  // ---- 逐行包含證明（squash 落地後 append-only 檔必撞，樹 oid 相等永遠過唔到）----
+  const lines = new Set(['新增甲：事件卡', '新增乙：出處', '}'])
+  const has = (t) => lines.has(t)
+  const d1 = ['--- a/f.ts', '+++ b/f.ts', '+  新增甲：事件卡', '+  新增乙：出處'].join('\n')
+  const r1 = containmentFromDiff(d1, has)
+  ok('逐行核對：新增行全喺 main → 證明成立', r1.contained && r1.added === 2, r1)
+  const r2 = containmentFromDiff('+++ b/f.ts\n+  新增丙：main 冇', has)
+  ok('逐行核對：有一行 main 搵唔到 → 唔準重建', !r2.contained && r2.missing.length === 1, r2)
+  const r3 = containmentFromDiff('+++ b/f.ts\n-\n-}\n-  },', has)
+  ok('逐行核對：純符號行唔做刪除證明（否則永遠證唔到）', r3.contained && r3.removed === 0, r3)
+  const r4 = containmentFromDiff('+++ b/f.ts\n-  新增甲：事件卡', has)
+  ok('逐行核對：講好刪走但 main 仲有 → 唔準重建（保守）', !r4.contained && /應已刪走/.test(r4.missing[0]), r4)
   const mk = (ageMin, hbAgeMin) => ({ key: 'enrich', at: Date.now() / 1000 - ageMin * 60, age: ageMin, hbAge: hbAgeMin })
   ok('鎖活性：未滿預算 → 仍在跑', lockAlive(mk(30, 30)))
   ok('鎖活性：超預算但心跳新 → 仍在跑', lockAlive(mk(70, 10)))
@@ -1447,10 +1474,72 @@ if (CHECK_ONLY) process.exit(sent.silent.length ? 3 : 0)
  * （11-29 第一次真收割就在這裡被 non-fast-forward 擋下）。因此這裡用 force-with-lease，
  * 並且只在能證明「內容已進 main」時才 force。
  */
+/**
+ * 由一段 diff 算出「新增行是否全部喺 main 搵到、被刪走嘅有意義行是否已唔喺 main」。
+ * 拆成純函式係為咗 selftest 可以唔靠真倉驗證。
+ * @param {string} diffText  git diff 輸出
+ * @param {(line: string) => boolean} mainHas  main 嗰個檔有冇呢一行（trim 後）
+ */
+function containmentFromDiff(diffText, mainHas) {
+  let added = 0
+  let removed = 0
+  const missing = []
+  for (const line of String(diffText || '').split('\n')) {
+    if (line.startsWith('+++')) continue
+    if (line.startsWith('---')) continue
+    if (line.startsWith('+')) {
+      const t = line.slice(1).trim()
+      if (!t) continue
+      added += 1
+      if (!mainHas(t)) missing.push(t.slice(0, 70))
+      continue
+    }
+    if (line.startsWith('-')) {
+      const t = line.slice(1).trim()
+      // 純符號行（`}`、`},`）喺任何檔都一定搵到第二個，用佢哋證明「已刪走」會永遠失敗，
+      // 所以得對有意義嘅行做刪除核對（宁可保守：證唔到就交人工）。
+      // ⚠ 唔好用「長度 < 12」嚢判有意義：中文句子動輒只有六七個字，會一齊俾人當符號行跳過。
+      if (t.length < 3 || /^[\p{P}\p{S}\s]+$/u.test(t)) continue
+      removed += 1
+      if (mainHas(t)) missing.push(`（應已刪走但 main 仍有）${t.slice(0, 60)}`)
+    }
+  }
+  return { contained: missing.length === 0, added, removed, missing }
+}
+
+/**
+ * 第二條證路（12-01 實錄）：squash 式落地之後，`agent/*` 對 main 做 merge-tree 一定喺
+ * append-only 檔（source-audit／quote-audit-ledger／citations／timeline.json）撞衝突或樹不等，
+ * 「樹 oid 相等」呢道門就永遠過唔到，哪怕內容早就全部喺 main（當日 enrich 就咗住喺舊基線，
+ * 下一輪 cron 要喺舊基線 rebase 先發現唔對）。故改用逐行包含來證明。
+ */
+function contentInMain(ref, { base = 'origin/main', cwd = MAIN } = {}) {
+  const mb = sh(['merge-base', base, ref], cwd)
+  const files = sh(['diff', '--name-only', mb, ref], cwd).split('\n').filter(Boolean)
+  let added = 0
+  let removed = 0
+  const missing = []
+  for (const f of files) {
+    let mainHas
+    try {
+      const lines = new Set(sh(['show', `${base}:${f}`], cwd).split('\n').map((l) => l.trim()))
+      mainHas = (t) => lines.has(t)
+    } catch {
+      mainHas = () => false // main 無呢個檔＝該支新增嘅嘢未入 main
+    }
+    const r = containmentFromDiff(sh(['diff', mb, ref, '--', f], cwd), mainHas)
+    added += r.added
+    removed += r.removed
+    for (const m of r.missing.slice(0, 3)) missing.push(`${f}: ${m}`)
+  }
+  return { contained: missing.length === 0, files: files.length, added, removed, missing }
+}
+
 function rebuildOne(k, mainTree) {
   const branch = `agent/${k}`
   const wt = wtOf(k)
   let remote
+  let localProof = ''
   try {
     remote = sh(['rev-parse', '--verify', `refs/remotes/origin/${branch}`])
   } catch {
@@ -1458,29 +1547,59 @@ function rebuildOne(k, mainTree) {
   }
   if (existsSync(wt)) {
     const dirty = sh(['status', '--porcelain'], wt).split('\n').filter(Boolean).length
+    if (dirty) return { k, ok: false, why: `工作區有未提交 ${dirty} 檔，不碰` }
     const unpushed = Number(sh(['rev-list', '--count', `origin/${branch}..HEAD`], wt))
-    if (dirty || unpushed) {
-      return { k, ok: false, why: `工作區有未提交 ${dirty} 檔／未推 ${unpushed} 條，不碰` }
+    if (unpushed) {
+      // 12-01 實錄：cron 的順序是先 fetch＋rebase 到 origin/main，然後才搶鎖；收到 BUSY 就停工，
+      // 於是本地分支領先遠端（領先嘅內容往往正正就係 main 自己）。舊守門見到「未推 N 條」就永久
+      // 拒絕重建，該支會一直停喺舊基線。改成用同一套逐行證明：已全數喺 main 先放行。
+      const c = contentInMain('HEAD', { cwd: wt })
+      if (!c.contained) {
+        return {
+          k,
+          ok: false,
+          why: `工作區未推 ${unpushed} 條，逐行核對仲有 ${c.missing.length} 處未入 main（例：${c.missing[0]}），不碰`,
+        }
+      }
+      localProof = `未推 ${unpushed} 條已逐行核對全數喺 main`
     }
   }
   const t = mergeTree('origin/main', `origin/${branch}`)
   if (t.fatal) return { k, ok: false, why: `merge-tree 失敗：${t.fatal.slice(0, 120)}` }
-  if (t.conflicts.length) return { k, ok: false, why: `與 main 仍有衝突（${t.conflicts[0]}），留待下一輪` }
-  if (t.tree !== mainTree) {
-    return { k, ok: false, why: `合併後又推了新內容（${remote.slice(0, 8)} 的差異未進 main），留待下一輪收割` }
+  let proof = ''
+  if (t.tree === mainTree && !t.conflicts.length) {
+    proof = '樹 oid 相同'
+  } else {
+    // 樹唔等／有衝突：squash 式落地之後 append-only 檔必撞，改用逐行包含證明「已全部入 main」
+    const c = contentInMain(`origin/${branch}`)
+    if (!c.contained) {
+      const why = t.conflicts.length ? `與 main 仍有衝突（${t.conflicts[0]}）` : `合併後又推了新內容（${remote.slice(0, 8)}）`
+      return {
+        k,
+        ok: false,
+        why: `${why}，逐行核對仲有 ${c.missing.length} 處未入 main（例：${c.missing[0]}），留待下一輪`,
+      }
+    }
+    proof = `逐行核對 ${c.files} 個檔（新增 ${c.added}／刪改 ${c.removed}）全數已在 main`
   }
-  sh(['push', '-q', '--force-with-lease', 'origin', `origin/main:refs/heads/${branch}`])
-  // 只有在乾淨且無未推成果時才把本地分支一起移過去，否則本地停在舊 tip，下輪 cron 要 rebase 一疊舊 commit
+  try {
+    sh(['push', '-q', '--force-with-lease', 'origin', `origin/main:refs/heads/${branch}`])
+  } catch (e) {
+    return { k, ok: false, why: `force-with-lease 推唔入（遠端喺我哋 fetch 之後郁過）：${String(e.message || e).slice(0, 90)}` }
+  }
+  // 本地工作區一齊移過去：上面已證明舊 tip／未推嘅內容全部喺 main，重置唔會損成果；
+  // 留低喺舊 tip 反而要下一輪 cron 由舊基線 rebase 一疊早已合併嘅 commit。
   let local = ''
   if (existsSync(wt)) {
-    if (sh(['rev-parse', 'HEAD'], wt) !== remote) {
-      local = '本地 HEAD 與遠端不同步，跳過本地重置'
-    } else {
-      sh(['reset', '-q', '--hard', `origin/${branch}`], wt)
-      local = '本地已同步'
-    }
+    const was = sh(['rev-parse', '--short', 'HEAD'], wt)
+    sh(['reset', '-q', '--hard', `origin/${branch}`], wt)
+    local = `本地已同步（原 ${was}）`
   }
-  return { k, ok: true, why: `agent/${k} → ${sh(['rev-parse', '--short', 'origin/main'])}${local ? '｜' + local : ''}` }
+  return {
+    k,
+    ok: true,
+    why: `agent/${k} → ${sh(['rev-parse', '--short', 'origin/main'])}｜${proof}${localProof ? '｜' + localProof : ''}${local ? '｜' + local : ''}`,
+  }
 }
 
 function rebuildAll(list) {
@@ -1528,26 +1647,38 @@ function keysOfBody(body) {
  * 當程式碼紅燈處理會讓收割無故卡死，故只有這種情況放寬為「可忽略」並印提示。
  * @returns {{ pending: string[], failed: string[], ignorable: string[], total: number }}
  */
+/**
+ * 判讀 statusCheckRollup。三種欄位拼法都要認（12-01 實錄：只認 conclusion 會令
+ * --and-land 空等 20 分鐘不落地）：
+ *   check run（GitHub Actions）＝ status: COMPLETED ＋ conclusion
+ *   commit status（Vercel）     ＝ 只有 state，無 status／conclusion
+ *   gh 偶時吐一個全空物件      ＝ 當無此檢查（唔好當「未結」）
+ */
 function ciVerdict(rollup) {
   const pending = []
   const failed = []
   const ignorable = []
+  const OK = ['SUCCESS', 'SKIPPED', 'NEUTRAL']
+  let total = 0
   for (const c of rollup || []) {
-    const name = c.name || c.context || '未命名檢查'
     const status = (c.status || '').toUpperCase()
     const concl = (c.conclusion || '').toUpperCase()
-    if ((status && status !== 'COMPLETED') || !concl) {
+    const state = (c.state || '').toUpperCase()
+    const name = c.name || c.context || '未命名檢查'
+    if (!status && !concl && !state) continue
+    total += 1
+    if ((status && status !== 'COMPLETED') || state === 'PENDING') {
       pending.push(name)
       continue
     }
-    if (['SUCCESS', 'SKIPPED', 'NEUTRAL'].includes(concl)) continue
+    if (OK.includes(concl) || OK.includes(state)) continue
     if (/vercel/i.test(name) && /rate.?limit/i.test(c.description || '')) {
       ignorable.push(name)
       continue
     }
     failed.push(name)
   }
-  return { pending, failed, ignorable, total: (rollup || []).length }
+  return { pending, failed, ignorable, total }
 }
 
 /** 同步等 N 秒（本腳本全程同步，不能用 setTimeout）。 */
