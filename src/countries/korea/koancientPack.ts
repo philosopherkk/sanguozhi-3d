@@ -510,9 +510,9 @@ export const KOANCIENT_PACK: JapanDeepDivePack = {
       { faction: F.baekje, name: '義慈王', role: '百濟末王', source: '《三國史記·百濟本紀》；通說整理，非逐字引文' },
     ],
     668: [
-      { faction: F.tang, name: '李勣', role: '遼東道行軍大總管', source: '《舊唐書·李勣傳》' },
-      { faction: F.silla, name: '文武王', role: '乘勝北進', source: '《三國史記·新羅本紀》' },
-      { faction: F.goguryeo, name: '高寶藏', role: '高句麗末王', source: '《三國史記·高句麗本紀》' },
+      { faction: F.tang, name: '李勣', role: '遼東道行軍大總管', source: '《舊唐書·李勣傳》；通說整理，非逐字引文' },
+      { faction: F.silla, name: '文武王', role: '乘勝北進', source: '《三國史記·新羅本紀》；通說整理，非逐字引文' },
+      { faction: F.goguryeo, name: '高寶藏', role: '高句麗末王', source: '《三國史記·高句麗本紀》；通說整理，非逐字引文' },
     ],
   },
   shadeNotes: {
