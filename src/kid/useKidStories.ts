@@ -19,7 +19,14 @@ import {
 export { nextStoryYear, prevStoryYear, storiesAt } from './stories'
 export type { KidPerson, KidStory } from './stories'
 
-const imperial = (pack: ImperialPack): KidSource => ({ kind: 'imperial', pack })
+/**
+ * 中國時代：人物集中在 `depth.ts` 之 `DEPTH_PEOPLE`（舊版人物面板同一式），
+ * pack 本身多未設 `people` 欄，故於此取回並附於來源；非中國時代不會載入該檔。
+ */
+const imperial = async (pack: ImperialPack): Promise<KidSource> => {
+  const { DEPTH_PEOPLE } = await import('../imperial/data/depth')
+  return { kind: 'imperial', pack, people: DEPTH_PEOPLE[pack.id] ?? pack.people ?? [] }
+}
 const deep = (pack: JapanDeepDivePack): KidSource => ({ kind: 'deep', pack })
 
 const LOADERS: Record<string, () => Promise<KidSource>> = {

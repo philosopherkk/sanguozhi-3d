@@ -230,11 +230,13 @@ html[data-ui='kid'] .people-card {
   height: 96px;
 }
 
-/* 人物格：三欄起步，按鈕與頭像皆達觸控與辨識尺寸。 */
+/* 人物格：欄數隨容器寬度增減，格寬下限為頭像加內距與描邊之寬；
+   固定欄數於窄屏會撐破版面（實測 390px 視窗被撐至 459px）。 */
 .kid-people__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kid-people-min)), 1fr));
   gap: var(--kid-gap);
+  --kid-people-min: 124px;
 }
 
 .kid-people button {
@@ -307,7 +309,7 @@ html[data-ui='kid'] .people-card {
   }
 
   .kid-people__grid {
-    grid-template-columns: repeat(5, 1fr);
+    --kid-people-min: 104px;
   }
 
   .kid-river {
