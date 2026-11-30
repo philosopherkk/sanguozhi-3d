@@ -71,7 +71,9 @@ test -f .opencode/opencode.json \
      禁 `--force`；rebase 後只准 `--force-with-lease`。
   5. 無 OPEN PR 就 `gh pr create --base main --head <branch>`；回報貼 PR URL 與
      `gh pr view <n> --json state,mergeable` 實際輸出。
-- **每輪須是有界批次**（bounded batch），控制在約 30–60 分鐘內完成並落盤，不可無限展開。
+- **每輪係限時式批次**：開工先 `sh scripts/agent-run.sh start <key>`（攞鎖，預設預算 45 分鐘），
+  做完一項就跑 `left <key>`：印 `LEFT` 即刻領下一項，印 `TIMEUP`／`STOP`／`NOT_OWNER` 先收尾落盤。
+  唔使為跑滿預算而找事，亦唔好做滿 4 項就早收；細節見 `docs/agents/QUICK.md`。
 - 禁改：`reports/gate-baseline.json`、`scripts/audit-*`、`scripts/gate-ci.mjs` 的門檻、
   `AGENTS.md`、`.cursorrules`、`.opencode/opencode.json`（模型鎖定，見 §0.5）（除非使用者明令）。禁跑任何 `--update-baseline`。
 
@@ -133,6 +135,12 @@ npm run lint           # 0 error
 
 每日共 24 輪（舊制 8 輪）。次數按各軌道的存量加權：`enrich`（三層閱讀缺口 354 條＋`audit:critical` 缺口 287 條）最多，依序 `march`（111 條行軍線無地標斷言）、`ui`（簡易版「時光機」計畫 25 條）、`map`（計畫 13 條＋57 個示意框）、`accuracy`（佇列見底，僅餘 `citations` 計畫 11 條）。
 
+除五支 agent 之外，仲有兩條唔使模型嘅排程（都係 OpenCode automation，唔入 root 登記表，watchdog 唔會碰）：
+每日 06:35 跑收割報告（`35 6 * * *`）、每小時 `:15` 跑補跑哨兵（`15 * * * *`，見 §5）。
+補跑選 `:15` 唔係隨便揀：嗰一刻去下一條整點排程仲有 55 分鐘，夠一輪 20 分鐘嘅補跑收口放鎖；
+`:55` 就只得 15 分鐘，補跑一定撞住下一支（`--selftest` 有呢兩格）。模型本身嘅存活由使用者層
+LaunchAgent `com.historyfirst.strata-keepalive`（300 秒）負責，詳情見 `~/.historyfirst-reaper/keepalive.sh`。
+
 改頻率時務必維持兩條：「同一鐘點至多一支起跑」同「同一支不要連續兩個鐘點」。cron 一改，watchdog 才會用新提示重建排程（只改提示文字不會被發現）；改完記得 `sh stage-v2.sh` ＋ `sudo sh /tmp/hf-install-v2/install.sh`，否則 root 登記表仍係舊 cron，watchdog 十分鐘內會把 live 排程改返舊值。
 
 ### 每日收割（把五支的成果收成一個 PR）
@@ -163,18 +171,32 @@ npm run lint           # 0 error
 - 收割程式 `~/.historyfirst-reaper/reap.py`（使用者層 launchd，每 10 分鐘）：鎖開工滿 90 分鐘就呼叫 `/api/session/<id>/interrupt` 中止鎖主，把該 worktree 未 commit 的改動以 `git stash push -u` 保存（避免下一輪因工作區不乾淨而停擺），再刪鎖。紀錄在 `~/.historyfirst-reaper/reaper.log`。。
 - `node scripts/agent-selfcheck.mjs [base]`：查新增行的簡體字、粵語虛詞（`src/`）、拉丁亂碼、工具呼叫殘骸、衝突標記，並列出新漢字供人工核對。只看已追蹤或已 `git add` 的檔案。
 - 快速卡 `docs/agents/QUICK.md`（約 45 行）：**每輪唯一必讀**，已寫進五支排程 prompt 的第 6 步；完整手冊只在 QUICK 講不清楚時讀開頭「速查」段（最多 30 行），不整檔讀入。
-- 省 token 守則：長輸出重導向後只看 `tail -n 20` 並另 `echo exit=$?`，絕不用管線接 `grep`；不用內嵌 Python 印明細，改用 `agent-queue.mjs`／`agent-report.sh`。一輪最多 4 項就收工，不為跑滿預算而找事。
+- 省 token 守則：長輸出重導向後只看 `tail -n 20` 並另 `echo exit=$?`，絕不用管線接 `grep`；不用內嵌 Python 印明細，改用 `agent-queue.mjs`／`agent-report.sh`。一輪嘅上限係鎖嘅預算（45 分鐘）而唔係項數，詳見 QUICK.md。
 - 統一佇列 `node scripts/agent-queue.mjs [key]`：agent 不再自行設計工作，照佇列第一項做。
 - 模型鎖核對 `node scripts/agent-model-check.mjs`：比對鎖檔內容與權威 registry，取代只看檔案是否存在。
 - 報告骨架 `sh scripts/agent-report.sh <key> <BASE>`：數字由指令抓，模型只補文字。
 - commit 標題自檢 `node scripts/agent-selfcheck.mjs --commits origin/main`；gates 內有 `audit:commit-msgs` 閘門。
 - 單閘門快驗 `npm run gates -- --only=<閘門名>`（收工仍要跑全量）。
 - 每日收割 `node scripts/harvest-agents.mjs`：預設唯讀報告（五支分支領先多少、有無衝突、產出哨兵）；`--apply` 用 `git merge-tree` 起合併樹、於 harvest 工作區跑完整 gates，通過才推 `harvest/<日期>` 分支開單一 PR；`--land=<PR>` 才併入，並把遠端 `agent/*` 重建到 main ＋ `git worktree repair`；`--check-output` 只看產出哨兵（見上），`--and-land` 讓 `--apply` 等到 CI 綠燈就在同一把鎖下落地，`--selftest` 自檢新邏輯（cron 解析、輪數、告警去重、CI 判讀、鎖活性與 `agent-run.sh` 的一致性）。24/7 之後每日可累積二三十條 commit，不會自行消失，需每日收割一次。
-- **補跑被吃掉嘅時段** `node scripts/harvest-agents.mjs --catch-up`：只補「從未觸發」或
-  「回報 failed」嘅時段（有觸發但零成果＝佇列空，交產出哨兵記帳），前提無人持鎖＋本機模型端點可用。
-  做法係貼一條 2 分鐘後嘅一次性排程，該輪照搶 `agent-run.sh` 鎖，構造上唔會造成重疊。
-  根據：11-30 本機模型未開，00:06–08:02 八輪全部 `ECONNREFUSED`，而排程仍報「已觸發」、
-  `run_count` 照加、成果為零 — 「排程正常」唔等於有產出。
+- **補跑被吃掉嘅時段** `node scripts/harvest-agents.mjs --catch-up`：模型缺席（Strata 未開）嘅時段
+  會照樣報 `fired`、`run_count` 照加而零成果（11-30 實錄：00:06–08:02 八輪全部 `ECONNREFUSED`）。
+  本模式喺端點返嚟之後，俾嗰個時段多一次機會：貼一條一分鐘後嘅一次性排程，該輪照搶 `agent-run.sh`
+  鎖，構造上唔會出現兩支同時工作。判準係**睇成果，唔睇觸發欄位** — 該軌道最近一個已過去 25 分鐘
+  嘅時段之後冇新 commit 先補（12-01 教訓：觸發欄位喺模型缺席時會講大話，靠佢一定誤判）。
+  四道閘，缺一即唔補（報告會印出跳過原因）：
+  1. **存在證明** — 狀態檔記每條自動化 id 首次見到嘅時間與上次 `runCount`；新 id 或 `runCount` 倒退
+     代表啱啱俾人 `repost-automations.py` 重貼過，「佢嗰時有冇跑」無從證明 → 唔補（12-01 凌晨
+     23:53 重貼令 22:10／23:10 被當「從未觸發」，補咗兩輪反而餓死 01:10 march 同 02:10 ui）；
+  2. **唔准食咗下一輪** — 距任何一條整點排程不足 25 分鐘（`--lead`）就唔補。補跑輪嘅預算係
+     20 分鐘（`--catch-budget`，寫入鎖檔第四行，`agent-run.sh` 睇 `left` 時照嗰行判 TIMEUP），
+     所以補跑排程要喺 `:15` 觸發（`15 * * * *`）：嗰一刻距下一檔 55 分鐘，補得完；`--selftest`
+     已經計住呢兩格（`:15` 得 55 分鐘、`:55` 得 15 分鐘）；
+  3. **冷卻與上限** — 同一支 180 分鐘內唔補第二次（`--cooldown`）、24 小時最多 2 次（`--per-day`），
+     防住「佇列真係空」變成每個鐘燒一輪；
+  4. **避開每日收割** — `:35` 嗰個鐘（預設 `--skip-hour=6`）唔補，唔然補跑會撞入 `--apply` 揸鎖
+     嘅時段，成日就冇 Harvested。
+  狀態與報告喺 `~/.historyfirst-reaper/catch-up.state.json`／`catch-up.log`（後者係每次 tick 嘅快照，
+  首行寫住「下一條排程幾多分鐘後」）。12-01 之前嘅狀態檔名與鍵格式已唔同，舊檔會自然廢止。
 - 佇列工具：`scripts/audit_event_depth.mjs`（enrich）、`scripts/quote-audit-ledger.json`（accuracy）、`scripts/check_route_landmarks.py --unasserted`（march）、`scripts/check_ring_landmarks.py --unasserted`（map）、`scripts/wp_coord.py`（查座標）。
 
 ## 6. 教訓（每條都付過學費）
