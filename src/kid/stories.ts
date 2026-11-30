@@ -31,7 +31,7 @@ export interface KidPerson {
 }
 
 export type KidSource =
-  | { kind: 'imperial'; pack: ImperialPack }
+  | { kind: 'imperial'; pack: ImperialPack; people: KidPersonSource[] }
   | { kind: 'deep'; pack: JapanDeepDivePack }
 
 interface Named {
@@ -49,6 +49,25 @@ function portraitFor(title: string, people: Named[]): string | undefined {
   return people.find((p) => p.portrait && title.includes(p.name))?.portrait
 }
 
+/** 人物欄位之共同形狀（中國與日本兩邊的人物皆備此四欄）。 */
+export interface KidPersonSource {
+  id: string
+  name: string
+  summary: string
+  portrait?: string
+}
+
+/**
+ * 人物之資料來源，與舊版人物面板同一式（`ImperialPeople.tsx` 用
+ * `DEPTH_PEOPLE[pack.id] ?? pack.people ?? []`）：中國各時代的人物集中在
+ * `depth.ts`，pack 本身多未設 `people` 欄；只讀 `pack.people` 會令人物格全空。
+ * 該檔由 `useKidStories.ts` 載入器取回並存入 `source.people`，以免非中國時代亦需下載。
+ */
+function peopleOf(source: KidSource): KidPersonSource[] {
+  if (source.kind === 'imperial') return source.people
+  return source.pack.people
+}
+
 function byTime(a: KidStory, b: KidStory): number {
   return a.year - b.year || (a.month ?? 0) - (b.month ?? 0)
 }
@@ -56,7 +75,7 @@ function byTime(a: KidStory, b: KidStory): number {
 export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] {
   if (source.kind === 'imperial') {
     const { pack } = source
-    const people = pack.people ?? []
+    const people = peopleOf(source)
     return pack.events
       .map((e) => {
         const layers = {
@@ -92,8 +111,7 @@ export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] 
 }
 
 export function peopleFrom(source: KidSource): KidPerson[] {
-  const list = source.kind === 'imperial' ? (source.pack.people ?? []) : source.pack.people
-  return list.map((p) => ({
+  return peopleOf(source).map((p) => ({
     id: p.id,
     name: p.name,
     portrait: p.portrait,
