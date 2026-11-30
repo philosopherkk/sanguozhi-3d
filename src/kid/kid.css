@@ -204,6 +204,74 @@ html[data-ui='kid'] .map-layer-bar {
   clip-path: inset(50%);
 }
 
+/* 未接轉接器的時代：舊側欄卡片直接套大字皮，保證簡易版可讀。 */
+html[data-ui='kid'] .timeline-item,
+html[data-ui='kid'] .person-card,
+html[data-ui='kid'] .people-card {
+  font-size: var(--kid-font);
+}
+
+/* 故事卡：大字級、寬行高、段落限寬，按鈕與頭像夠大夠清楚。 */
+.kid-story {
+  font-size: var(--kid-font);
+  line-height: 1.6;
+}
+
+.kid-story p {
+  max-width: 32em;
+}
+
+.kid-story button {
+  min-height: var(--kid-tap);
+}
+
+.kid-story .person-portrait {
+  width: 96px;
+  height: 96px;
+}
+
+/* 人物格：三欄起步，按鈕與頭像皆達觸控與辨識尺寸。 */
+.kid-people__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kid-gap);
+}
+
+.kid-people button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--kid-tap);
+  padding: 12px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  color: inherit;
+  font-size: var(--kid-font);
+}
+
+.kid-people .person-portrait {
+  width: 96px;
+  height: 96px;
+}
+
+/* 設定面板：按鈕達觸控下限，目前選項加粗描邊以便辨識已選狀態。 */
+.kid-settings button {
+  min-height: var(--kid-tap);
+  min-width: var(--kid-tap);
+  padding: 8px 14px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  color: inherit;
+  font-size: var(--kid-font);
+}
+
+.kid-settings [aria-pressed='true'] {
+  outline: 4px solid var(--accent);
+}
+
 .kid-machine {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -236,6 +304,10 @@ html[data-ui='kid'] .map-layer-bar {
 @media (min-width: 1025px) {
   .kid-home__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kid-people__grid {
+    grid-template-columns: repeat(5, 1fr);
   }
 
   .kid-river {

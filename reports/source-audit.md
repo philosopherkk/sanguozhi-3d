@@ -3912,3 +3912,37 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 2. 「出處具名但無原文」現頭條為 `kogoryeoPack.ts:418`（676 年組文武王／李治兩行），照口徑補標通說。
 3. 《朝鮮王朝實錄》各王實錄分年頁在 zh.wikisource 正文完整（太祖元年實測），涉及朝鮮開國至世宗朝之引文可優先改用該書逐字核對。
 4. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
+
+## 第 64 輪（2026-11-30 16:10–16:30）
+
+### 1) 本輪項目（4 項：citations 計畫 1＋佇列行 3）
+
+1. `src/countries/korea/komodernPack.ts`（citations 計畫第 1 條）：將 `leadersByYear` 第 415 行與 `fact()` 第 397 行之『朝鮮中央年鑑』統一改為《朝鮮中央年鑑》；並補齊第 396／398／400 行出處之正式名稱——第 396 行改「朝鮮民主主義人民共和國中央統計局公布值與外界估計互異」（該局正式名稱經英文維基《Central Bureau of Statistics (North Korea)》條目核實，朝鮮語原名 조선 중앙 통계국）；第 398 行補「世界糧食計劃署（World Food Programme）報告」；第 400 行「韓國銀行南北朝鮮經濟年鑑」非該行之出版名，改署韓國銀行實際發佈之《北韓經濟成長率推定》（韓文原題『북한 경제성장률 추정 결과』，歷年推定，英文 Bank of Korea《Gross Domestic Product Estimates for North Korea》）。
+2–3. `src/countries/korea/kogoryeoPack.ts` `leadersByYear` 676 年組兩行（文武王／李治）：leaders 結構無 quote 欄，照口徑補「通說整理，非逐字引文」標記。
+4. 同檔 918 年組三行（王建／弓裔／甄萱）：第 4 項照「918 年組」整組收口，避免同組半標半漏；佇列列出的 422／423 兩行連同未及列出之 424 行一併補標，共清 5 行。
+
+### 2) 過程記錄
+
+- 計畫項驗收整條 exit 0（`audit_quotes.mjs --stats`＋`country_check komodernPack` PASS），☑ 已標（citations 餘 6）。書名符號統一屬格式修正，不涉及逐字引文，故無須記帳。
+- `kogoryeoPack.ts` 改後 `country_check` PASS；覆核佇列由 1205 降至 1200（本輪開工時其他分支合併帶來 1 條新增，故起始值較第 63 輪結尾之 1204 多 1）。
+- ⚠ 本輪兩度把簡體字寫入 commit 標題（「近现代朝鲜出处补正…」「…与九一八年…补通说…」），均為我方生成時混入而非檔內既有錯字；自查發現後以 `git commit --amend` 改正，再以閘門同款指令 `agent-selfcheck.mjs --commits origin/main` 覆核＝命中 0 處／2 個 commit。教訓：簡體自生已從「報告內文」擴散至「commit 標題」，落筆標題後應先跑 `--commits` 覆核再繼續（本輪第 4 項起已照此做法）。
+- 自寫探針以「朝」「代」為簡體屬誤報（二字本即正體），裁定以 `agent-selfcheck --commits`（與閘門 `audit:commit-msgs` 同一字表）為唯一判斷依據。
+- commit `b54ec386`（計畫項）＋`e9fe7775`（六行標記）。
+
+### 3) 前後對照
+
+| 指標 | 前 | 後 |
+| --- | --- | --- |
+| audit:quotes 已查證／未查證／意譯 | 320／0／188 | 320／0／188 |
+| citations 計畫餘量 | 7 | 6 |
+| 「出處具名但無原文」佇列 | 1205 | 1200 |
+| audit:chars 硬傷 | 0 | 0 |
+
+收工驗證：tsc=0；build=0；lint=0；probe-if-ui＝SKIP(no-ui-diff)；gates=0（無惡化）；selfcheck 兩式 0 命中。
+
+### 4) 剩餘佇列（交下輪）
+
+1. citations 軌餘 6 條續做。
+2. 「出處具名但無原文」現頭條為 `kogoryeoPack.ts:427`（1231 年組高宗／崔瑀／撒禮賓三行，出處《高麗史·高宗世家》《高麗史·崔忠獻傳》）；《高麗史》世家卷頁在 zh.wikisource 有部分正文（第 7 輪曾用卷 26），可先嘗試逐字核對，找不到再補通說標記。
+3. 《朝鮮王朝實錄》分年頁正文完整之經驗沿用：涉及朝鮮開國至世宗朝引文優先逐字核對。
+4. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。

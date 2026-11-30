@@ -393,11 +393,11 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       economy: fact('出口導向之漢江奇蹟、重化工業驅動、外匯危機與財閥改革相續。', '《經濟白書》', true),
     }),
     [F.dprk]: profile({
-      population: fact('人口之數官方罕報，飢荒之損耗尤不可稽。', '朝鮮中央統計局公布值與外界估計互異', true),
-      military: fact('常備之額居世界前列，先軍政治以軍為國是。', '『朝鮮中央年鑑』', true),
-      grain: fact('千里馬運動與公社制，九十年代以後口糧仰外援。', '世界糧食計劃署報告', true),
+      population: fact('人口之數官方罕報，飢荒之損耗尤不可稽。', '朝鮮民主主義人民共和國中央統計局公布值與外界估計互異', true),
+      military: fact('常備之額居世界前列，先軍政治以軍為國是。', '《朝鮮中央年鑑》', true),
+      grain: fact('千里馬運動與公社制，九十年代以後口糧仰外援。', '世界糧食計劃署（World Food Programme）報告', true),
       politics: fact('主體思想世襲之統，勞動黨為國之樞。', '《朝鮮勞動黨綱領》'),
-      economy: fact('計畫經濟與「3·5稅」之灰色市場並存，對華貿易居其大半。', '韓國銀行南北朝鮮經濟年鑑', true),
+      economy: fact('計畫經濟與「3·5稅」之灰色市場並存，對華貿易居其大半。', '韓國銀行《北韓經濟成長率推定》（韓文原題『북한 경제성장률 추정 결과』，歷年推定）', true),
     }),
   },
   leadersByYear: {
@@ -412,7 +412,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       { faction: F.rokers, name: '李完用', role: '內閣總理大臣', source: '《純宗孝文皇帝實錄》' },
     ],
     1950: [
-      { faction: F.dprk, name: '金日成', role: '首相', source: '『朝鮮中央年鑑』' },
+      { faction: F.dprk, name: '金日成', role: '首相', source: '《朝鮮中央年鑑》' },
       { faction: F.rokkuk, name: '李承晚', role: '總統', source: '《韓國戰史》' },
       { faction: F.un, name: '麥克阿瑟', role: '聯合國軍總司令', source: '《美國陸軍朝鮮戰史》' },
       { faction: F.pva, name: '彭德懷', role: '志願軍司令員', source: '《志願軍抗美援朝戰爭史》' },
