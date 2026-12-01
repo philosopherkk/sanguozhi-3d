@@ -86,9 +86,10 @@ function acceptance(line) {
   if (i < 0) return null
   return line
     .slice(i + '驗收='.length)
+    .replace(/\s*｜\s*blocked:.*$/u, '')
     .replace(/`/g, '')
     .trim()
-    .replace(/[。．，、；]+$/u, '')
+    .replace(/(?:（[^）]*）|[。．，、；])+$/gu, '')
     .trim()
 }
 
