@@ -164,8 +164,8 @@ const CATCH_BUDGET = numOpt('--catch-budget', 20)
 const CATCH_LEAD = numOpt('--lead', 25)
 /** 同一支 24 小時內最多補幾多次（防住長期無嘢可做變成每個鐘燒一輪） */
 const CATCH_PER_DAY = numOpt('--per-day', 2)
-/** 呢幾個鐘頭唔補跑（每日收割 06:35 會揸鎖十餘分鐘，撞埋一齊就無 Harvested）；空字串係關閉 */
-const CATCH_SKIP_HOUR = (args.find((a) => a.startsWith('--skip-hour=')) || '--skip-hour=6').split('=')[1]
+/** 呢幾個鐘頭唔補跑（每日收割 08:00 會揸鎖十餘分鐘，撞埋一齊就無 Harvested）；空字串係關閉 */
+const CATCH_SKIP_HOUR = (args.find((a) => a.startsWith('--skip-hour=')) || '--skip-hour=8').split('=')[1]
 
 /** 而家（HKT）係咪喺要迴避嘅鐘頭 */
 function skipHour(date, spec) {
@@ -1479,28 +1479,37 @@ const rows = []
 for (const k of keys) {
   const branch = `agent/${k}`
   const b = { key: k, branch }
+  const localRef = `refs/heads/${branch}`
+  const remoteRef = `refs/remotes/origin/${branch}`
   try {
-    b.sha = sh(['rev-parse', '--verify', `origin/${branch}`])
+    b.sha = sh(['rev-parse', '--verify', localRef])
+    b.ref = localRef
   } catch {
-    b.note = '遠端無此分支'
-    rows.push(b)
-    continue
+    try {
+      b.sha = sh(['rev-parse', '--verify', remoteRef])
+      b.ref = remoteRef
+    } catch {
+      b.note = '本機與遠端皆無此分支'
+      rows.push(b)
+      continue
+    }
   }
-  b.ahead = Number(sh(['rev-list', '--count', `origin/main..origin/${branch}`]))
+  b.ahead = Number(sh(['rev-list', '--count', `origin/main..${b.ref}`]))
   b.files = sh(['diff', '--name-only', `origin/main...${b.sha}`]).split('\n').filter(Boolean).length
-  b.tipCommit = Number(shOrEmpty(['log', '-1', '--format=%ct', `origin/${branch}`])) * 1000 || 0
+  b.tipCommit = Number(shOrEmpty(['log', '-1', '--format=%ct', b.ref])) * 1000 || 0
   if (existsSync(wtOf(k))) {
     const dirty = sh(['status', '--porcelain'], wtOf(k)).split('\n').filter(Boolean).length
-    const unpushed = sh(['rev-list', '--count', `origin/${branch}..HEAD`], wtOf(k))
-    b.local = `本地 ${sh(['rev-parse', '--short', 'HEAD'], wtOf(k))}｜未提交 ${dirty} 檔｜未推 ${unpushed} 條`
-    if (dirty || Number(unpushed)) b.note = '⚠ 工作區有未提交或未推的成果（收割程式不會碰它）'
+    const wtHead = sh(['rev-parse', 'HEAD'], wtOf(k))
+    const diverged = wtHead !== b.sha ? Number(sh(['rev-list', '--count', `${b.ref}..HEAD`], wtOf(k))) : 0
+    b.local = `本地 ${wtHead.slice(0, 8)}｜未提交 ${dirty} 檔${diverged ? `｜分叉 ${diverged} 條` : ''}`
+    if (dirty || diverged) b.note = '⚠ 工作區有未提交或分叉改動（收割程式不會碰它）'
   } else {
     b.local = '工作區不存在'
     b.note = '⚠ 工作區不存在（要 git worktree repair）'
   }
   rows.push(b)
 }
-console.log('軌道       領先  改檔  遠端 sha   工作區')
+console.log('軌道       領先  改檔  分支 sha   工作區')
 for (const r of rows) {
   console.log(`${r.key.padEnd(9)} ${String(r.ahead ?? '—').padStart(4)}  ${String(r.files ?? '—').padStart(4)}  ${(r.sha || '—').slice(0, 8).padEnd(9)}  ${r.local || ''} ${r.note || ''}`)
 }
@@ -1588,42 +1597,45 @@ function contentInMain(ref, { base = 'origin/main', cwd = MAIN } = {}) {
 function rebuildOne(k, mainTree) {
   const branch = `agent/${k}`
   const wt = wtOf(k)
-  let remote
+  let ref = `refs/heads/${branch}`
+  let tip
   let localProof = ''
   try {
-    remote = sh(['rev-parse', '--verify', `refs/remotes/origin/${branch}`])
+    tip = sh(['rev-parse', '--verify', ref])
   } catch {
-    return { k, ok: false, why: '遠端無此分支（要 git worktree repair 或由 main 重建）' }
+    ref = `refs/remotes/origin/${branch}`
+    try {
+      tip = sh(['rev-parse', '--verify', ref])
+    } catch {
+      return { k, ok: false, why: '本機與遠端皆無此分支（要 git worktree repair 或由 main 重建）' }
+    }
   }
   if (existsSync(wt)) {
     const dirty = sh(['status', '--porcelain'], wt).split('\n').filter(Boolean).length
     if (dirty) return { k, ok: false, why: `工作區有未提交 ${dirty} 檔，不碰` }
-    const unpushed = Number(sh(['rev-list', '--count', `origin/${branch}..HEAD`], wt))
-    if (unpushed) {
-      // 12-01 實錄：cron 的順序是先 fetch＋rebase 到 origin/main，然後才搶鎖；收到 BUSY 就停工，
-      // 於是本地分支領先遠端（領先嘅內容往往正正就係 main 自己）。舊守門見到「未推 N 條」就永久
-      // 拒絕重建，該支會一直停喺舊基線。改成用同一套逐行證明：已全數喺 main 先放行。
+    const wtHead = sh(['rev-parse', 'HEAD'], wt)
+    if (wtHead !== tip) {
       const c = contentInMain('HEAD', { cwd: wt })
       if (!c.contained) {
         return {
           k,
           ok: false,
-          why: `工作區未推 ${unpushed} 條，逐行核對仲有 ${c.missing.length} 處未入 main（例：${c.missing[0]}），不碰`,
+          why: `工作區 HEAD 與 ${branch} 不一致，逐行核對仲有 ${c.missing.length} 處未入 main（例：${c.missing[0]}），不碰`,
         }
       }
-      localProof = `未推 ${unpushed} 條已逐行核對全數喺 main`
+      localProof = '工作區改動已逐行核對全數喺 main'
     }
   }
-  const t = mergeTree('origin/main', `origin/${branch}`)
+  const t = mergeTree('origin/main', ref)
   if (t.fatal) return { k, ok: false, why: `merge-tree 失敗：${t.fatal.slice(0, 120)}` }
   let proof = ''
   if (t.tree === mainTree && !t.conflicts.length) {
     proof = '樹 oid 相同'
   } else {
     // 樹唔等／有衝突：squash 式落地之後 append-only 檔必撞，改用逐行包含證明「已全部入 main」
-    const c = contentInMain(`origin/${branch}`)
+    const c = contentInMain(ref)
     if (!c.contained) {
-      const why = t.conflicts.length ? `與 main 仍有衝突（${t.conflicts[0]}）` : `合併後又推了新內容（${remote.slice(0, 8)}）`
+      const why = t.conflicts.length ? `與 main 仍有衝突（${t.conflicts[0]}）` : `合併後又產生新內容（${tip.slice(0, 8)}）`
       return {
         k,
         ok: false,
@@ -1632,18 +1644,15 @@ function rebuildOne(k, mainTree) {
     }
     proof = `逐行核對 ${c.files} 個檔（新增 ${c.added}／刪改 ${c.removed}）全數已在 main`
   }
-  try {
-    sh(['push', '-q', '--force-with-lease', 'origin', `origin/main:refs/heads/${branch}`])
-  } catch (e) {
-    return { k, ok: false, why: `force-with-lease 推唔入（遠端喺我哋 fetch 之後郁過）：${String(e.message || e).slice(0, 90)}` }
-  }
-  // 本地工作區一齊移過去：上面已證明舊 tip／未推嘅內容全部喺 main，重置唔會損成果；
-  // 留低喺舊 tip 反而要下一輪 cron 由舊基線 rebase 一疊早已合併嘅 commit。
+  // 只更新本機分支與工作區（不再 push 到遠端 agent/*，免得每輪／每次重置都觸發 Vercel 預覽建置）。
   let local = ''
   if (existsSync(wt)) {
     const was = sh(['rev-parse', '--short', 'HEAD'], wt)
-    sh(['reset', '-q', '--hard', `origin/${branch}`], wt)
-    local = `本地已同步（原 ${was}）`
+    sh(['reset', '-q', '--hard', 'origin/main'], wt)
+    local = `本機已同步（原 ${was}）`
+  } else {
+    sh(['update-ref', `refs/heads/${branch}`, 'origin/main'])
+    local = '本機分支已指回 main'
   }
   return {
     k,

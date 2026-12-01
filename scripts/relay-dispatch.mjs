@@ -118,7 +118,7 @@ function hktIso(date) {
 /**
  * 距離下一個整點 `:10`（正式 cron 時刻）有幾多分鐘，以及適唔適合起接力輪。
  * 規矩：
- *   - 每日收割靜默窗 06:20–06:55 HKT 不發射；
+ *   - 每日收割靜默窗 07:50–08:35 HKT 不發射（配合 08:00 每日統一推送與落地）；
  *   - 距離剛過去嘅 `:10` 不足 4 分鐘（`:10..:13`）不發射（給正式 cron 起步寫鎖）；
  *   - 距離下一個 `:10` 不足 MIN_BUDGET + CRON_BUFFER_MIN（18 分鐘，即 `:53..:09`）不發射；
  *   - 其餘時間動態預算 = clamp(minsToNext - 6, 12, 28)。
@@ -126,8 +126,8 @@ function hktIso(date) {
 function computeWindow(nowMs) {
   const d = new Date(nowMs)
   const { hour, minute } = hktParts(d)
-  if (hour === 6 && minute >= 20 && minute <= 55) {
-    return { ok: false, reason: '每日收割靜默窗（06:20–06:55 HKT）' }
+  if ((hour === 7 && minute >= 50) || (hour === 8 && minute <= 35)) {
+    return { ok: false, reason: '每日收割靜默窗（07:50–08:35 HKT）' }
   }
   const minsSinceTen = minute >= 10 ? minute - 10 : minute + 50
   if (minsSinceTen < 4) {
@@ -286,7 +286,9 @@ function selftest() {
   }
   // 1. Time window tests (HKT = UTC+8)
   const at = (h, m) => Date.parse(`2026-12-01T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00+08:00`)
-  assert(!computeWindow(at(6, 30)).ok, '06:30 harvest window must skip')
+  assert(!computeWindow(at(8, 10)).ok, '08:10 harvest window must skip')
+  assert(!computeWindow(at(7, 52)).ok, '07:52 harvest window must skip')
+  assert(computeWindow(at(6, 30)).ok, '06:30 no longer harvest window, should run')
   assert(!computeWindow(at(21, 11)).ok, '21:11 ramp window must skip')
   assert(!computeWindow(at(21, 55)).ok, '21:55 <18m to next :10 must skip')
   const w50 = computeWindow(at(21, 50))
