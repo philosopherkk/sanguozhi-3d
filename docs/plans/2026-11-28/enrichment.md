@@ -163,8 +163,8 @@
 - 出處要逐字可查（`scripts/qsrc.py`，日文用 `--host ja.wikisource.org`）；查不到就在 `source` 寫明「通說整理，非逐字引文」並在 `note` 說明。
 - 一輪一項、只改 `src/chengyu/data/idioms.json`（要補事件卡時另開一輪改對應 pack）。
 
-☐ src/chengyu/data/idioms.json:cn-chengyu-yiguzuoqi｜一鼓作氣（《左傳》莊公十年長勺之役，-684）：併入並把 `eraLink` 接到既有 event；zhou 槽只有行軍線 `changshao`（`src/zhou/data/marchRoutesMore.ts`），若無同名事件卡須先在 zhou 資料補一張有出處的卡再連｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-yiguzuoqi`
-☐ src/chengyu/data/idioms.json:cn-chengyu-chunwangchihan｜唇亡齒寒（《左傳》僖公五年假道伐虢，-655）：接到該年既有 event；無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-chunwangchihan`
+☑ src/chengyu/data/idioms.json:cn-chengyu-yiguzuoqi｜一鼓作氣（《左傳》莊公十年長勺之役，-684）：併入並把 `eraLink` 接到既有 event；zhou 槽只有行軍線 `changshao`（`src/zhou/data/marchRoutesMore.ts`），若無同名事件卡須先在 zhou 資料補一張有出處的卡再連｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-yiguzuoqi`
+☑ src/chengyu/data/idioms.json:cn-chengyu-chunwangchihan｜唇亡齒寒（《左傳》僖公五年假道伐虢，-655）：接到該年既有 event；無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-chunwangchihan`
 ☐ src/chengyu/data/idioms.json:cn-chengyu-fengmaoniubuxiangji｜風馬牛不相及（《左傳》僖公四年，-656）：草稿已接 `eraLink={kind:'event',id:'zhaoling',year:-656}`，只需併入並覆核引文逐字（召陵之盟在 `src/zhou/data/timelineMore.ts` 有同名事件）｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-fengmaoniubuxiangji`
 ☐ src/chengyu/data/idioms.json:cn-chengyu-niexuetunzhan｜嚙雪吞氈（《漢書·蘇武傳》，-100 出使匈奴）：接到兩漢既有 event（蘇武相關），無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-niexuetunzhan`
 ☐ src/chengyu/data/idioms.json:cn-chengyu-bahujiangjun｜跋扈將軍（《後漢書·梁冀傳》，145 漢質帝）：接到該年既有 event；注意草稿 `meaningZhHant` 的 `横` 要改「橫」｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-bahujiangjun`

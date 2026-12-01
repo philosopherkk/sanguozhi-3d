@@ -880,3 +880,48 @@ blocked（佇列輸出照舊附 blocked 註）。本輪按限時式（45 分鐘�
 | 計畫軌 | 十二條全 blocked（acceptance() 括號熔入指令，雲端未修） |
 | 座標抽查 | r40 到期批完成：七點零硬傷，累計 42 點；下批 r43 |
 | 指標 | ko 佇列實測尚餘 11 條可取（1392 已裁不斷言），下輪首項 `ko-1446-hamgyeong` |
+
+
+### 第四十一輪（2026-12-01）
+
+**結論**：ko 佇列十一條一次辦結（十條補斷言，1392 維持前裁不斷言），並開啟 my（馬來包）新入口：六線補斷言、一線裁定、一改線。斷言 199→222 條失敗 0；無斷言 100→82（佇列頭實測）。
+
+**新增斷言要點**（完整依據見 checker 註文）：
+
+- ko-1446-hamgyeong：起點＝咸興（en Hamhung 條，距 22.5 km，容差 25）。r40 報告疑「節點偏西一百八十公里」，本輪以 en 條實測僅距 22.4 km，疑點解除，未改線；終點屬六鎮多說不斷言。
+- ko-1592-japan-sea：終點＝釜山浦近岸海面（en Busan，距 9.4 km，容差 15，末點按海線規例留海面）。
+- ko-1592-japan-land：起點＝釜山浦（距 3.2 km）；終點＝漢城（距 1.4 km）。
+- ko-1592-ming-land：起點＝遼陽（en Liaoyang，距 3.1 km）；終點＝漢城。
+- ko-1636-qing：終點＝漢陽；起點按本檔自註「鴨淥江諸口……不指一口」不斷言。
+- ko-1897-return：兩端＝漢城城區（貞洞俄館、圜丘壇，距 1.4 與 1.1 km，以城區範圍計）。
+- ko-1910-incheon：終點＝仁川近岸海面（en Incheon，距 9.7 km，容差 15）。
+- ko-1950-north：起點＝開城（距 0.3 km）；終點按「戰線推進之最大範圍示意」不斷言。
+- ko-1950-incheon：終點＝仁川近岸海面（距 11.8 km，容差 15）。
+- ko-1950-pva：起點＝集安渡口（中文維基集安市條無座標欄，錨改用 Wikidata Q1016720 P625，距 3.0 km；終點按補給道示意不斷言）。
+- ko-1987-gwangju：起點＝光州（en Gwangju Metropolitan City，距 0.6 km）；終點＝木浦（節點在北市幹道，距 5.8 km，容差 8）。
+- my-1641-voc-blockade：終點＝馬六甲海口（en Malacca，距 1.1 km）。
+- my-1786-light-arrival：終點＝檳榔嶼外錨地海面（en Penang，距 13.7 km，容差 15）。
+- my-1786-kedah-cession：起點＝吉打海口（en Alor Setar，距 1.1 km，容差 5 吸收舊都遷徙多說）；終點＝檳榔嶼（距 2.0 km）。
+- my-1824-british-handover：起點＝新加坡外港海面（en Singapore，距 2.6 km）；終點＝馬六甲海口。
+- my-1874-clark-approach：終點＝邦咯島（en Pangkor Island，距 0.6 km）。
+- my-1874-resident-road：起點＝太平（en Taiping, Perak，距 0.7 km）；終點＝吉隆坡（距 1.0 km）。
+
+**裁定**：my-1641-johor-investiture 兩端皆河口與岸線向之示意、source 不指名城，中段節點已含馬六甲，不作斷言（裁定文字附於 my-1786-light-arrival 註文）。
+
+**改線**：my-1824-straits-union 線名「並赴新加坡」而舊線止於馬六甲海口，名實不符；線尾延至新加坡外港海面（同 my-1824-british-handover 起點之海面位），馬六甲轉為中段。audit:map fail 0 warn 0。
+
+**勘誤（本輪自傷）**：斷言註文寫入簡體形五次六處（U+4E24、U+951A、U+5E26、U+7B7E、U+4E54 兩處），另英文詞 endpoint 混入一次（第三次）。前者除兩處 U+4E54 外皆在 commit 前自糾；U+4E54 兩處由 gates 之 audit:chars 咬出（agent-selfcheck --commits 對 18 個 commit 報 0 命中，r40 所證盲點再現），另支 commit 勘正後重跑 gates 通過。掃描表新增 U+951A、U+7B7E、U+4E54。
+
+**開工實錄**：main 未合併 r40；main 對路線檔目錄之 diff 只及 ko-1446 注檔 source 補寫，無幾何改動，scan_v 未重跑。前輪規畫之「重貼富寧註」已由 accuracy 軌道辦妥，本輪只核對來源檔「師自咸興北出」字面在檔（兩處）。
+
+### 收工記錄（第四十一輪）
+
+| 項目 | 結果 |
+| --- | --- |
+| 本輪 commit | 斷言與改線 17 支＋字形勘正 1 支＋本報告，共 19 支，遠端 tip 見 push 輸出 |
+| check_route_landmarks | 斷言 222 條失敗 0（在冊路線 240）；無斷言 100→82 |
+| audit:chars / gates | 勘正後硬傷 0；gates exit=0（曾咬 U+4E54 兩處，已修回） |
+| scan_v | 未重跑：main diff 無幾何改動 |
+| 計畫軌 | 十二條仍 blocked（acceptance() 未改） |
+| 座標抽查 | 未到期（下批 r43） |
+| 指標 | 無斷言 82；佇列九條前裁之後為 my-1896 起連同 th／vn 線，下輪首項照佇列頭取 |
