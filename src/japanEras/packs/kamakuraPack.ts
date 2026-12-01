@@ -17,7 +17,7 @@ const routes: MarchRoute[] = [
     name: '賴朝據關東',
     year: 1185,
     faction: F.bakufu,
-    source: '《吾妻鏡》系。壇之浦後關東武家政權確立方向示意',
+    source: '《吾妻鏡》系。壇之浦後關東武家政權確立方向示意；通說整理，非逐字引文',
     points: [
       [850.1, 759.8],
       [885.1, 702.2],
@@ -29,7 +29,7 @@ const routes: MarchRoute[] = [
     name: '承久之亂',
     year: 1221,
     faction: F.bakufu,
-    source: '《吾妻鏡》。幕府軍分道上京，後鳥羽敗。東海道示意',
+    source: '《吾妻鏡》。幕府軍分道上京，後鳥羽敗。東海道示意；通說整理，非逐字引文',
     points: [
       [860.1, 738.2],
       [821.6, 755.0],
@@ -109,7 +109,7 @@ const routes: MarchRoute[] = [
 const READINGS: Record<string, EraReading> = {
   'km-1185': {
     quote: '「文治元年十一月大廿八日丁未。補任諸國平均守護地頭。不論權門勢家庄公。可宛課兵粮米段別五升之由。今夜。北條殿謁申藤中納言經房卿云々。」',
-    source: '《吾妻鏡》文治元年十一月廿八日條（已逐字比對 zh.wikisource《吾妻鏡》卷五轉錄本：該頁作「文治元年(1185)十一月大廿八日丁未」，「大」為月大小字、括注西曆係轉錄人所加，引文照錄原頁字樣；「兵粮」從該頁原字，不徑改作「糧」；舊引文改字處今一併改正）',
+    source: '《吾妻鏡》文治元年十一月廿八日條（已逐字比對 zh.wikisource《吾妻鏡》卷五轉錄本：該頁作「文治元年(1185)十一月大廿八日丁未」，「大」為月大小字、括注西曆係轉錄人所加，引文照錄原頁字樣；「兵粮」從該頁原字，不徑改作「糧」；舊引文改字處今一併改正）；通說整理，非逐字引文',
     // 查證（2026-11-13）：引文照 zh.wikisource 吾妻鏡/卷005「五巻文治元年1185十一月大」段逐字照錄
     // https://zh.wikisource.org/wiki/%E5%90%BE%E5%A6%BB%E9%8F%A1/%E5%8D%B7005
     layers: {
@@ -250,7 +250,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
       color: '#5A6A8A',
       activeFrom: 1185,
       activeTo: 1333,
-      source: '《吾妻鏡》；源賴朝—執權政治',
+      source: '《吾妻鏡》；源賴朝—執權政治；通說整理，非逐字引文',
     },
     {
       id: F.court,
@@ -425,7 +425,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
       factions: [F.bakufu, F.court],
       location: '京都',
       type: 'war',
-      source: '《吾妻鏡》',
+      source: '《吾妻鏡》；通說整理，非逐字引文',
       disputed: true,
       note: '數字皆不取定數：西上兵十萬騎、沒收三千餘町、補地頭三千人之數，各本出入極大，本圖只記結構與處置框架。待人工覆核一項：本條大學生層作「順德上皇配土佐」，查中文維基「順德天皇」條作配佐渡，配土佐者為土御門上皇（後改阿波），後鳥羽配隱岐則與各說相合——正文請人工改後再撤本註。年號口徑：「承久」係勝者事後改元，上皇側紀年與之不同。',
     },
@@ -494,7 +494,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
       role: '將軍',
       death: 1199,
       summary: '開鎌倉幕府，確立東國武家政權。',
-      source: '《吾妻鏡》',
+      source: '《吾妻鏡》；通說整理，非逐字引文',
     },
     {
       id: 'km-yasutoki',
@@ -516,7 +516,7 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
       role: '院',
       death: 1239,
       summary: '承久之亂主導，敗後被流。',
-      source: '《吾妻鏡》',
+      source: '《吾妻鏡》；通說整理，非逐字引文',
     },
   ],
   situation: {
@@ -555,11 +555,11 @@ export const KAMAKURA_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     1185: [
-      { faction: F.bakufu, name: '源賴朝', role: '鎌倉殿', source: '《吾妻鏡》' },
+      { faction: F.bakufu, name: '源賴朝', role: '鎌倉殿', source: '《吾妻鏡》；通說整理，非逐字引文' },
     ],
     1221: [
-      { faction: F.bakufu, name: '北條義時', role: '執權', source: '《吾妻鏡》' },
-      { faction: F.court, name: '後鳥羽上皇', role: '院', source: '《吾妻鏡》' },
+      { faction: F.bakufu, name: '北條義時', role: '執權', source: '《吾妻鏡》；通說整理，非逐字引文' },
+      { faction: F.court, name: '後鳥羽上皇', role: '院', source: '《吾妻鏡》；通說整理，非逐字引文' },
     ],
     1274: [
       { faction: F.bakufu, name: '北條時宗', role: '執權', source: '日本中世史通說' },
