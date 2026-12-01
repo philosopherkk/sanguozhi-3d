@@ -335,11 +335,10 @@ function gh(argv) {
  * 分辨「模型沒開」（必須立刻修）與「佇列已空」（可以慢慢來）。
  */
 const DEFAULT_CRONS = {
-  accuracy: '10 8,16,22 * * *',
-  enrich: '10 0,3,7,11,14,18,21 * * *',
-  map: '10 4,12,20,23 * * *',
-  march: '10 1,5,9,13,17 * * *',
-  ui: '10 2,6,10,15,19 * * *',
+  accuracy: '10 2,4,8,12,17,21 * * *',
+  enrich: '10 0,3,6,9,11,13,16,19,22 * * *',
+  map: '10 7,15,23 * * *',
+  march: '10 1,5,10,14,18,20 * * *',
 }
 /** 排程登記表：root 那份是看門狗讀的權威，v2 那份是來源；兩個位置都試，讀不到才退回內建值 */
 const REGISTRY_FILES = [
@@ -1438,7 +1437,7 @@ try {
 } catch {
   console.log(`⚠ 讀不到 ${REGISTRY}，改用內建名單`)
 }
-const keys = (ONLY && ONLY.length ? ONLY : Object.keys(registry).length ? Object.keys(registry) : ['accuracy', 'enrich', 'map', 'march', 'ui']).sort()
+const keys = (ONLY && ONLY.length ? ONLY : Object.keys(registry).length ? Object.keys(registry) : ['accuracy', 'enrich', 'map', 'march']).sort()
 const wtOf = (k) => (registry[k] || {}).worktree || join(dirname(MAIN), `historyfirst-wt-${k}`)
 
 function mergeTree(a, b) {
