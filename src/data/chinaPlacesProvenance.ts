@@ -43,7 +43,7 @@ export const CHINA_PLACES_PROVENANCE: ChinaPlaceProvenanceRow[] = [
     coord_confidence: 'approx',
     coord_note:
       '建安元年曹操迎獻帝所都（許縣，後世多稱許昌）；像素為豫州許昌一帶示意，非《武帝紀》里程換算。',
-    source: '《三國志·魏書·武帝紀》建安元年都許',
+    source: '《三國志·魏書·武帝紀》建安元年都許；通說整理，非逐字引文',
   },
 ]
 
