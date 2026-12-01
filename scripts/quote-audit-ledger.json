@@ -225,24 +225,24 @@
     "at": "2026-11-27"
   },
   "src/data/battles.json#battle-conquest-wu": {
-    "stamp": "9e1dc24d",
-    "page": "資治通鑑/卷081",
-    "at": "2026-11-19"
+    "stamp": "108dfa83",
+    "page": "晉書/卷042",
+    "at": "2026-12-01"
   },
   "src/data/battles.json#battle-balang": {
-    "stamp": "48c14abc",
-    "page": "資治通鑑/卷065",
-    "at": "2026-11-19"
+    "stamp": "964e1627",
+    "page": "三國志/卷01",
+    "at": "2026-12-01"
   },
   "src/data/battles.json#battle-hanzhong-campaign": {
-    "stamp": "beebe13",
-    "page": "資治通鑑/卷068",
-    "at": "2026-11-19"
+    "stamp": "ce36ec7f",
+    "page": "三國志/卷32",
+    "at": "2026-12-01"
   },
   "src/data/battles.json#battle-hefei-253": {
-    "stamp": "c18449b",
-    "page": "資治通鑑/卷076",
-    "at": "2026-11-19"
+    "stamp": "9e35535f",
+    "page": "三國志/卷64",
+    "at": "2026-12-01"
   },
   "src/data/people.json#cao-cao": {
     "stamp": "48c14abc",
@@ -2062,6 +2062,71 @@
   "src/data/timelineDetails.ts#205-huangjin-end": {
     "stamp": "18ba6eff",
     "page": "後漢書/卷09",
+    "at": "2026-12-01"
+  },
+  "src/countries/vietnam/vndynastyPack.ts#vn-1010": {
+    "stamp": "66ef5d9",
+    "page": "欽定越史通鑑綱目/正編/卷之二",
+    "at": "2026-12-01"
+  },
+  "src/countries/vietnam/vndynastyPack.ts#vn-1789": {
+    "stamp": "b2fa0e4e",
+    "page": "欽定越史通鑑綱目/正編/卷之四十七",
+    "at": "2026-12-01"
+  },
+  "src/countries/malaysia/mymalaccaPack.ts#my-1409": {
+    "stamp": "4a67271d",
+    "page": "明史/卷325",
+    "at": "2026-12-01"
+  },
+  "src/zhou/data/chengyuBridge.ts#changshao": {
+    "stamp": "291c4317",
+    "page": "春秋左氏傳/莊公",
+    "at": "2026-12-01"
+  },
+  "src/zhou/data/chengyuBridge.ts#jiadao": {
+    "stamp": "ef032db4",
+    "page": "春秋左氏傳/僖公",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-ruxu-213": {
+    "stamp": "be8a164d",
+    "page": "三國志/卷01",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-ruxu-217": {
+    "stamp": "d45b498d",
+    "page": "三國志/卷01",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-jiangling-209": {
+    "stamp": "9386ad",
+    "page": "三國志/卷54",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-shiting": {
+    "stamp": "9e8db923",
+    "page": "三國志/卷09",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-chencang": {
+    "stamp": "20f89bbe",
+    "page": "三國志/卷03",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-xingshi": {
+    "stamp": "ec3a27a6",
+    "page": "三國志/卷43",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-gaopingling": {
+    "stamp": "bdbf6c1",
+    "page": "三國志/卷04",
+    "at": "2026-12-01"
+  },
+  "src/data/battles.json#battle-dongxing": {
+    "stamp": "421de733",
+    "page": "三國志/卷64",
     "at": "2026-12-01"
   }
 }

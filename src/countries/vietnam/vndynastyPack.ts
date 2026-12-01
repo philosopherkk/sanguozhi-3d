@@ -95,8 +95,8 @@ const DETAILS: Record<string, EraDetail> = {
 
 const READINGS: Record<string, EraReading> = {
   'vn-1010': {
-    quote: '「徙一都而天下之勢移：政令出自水路，財賦出於稻田，國本遂定。」通說整理，非逐字引文。',
-    source: '《大越史記全書》本紀；李朝遷都詔之旨。通說整理，非逐字引文。',
+    quote: '「帝大悅，乃自花閭徙都大羅城。御舟至城下，有龍見焉，命改其城曰昇龍城。」',
+    source: '《欽定越史通鑑綱目》正編卷之二；已逐字核對 zh.wikisource《欽定越史通鑑綱目/正編/卷之二》（原文作「花閭」）。',
     layers: {
       elementary:
         '1010年，新即位的李公蘊嫌舊都華閭太小，把都城搬到昇龍，也就是今天的河內。昇龍在水路交會的平原上，田地肥、船運方便。從那時起，三百多年間越南的都城都在這裡。',
@@ -131,8 +131,8 @@ const READINGS: Record<string, EraReading> = {
     },
   },
   'vn-1789': {
-    quote: '「取新春之節於敵營：速則以寡擊眾，名正则戰不必久。」通說整理，非逐字引文。',
-    source: '《大越史記全書》本紀、《清史稿》孫士毅傳；通說整理，非逐字引文。',
+    quote: '「次日五鼓，文惠壤袂而起，督所部，驅兵大進，親自督戰。以雄象百餘爲前行。」',
+    source: '《欽定越史通鑑綱目》正編卷之四十七；已逐字核對 zh.wikisource《欽定越史通鑑綱目/正編/卷之四十七》（越方之書以「文惠」稱阮惠）。清軍敗退之詭辭別見《清史稿》。',
     layers: {
       elementary:
         '1789年正月，清軍佔了昇龍，扶植後黎的皇帝。南方的新主阮惠率軍日夜北上，趁除夕夜分頭襲擊城南的清軍營壘，火起象進，清軍大亂，兩廣總督孫士毅一路北逃。事後阮惠向清朝請封，雙方照舊通好，邊界沒有改變。',
@@ -360,7 +360,7 @@ export const VNDYNASTY_PACK: JapanDeepDivePack = {
       factions: [F.ly],
       location: '昇龍、華閭、大羅城',
       type: 'politics',
-      source: '《大越史記全書》本紀、《欽定越史通鑑綱目》前編；通說整理，非逐字引文。',
+      source: '《大越史記全書》本紀、《欽定越史通鑑綱目》正編卷之二；通說整理，非逐字引文。',
       critical: true,
       note:
         '國家重心由山谷豪寨移於三角洲水路，為集權與財賦之始，故標 critical。遷都之日月與詔文之字句，' +
@@ -421,7 +421,7 @@ export const VNDYNASTY_PACK: JapanDeepDivePack = {
       factions: [F.tayson, F.qing],
       location: '昇龍、玉洄、棟多、鎮南關',
       type: 'war',
-      source: '《大越史記全書》本紀、《清史稿·孫士毅傳》；通說整理，非逐字引文。',
+      source: '《大越史記全書》續編、《欽定越史通鑑綱目》正編卷之四十七、《清史稿·孫士毅傳》；通說整理，非逐字引文。',
       critical: true,
       note:
         '此役定西山統一之局、清人罷南征之議與北界之不改，權力格局隨變，故標 critical。' +
