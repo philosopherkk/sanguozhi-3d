@@ -14,7 +14,7 @@ export interface TerritoryGeometryProvenance {
 export const TK_PROVINCE_GEOMETRY: TerritoryGeometryProvenance = {
   approx: true,
   source:
-    '手繪經緯示意框，裁切對齊現代東亞地勢；非譚其驤《中國歷史地圖集》第三冊圖幅矢量化',
+    '手繪經緯示意框，裁切對齊現代東亞地勢；非譚其驤《中國歷史地圖集》第三冊圖幅矢量化；通說整理，非逐字引文',
   note: '示意框為手繪調整，非逐縣考訂；幾何供閱讀定位，不作學術復原',
 }
 
