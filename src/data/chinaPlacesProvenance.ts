@@ -29,14 +29,14 @@ export const CHINA_PLACES_PROVENANCE: ChinaPlaceProvenanceRow[] = [
     coord_confidence: 'approx',
     coord_note:
       '益州治所、蜀漢都城；像素為現代成都平原一帶示意錨點，未逐縣考訂。',
-    source: '《三國志·蜀書·先主傳》；《後漢書·郡國志》益州',
+    source: '《三國志·蜀書·先主傳》；《後漢書·郡國志》益州；通說整理，非逐字引文',
   },
   {
     name: '建業',
     coord_confidence: 'approx',
     coord_note:
       '孫吳都城（秣陵／建業）；像素對齊長江下游今南京段地勢，與東吳路線註「不自建業起畫」之早期事件無涉。',
-    source: '《三國志·吳書·吳主傳》；《資治通鑑》孫權遷治相關條',
+    source: '《三國志·吳書·吳主傳》；《資治通鑑》孫權遷治相關條；通說整理，非逐字引文',
   },
   {
     name: '許',
