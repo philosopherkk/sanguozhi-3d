@@ -96,15 +96,15 @@ export const IMJIN_EVENTS: EraEvent[] = [
 export const IMJIN_PEOPLE: EraPerson[] = [
   { id: 'az-yukinaga', portrait: '/portraits/japan-imjin/az-yukinaga.jpg', portrait_note: '文祿之役日將。具足。無可靠的寫生。', name: '小西行長', faction: IMJIN_F.jp, role: '第一軍統備主帥', death: 1600, summary: '率第一軍自釜山直取平壤；主和議，封貢往來之關鍵人物。關原敗後被處刑。', source: '日方軍記與《明史》互見（轉述，非逐字）' },
   { id: 'az-kiyomasa', portrait: '/portraits/japan-imjin/az-kiyomasa.jpg', portrait_note: '文祿之役日將。具足。不畫後世傳說盔上的怪飾為史實。', name: '加藤清正', faction: IMJIN_F.jp, role: '第六軍統備主帥', death: 1611, summary: '率第六軍走東路，咸鏡道之役與南原之圍；退兵時殿後先行發舟。', source: '日方軍記與《明史》互見（轉述，非逐字）' },
-  { id: 'az-seonjo', portrait: '/portraits/japan-imjin/az-seonjo.jpg', portrait_note: '朝鮮國王。袞龍袍與翼善冠。無照片。', name: '朝鮮宣祖（李昖）', faction: IMJIN_F.joseon, role: '朝鮮国王', death: 1608, summary: '亂起時北走義州請援；在明軍與親軍、東西黨議之間主持戰時決策。', source: '《明史》稱「昖」；朝鮮《宣祖實錄》轉述' },
-  { id: 'az-yisunsin', portrait: '/portraits/japan-imjin/az-yisunsin.jpg', portrait_note: '依顯忠祠肖像一類：美鬚、甲胄。不另造異徵。', name: '李舜臣', faction: IMJIN_F.joseon, role: '全羅左道水軍節度使·三道水軍統制使', death: 1598, summary: '閑山島之勝制海權；下獄白衣從軍後鳴梁再勝；露梁之役戰歿。', source: '朝鮮《宣祖實錄》；李氏家傳系統與之互有出入，本庫不裁決' },
+  { id: 'az-seonjo', portrait: '/portraits/japan-imjin/az-seonjo.jpg', portrait_note: '朝鮮國王。袞龍袍與翼善冠。無照片。', name: '朝鮮宣祖（李昖）', faction: IMJIN_F.joseon, role: '朝鮮国王', death: 1608, summary: '亂起時北走義州請援；在明軍與親軍、東西黨議之間主持戰時決策。', source: '《明史》稱「昖」；朝鮮《宣祖實錄》轉述；通說整理，非逐字引文' },
+  { id: 'az-yisunsin', portrait: '/portraits/japan-imjin/az-yisunsin.jpg', portrait_note: '依顯忠祠肖像一類：美鬚、甲胄。不另造異徵。', name: '李舜臣', faction: IMJIN_F.joseon, role: '全羅左道水軍節度使·三道水軍統制使', death: 1598, summary: '閑山島之勝制海權；下獄白衣從軍後鳴梁再勝；露梁之役戰歿。', source: '朝鮮《宣祖實錄》；李氏家傳系統與之互有出入，本庫不裁決；通說整理，非逐字引文' },
   { id: 'az-gwonul', portrait: '/portraits/japan-imjin/az-gwonul.jpg', portrait_note: '朝鮮將。甲胄。無照片。', name: '權慄', faction: IMJIN_F.joseon, role: '都體察使', death: 1599, summary: '錦川、幸州兩勝後主持八道游擊，以持久耗敵為方策。', source: '朝鮮通說（《宣祖實錄》轉述）' },
-  { id: 'az-wongun', portrait: '/portraits/japan-imjin/az-wongun.jpg', portrait_note: '朝鮮水師。甲胄。無照片。', name: '元均', faction: IMJIN_F.joseon, role: '三道水軍統制使', summary: '接手李舜臣後水師；丁酉再亂初期閑山島之潰。', source: '朝鮮《宣祖實錄》；其敗諸說不一，不取家傳一面之詞' },
-  { id: 'az-yingchang', portrait: '/portraits/japan-imjin/az-yingchang.jpg', portrait_note: '明朝經略。官服烏紗。無照片。', name: '宋應昌', faction: IMJIN_F.ming, role: '兵部尚書·薊遼保塞經略', summary: '主持出師，平壤之役後主封貢；事敗奪職。', source: '《明史》卷二百四本傳（卷次以中華書局點校本為準）' },
+  { id: 'az-wongun', portrait: '/portraits/japan-imjin/az-wongun.jpg', portrait_note: '朝鮮水師。甲胄。無照片。', name: '元均', faction: IMJIN_F.joseon, role: '三道水軍統制使', summary: '接手李舜臣後水師；丁酉再亂初期閑山島之潰。', source: '朝鮮《宣祖實錄》；其敗諸說不一，不取家傳一面之詞；通說整理，非逐字引文' },
+  { id: 'az-yingchang', portrait: '/portraits/japan-imjin/az-yingchang.jpg', portrait_note: '明朝經略。官服烏紗。無照片。', name: '宋應昌', faction: IMJIN_F.ming, role: '兵部尚書·薊遼保塞經略', summary: '主持出師，平壤之役後主封貢；事敗奪職。', source: '《明史》卷二百四本傳（卷次以中華書局點校本為準）；通說整理，非逐字引文' },
   { id: 'az-rusong', portrait: '/portraits/japan-imjin/az-rusong.jpg', portrait_note: '明軍提督。披甲。無照片。', name: '李如松', faction: IMJIN_F.ming, role: '東征提督', death: 1598, summary: '克平壤；碧蹄館之敗後轉入守勢，翌年罷還，後死於遼東。', source: SRC },
-  { id: 'az-shenweijing', portrait: '/portraits/japan-imjin/az-shenweijing.jpg', portrait_note: '明朝議款官。官服。無照片。', name: '沈惟敬', faction: IMJIN_F.ming, role: '議款遊擊', summary: '市人應募使倭，往返行長、惟敬、秀吉之間，封貢成敗之樞紐。', source: '《明史》卷三百二十：「惟敬者，市中無賴也」（明人史筆，非其人自述）' },
+  { id: 'az-shenweijing', portrait: '/portraits/japan-imjin/az-shenweijing.jpg', portrait_note: '明朝議款官。官服。無照片。', name: '沈惟敬', faction: IMJIN_F.ming, role: '議款遊擊', summary: '市人應募使倭，往返行長、惟敬、秀吉之間，封貢成敗之樞紐。', source: '《明史》卷三百二十：「惟敬者，市中無賴也」（明人史筆，非其人自述）；通說整理，非逐字引文' },
   { id: 'az-xingjie', portrait: '/portraits/japan-imjin/az-xingjie.jpg', portrait_note: '明朝經略，高年。官服。無照片。', name: '邢玠', faction: IMJIN_F.ming, role: '兵部尚書·經略', summary: '丁酉再亂後再主征事，募江南水兵、分水陸四路。', source: SRC },
-  { id: 'az-chenlin', portrait: '/portraits/japan-imjin/az-chenlin.jpg', portrait_note: '明水師總兵。披甲。無照片。', name: '陳璘', faction: IMJIN_F.ming, role: '水師總兵', summary: '將廣東兵為水路；露梁之役截擊救應行長之日軍船隊。', source: '《明史》本傳與卷三百二十互見（轉述）' },
+  { id: 'az-chenlin', portrait: '/portraits/japan-imjin/az-chenlin.jpg', portrait_note: '明水師總兵。披甲。無照片。', name: '陳璘', faction: IMJIN_F.ming, role: '水師總兵', summary: '將廣東兵為水路；露梁之役截擊救應行長之日軍船隊。', source: '《明史》本傳與卷三百二十互見（轉述）；通說整理，非逐字引文' },
 ]
 
 export const IMJIN_LEADERS_BY_YEAR = {
@@ -119,29 +119,29 @@ export const IMJIN_LEADERS_BY_YEAR = {
       faction: IMJIN_F.joseon,
       name: '宣祖李昖',
       role: '在義州督勤王',
-      source: '朝鮮《宣祖實錄》；《明史》卷三百二十〈朝鮮傳〉',
+      source: '朝鮮《宣祖實錄》；《明史》卷三百二十〈朝鮮傳〉；通說整理，非逐字引文',
     },
   ],
   1593: [
-    { faction: IMJIN_F.ming, name: '宋應昌', role: '經略', source: '《明史》卷三百二十' },
-    { faction: IMJIN_F.ming, name: '李如松', role: '東征提督', source: '《明史》卷三百二十' },
+    { faction: IMJIN_F.ming, name: '宋應昌', role: '經略', source: '《明史》卷三百二十；通說整理，非逐字引文' },
+    { faction: IMJIN_F.ming, name: '李如松', role: '東征提督', source: '《明史》卷三百二十；通說整理，非逐字引文' },
   ],
   1597: [
     {
       faction: IMJIN_F.jp,
       name: '加藤清正',
       role: '西路統備',
-      source: '《明史》卷三百二十：「八月，清正圍南原，乘夜猝攻，守將楊元遁」',
+      source: '《明史》卷三百二十：「八月，清正圍南原，乘夜猝攻，守將楊元遁」；通說整理，非逐字引文',
     },
-    { faction: IMJIN_F.ming, name: '邢玠', role: '經略', source: '《明史》卷三百二十' },
+    { faction: IMJIN_F.ming, name: '邢玠', role: '經略', source: '《明史》卷三百二十；通說整理，非逐字引文' },
   ],
   1598: [
-    { faction: IMJIN_F.ming, name: '陳璘', role: '水路總兵', source: '《明史》卷三百二十' },
+    { faction: IMJIN_F.ming, name: '陳璘', role: '水路總兵', source: '《明史》卷三百二十；通說整理，非逐字引文' },
     {
       faction: IMJIN_F.joseon,
       name: '李舜臣',
       role: '三道水軍統制使',
-      source: '《明史》卷三百二十：「統制元均兵潰，遂失閑山」',
+      source: '《明史》卷三百二十：「統制元均兵潰，遂失閑山」；通說整理，非逐字引文',
     },
   ],
 }
@@ -183,7 +183,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '二十年夏五月，秀吉遂分渠帥行長、清正等率舟師逼釜山鎮，潛渡臨津。時朝鮮承平久，兵不習戰，昖又湎酒，弛備，猝島夷作難，望風皆潰。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
     layers: {
       elementary:
         '一五九二年四月，日軍在釜山登陸。朝鮮兩百年沒有戰事，城牆雖高、守兵卻未經訓練，城邑一座接一座崩解。二十天後王京漢城陷落，再一個月平壤也陷了。朝鮮王宣祖一路往北逃到義州，派使者向明朝求救。',
@@ -198,7 +198,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '昖棄王城，令次子琿攝國事，奔平壤。已，復走義州，願內屬。……而是時倭已入王京，毀墳墓，劫王子、陪臣，剽府庫，八道幾盡沒，旦暮且渡鴨綠江，請援之使絡繹於道。廷議以朝鮮為國藩籬，在所必爭。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
     layers: {
       elementary:
         '平壤也守不住，朝鮮王宣祖一路逃到邊境義州，向明朝請求接納與救援。明朝朝廷商議：朝鮮是藩籬，若義州失守，明朝的遼東門戶就暴露在日軍面前。於是決定出兵，先派小股部隊過江試探。',
@@ -226,7 +226,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '明年正月，如松督諸將進戰，大捷於平壤。行長渡大同江，遁還龍山。所失黃海、平安、京畿、江原四道並復，清正亦遁還王京。如松既勝，輕騎趨碧蹄館，敗，退駐開城。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
     layers: {
       elementary:
         '一五九三年正月初八，明軍攻破平壤，小西行長渡江西逃。佔著王京的日軍聽到消息，也向南撤。明軍輕騎追得太快，在碧蹄館受挫，雙方於是邊打邊談——戰事出現轉彎。',
@@ -241,7 +241,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '行長紿曰：「天朝幸按兵不動，我不久當還。以大同江為界，平壤以西盡屬朝鮮耳。」惟敬以聞。廷議倭詐未可信，乃趣應昌等進兵。……已而沈惟敬歸自釜山，同倭使來請款，而倭隨犯咸安、晉州，逼全羅，聲復漢江以南，以王京、漢江為界。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）；通說整理，非逐字引文',
     layers: {
       elementary:
         '平壤丟了之後，日軍卡在漢江以南，糧食也不夠，明朝官員沈惟敬便往來釜山談判。明朝打算封豐臣秀吉為「日本國王」、准許貿易；秀吉卻另外要地、要公主、要通婚——兩邊條件完全對不上。談判一破，戰事又起。',
@@ -256,7 +256,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '七月，倭奪梁山、三浪，遂入慶州，侵閑山。統制元均兵潰，遂失閑山。……八月，清正圍南原，乘夜猝攻，守將楊元遁。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）；通說整理，非逐字引文',
     layers: {
       elementary:
         '一五九七年日軍再犯，又從釜山上陸，奪回慶尚道沿海。朝鮮水師經歷人事風波，元均倉促接掌，閑山島再失；明將楊元在南原也守不住。全州方向再度告急，朝鮮水師直到李舜臣復出才重新站住腳。',
@@ -271,7 +271,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '是月，福建都御史金學曾報七月九日平秀吉死，各倭俱有歸志。十一月，清正發舟先走，麻貴遂入島山、酉浦，劉綎攻奪曳橋。石曼子引舟師救行長，陳璘邀擊敗之。諸倭揚帆盡歸。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
     layers: {
       elementary:
         '一五九八年秋天，豐臣秀吉病死，前線日軍無心戀戰，各路相率放棄倭城退回海岸。明朝與朝鮮的水師在近海設伏攔截，露梁之役大破殿後的日本船隊。這一年年底，八道全部收復，歷時七年的戰爭結束。',
