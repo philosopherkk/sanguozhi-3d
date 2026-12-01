@@ -118,6 +118,7 @@
 ☑ src/kid/PeopleGrid.tsx｜`<section className="kid-people">`：`const { people } = useKidStories()`；冇人時 `<p>{S.noPeople}</p>`；`<div className="kid-people__grid">` 內每人一粒 `<button type="button" aria-expanded={open === p.id}>`＋`<PersonPortrait size="lg" src={p.portrait} name={p.name} />`＋`<span>{p.name}</span>`；展開時多一句 `<p>{p.line}</p>`；再點收起（按鈕讀屏字用 `S.close`）｜驗收=node scripts/audit_kid_ui.mjs --require=people-grid
 ☑ src/kid/kid.css｜`.kid-story` `font-size: var(--kid-font); line-height: 1.6`；`.kid-story p` `max-width: 32em`；`.kid-story button` `min-height: var(--kid-tap)`；`.kid-story .person-portrait` `width`／`height` ≥ 96px｜驗收=node scripts/audit_kid_ui.mjs --require=story-size
 ☑ src/kid/kid.css｜`.kid-people__grid` `display: grid; grid-template-columns: repeat(3, 1fr)`，`@media (min-width: 1025px)` 改 `repeat(5, 1fr)`；`.kid-people button` `min-height: var(--kid-tap); font-size: var(--kid-font)`；`.kid-people .person-portrait` `width`／`height` ≥ 96px｜驗收=node scripts/audit_kid_ui.mjs --require=people-size
+☑ src/kid/kid.css｜承上行修正：固定三欄在 390px 視窗會被頭像撐至 459px（kid_probe 實測），欄數改 `repeat(auto-fill, minmax(min(100%, var(--kid-people-min)), 1fr))`，`--kid-people-min` base ≥ 120px、桌面 ≥ 100px（只可縮不可撐）；`audit_kid_ui` 之 `people-size` 錨點同步改鎖格寬下限，並補一條突變測試｜驗收=node scripts/audit_kid_ui.mjs --require=people-size
 ☑ src/kid/kid.css｜未接轉接器嘅時代（三國／秦漢／周／平安／戰國／幕末／近代）：`[data-ui="kid"] .timeline-item`、`[data-ui="kid"] .person-card`、`[data-ui="kid"] .people-card` 各自 `font-size: var(--kid-font)`｜驗收=node scripts/audit_kid_ui.mjs --require=legacy-skin
 
 ## 第 3 期：設定、引導、鍵盤（代理）
