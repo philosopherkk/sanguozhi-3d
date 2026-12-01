@@ -4261,3 +4261,20 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 1. 意譯 182 條長尾：優先複核朝鮮王朝實錄與大越史記全書兩系（歷輪證實 zh 站有漢文正文）。
 2. 結構舊帳（people.json 等無 quote 欄結構之帳本戳記）宜由工具層除帳或改欄，避免 --check 抽樣持續誤報。
 3. 批量標註類工作維持暫停，直至工具端在 agent-queue 加「已有引文欄跳過」防護。
+
+## 七五、2026-12-02 接力輪（agent/accuracy，預算十九分鐘，QUEUE_EMPTY）
+
+QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」清單為空；citations 計畫軌道剩 0 條／共 12 條。本輪與上一輪同為只讀複核輪，零資料改動。
+
+### 抽樣複核（帳本 seed 75，讀取性質）
+- 隨機抽 8 條逐條 audit_quotes --check：6 條 exit 0；失敗 2 條（qinhan/data/places.ts#kunyang、zhou/data/marchRoutes.ts#zhaoling）皆報「無逐字引文欄」，屬結構性舊帳（與 people.json 同模式，帳本對無引文欄結構留有舊戳），非當日漂移；真漂移零條。
+- 查證狀態維持穩定：已查證 345、未查證 0、意譯 182、引文已改 0。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、gates 0（無惡化）、audit:chars 0 項、probe 跳過（無使用者介面改動）、agent-selfcheck --commits 命中 0 處／72 個 commit。
+- 本輪新增 commit 僅本報告一筆；依本輪指示，收工時推送 origin/agent/accuracy（僅限本機分支内容，推送結果以指令輸出為憑，見報告輸出段）。
+
+### 下輪建議
+1. 意譯 182 條長尾：優先掃朝鮮王朝實錄與大越史記全書兩系（歷輪證實 zh 站有漢文正文）。
+2. 結構舊帳（places.ts／marchRoutes.ts／people.json 等無 quote 欄結構之帳本戳記）宜由工具層除帳或改欄，消除抽樣誤報。
+3. 批量標註類工作維持暫停，直至工具端加「已有引文欄跳過」防護。
