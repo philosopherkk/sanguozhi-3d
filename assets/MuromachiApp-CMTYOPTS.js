@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-react-i0CuBQFa.js";import{DeepDiveApp as t}from"./DeepDiveApp-5Aa2YcI2.js";import{MUROMACHI_PACK as n}from"./muromachiPack-B7W3gd2b.js";var r=e();function i(){return(0,r.jsx)(t,{pack:n})}export{i as MuromachiApp};
