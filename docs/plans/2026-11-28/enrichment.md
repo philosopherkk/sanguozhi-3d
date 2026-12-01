@@ -151,6 +151,36 @@
    - 輸出：≤15 行摘要，逐項回報三段字數（200/200/400）、三層比例（`s >= 1.5*e`、`u >= 3*e`、`u >= 300`）、同事件重複句、`boilerplate` 風險句與 `desc-echo` 分數。
    - 通過／失敗判準：三段達標、三層達標且零重複、灌水風險 0 項即 PASS（exit 0），否則列出具體 `id@行號` 並 exit 1。
 
+## 成語卡收尾（PR #143 遺留，2026-12-01 拆單）
+
+`origin/content/chengyu`（2026-11-12 的草稿，PR #143）有 **15 個 id 是 main 沒有的**（`呉越同舟` 不算：main 已收作 `吳越同舟`）。
+逐條驗收入口是本閘門新加的斷言：`node scripts/audit_chengyu_coverage.mjs --require=<id>`（四欄齊＋`eraLink.kind === 'event'` 才 exit 0）。
+
+- **不準只貼 id 不接 event**：`無 event 連結` 現值是 **51** 且為棘輪指標，貼一條未接 event 的就變 52，整條 `npm run gates` 即紅。
+  15 條裡 14 條的草稿只有 `eraLink.kind = 'year'`，要換成既有 event id（`audit_chengyu.mjs` 查無此 id 判 fail，`audit-wiring.ts` 另查該 id 是否真是那一年的事件，編造與錯年都躲不過）。
+  該年確實沒有事件卡時：先在對應 pack 補一張有出處的卡（遵守本檔末「禁止事項」），再連結；不準憑空造年，也不準改年份遷就成語。
+- **直接把 PR 的 JSON 貼進來會被 `audit:chars` 咬三處**（實測 2026-12-01）：`横→橫`（跋扈將軍）、`晩→晚`、`譲→讓`（則天去私）。`locale: 'jp'` 的 `脱亜入欧`／`働き方改革` 保留原字形，不準改成「脫亞入歐／工作方式改革」。
+- 出處要逐字可查（`scripts/qsrc.py`，日文用 `--host ja.wikisource.org`）；查不到就在 `source` 寫明「通說整理，非逐字引文」並在 `note` 說明。
+- 一輪一項、只改 `src/chengyu/data/idioms.json`（要補事件卡時另開一輪改對應 pack）。
+
+☐ src/chengyu/data/idioms.json:cn-chengyu-yiguzuoqi｜一鼓作氣（《左傳》莊公十年長勺之役，-684）：併入並把 `eraLink` 接到既有 event；zhou 槽只有行軍線 `changshao`（`src/zhou/data/marchRoutesMore.ts`），若無同名事件卡須先在 zhou 資料補一張有出處的卡再連｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-yiguzuoqi`
+☐ src/chengyu/data/idioms.json:cn-chengyu-chunwangchihan｜唇亡齒寒（《左傳》僖公五年假道伐虢，-655）：接到該年既有 event；無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-chunwangchihan`
+☐ src/chengyu/data/idioms.json:cn-chengyu-fengmaoniubuxiangji｜風馬牛不相及（《左傳》僖公四年，-656）：草稿已接 `eraLink={kind:'event',id:'zhaoling',year:-656}`，只需併入並覆核引文逐字（召陵之盟在 `src/zhou/data/timelineMore.ts` 有同名事件）｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-fengmaoniubuxiangji`
+☐ src/chengyu/data/idioms.json:cn-chengyu-niexuetunzhan｜嚙雪吞氈（《漢書·蘇武傳》，-100 出使匈奴）：接到兩漢既有 event（蘇武相關），無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-niexuetunzhan`
+☐ src/chengyu/data/idioms.json:cn-chengyu-bahujiangjun｜跋扈將軍（《後漢書·梁冀傳》，145 漢質帝）：接到該年既有 event；注意草稿 `meaningZhHant` 的 `横` 要改「橫」｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-bahujiangjun`
+☐ src/chengyu/data/idioms.json:cn-chengyu-xianyouhoule｜先憂後樂（范仲淹《岳陽樓記》，1046）：接到 liaosong 槽既有 event（《岳陽樓記》成文該年），無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-xianyouhoule`
+☐ src/chengyu/data/idioms.json:cn-chengyu-taishanbeidou｜泰山北斗（《新唐書·韓愈傳贊》，824）：接到 tang 槽既有 event；若改連人物要用 `kind:'person'`，但本斷言只認 event，屆時同步改本行｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-taishanbeidou`
+☐ src/chengyu/data/idioms.json:cn-chengyu-jingetiema｜金戈鐵馬（《新唐書》／辛棄疾詞，草稿年 891）：先查草稿年份與書證是否對得上，再接該年既有 event；對不上以書證為準並在 `note` 註明｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-jingetiema`
+☐ src/chengyu/data/idioms.json:cn-chengyu-tannangquwu｜探囊取物（《新五代史·南唐世家》，926）：接到 wudai 槽既有 event，無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-tannangquwu`
+☐ src/chengyu/data/idioms.json:cn-chengyu-bingqiangmazhuang｜兵強馬壯（《五代史·安重榮傳》，941）：接到 wudai 槽既有 event（安重榮有卡）｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-bingqiangmazhuang`
+☐ src/chengyu/data/idioms.json:cn-chengyu-zhixiajiang｜治天下匠（耶律楚材對太宗語，1219）：接到 yuanMingQing 槽既有 event，無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-zhixiajiang`
+☐ src/chengyu/data/idioms.json:cn-chengyu-zhiliangzhi｜致良知（王陽明教法，1521）：接到明代既有 event，無則先補卡｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=cn-chengyu-zhiliangzhi`
+☐ src/chengyu/data/idioms.json:jp-chengyu-datsuainyuo｜`脱亜入欧`（明治外交，1885）：接到 bakumatsu／modern 槽既有 event；lemma 保留「亜」｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=jp-chengyu-datsuainyuo`
+☐ src/chengyu/data/idioms.json:jp-chengyu-sokutenkyoshi｜則天去私（夏目漱石座右銘，1916）：併入並修掉 `晩→晚`、`譲→讓`，再接 modern 槽既有 event｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=jp-chengyu-sokutenkyoshi`
+☐ src/chengyu/data/idioms.json:jp-chengyu-hatarakikakaikaku｜`働き方改革`（2017 內閣決定，`locale: 'jp'`）：出處用公文書（內閣決定／關聯法律），lemma 保留「働」，接到 contemporary 槽既有 event｜驗收=`node scripts/audit_chengyu_coverage.mjs --require=jp-chengyu-hatarakikakaikaku`
+
+十五條全做完之後：`node scripts/audit_chengyu_coverage.mjs` 的 `無 event 連結` 必須仍是 51 或更低，`npm run gates` exit 0，才關 PR #143。
+
 ## 禁止事項
 
 - 嚴禁灌水：不得把 `desc` 換句話說充當 `causes`/`course`，不得在三層重述同一句話，不得在同模組 ≥3 個事件使用相同 ≥12 字樣板句，不得寫「影響深遠」「具有重要意義」等空話。
