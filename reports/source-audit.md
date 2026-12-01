@@ -4202,3 +4202,24 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 1. 「出處具名但無原文」尚 882 條：無引文欄結構照本輪口徑批量補標註；具 `quote` 欄者（如 battles、EraEvent 對應 READING）優先補原文。
 2. marchRoutes／people 等已標通說，若日後要升級逐字引文，本輪舊文可由 git 歷史取回比對。
 3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
+
+## 七二、2026-12-02 接力輪（agent/accuracy，24 分鐘，本地提交）
+
+- 本線 72 接力輪：起點 origin/main `69cf835e`（rebase 重放上一輪 14 個 commit），終點 `ee26e2ec`，本輪共 44 個 commit（43 個資料提交＋1 個豁免檔提交）。
+- 本線本倉規則更新：hf-gate-commit 改為一律不 push，本地 commit 保留，交每日 08:00 收割排程統一推；本輪全程未 push。
+
+### 改動
+1. 上半場（資料檔補「；通說整理，非逐字引文」）：population.json 4 條、provenance.ts 1 條、ringProvenance.ts 75 條、timeline.json 37 條、unregisteredHouseholds.ts 8 條、japanFringeWindows.ts 14 條、heian/data/history.ts 22 條；另修訂本線第七十一節報告內三處自傷錯字（預算、之、重寫），全檔 selfcheck 由 sc=1 轉 0。
+2. 下半場（imperial／japanEras／japanHistory／qinhan／sengoku／zhou 各包同口徑批量）：civilWarPack 63、jinPack 18、liaosongPack 43、minguoPack 19、nanbeiPack 41、suiPack 17、tangPack 34、prcPack 16、wudaiPack 46、yuanMingQingPack 46、asukaPack 34、azuchiPack 2、edoPack 14、imjinWar 3、imjinWarEvents 19、kamakuraPack 10、muromachiPack 3、naraPack 28、japanHistory 三張表 71、qinhan 八檔 151、sengoku marchRoutes 17、zhou 八檔 181——共標註 997 條，超出範圍 0。
+3. 上述結構均無 `quote` 欄（快照層、路線層、地名人物欄、JSON 表），標註理由為結構無欄位，非該書無正文；已有 quote 欄之檔一律跳過。
+4. `reports/chars-allowlist.json` 新增三條帶錨豁免：people.json 與 timeline.json 之「應徳三年條」（《百鍊抄》原文題名）、timeline.json 之「國史大辞典」（日本辭書原題名）。
+
+### 指標
+- 「出處具名但無原文」佇列：882 → 0（見底）；明標意譯／通說由 189 增至 227。
+- audit:quotes：已查證 300｜未查證 0｜意譯 227；帳本戳記 427 條未變。
+- 閘門：tsc 0、build 0、lint 0、gates 0、audit:chars 0、agent-selfcheck sc 0（新增 1,248 行／命中 0／粵語虛詞新增 0）、probe 跳過（無使用者介面改動）。
+
+### 工具缺口與教訓
+- ⚠ 批量正則只認單引號會靜默漏掉雙引號 JSON 式之檔（civilWarPack 首次標註 0 處），改認單雙引號兩式後正常；批量腳本必須輸出「總行／標註／超出範圍」三數核對。
+- 我方自寫報告亦會混入簡體與口語字（預算、重寫、口語虛詞三類本輪均出現過），commit 前必須跑一次全檔 agent-selfcheck，不能只跑 --commits。
+- 佇列由 1,023 降至 0 共兩輪半接力；下輪起本清單已空，常規工作回到帳本覆核與 --live 抽查。
