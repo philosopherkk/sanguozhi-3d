@@ -11,7 +11,7 @@ import { S } from './strings'
 export function TimeDock() {
   const { year, min, max, step, playing, play, stop } = useEraYear()
 
-  /** 桌面鍵盤：←／→ 換年、空白鍵播放或停。焦點喺輸入框時一律放行。 */
+  /** 桌面鍵盤：←／→ 換年、空白鍵播放或停。焦點位於輸入框時一律放行。 */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null

@@ -339,7 +339,7 @@ html[data-ui='kid'] .people-card {
   }
 }
 
-/* 減少動態：使用者要求少郁，就一律唔郁（包括年份平滑捲動）*/
+/* 減少動態：使用者要求減少動態時一律停用（包括年份平滑捲動）*/
 @media (prefers-reduced-motion: reduce) {
   .kid-shell * {
     transition: none;
