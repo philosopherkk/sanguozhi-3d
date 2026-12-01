@@ -557,6 +557,128 @@ const CHECKS = {
       N(/^\.kid-shell \*$/, '.kid-shell *', 'reduce', 'scroll-behavior', is('auto'), 'auto'),
     ],
   },
+
+  // ── 第 4 期：通用易用與全時代覆蓋 ──
+  'legacy-modern': {
+    file: 'src/kid/useKidStories.ts',
+    desc: '接入明治至當代（modernJapanPack）故事與人物',
+    tokens: [
+      T('modern 槽位鍵', /\bmodern\s*:/, 'modern: () =>'),
+      T('modernJapanPack 動態載入', /modernJapanPack/, "import('../japanEras/packs/modernJapanPack')"),
+      T('MODERN_JAPAN_PACK', /\bMODERN_JAPAN_PACK\b/, '.then((m) => deep(m.MODERN_JAPAN_PACK)),'),
+    ],
+  },
+  'legacy-zhou-qinhan': {
+    file: 'src/kid/useKidStories.ts',
+    desc: '接入夏商周與秦漢故事與人物',
+    tokens: [
+      T('xia 槽位', /\bxia\s*:/, 'xia: () => simpleZhou(-3000, -1601),'),
+      T('shang 槽位', /\bshang\s*:/, 'shang: () => simpleZhou(-1600, -1046),'),
+      T('xizhou 槽位', /\bxizhou\s*:/, 'xizhou: () => simpleZhou(-1045, -771),'),
+      T('chunqiu 槽位', /\bchunqiu\s*:/, 'chunqiu: () => simpleZhou(-770, -476),'),
+      T('zhanguo 槽位', /\bzhanguo\s*:/, 'zhanguo: () => simpleZhou(-475, -221),'),
+      T('qin 槽位', /\bqin\s*:/, 'qin: () => simpleQinHan(-221, -207),'),
+      T('han 槽位', /\bhan\s*:/, 'han: () => simpleQinHan(-206, 183),'),
+      T('ZHOU_TIMELINE', /\bZHOU_TIMELINE\b/, "import('../zhou/data/timeline').then((m) => m.ZHOU_TIMELINE)"),
+      T('QINHAN_TIMELINE', /\bQINHAN_TIMELINE\b/, "import('../qinhan/data/timeline').then((m) => m.QINHAN_TIMELINE)"),
+      T("kind: 'simple'", /kind:\s*'simple'/, "{ kind: 'simple', events: [], people: [] }"),
+    ],
+  },
+  'legacy-heian-bakumatsu': {
+    file: 'src/kid/useKidStories.ts',
+    desc: '接入平安與幕末故事與人物',
+    tokens: [
+      T('heian 槽位', /\bheian\s*:/, 'heian: () =>'),
+      T('bakumatsu 槽位', /\bbakumatsu\s*:/, 'bakumatsu: () =>'),
+      T('HEIAN_EVENTS', /\bHEIAN_EVENTS\b/, "import('../heian/data/history').then((m) => m.HEIAN_EVENTS)"),
+      T('BAKUMATSU_EVENTS', /\bBAKUMATSU_EVENTS\b/, "import('../bakumatsu/data/history').then((m) => m.BAKUMATSU_EVENTS)"),
+    ],
+  },
+  'legacy-sengoku': {
+    file: 'src/kid/useKidStories.ts',
+    desc: '接入日本戰國故事與人物',
+    tokens: [
+      T('sengoku 槽位', /\bsengoku\s*:/, 'sengoku: () =>'),
+      T('sengoku/data/timeline.json', /sengoku\/data\/timeline\.json/, "import('../sengoku/data/timeline.json')"),
+      T('SENGOKU_READING', /\bSENGOKU_READING\b/, "import('../sengoku/data/readingLayers').then((m) => m.SENGOKU_READING)"),
+      T('SENGOKU_PERSON_PROFILES', /\bSENGOKU_PERSON_PROFILES\b/, "import('../sengoku/data/personProfiles').then((m) => m.SENGOKU_PERSON_PROFILES)"),
+    ],
+  },
+  'legacy-sanguo': {
+    file: 'src/kid/useKidStories.ts',
+    desc: '接入三國故事與人物',
+    tokens: [
+      T('sanguo 槽位', /\bsanguo\s*:/, 'sanguo: () =>'),
+      T('data/timeline.json', /data\/timeline\.json/, "import('../data/timeline.json')"),
+      T('READING_LAYERS', /\bREADING_LAYERS\b/, "import('../data/readingLayers').then((m) => m.READING_LAYERS)"),
+      T('PERSON_PROFILES', /\bPERSON_PROFILES\b/, "import('../data/personProfiles').then((m) => m.PERSON_PROFILES)"),
+    ],
+  },
+  'era-span': {
+    file: 'src/kid/EraRiver.tsx',
+    desc: '時間河踏腳石顯示年份跨度',
+    tokens: [
+      T('年份跨度 className="kid-river__range"', /className="kid-river__range"/, '<span className="kid-river__range">'),
+      T('{slot.range}', /\{slot\.range\}/, '{slot.range}</span>'),
+    ],
+  },
+  'story-multi': {
+    file: 'src/kid/StoryCard.tsx',
+    desc: '同年多事件切換（找回隱藏的 76 條故事）',
+    tokens: [
+      T('多事件判斷 now.length > 1', /\bnow\.length\s*>\s*1\b/, '{now.length > 1 ? ('),
+      T('容器 className="kid-story__multi"', /className="kid-story__multi"/, '<div className="kid-story__multi">'),
+      T('S.storyOf(…)', /\bS\.storyOf\(/, '<span>{S.storyOf(idx + 1, now.length)}</span>'),
+      T('S.prevItem', /\bS\.prevItem\b/, '<button type="button" onClick={() => setIdx(idx - 1)}>{S.prevItem}</button>'),
+      T('S.nextItem', /\bS\.nextItem\b/, '<button type="button" onClick={() => setIdx(idx + 1)}>{S.nextItem}</button></div>) : null}'),
+    ],
+  },
+  'story-detail': {
+    file: 'src/kid/StoryCard.tsx',
+    desc: '故事卡展開起因・經過・結果・出處與跳去地圖',
+    tokens: [
+      T('詳情摺疊 aria-expanded', /aria-expanded=\{/, '<button type="button" aria-expanded={detailOpen} onClick={() => setDetailOpen(!detailOpen)}>'),
+      T('<Icon name="chevron">', /<Icon name="chevron"/, '<Icon name="chevron" />'),
+      T('S.moreDetail', /\bS\.moreDetail\b/, '{detailOpen ? S.lessDetail : S.moreDetail}</button>'),
+      T('S.lessDetail', /\bS\.lessDetail\b/, ''),
+      T('詳情容器 className="kid-story__detail"', /className="kid-story__detail"/, '<div className="kid-story__detail">'),
+      T('story.causes', /\bstory\.causes\b/, '<p>{S.causesLabel}{story.causes}</p>'),
+      T('story.course', /\bstory\.course\b/, '<p>{S.courseLabel}{story.course}</p>'),
+      T('story.outcome', /\bstory\.outcome\b/, '<p>{S.outcomeLabel}{story.outcome}</p></div>'),
+      T('S.seeOnMap', /\bS\.seeOnMap\b/, '<button type="button" onClick={() => window.dispatchEvent(new CustomEvent(\'hf:kid-tab\', { detail: \'map\' }))}><Icon name="map" />{S.seeOnMap}</button>'),
+      T("hf:kid-tab 跳地圖", /hf:kid-tab/, ''),
+    ],
+  },
+  'time-slider': {
+    file: 'src/kid/TimeDock.tsx',
+    desc: '時光列年份滑桿（拖曳跨世紀）',
+    tokens: [
+      T('滑桿 <input type="range"', /<input\b[^>]*type="range"/, '<input type="range" className="kid-dock__slider"'),
+      T('className="kid-dock__slider"', /className="kid-dock__slider"/, ''),
+      T('aria-label={S.yearSlider}', /aria-label=\{S\.yearSlider\}/, 'aria-label={S.yearSlider}'),
+      T('經 useEraYear().setYear 改年', /\bsetYear\(/, 'min={min ?? 0} max={max ?? 0} value={year ?? 0} onChange={(e) => setYear(Number(e.target.value))} />'),
+    ],
+  },
+  'settings-dismiss': {
+    file: 'src/kid/KidSettings.tsx',
+    desc: '點外部或按 Escape 自動關閉設定面板',
+    tokens: [
+      T('useRef 參照設定區', /\buseRef\b/, 'const boxRef = useRef<HTMLDivElement>(null)'),
+      T('contains 判斷外部點擊', /\.contains\(/, 'if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false)'),
+      T('pointerdown 或 mousedown 監聽', /pointerdown|mousedown/, "document.addEventListener('pointerdown', onDown)"),
+      T('Escape 鍵關閉', /['"]Escape['"]/, "if (e.key === 'Escape') setOpen(false)"),
+    ],
+  },
+  'phase4-css': {
+    file: CSS,
+    desc: '第 4 期樣式：時代跨度、多事件切換、滑桿、設定浮層',
+    needs: [
+      N(/\.kid-river__range$/, '.kid-river__range', 'base', 'font-size', atLeast(16), '16px'),
+      N(/\.kid-story__multi button$/, '.kid-story__multi button', 'base', 'min-height', atLeast(64), 'var(--kid-tap)'),
+      N(/\.kid-dock__slider$/, '.kid-dock__slider', 'base', 'min-height', atLeast(44), '44px'),
+      N(/\.kid-settings__panel$/, '.kid-settings__panel', 'base', 'position', is('absolute'), 'absolute'),
+    ],
+  },
 }
 
 /** 元件共通衛生規則不適用：雲端層的檔（KidShell 設 inert 要查舊 chrome 選擇器）。 */

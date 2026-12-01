@@ -35,6 +35,14 @@ const HIDDEN_CHROME = [
 
 const STEP: Record<KidScreen, 1 | 2 | 3> = { home: 1, era: 2, machine: 3 }
 
+function readScreenHash(): KidScreen {
+  if (typeof window === 'undefined') return 'home'
+  const h = window.location.hash
+  if (h === '#kid=era') return 'era'
+  if (h === '#kid=machine') return 'machine'
+  return 'home'
+}
+
 function useInertChrome() {
   useEffect(() => {
     const mark = () => {
@@ -56,7 +64,7 @@ function useInertChrome() {
 
 export function KidShell({ children }: { children: ReactNode }) {
   const { activeEra } = useTopic()
-  const [screen, setScreen] = useState<KidScreen>('home')
+  const [screen, setScreen] = useState<KidScreen>(readScreenHash)
   const [tab, setTab] = useState<KidTab>('story')
   const [picked, setPicked] = useState(false)
   const stories = hasKidStories(activeEra)
@@ -65,10 +73,30 @@ export function KidShell({ children }: { children: ReactNode }) {
     applyUiMode('kid')
     return () => applyUiMode('classic')
   }, [])
+  useEffect(() => {
+    const onPop = () => setScreen(readScreenHash())
+    const onTab = (ev: Event) => {
+      const next = (ev as CustomEvent<KidTab>).detail
+      if (next === 'story' || next === 'people' || next === 'map') {
+        setTab(next)
+      }
+    }
+    window.addEventListener('popstate', onPop)
+    window.addEventListener('hf:kid-tab', onTab)
+    return () => {
+      window.removeEventListener('popstate', onPop)
+      window.removeEventListener('hf:kid-tab', onTab)
+    }
+  }, [])
   useInertChrome()
 
   const go = (next: KidScreen) => {
     setScreen(next)
+    const hash = next === 'home' ? '' : `#kid=${next}`
+    const target = `${window.location.pathname}${window.location.search}${hash}`
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== target) {
+      window.history.pushState(null, '', target)
+    }
     window.scrollTo(0, 0)
   }
   const back = () => go(screen === 'machine' ? 'era' : 'home')

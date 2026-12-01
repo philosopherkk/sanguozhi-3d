@@ -78,6 +78,7 @@ const PATHS = {
       <path d="M16.2 10.5a1.8 1.8 0 0 1 3.6 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.5 15.4a1.8 1.8 0 0 1 2.8-2.2L9 15.5" />
     </>
   ),
+  chevron: <path d="m6 9 6 6 6-6" />,
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof PATHS
