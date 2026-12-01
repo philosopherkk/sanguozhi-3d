@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-react-i0CuBQFa.js";import{DeepDiveApp as t}from"./DeepDiveApp-CCUW4Lpe.js";import{NARA_PACK as n}from"./naraPack-oWa2_0pr.js";var r=e();function i(){return(0,r.jsx)(t,{pack:n})}export{i as NaraApp};
