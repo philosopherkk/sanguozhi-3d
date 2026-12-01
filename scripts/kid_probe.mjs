@@ -17,10 +17,15 @@
  *   T3 地圖全屏（1 下）              T4 人物分頁 → 撳第一個人物展開（2 下）
  *   T5 回首頁（1 下）
  *
- * 找不到 Chrome：exit 3（唔准當綠）。任何一項失敗：exit 1。全綠：exit 0。
+ * 找不到 Chrome：exit 3（唔准當綠）。自己的 vite 起唔到：exit 3。
+ * 任何一項失敗：exit 1。全綠：exit 0。
+ *
+ * ⚠ 端口由系統配置（vite 與 CDP 各一），唔好再寫死：寫死＋`--strictPort`
+ *   會令自己嘅 vite 起唔到、探針卻量住彆個工作區嘅 server（12-01 假綠實錄）。
  */
 import { spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -29,8 +34,22 @@ const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1]
 const tasksOnly = process.argv.includes('--tasks')
 const pick = arg('eras')?.split(',')
-const VITE_PORT = 5198
-const CDP_PORT = 9468
+/**
+ * 端口一律問系統要自由端口：12-01 實錄寫死 5198 ＋ `--strictPort` 時，
+ * 另一個工作區嘅 dev server 已佔住 5198，本探針自己嘅 vite 起唔到，
+ * 卻照樣連上「彆個樹」量到全綠＝假綠。要自由端口＋量唔到即 exit 3。
+ */
+const freePort = () =>
+  new Promise((res, rej) => {
+    const srv = createServer()
+    srv.on('error', rej)
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address()
+      srv.close(() => res(port))
+    })
+  })
+const VITE_PORT = await freePort()
+const CDP_PORT = await freePort()
 const WIDTHS = [
   [390, 844],
   [768, 1024],
@@ -71,9 +90,19 @@ function eraList() {
 }
 
 const tmp = mkdtempSync(join(tmpdir(), 'hf-kid-probe-'))
-const vite = spawn('npx', ['vite', '--host', '::1', '--port', String(VITE_PORT), '--strictPort'], {
+// 直送 node＋vite.js：用 `npx vite` 時 kill() 只会殺 wrapper，真身留低霸住端口
+const viteBin = join(ROOT, 'node_modules/vite/bin/vite.js')
+let viteErr = ''
+let viteExit = null
+const vite = spawn(process.execPath, [viteBin, '--host', '::1', '--port', String(VITE_PORT), '--strictPort'], {
   cwd: ROOT,
-  stdio: 'ignore',
+  stdio: ['ignore', 'ignore', 'pipe'],
+})
+vite.stderr.on('data', (d) => {
+  viteErr += d
+})
+vite.on('exit', (code) => {
+  viteExit = code
 })
 const chrome = spawn(
   CHROME,
@@ -113,13 +142,25 @@ if (!targets?.length) {
   console.log('kid_probe — Chrome 無法啟動，未量 = 未過')
   process.exit(3)
 }
+let viteReady = false
 for (let i = 0; i < 80; i++) {
+  if (viteExit !== null) break
   try {
-    if ((await fetch(`http://[::1]:${VITE_PORT}/`)).ok) break
+    if ((await fetch(`http://[::1]:${VITE_PORT}/`)).ok) {
+      viteReady = true
+      break
+    }
   } catch {
     /* vite 尚未就緒 */
   }
   await sleep(500)
+}
+if (!viteReady) {
+  console.log(
+    `kid_probe — 自己嘅 vite 未起（退出碼 ${viteExit}）：${viteErr.trim().slice(0, 300) || '無 stderr'}\n未量 = 未過，唔准當綠`,
+  )
+  cleanup()
+  process.exit(3)
 }
 
 const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl)
@@ -127,6 +168,7 @@ await new Promise((r) => (ws.onopen = r))
 let nextId = 0
 const waiting = new Map()
 let exceptions = 0
+let stalls = 0
 ws.onmessage = (m) => {
   const d = JSON.parse(m.data)
   if (d.id && waiting.has(d.id)) {
@@ -134,10 +176,23 @@ ws.onmessage = (m) => {
     waiting.delete(d.id)
   } else if (d.method === 'Runtime.exceptionThrown') exceptions++
 }
-const send = (method, params = {}) =>
+/**
+ * ⚠ 一定要逾時：頁面一導飛（換時代時常見）執行環境就冇咗，CDP 永不回覆，
+ * 12-01 曾令成個探針頂死喺第一條時代（node 只有 unsettled top-level await）。
+ * 逾時回 undefined → 該項量度計失敗，唔准當綠。
+ */
+const send = (method, params = {}, ms = 25000) =>
   new Promise((r) => {
     const id = ++nextId
-    waiting.set(id, r)
+    const timer = setTimeout(() => {
+      stalls++
+      waiting.delete(id)
+      r(undefined)
+    }, ms)
+    waiting.set(id, (d) => {
+      clearTimeout(timer)
+      r(d)
+    })
     ws.send(JSON.stringify({ id, method, params }))
   })
 const ev = async (expression) =>
@@ -268,6 +323,7 @@ if (!tasksOnly) {
   const eras = eraList().filter(([e]) => !pick || pick.includes(e))
   console.log(`— 時代掃描 390×844（${eras.length} 個）`)
   for (const [era, c] of eras) {
+    process.stdout.write(`${era} `)
     if (!(await fresh())) {
       fail(era, '首頁冇六國卡')
       continue
@@ -282,6 +338,8 @@ if (!tasksOnly) {
     await screenChecks(era, 390)
   }
 }
+
+if (stalls) fail('CDP', `${stalls} 次 CDP 呼叫逾時（頁面未回應，唔准當量過）`)
 
 console.log(`kid_probe — 失敗 ${failures.length} 項`)
 process.exit(failures.length ? 1 : 0)
