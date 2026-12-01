@@ -20,6 +20,11 @@ export interface KidStory {
   text: string
   /** 標題提到的人物頭像（找不到就沒有） */
   portrait?: string
+  /** 可選深度欄位：供簡易版故事卡「展開詳情」摺疊區使用 */
+  causes?: string
+  course?: string
+  outcome?: string
+  source?: string
 }
 
 export interface KidPerson {
@@ -30,9 +35,25 @@ export interface KidPerson {
   line: string
 }
 
+/** 輕量轉接輸入：供尚未遷移到 ImperialPack／DeepDivePack 的舊時代使用。 */
+export interface KidSimpleEvent {
+  id: string
+  year: number
+  month?: number
+  title: string
+  desc: string
+  secondary?: string
+  university?: string
+  causes?: string
+  course?: string
+  outcome?: string
+  source?: string
+}
+
 export type KidSource =
   | { kind: 'imperial'; pack: ImperialPack; people: KidPersonSource[] }
   | { kind: 'deep'; pack: JapanDeepDivePack }
+  | { kind: 'simple'; events: KidSimpleEvent[]; people: KidPersonSource[] }
 
 interface Named {
   name: string
@@ -64,7 +85,7 @@ export interface KidPersonSource {
  * 該檔由 `useKidStories.ts` 載入器取回並存入 `source.people`，以免非中國時代亦需下載。
  */
 function peopleOf(source: KidSource): KidPersonSource[] {
-  if (source.kind === 'imperial') return source.people
+  if (source.kind === 'imperial' || source.kind === 'simple') return source.people
   return source.pack.people
 }
 
@@ -73,6 +94,30 @@ function byTime(a: KidStory, b: KidStory): number {
 }
 
 export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] {
+  if (source.kind === 'simple') {
+    const people = source.people
+    return source.events
+      .map((e) => {
+        const layers = {
+          elementary: e.desc,
+          secondary: e.secondary || e.desc,
+          university: e.university || e.secondary || e.desc,
+        }
+        return {
+          id: e.id,
+          year: e.year,
+          month: e.month ?? null,
+          title: e.title,
+          text: layers[level],
+          portrait: portraitFor(e.title, people),
+          causes: e.causes,
+          course: e.course,
+          outcome: e.outcome,
+          source: e.source,
+        }
+      })
+      .sort(byTime)
+  }
   if (source.kind === 'imperial') {
     const { pack } = source
     const people = peopleOf(source)
@@ -90,6 +135,10 @@ export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] 
           title: e.title,
           text: layers[level],
           portrait: portraitFor(e.title, people),
+          causes: e.causes,
+          course: e.course,
+          outcome: e.outcome,
+          source: e.source,
         }
       })
       .sort(byTime)
@@ -98,6 +147,7 @@ export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] 
   return pack.events
     .map((e) => {
       const layers = pack.readingFor(e.id)?.layers
+      const detail = pack.detailFor(e.id)
       return {
         id: e.id,
         year: e.year,
@@ -105,6 +155,10 @@ export function storiesFrom(source: KidSource, level: ReadingLevel): KidStory[] 
         title: e.title,
         text: layers?.[level] || e.desc,
         portrait: portraitFor(e.title, pack.people),
+        causes: detail?.causes,
+        course: detail?.course,
+        outcome: detail?.outcome,
+        source: e.source,
       }
     })
     .sort(byTime)

@@ -45,6 +45,18 @@ export const S = {
   /** 年份大字：西元前寫成「前 N」，年字另放一個小字 */
   yearNumber: (year: number) => (year < 0 ? `前${-year}` : `${year}`),
   yearUnit: '年',
+  /** 同年多事件指示 */
+  storyOf: (index: number, total: number) => `第 ${index} / ${total} 件`,
+  prevItem: '上一件',
+  nextItem: '下一件',
+  moreDetail: '展開詳情',
+  lessDetail: '收起詳情',
+  causesLabel: '起因',
+  courseLabel: '經過',
+  outcomeLabel: '結果',
+  sourceLabel: '出處',
+  seeOnMap: '在地圖上看這年',
+  yearSlider: '拖曳選擇年份',
 }
 
 /**
