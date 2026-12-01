@@ -1,1 +1,0 @@
-import{t as e}from"./vendor-react-7VJPxFFw.js";import{DeepDiveApp as t}from"./DeepDiveApp-Dm50wBke.js";import{KAMAKURA_PACK as n}from"./kamakuraPack-BAvp00mM.js";var r=e();function i(){return(0,r.jsx)(t,{pack:n})}export{i as KamakuraApp};
