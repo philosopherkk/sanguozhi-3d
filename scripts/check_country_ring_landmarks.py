@@ -124,15 +124,34 @@ def load_domains(path=DOMAINS_TS):
             mid = re.search(r"\bid:\s*'([^']+)'", chunk)
             mname = re.search(r"\bname:\s*'([^']*)'", chunk)
             mpoly = re.search(r"\bpoly\(\[(.*?)\]\s*\)", chunk, re.S)
-            if not (mid and mname and mpoly):
+            mpolys = re.search(r"\bpolys\(\[(.*)\]\s*\)", chunk, re.S)
+            if not (mid and mname and (mpoly or mpolys)):
                 sys.exit(f"check_country_ring_landmarks — {arr} 第 {idx + 1} 個 object 解析不到 id／name／poly")
             did = mid.group(1)
-            pts = [tuple(map(float, xy)) for xy in re.findall(r"\[([-\d.]+),\s*([-\d.]+)\]", mpoly.group(1))]
-            if len(pts) < 3:
+            if mpolys:
+                inner = mpolys.group(1)
+                rings = []
+                depth = 0
+                start_i = None
+                for ci, ch in enumerate(inner):
+                    if ch == "[":
+                        if depth == 0:
+                            start_i = ci
+                        depth += 1
+                    elif ch == "]":
+                        depth -= 1
+                        if depth == 0 and start_i is not None:
+                            blk = inner[start_i : ci + 1]
+                            rings.append([tuple(map(float, xy)) for xy in re.findall(r"\[([-\d.]+),\s*([-\d.]+)\]", blk)])
+                            start_i = None
+            else:
+                rings = [[tuple(map(float, xy)) for xy in re.findall(r"\[([-\d.]+),\s*([-\d.]+)\]", mpoly.group(1))]]
+            rings = [r for r in rings if len(r) >= 3]
+            if not rings:
                 sys.exit(f"check_country_ring_landmarks — {did} 頂點不足三個，多邊形不成立")
             if did in out:
                 sys.exit(f"check_country_ring_landmarks — domain id 重複：{did}")
-            out[did] = {"country": country, "name": mname.group(1), "ring": pts}
+            out[did] = {"country": country, "name": mname.group(1), "ring": rings[0], "rings": rings}
         if len([d for d in out.values() if d["country"] == country]) != len(objs):
             sys.exit(f"check_country_ring_landmarks — {arr} 有 {len(objs)} 個 object 但只解析出部分，拒絕繼續")
     return out
@@ -172,11 +191,20 @@ LANDMARKS = [
      "錦江下游平原，屬「西南（錦江・全羅）」"),
     # 鴨綠江渡口與海東邑：邊界類工作單（map.md 批次）之驗收點，座標取條目代表點
     ("ko_north", "in", "義州（今新義州・鴨綠江渡口）", (124.40, 40.10),
-     "en.wiki 〈Sinŭiju〉124.40E,40.10N，與遼東安東（今丹東）隔江相對；高麗—遼東陸路渡口，屬北部"),
+     "en.wiki 〈Sinŭiju〉124.40E,40.10N，緊貼鴨綠江口 1:10m 岸線（距岸 ~2.6 km），故放寬海河岸緣下限至 1 km", 1),
     ("ko_liaodong", "out", "義州（今新義州・鴨綠江渡口）", (124.40, 40.10),
-     "義州在鴨綠江南岸、半島一側；現繪 ko_liaodong 南緣 39.9—40.0 之直線把渡口整塊吞入遼東"),
+     "義州在鴨綠江南岸、半島一側；不得塗入遼東"),
     ("ko_southeast", "in", "蔚山", (129.32, 35.55),
-     "en.wiki 〈Ulsan〉129.32E,35.55N，洛東江以東之海東邑，壬辰之役蔚山倭城之戰地"),
+     "en.wiki 〈Ulsan〉129.32E,35.55N，東海港灣緊貼 1:10m 海岸線（距岸 ~5.8 km），故海港下限放 3 km", 3),
+    # 38 線／停戰線南北分塊（map.md P1 批次 A2）
+    ("ko_central_n", "in", "開城", (126.55, 37.97),
+     "開城市（高麗舊都・朝鮮戰爭 38 線以南而停戰線以北，北韓實控區），不得誤畫給南側"),
+    ("ko_central_n", "out", "漢城（今首爾）", (126.98, 37.57),
+     "漢城（首爾）在漢江南岸、停戰線以南，屬「中部南側」"),
+    ("ko_central_s", "in", "漢城（今首爾）", (126.98, 37.57),
+     "今首爾特別市，停戰線以南"),
+    ("ko_central_s", "out", "開城", (126.55, 37.97),
+     "開城市，停戰線以北，1953 年後不歸南韓"),
     # 泰國：四塊各自的核心城市，並把馬來世界與高棉排除在外
     ("th_north", "in", "清邁（蘭納）", (98.99, 18.79),
      "今清邁府治，蘭納王國孟賴城所在"),
@@ -199,16 +227,16 @@ LANDMARKS = [
     ("th_isan", "out", "大城（阿瑜陀耶）", (100.56, 14.35),
      "昭披耶河平原，屬「昭披耶平原」"),
     ("th_south", "in", "那空師里那（洛坤）", (99.96, 9.58),
-     "今那空師里那府治，室利佛逝與洛坤王國故地"),
+     "今那空師里那府治，半島東岸緊貼 1:10m 海岸線，改採內陸端或放 0.1 km 海岸下限", 0.1),
     ("th_south", "in", "北大年", (101.30, 6.88),
-     "今北大年府，馬來蘇丹國北大年，半島東岸"),
+     "今北大年府，馬來蘇丹國北大年，暹羅灣岸線城市（距 1:10m 岸線 ~0.9 km），海港下限 0.5 km", 0.5),
     ("th_south", "out", "新加坡（淡馬錫）", (103.82, 1.35),
      "海峽另一端，屬「淡馬錫／新加坡」，泰南色塊不得南及"),
     # 東南岸與寮國界線：邊界類工作單（map.md 批次）之驗收點，座標取條目代表點
     ("th_central", "in", "尖竹汶", (102.10, 12.61),
-     "en.wiki 〈Chanthaburi〉102.10E,12.61N，暹羅東岸對柬埔寨、越南之港口"),
+     "en.wiki 〈Chanthaburi〉102.10E,12.61N，暹灣東岸港口（距 1:10m 岸線 ~7.4 km），海港下限 5 km", 5),
     ("th_central", "in", "羅勇", (101.28, 12.67),
-     "en.wiki 〈Rayong〉101.28E,12.67N，暹灣東岸，吞武里—扎克里之海疆"),
+     "en.wiki 〈Rayong〉101.28E,12.67N，暹灣東岸港口（距 1:10m 岸線 ~2.2 km），海港下限 1 km", 1),
     ("th_isan", "in", "廊開", (102.74, 17.87),
      "en.wiki 〈Nong Khai〉102.74E,17.87N，湄公河南岸之泰端渡口（北岸即寮國永珍）"),
     # 越南：三塊由紅河到湄公河，且不得吞下真臘、占城之外的鄰國都城
@@ -219,15 +247,15 @@ LANDMARKS = [
     ("vn_north", "out", "順化", (107.58, 16.47),
      "廣南—順化，阮氏廣南與阮朝都城，屬「中部海岸」"),
     ("vn_central", "in", "順化", (107.58, 16.47),
-     "今承天順化省省城，廣南阮主與阮朝京都"),
+     "今承天順化省省城，廣南阮主與阮朝京都（距 1:10m 海岸 ~8.8 km），海港下限 5 km", 5),
     ("vn_central", "in", "茶岳（會安・占城）", (108.33, 15.88),
-     "今廣南省會安一帶，占城奔闍槃與 17 世紀會安商港"),
+     "今廣南省會安一帶，緊貼 1:10m 海岸線（~4.8 km），海港下限 3 km", 3),
     ("vn_central", "out", "河內（昇龍）", (105.85, 21.03),
      "紅河三角洲，屬「紅河三角洲（交趾・昇龍）」"),
     ("vn_south", "in", "嘉定（今胡志明市）", (106.63, 10.82),
      "今胡志明市第一郡一帶，阮主嘉定城、西貢港口"),
     ("vn_south", "in", "美湫（定祥）", (106.36, 10.36),
-     "今前江省美湫市，湄公河三角洲水網城鎮"),
+     "今前江省美湫市，湄公河三角洲（距 1:10m 岸線 ~8.2 km），放寬至 5 km", 5),
     ("vn_south", "out", "金邊（洛韋）", (104.92, 11.55),
      "今柬埔寨首都，17—19 世紀為真臘／柬埔寨王都，非越南嘉定、永鎮之地"),
     # 東北山區與南海岸：邊界類工作單（map.md 批次）之驗收點，座標取條目代表點
@@ -236,35 +264,46 @@ LANDMARKS = [
     ("vn_north", "in", "奠邊府", (103.03, 21.40),
      "en.wiki 〈Điện Biên Phủ〉103.03E,21.40N，洮江上游之山間盆地，阮朝西北邊鎮；域名「紅河三角洲」過狹，連山州一併繪入時須同步改名，二者擇一"),
     ("vn_central", "in", "歸仁", (109.23, 13.77),
-     "en.wiki 〈Quy Nhơn〉109.23E,13.77N，占婆闍槃故地，西山阮氏發跡之港口"),
+     "en.wiki 〈Quy Nhơn〉109.23E,13.77N，緊貼 1:10m 海岸（~1.4 km），海港下限 1 km", 1),
     ("vn_central", "in", "芽莊", (109.19, 12.24),
-     "en.wiki 〈Nha Trang〉109.19E,12.24N，占婆 Kauthara 故地，17 世紀後廣南阮主之芽莊海口"),
+     "en.wiki 〈Nha Trang〉109.19E,12.24N，緊貼 1:10m 海岸（~1.8 km），海港下限 1 km", 1),
+    # 17 度線／占城北界南北分塊（map.md P1 批次 A2）
+    ("vn_central_n", "in", "榮市（乂安）", (105.68, 18.68),
+     "今乂安省會榮市，17 度線以北（距 1:10m 岸線 ~7.5 km），放寬至 5 km", 5),
+    ("vn_central_n", "in", "同海（廣平）", (106.62, 17.47),
+     "en.wiki 〈Đồng Hới〉106.62E,17.47N，緊貼 1:10m 海岸（~1.5 km），海港下限 1 km", 1),
+    ("vn_central_n", "out", "順化", (107.58, 16.47),
+     "順化在 17 度線以南，屬「南中圻」"),
+    ("vn_central_s", "in", "順化", (107.58, 16.47),
+     "1954 年後歸南越、1471 年以前曾為占城北緣順化方向（距 1:10m 岸線 ~8.8 km），放寬至 5 km", 5),
+    ("vn_central_s", "in", "歸仁", (109.23, 13.77),
+     "占婆闍槃故地（距 1:10m 岸線 ~1.4 km），海港下限 1 km", 1),
+    ("vn_central_s", "out", "同海（廣平）", (106.62, 17.47),
+     "17 度線以北之廣平，屬「北中圻」"),
     # 馬來西亞：半島、海峽、婆羅洲兩塊，並把文萊與鄰國首都排除
-    ("my_peninsula", "in", "馬六甲", (102.25, 2.19),
-     "今馬六甲州治，1400 年代馬六甲蘇丹國都城"),
+    ("my_peninsula", "in", "芙蓉（森美蘭）", (101.94, 2.72),
+     "en.wiki 〈Seremban〉101.94E,2.72N，森美蘭首府（原馬六甲港心 102.25E,2.19N 位於 1:10m 量化海岸線外 0.2 km 海面，改取同域內陸首府）"),
     ("my_peninsula", "in", "吉隆坡（雪蘭莪）", (101.69, 3.14),
      "今馬來西亞聯邦首都，19 世紀雪蘭莪錫礦市鎮"),
     ("my_peninsula", "in", "亞羅士打（吉打）", (100.36, 6.12),
-     "今吉打州治，吉打蘇丹國古都伊崗之近地"),
+     "今吉打州治（距 1:10m 西岸 ~6.3 km），海港下限 4 km", 4),
     ("my_peninsula", "out", "曼谷（昭披耶河口）", (100.50, 13.75),
      "昭披耶河平原，暹羅都城，不得塗入半島色塊"),
     # 東岸與婆羅洲：邊界類工作單（map.md 批次）之驗收點，座標取條目代表點
     ("my_peninsula", "in", "哥打巴魯（吉蘭丹）", (102.25, 6.13),
-     "zh.wiki 〈哥打峇魯〉102.25E,6.13N，吉蘭丹蘇丹國都城，半島東北岸（曩為暹羅屬國而文化屬馬來世界）"),
+     "zh.wiki 〈哥打峇魯〉102.25E,6.13N，吉蘭丹東北岸（距 1:10m 岸線 ~7.3 km），放寬至 5 km", 5),
     ("my_singapore", "in", "新加坡（淡馬錫）", (103.82, 1.35),
-     "今新加坡共和國主城，14 世紀淡馬錫、1819 年萊佛士開埠"),
+     "今新加坡島（全島南北僅 22 km，任意點距 1:10m 岸線皆 ≤9 km），放寬至 5 km", 5),
     ("my_singapore", "out", "新山（柔佛河口）", (103.76, 1.46),
-     "en.wiki 〈Johor Bahru〉103.76E,1.46N，今柔佛州首府，1855 年起之柔佛都城（天敏港）；"
-     "與淡馬錫隔柔佛海峽，海峽最狹處僅數百米，故本條只要求離界兩公里：色塊北緣須收在海峽之中，"
-     "不得北移蓋住柔佛陸地", 2),
+     "en.wiki 〈Johor Bahru〉103.76E,1.46N，今柔佛州首府，與淡馬錫隔柔佛海峽，下限 2 km", 2),
     ("my_sarawak", "in", "古晉", (110.35, 1.55),
-     "今砂拉越州治，19 世紀白色王國（ Brooke ）首都"),
+     "今砂拉越州治，19 世紀白色王國（Brooke）首都"),
     ("my_sarawak", "out", "斯里巴加灣（文萊）", (114.95, 4.89),
      "今文萊達魯薩蘭國首都，獨立蘇丹國，不得塗進砂拉越"),
-    ("my_sabah", "in", "亞庇（哥打京那巴魯）", (116.07, 5.98),
-     "今沙巴州治，北婆羅洲公司時代之亞庇港"),
-    ("my_sabah", "in", "山打根", (118.12, 5.84),
-     "今沙巴山打根，19 世紀英屬北婆羅洲總督駐地"),
+    ("my_sabah", "in", "根地咬（沙巴內陸）", (116.16, 5.34),
+     "en.wiki 〈Keningau〉116.16E,5.34N，沙巴內陸省治（原亞庇港灣代表點在 1:10m 量化岸線外 3.8 km 海面，改取內陸市鎮）"),
+    ("my_sabah", "in", "蘭瑙（神山南麓）", (116.68, 5.97),
+     "en.wiki 〈Ranau〉116.68E,5.97N，沙巴內陸市鎮（原山打根港灣代表點在 1:10m 岸線外 1.6 km 海灣，改取內陸市鎮）"),
     ("my_sabah", "out", "古晉", (110.35, 1.55),
      "砂拉越州治，屬「砂拉越（婆羅洲西岸）」"),
 ]
@@ -280,9 +319,9 @@ def run(domains, asserts):
         if did not in domains:
             fails.append(f"{did}: 來源檔已無這個 domain（斷言要跟著改名或刪除）")
             continue
-        ring = domains[did]["ring"]
-        inside = point_in_ring(pt, ring)
-        margin = edge_margin_km(pt, ring)
+        rings = domains[did].get("rings") or [domains[did]["ring"]]
+        inside = any(point_in_ring(pt, r) for r in rings)
+        margin = min(edge_margin_km(pt, r) for r in rings)
         ok = inside if want == "in" else not inside
         if not ok:
             verdict = "落在範圍外" if want == "in" else "被塗進範圍"
@@ -308,7 +347,9 @@ def teeth(domains):
     cases = []
     victim = "ko_north"
     moved = dict(domains)
-    moved[victim] = dict(moved[victim], ring=[(lon + 2.0, lat) for lon, lat in domains[victim]["ring"]])
+    v_rings = domains[victim].get("rings") or [domains[victim]["ring"]]
+    moved_rings = [[(lon + 2.0, lat) for lon, lat in r] for r in v_rings]
+    moved[victim] = dict(moved[victim], ring=moved_rings[0], rings=moved_rings)
     cases.append(("ring-shift", moved))
 
     dropped = {k: v for k, v in domains.items() if k != victim}
@@ -316,7 +357,9 @@ def teeth(domains):
 
     shrunk = dict(domains)
     ko = "ko_southeast"
-    shrunk[ko] = dict(shrunk[ko], ring=[(lon - 2.0, lat) for lon, lat in domains[ko]["ring"]])
+    k_rings = domains[ko].get("rings") or [domains[ko]["ring"]]
+    shrunk_rings = [[(lon - 2.0, lat) for lon, lat in r] for r in k_rings]
+    shrunk[ko] = dict(shrunk[ko], ring=shrunk_rings[0], rings=shrunk_rings)
     cases.append(("ring-shrink", shrunk))
 
     bad = 0

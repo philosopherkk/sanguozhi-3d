@@ -50,37 +50,26 @@
 ☐ src/countries/malaysia/mymalaccaPack.ts｜將 `my-1409-ming-convoy-lane`、`my-1511-portuguese-approach` 末點退海面 `P(102.18, 2.15)`，並補 `my-1409-muar-strait-sea`（1409，`sea`，麻坡—馬六甲海峽南段）：`P(103.85, 1.18), P(102.50, 2.00), P(102.18, 2.15)`，引《瀛涯勝覽》；待補斷言 `start＝淡馬錫海峽 (103.85, 1.25)` 20 km、`end＝馬六甲港外海 (102.25, 2.19)` 20 km｜驗收=`node scripts/audit_map_accuracy.mjs --route=my-1409-ming-convoy-lane,my-1511-portuguese-approach,my-1409-muar-strait-sea && python3 scripts/check_route_landmarks.py --only=my-1409-ming-convoy-lane,my-1511-portuguese-approach,my-1409-muar-strait-sea`
 ☐ src/countries/malaysia/mycolonialPack.ts｜修正 `my-1786-light-arrival`（`sea`，2/4 落蘇門答臘）為 `P(99.9, 3.3), P(99.8, 4.2), P(100.0, 5.0), P(100.20, 5.42)`，並將 1824/1874 三條海路起訖端點微調離陸；待補斷言 `1786 end＝檳榔嶼外海 (100.33, 5.41)` 20 km｜驗收=`node scripts/audit_map_accuracy.mjs --route=my-1786-light-arrival && python3 scripts/check_route_landmarks.py --only=my-1786-light-arrival`
 
-## P1 批次
+## P1 批次（立即可執行之工作單）
 
-（注：凡涉及「新增路線年份尚無同年事件卡」者，須俟 `enrich` 先補事件卡或同步進場，以免觸發 `audit:map` `route-year-no-event` warn 棘輪。）
+> 注：需先補事件卡之 15 條四國 P1 新路線，前置事件工作單已同步排入 `docs/plans/2026-11-28/enrichment.md`；
+> 下列 `☐` 行所涉年份皆**已有同年事件卡**（或純為既有路線修海陸／補斷言），執行時不會觸發 `route-year-no-event` warn。
 
-- **批次 1：`src/countries/korea/koancientPack.ts`（依賴 612／645／663 事件卡）**
-  1. 補 `ko-612-sui`（612，`land`，隋軍自遼東城渡鴨淥江趨平壤與薩水退軍，引《隋書·高麗傳》）。
-  2. 補 `ko-645-anshi`（645，`land`，唐太宗渡遼澤拔遼東城圍安市城，引《舊唐書·高麗傳》）。
-  3. 補 `ko-663-baekgang-sea`（663，`sea`，唐羅水軍自熊津外海會於白村江口，與 `asukaPack.ts` 同史實互照）。
-- **批次 2：`src/countries/thailand/thayutthayaPack.ts`（1767 南路免等事件；1548／1378／1409 須先解決事件或空窗）**
-  1. 補 `th-1767-south-column`（1767，`land`，貢榜南路軍經土瓦／丹那沙林越地峽北圍大城；同年已有 1767 事件）。
-  2. 補 `th-1548-tabinshwehti`（1548，`land`，東吁德彬瑞蒂經三塔關首次圍大城；待補 1548 事件卡）。
-  3. 決定 `1352..1437` 空窗處置：擴 `thsukhothai.yearMax` 至 `1438` 或 `thayutthaya.yearMin` 下探 `1378` 後，方補 `1378` 素可泰納貢線與 `1409` 鄭和使暹羅海線（現階段 BLOCKED）。
-- **批次 3：`src/countries/vietnam/vndynastyPack.ts`**
-  1. 補 `vn-1407-ming-invasion`（1407，`land`，張輔分道自鎮南關／蒙自入東都；需同步補 1407 事件卡，現已有 1407 tick）。
-  2. 補 `vn-1427-chilang`（1427，`land`，藍山義軍支棱—昌江伏擊柳昇線；需補 1427 事件卡）。
-  3. 補 `vn-1786-tayson-first-north`（1786，`sea`／`land`，阮惠自富春北取昇龍扶黎滅鄭；需補 1786 事件卡）。
-- **批次 4：`src/countries/vietnam/vnnguyenPack.ts`**
-  1. 補 `vn-1883-thuan-an-sea`（1883，`sea`，法艦自峴港外海北襲順化順安砲台；需補 1883 事件卡）。
-  2. 補 `vn-1885-can-vuong`（1885，`land`，咸宜帝與尊室說自順化北奔廣治—宣光下勤王詔；需補 1885 事件卡）。
-- **批次 5：`src/countries/malaysia/mymalaccaPack.ts`**
-  1. 補 `my-1456-batu-pahat-sea`（1456，`sea`，敦霹靂扼麻坡—峇株巴轄海峽卻大城水師；需補 1456 事件卡）。
-  2. 檢核 `my-1511-sultan-retreat` 文案與幾何，補麻坡—巴莪段或細化 1511 末主退路註記。
-- **批次 6：`src/countries/malaysia/mycolonialPack.ts`**
-  1. 補 `my-1819-raffles-singapore`（1819，`sea`，萊佛士自檳榔嶼—馬六甲南航開港淡馬錫；需補 1819 事件卡，現已有 1819 tick）。
-  2. 補 `my-1841-brooke-sarawak`（1841，`sea`，布魯克自新加坡渡海入古晉助勃泥平亂；需補 1841 事件卡）。
-- **批次 7：`src/countries/thailand/thchakriPack.ts`**
-  1. 補 `th-1785-nine-armies`（1785，`land`，貢榜五路犯暹與拉瑪一世分道迎擊；需補 1785 事件卡）。
-  2. 補 `th-1827-vientiane`（1827，`land`，曼谷遣師經呵叻渡湄公河入永珍；需補 1827 事件卡）。
-- **批次 8：`src/countries/malaysia/mymerdekaPack.ts`**
-  1. 修正 `myp3-1965-sea-kl-to-melaka`（3/3 落陸，改取馬六甲海峽水面 `P(103.80, 1.20), P(103.3, 1.35), P(102.5, 1.95), P(102.18, 2.15)`）並移正 `1941`／`1963` 海路端點至海面。
-  2. 補 `my-1942-singapore-fall`（1942，`land`，日軍渡柔佛海峽入新加坡；需補 1942 事件卡，現已有 1942 tick）。
+☐ src/countries/thailand/thayutthayaPack.ts｜P1 補 `th-1767-south-column`（1767，`land`，貢榜南路軍經土瓦／丹那沙林越地峽北圍大城；1767 年事件卡已存在，用 `P(98.2, 14.08), P(99.3, 13.5), P(100.56, 14.35)` 等陸上點，引《緬甸編年》《阿瑜陀耶編年》註明示意非實測日程）｜驗收=`test -f src/countries/thailand/thayutthayaPack.ts && grep -q 'th-1767-south-column' src/countries/thailand/thayutthayaPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1767-south-column`
+☐ src/countries/malaysia/mymerdekaPack.ts｜P1 修 `myp3-1965-sea-kl-to-melaka`（3/3 落陸，改取馬六甲海峽水面 `P(103.80, 1.20), P(103.3, 1.35), P(102.5, 1.95), P(102.18, 2.15)`）並將 `myp3-1941-sea-landing`、`myp3-1963-sea-to-kuching`、`myp3-1963-sea-to-kota-kinabalu` 海路端點移至近海海面（須同 commit 由 `reports/route-accuracy-allowlist.json` 移除 `myp3-1965-sea-kl-to-melaka`）｜驗收=`node scripts/audit_map_accuracy.mjs --route=myp3-1965-sea-kl-to-melaka,myp3-1941-sea-landing,myp3-1963-sea-to-kuching,myp3-1963-sea-to-kota-kinabalu`
+☐ scripts/check_route_landmarks.py｜為馬來西亞 `mymerdekaPack` 6 條無斷言路線（`myp3-1941-sea-landing`、`myp3-1941-west-coast-retreat`、`myp3-1957-kl-proclamation`、`myp3-1963-sea-to-kuching`、`myp3-1963-sea-to-kota-kinabalu`、`myp3-1965-sea-kl-to-melaka`）補齊起／訖端點 `ASSERTS`（用 `python3 scripts/wp_coord.py --lang en` 核實市鎮／外海錨地座標，海港取外海點容差 20–30 km）｜驗收=python3 scripts/check_route_landmarks.py --only=myp3-1941-sea-landing,myp3-1941-west-coast-retreat,myp3-1957-kl-proclamation,myp3-1963-sea-to-kuching,myp3-1963-sea-to-kota-kinabalu,myp3-1965-sea-kl-to-melaka
+☐ scripts/check_route_landmarks.py｜為馬來西亞 `mymodernPack` 6 條無斷言路線（`myp4-1969-curfew-patrol`、`myp4-1971-policy-road`、`myp4-1991-north-south-road`、`myp4-1991-export-lane`、`myp4-2018-campaign-south`、`myp4-2018-borneo-coast`）補齊端點 `ASSERTS`｜驗收=python3 scripts/check_route_landmarks.py --only=myp4-1969-curfew-patrol,myp4-1971-policy-road,myp4-1991-north-south-road,myp4-1991-export-lane,myp4-2018-campaign-south,myp4-2018-borneo-coast
+☐ scripts/check_route_landmarks.py｜清零日本現存 8 條無斷言路線（`heiji-genji`、`nara-emishi`、`kam-yoritomo`、`muro-kannou`、`muro-meitoku`、`muro-onin`、`edo-1609-ryukyu`、`mj-1905-tsushima`）之起訖端點 `ASSERTS`（以日本舊國／港灣代表點核實，對馬海峽／蝦夷地等取容差 25–35 km 並寫明依據）｜驗收=python3 scripts/check_route_landmarks.py --only=heiji-genji,nara-emishi,kam-yoritomo,muro-kannou,muro-meitoku,muro-onin,edo-1609-ryukyu,mj-1905-tsushima
+☐ src/japanEras/packs/kofunPack.ts｜日本補線：為 527 年「磐井之亂」（同年已有 `kf-527-iwai`）補 `kofun-527-iwai` 行軍線（大和朝廷物部麁鹿火由畿內 `[700, 768]` 經瀨戶內／北九州登陸赴筑紫 `[412.3, 858.8]`，引《日本書紀》繼體紀，註明示意非實測日程，並同步於 `check_route_landmarks.py` 或下一條補斷言）｜驗收=`test -f src/japanEras/packs/kofunPack.ts && grep -q 'kofun-527-iwai' src/japanEras/packs/kofunPack.ts && node scripts/audit_map_accuracy.mjs --route=kofun-527-iwai`
+☐ src/japanEras/packs/naraPack.ts｜日本補線：為 784 年「遷都長岡京」（同年已有 `nr-784`）補 `nara-784-nagaoka` 遷都路線（自平城京 `[705, 762]` 北移山背長岡 `[692, 756]`，引《續日本紀》延曆三年紀）｜驗收=`test -f src/japanEras/packs/naraPack.ts && grep -q 'nara-784-nagaoka' src/japanEras/packs/naraPack.ts && node scripts/audit_map_accuracy.mjs --route=nara-784-nagaoka`
+☐ src/japanEras/packs/edoPack.ts｜日本補線（1615 大坂之陣）：為 `edo-1615-osaka` 補 `edo-1615-osaka-siege`（德川軍由京都二條 `[691.0, 753.2]` 南下赴大坂城 `[680.1, 776.9]`，引《徳川実紀》元和元年記）｜驗收=`test -f src/japanEras/packs/edoPack.ts && grep -q 'edo-1615-osaka-siege' src/japanEras/packs/edoPack.ts && node scripts/audit_map_accuracy.mjs --route=edo-1615-osaka-siege`
+☐ src/japanEras/packs/edoPack.ts｜日本補線（1637 島原・天草之亂）：為 `edo-1637-shimabara` 補 `edo-1637-shimabara-expedition`（幕府征討使自大坂／中國筋海陸南赴長崎島原原城方向 `[400.0, 855.0]`，引《徳川実紀》寬永十四—十五年記）｜驗收=`test -f src/japanEras/packs/edoPack.ts && grep -q 'edo-1637-shimabara-expedition' src/japanEras/packs/edoPack.ts && node scripts/audit_map_accuracy.mjs --route=edo-1637-shimabara-expedition`
+
+### 待前置事件卡完成後開單之 P1 候選（由 `enrichment.md` 先補事件卡）
+- **韓國 `koancientPack.ts`**：`ko-612-sui`（612 薩水）、`ko-645-anshi`（645 安市城）、`ko-663-baekgang-sea`（663 白村江，與 `asukaPack.ts` 互照）
+- **泰國 `thayutthayaPack.ts`／`thchakriPack.ts`**：`th-1548-tabinshwehti`（1548 第一次圍大城）、`th-1785-nine-armies`（1785 九軍之役）、`th-1827-vientiane`（1827 入永珍）；`1352..1437` 空窗（1378／1409）仍待先擴槽界
+- **越南 `vndynastyPack.ts`／`vnnguyenPack.ts`**：`vn-1407-ming-invasion`、`vn-1427-chilang`、`vn-1786-tayson-first-north`、`vn-1883-thuan-an-sea`、`vn-1885-can-vuong`
+- **馬來西亞 `mymalaccaPack.ts`／`mycolonialPack.ts`／`mymerdekaPack.ts`**：`my-1456-batu-pahat-sea`、`my-1819-raffles-singapore`、`my-1841-brooke-sarawak`、`my-1942-singapore-fall`
 
 ## 工具缺口（要雲端那層我來建）
 

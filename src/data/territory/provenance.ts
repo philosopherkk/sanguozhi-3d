@@ -134,12 +134,13 @@ export const JP_ERA_RINGS_RYUKYU_DASHED_NOTE_ZH =
 
 /**
  * 韓國、泰國、越南、馬來西亞四國色塊（`src/geo/asiaCountryDomains.ts`）的幾何出處。
- * 這四國沒有矢量化的歷史地圖可依，頂點由編者按通說圈定經緯度後手繪，
- * 所以 `approx` 必須為 true，註解亦不可宣稱「剪裁至海岸線」。
+ * 由 `scripts/gen_asia_country_domains.mjs` 將通說內陸包絡與 Natural Earth 1:10m
+ * 陸地求交集產生，使沿岸線貼合真實海岸線，惟內陸分區仍為示意、非歷史地圖集矢量化，
+ * 所以 `approx` 維持 true。
  */
 export const ASIA_COUNTRY_GEOMETRY_PROVENANCE: TerritoryGeometryProvenance = {
   approx: true,
   source:
-    '通說區域範圍以經緯度頂點手繪示意，疊於 Natural Earth 1:50m 陸地海岸線（公有領域）之上',
-  note: '僅作區域範圍對照，非現代行政區界、非地籍測量界線，亦非譚其驤《中國歷史地圖集》圖幅矢量化；實際界線隨年代變動，爭議見對應事件之起因／經過／結果。',
+    '以通說區域多邊形與 Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json，公有領域）求交集剪裁出海岸線，疊於 Natural Earth 底圖之上',
+  note: '海岸線已剪裁至 1:10m 真實岸線，惟內陸分區與國界仍僅作區域範圍對照，非現代行政區界或地籍界線，亦非譚其驤《中國歷史地圖集》圖幅矢量化；爭議見對應事件之起因／經過／結果。',
 }

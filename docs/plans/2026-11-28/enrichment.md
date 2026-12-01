@@ -181,6 +181,26 @@
 
 十五條全做完之後：`node scripts/audit_chengyu_coverage.mjs` 的 `無 event 連結` 必須仍是 51 或更低，`npm run gates` exit 0，才關 PR #143。
 
+## 四國行軍路線前置事件卡（供 `march` P1 接軌）
+
+> 下表 15 個歷史事件卡（與三層意譯＋四段詳情）目前喺四國 pack 缺卡，令 `march` P1 新行軍線不能單獨落地（否則觸發 `route-year-no-event` warn）。每補妥一張（含 `READINGS`／`DETAILS` 齊全），`march` 即可跟進畫線。
+
+☐ src/countries/korea/koancientPack.ts｜補 `612` 年高句麗—隋薩水之役事件卡（乙支文德破隋軍，引《隋書·高麗傳》或標通說整理；同步補 `DETAILS` 與 `READINGS` 三層）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -qE 'year:\s*612\b' src/countries/korea/koancientPack.ts && node scripts/country_check.mjs src/countries/korea/koancientPack.ts`
+☐ src/countries/korea/koancientPack.ts｜補 `645` 年唐太宗征高句麗・安市城之役事件卡（引《舊唐書·高麗傳》或標通說整理；同步補 `DETAILS` 與 `READINGS` 三層）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -qE 'year:\s*645\b' src/countries/korea/koancientPack.ts && node scripts/country_check.mjs src/countries/korea/koancientPack.ts`
+☐ src/countries/korea/koancientPack.ts｜補 `663` 年白村江之戰事件卡（唐・新羅水陸合兵破百濟與倭援軍，與 `asukaPack.ts` 互照；引《舊唐書》／《三國史記》或標通說整理）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -qE 'year:\s*663\b' src/countries/korea/koancientPack.ts && node scripts/country_check.mjs src/countries/korea/koancientPack.ts`
+☐ src/countries/thailand/thayutthayaPack.ts｜補 `1548` 年東吁德彬瑞蒂第一次圍大城事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/thailand/thayutthayaPack.ts && grep -qE 'year:\s*1548\b' src/countries/thailand/thayutthayaPack.ts && node scripts/country_check.mjs src/countries/thailand/thayutthayaPack.ts`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `1407` 年明張輔滅胡立交趾布政司事件卡（標正史或通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/vietnam/vndynastyPack.ts | grep -E 'year:\s*1407\b')" && node scripts/country_check.mjs src/countries/vietnam/vndynastyPack.ts`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `1427` 年藍山起義支棱—昌江大捷事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -qE 'year:\s*1427\b' src/countries/vietnam/vndynastyPack.ts && node scripts/country_check.mjs src/countries/vietnam/vndynastyPack.ts`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `1786` 年西山阮惠北伐扶黎滅鄭事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -qE 'year:\s*1786\b' src/countries/vietnam/vndynastyPack.ts && node scripts/country_check.mjs src/countries/vietnam/vndynastyPack.ts`
+☐ src/countries/vietnam/vnnguyenPack.ts｜補 `1883` 年法軍攻順安砲台與《癸未和約》事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/vietnam/vnnguyenPack.ts && grep -qE 'year:\s*1883\b' src/countries/vietnam/vnnguyenPack.ts && node scripts/country_check.mjs src/countries/vietnam/vnnguyenPack.ts`
+☐ src/countries/vietnam/vnnguyenPack.ts｜補 `1885` 年咸宜帝與尊室說《勤王詔》事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/vietnam/vnnguyenPack.ts && grep -qE 'year:\s*1885\b' src/countries/vietnam/vnnguyenPack.ts && node scripts/country_check.mjs src/countries/vietnam/vnnguyenPack.ts`
+☐ src/countries/malaysia/mymalaccaPack.ts｜補 `1456` 年敦霹靂於峇株巴轄海峽卻暹羅師事件卡（引《馬來紀年》通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/malaysia/mymalaccaPack.ts && grep -qE 'year:\s*1456\b' src/countries/malaysia/mymalaccaPack.ts && node scripts/country_check.mjs src/countries/malaysia/mymalaccaPack.ts`
+☐ src/countries/malaysia/mycolonialPack.ts｜補 `1819` 年萊佛士簽訂條約開港新加坡（淡馬錫）事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/malaysia/mycolonialPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/malaysia/mycolonialPack.ts | grep -E 'year:\s*1819\b')" && node scripts/country_check.mjs src/countries/malaysia/mycolonialPack.ts`
+☐ src/countries/malaysia/mycolonialPack.ts｜補 `1841` 年布魯克出任砂拉越拉惹事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/malaysia/mycolonialPack.ts && grep -qE 'year:\s*1841\b' src/countries/malaysia/mycolonialPack.ts && node scripts/country_check.mjs src/countries/malaysia/mycolonialPack.ts`
+☐ src/countries/thailand/thchakriPack.ts｜補 `1785` 年暹緬「九軍之役」事件卡（拉瑪一世禦貢榜軍，標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -qE 'year:\s*1785\b' src/countries/thailand/thchakriPack.ts && node scripts/country_check.mjs src/countries/thailand/thchakriPack.ts`
+☐ src/countries/thailand/thchakriPack.ts｜補 `1827` 年曼谷征討昭阿努・入永珍事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -qE 'year:\s*1827\b' src/countries/thailand/thchakriPack.ts && node scripts/country_check.mjs src/countries/thailand/thchakriPack.ts`
+☐ src/countries/malaysia/mymerdekaPack.ts｜補 `1942` 年新加坡英軍降伏與日據開始事件卡（標通說整理＋`DETAILS`/`READINGS` 三層；注意傷亡數字標 `disputed: true`）｜驗收=`test -f src/countries/malaysia/mymerdekaPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/malaysia/mymerdekaPack.ts | grep -E 'year:\s*1942\b')" && node scripts/country_check.mjs src/countries/malaysia/mymerdekaPack.ts`
+
 ## 禁止事項
 
 - 嚴禁灌水：不得把 `desc` 換句話說充當 `causes`/`course`，不得在三層重述同一句話，不得在同模組 ≥3 個事件使用相同 ≥12 字樣板句，不得寫「影響深遠」「具有重要意義」等空話。
