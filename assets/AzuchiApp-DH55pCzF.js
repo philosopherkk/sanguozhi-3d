@@ -1,1 +1,0 @@
-import{t as e}from"./vendor-react-i0CuBQFa.js";import{DeepDiveApp as t}from"./DeepDiveApp-Bshf_IlK.js";import{AZUCHI_PACK as n}from"./azuchiPack-D-GlWp2i.js";var r=e();function i(){return(0,r.jsx)(t,{pack:n})}export{i as AzuchiApp};
