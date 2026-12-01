@@ -4138,3 +4138,33 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 1. `battles.json` 仲有多條同類（本次只食晒每批列出的頭四條），下輪照本輪做法：查卷→補 quote→記帳→逐條 commit；卷次速查：明帝紀03、齊王紀04、曹休傳09、樂進傳17、王平傳43、周瑜傳54、陸遜傳58、諸葛恪傳64。
 2. 引文遇原卷簡式字形（如「惊」）或西曆夾注：截段或「……」分段，兩段各自驗證。
 3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）；PR #200 仍待合併。
+
+
+## 第 70 輪（2026-12-01 21:10–21:25，達 12 項上限收工）
+
+### 1) 起點
+
+- 主線已合併各分支成果（73f26ddd 等），本輪 BASE ＝ `c2b91710`（rebase 顯示 up to date）。
+- 計畫軌 citations 仍見底（剩 0 條）；佇列「出處具名但無原文」1035 條起跳。
+
+### 2) 本輪項目（13 項佇列行／6 個 commit）
+
+1. `src/qinhan/data/chengyuBridge.ts#suwu`（未查證行）：`classicQuote`「天雨雪，武臥嚙雪與旃毛並咽之，數日不死。」已存在，`qsrc.py '漢書/卷054'` 匹配 1 處，無需改資料，直接 `--mark`（漢書/卷054）＋`--check` exit 0。帳本 426→427，已查證 344→345。
+2. `src/data/chinaPlacesProvenance.ts` 四行（洛陽／成都＋建業／許）：`ChinaPlaceProvenanceRow` 介面無 `quote` 欄，照 leaders 行既定口徑在 `source` 末補「；通說整理，非逐字引文」，原因係**結構無引文欄**（所涉《後漢書·郡國志》《三國志》諸卷在 Wikisource 均有正文）。
+3. `src/data/factionArticles.ts` 八行（黃巾／董卓／東漢朝廷／袁紹／袁術／呂布／劉表／劉璋）：`FactionArticleRef` 介面同樣無 `quote` 欄，同口徑補通說標註；分兩批 commit，`git diff` 每批核過只動 source 四行。
+
+### 3) 數字變動
+
+- 「出處具名但無原文」1035→1027→1023（本輪清 12 行，佇列頭條已推進至新檔）。
+- 帳本 426→427；已查證 345、未查證 0、意譯 182；引文表錯誤 0、提醒 44。
+
+### 4) 收工閘門
+
+- tsc、build、lint、gates 全綠（與基線一致）；probe SKIP（無 UI 差異）；chars 0 項；selfcheck --commits 命中 0 處／6 個 commit。
+- 資料檔改動前後各跑 `npx tsc -b`（皆 exit 0）。
+
+### 5) 剩餘佇列（交下輪）
+
+1. `factionArticles.ts` 尚有多條同類行（同一介面無引文欄，照本輪做法批量補標註即可）。
+2. 具 `quote` 欄而可補原文的條目仍會輪到，照 hf-accuracy 分級：qsrc 匹配→補 quote→記帳。
+3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
