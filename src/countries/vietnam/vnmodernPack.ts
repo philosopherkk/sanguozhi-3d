@@ -300,8 +300,8 @@ export const VNMODERN_PACK: JapanDeepDivePack = {
   keyYears: [1954, 1968, 1975, 1986],
   territoryByYear: {
     1945: { vn_north: F.vietminh, vn_central: F.vietminh, vn_south: F.vietminh },
-    1954: { vn_north: F.drv, vn_central: F.sviet, vn_south: F.sviet },
-    1968: { vn_north: F.drv, vn_central: F.rgv, vn_south: F.rgv },
+    1954: { vn_north: F.drv, vn_central_n: F.drv, vn_central_s: F.sviet, vn_south: F.sviet },
+    1968: { vn_north: F.drv, vn_central_n: F.drv, vn_central_s: F.rgv, vn_south: F.rgv },
     1975: { vn_north: F.drv, vn_central: F.drv, vn_south: F.drv },
     1986: { vn_north: F.sr, vn_central: F.sr, vn_south: F.sr },
   } as Record<number, Record<string, string>>,
@@ -655,11 +655,13 @@ export const VNMODERN_PACK: JapanDeepDivePack = {
       '三域並作越盟之色，示八月革命旬日之間政令遍於三圻、《獨立宣言》以南北一國自任。此色示一時之勢而非九年之實：' +
       '九月下旬法軍借英艦入南圻，中國軍隊入北圻受降，順化之舊官未盡去；本年之北色與南色同，其分野在此後九年之戰。',
     1954:
-      '北作越南民主共和國之色，中、南作越南國之色，示日內瓦約文所定兩撤軍之區各立其政。此非約文許其為政治之界——' +
+      '北圻與中圻之北（清化—廣平）作越南民主共和國之色，中圻之南（順化—芽莊）與南圻作越南國之色，' +
+      '示日內瓦約文所定兩撤軍之區各立其政，清化—廣平在十七度線附近以北，不畫入南方。此非約文許其為政治之界——' +
       '約文明言分界線為臨時，而兩年之選舉終不成，故色之不可移即此約之實。十七度線之所在為示意之線，非測繪之界；' +
       '南方之親越者與北方之南徙者皆不著色，惟於說明言之。',
     1968:
-      '三域之色與1954年同，示戊申之役未改地圖上之域：越方之兵力藏於鄉里，不著成片之色，故但畫其攻擊西貢、順化之線。' +
+      '諸塊之色與1954年同：北圻與中圻之北屬越南民主共和國，中圻之南與南圻屬越南共和國，' +
+      '示戊申之役未改地圖上之域：越方之兵力藏於鄉里，不著成片之色，故但畫其攻擊西貢、順化之線。' +
       '此色之不可信處正在此——名籍上之南方屬南越，而鄉里之稅與征丁行於另一政令；年輪中顏色不動而政令已分，' +
       '是本包最當留意之一年。美軍之眾不著色，以其出沒而無其地。',
     1975:
