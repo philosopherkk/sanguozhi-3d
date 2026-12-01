@@ -353,6 +353,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
     {
       id: 'mu-1467',
       year: 1467,
+      critical: true,
       title: '應仁之亂',
       desc: '細川與山名等在京大戰，幕府權威崩解，進入戰國時代。',
       factions: [F.shugo, F.ashikaga],

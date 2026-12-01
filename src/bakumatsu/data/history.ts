@@ -6,6 +6,7 @@ export const BAKUMATSU_EVENTS: EraEvent[] = [
   {
     id: '1853-perry',
     year: 1853,
+    critical: true,
     month: 7,
     day: 8,
     datePrecision: 'day',

@@ -702,6 +702,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1603-open',
       year: 1603,
+      critical: true,
       title: '家康任征夷大將軍，幕府開府',
       desc: '關原（1600）之後德川氏掌握關東，1603年家康在江戶開府。朝廷仍在京都，將軍由將軍家與御三家承襲。',
       factions: ['幕府直轄', '諸藩'],
@@ -712,6 +713,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1604-matsumae',
       year: 1604,
+      critical: true,
       title: '蠣崎慶廣拜謁，賜姓松前、給黑印',
       desc: '蠣崎慶廣歸順幕府，獲賜「松前」之姓與黑印御朱印船貿易牌照。其有效範圍是渡島南部與沿岸交易場，不是整個蝦夷。',
       factions: ['松前藩'],
@@ -722,6 +724,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1609-ryukyu',
       year: 1609,
+      critical: true,
       title: '島津入侵琉球，尚寧王被押至江戶',
       desc: '薩摩藩兵渡海攻琉球，國王尚寧被押到江戶拜謁將軍。琉球王國不被吞併，繼續統治沖繩本島以外諸島，一面納貢薩摩、一面受明清冊封。',
       factions: ['諸藩', '琉球國'],
@@ -771,6 +774,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       location: '長崎',
       type: 'politics',
       source: '日本近世史通說（鎖國令系列）',
+      note: '鎖國令為通商與海禁之制令，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical；其影響見其後通商條約諸條。',
     },
     {
       id: 'edo-1657-meireki',
@@ -926,6 +930,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1853-kurofune',
       year: 1853,
+      critical: true,
       title: '培理艦隊入江戶灣',
       desc: '四艘船入浦賀，呈遞國書；幕府破例向諸藩諮詢。翌年再至，1854年締結日美和親條約，開下田、箱館。逐月詳圖在「幕末」。',
       factions: ['幕府直轄'],

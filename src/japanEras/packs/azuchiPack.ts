@@ -322,6 +322,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     {
       id: 'az-1573',
       year: 1573,
+      critical: true,
       title: '放逐足利義昭',
       desc: '信長放逐將軍義昭，室町幕府實質終結，進入織田霸權期。',
       factions: ['織田'],
@@ -334,6 +335,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     {
       id: 'az-1582',
       year: 1582,
+      critical: true,
       title: '本能寺之變',
       desc: '信長死於本能寺。秀吉中國大返還，山崎擊敗光秀。',
       factions: ['織田', '豐臣'],
@@ -376,6 +378,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     {
       id: 'az-1590',
       year: 1590,
+      critical: true,
       title: '小田原征伐',
       desc: '秀吉滅後北條，名義統一列島；家康移封關東。',
       factions: ['豐臣', '北條', '德川'],
@@ -386,6 +389,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     {
       id: 'az-1600',
       year: 1600,
+      critical: true,
       title: '關原之戰',
       desc: '德川東軍勝，豐臣政權轉入守勢。',
       factions: ['德川', '豐臣'],
