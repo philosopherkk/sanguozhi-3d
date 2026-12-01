@@ -442,8 +442,11 @@ const CHECKS = {
     desc: '人物格欄數與頭像尺寸',
     needs: [
       N(/\.kid-people__grid$/, '.kid-people__grid', 'base', 'display', is('grid'), 'grid'),
-      N(/\.kid-people__grid$/, '.kid-people__grid', 'base', 'grid-template-columns', like(/^repeat\(\s*3\s*,/), 'repeat(3, 1fr)'),
-      N(/\.kid-people__grid$/, '.kid-people__grid', 'desktop', 'grid-template-columns', like(/^repeat\(\s*5\s*,/), 'repeat(5, 1fr)'),
+      // 欄數只可縮不可撐：固定三欄在 390px 視窗會把版面撐到 459px（kid_probe 實測），
+      // 故錨點改鎖「隨寬度增減之格線＋格寬下限」，下限由後面兩條數值守住。
+      N(/\.kid-people__grid$/, '.kid-people__grid', 'base', 'grid-template-columns', like(/^repeat\(\s*auto-fill\s*,\s*minmax\(/), 'repeat(auto-fill, minmax(min(100%, var(--kid-people-min)), 1fr))'),
+      N(/\.kid-people__grid$/, '.kid-people__grid', 'base', '--kid-people-min', atLeast(120), '124px'),
+      N(/\.kid-people__grid$/, '.kid-people__grid', 'desktop', '--kid-people-min', atLeast(100), '104px'),
       N(/\.kid-people button$/, '.kid-people button', 'base', 'min-height', atLeast(64), 'var(--kid-tap)'),
       N(/\.kid-people button$/, '.kid-people button', 'base', 'font-size', atLeast(22), 'var(--kid-font)'),
       N(/\.kid-people \.person-portrait$/, '.kid-people .person-portrait', 'base', 'width', atLeast(96), '96px'),
