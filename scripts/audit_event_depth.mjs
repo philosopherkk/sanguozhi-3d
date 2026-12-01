@@ -358,6 +358,7 @@ for (const key of Object.keys(LAYERS)) {
         layer: cfg.label,
         min: cfg.min,
         chars: n,
+        text: value.replace(/\s+/g, ''),
         preview: value.replace(/\s+/g, '').slice(0, 18),
       })
     }
@@ -409,6 +410,31 @@ for (const key of Object.keys(LAYERS)) {
     below: lens.filter((n) => n < cfg.min).length,
   }
 }
+/**
+ * 系列級方法註記：同一檔、同一層、完全相同嘅一句貼咗喺 ≥3 個事件上。
+ * 呢啲唔係「某一條寫得太短」，而係一批同類微事件共用一段方法說明（civilWarPack
+ * 嘅城市易手 18 條共用同一句 34 字）。逐條要求湊到 300 字只會逼 agent 灌水，
+ * 而灌水正正係呢支審計要防嘅嘢。所以呢類唔列入 `--todo` 工作單。
+ * 統計冇靜靜消失：layerStats／戰區 below 照樣計佢哋，報告亦另列一節；
+ * 真要加厚就補真正內容，句子一變成獨一無二，自然返返喺清單入面。
+ */
+const SERIES_MIN_EVENTS = 3
+const sharedCount = new Map()
+for (const t of layerTargets) {
+  if (!t.text) continue
+  const k = `${t.file}|${t.layer}|${t.text}`
+  sharedCount.set(k, (sharedCount.get(k) ?? 0) + 1)
+}
+const layerSeries = []
+for (let i = layerTargets.length - 1; i >= 0; i--) {
+  const t = layerTargets[i]
+  if (t.text && (sharedCount.get(`${t.file}|${t.layer}|${t.text}`) ?? 0) >= SERIES_MIN_EVENTS) {
+    layerSeries.push(layerTargets.splice(i, 1)[0])
+  }
+}
+const seriesGroups = new Set(layerSeries.map((t) => `${t.file}|${t.layer}|${t.text}`))
+const SERIES_NOTE = `共用方法註記 ${seriesGroups.size} 組／${layerSeries.length} 條`
+
 const layerMissing = {
   小學生: layerStats.university.entries - layerStats.elementary.entries,
   中學生: layerStats.university.entries - layerStats.secondary.entries,
@@ -483,6 +509,8 @@ if (argv.some((a) => a === '--todo' || a.startsWith('--todo='))) {
         .join('／') +
       `）｜已列 ${picked.length} 條` +
       (showEvent ? `｜起因經過結果缺口最短 ${shortest.length} 條` : '（加 --all 連起因／經過／結果缺口一起列）') +
+      `\n${SERIES_NOTE}唔列工作單（同一句喺同檔同層出現 ≥${SERIES_MIN_EVENTS} 個事件，屬系列級方法註記；` +
+      `湊字等於灌水，要加厚就補真正內容）` +
       `\n做完跑：node scripts/audit_event_depth.mjs --todo=${picked.length}`,
   )
   process.exit(0)
@@ -578,6 +606,26 @@ if (has('--json')) {
     '注意：沒有 READINGS 的日本 pack 仍會顯示三層，因為 DeepDiveApp 會用 events 的 desc／note／source 自動填充。' +
       '那屬於佔位文字，不是加厚成果；判斷好壞要看上面「筆數／中位」而非面板是否有字。',
   )
+  L.push('')
+  L.push(`### ${SERIES_NOTE}（唔列為工作單）`)
+  L.push('')
+  L.push(
+    `判準：同一檔、同一層、完全相同嘅一句出現喺 ≥${SERIES_MIN_EVENTS} 個事件。呢類係一批同類微事件共用嘅` +
+      '方法說明，唔係某一條寫得太短；逐條湊字等於逼 agent 灌水。要加厚就補真正內容（句子一變獨一無二就返返清單）。',
+  )
+  L.push('')
+  L.push('| 檔 | 層 | 共用事件數 | 現字數 | 句子 |')
+  L.push('|---|---|---|---|---|')
+  const seriesRows = new Map()
+  for (const t of layerSeries) {
+    const k = `${t.file}|${t.layer}|${t.text}`
+    const row = seriesRows.get(k) ?? { ...t, n: 0 }
+    row.n += 1
+    seriesRows.set(k, row)
+  }
+  for (const r of [...seriesRows.values()].sort((a, b) => b.n - a.n).slice(0, 20)) {
+    L.push(`| \`${r.file}\` | ${r.layer} | ${r.n} | ${r.chars} | ${r.text.slice(0, 40)}… |`)
+  }
   L.push('')
   L.push('## 三層待補清單（缺口最大的前 20 條：檔:行｜層｜現字數）')
   L.push('')
