@@ -64,8 +64,7 @@ npm run lint > /tmp/lint-<key>.log 2>&1; echo lint=$?
 sh scripts/agent-probe-if-ui.sh "${BASE:-origin/main}"     # 僅於改動 UI／CSS 時才跑手機 Chrome 探針
 npm run gates > /tmp/gates-after-<key>.log 2>&1; echo gates=$?   # 單項可先用 --only=<閘門名> 快驗
 sh scripts/agent-report.sh <key> <BASE> > /tmp/report-<key>.txt
-git push --force-with-lease origin agent/<key>
-sh scripts/agent-run.sh end <key>           # 最後一個指令
+sh scripts/agent-run.sh end <key>           # 最後一個指令（只在本機 commit，不 push；每日 08:00 統一收割推送）
 ```
 
 ## 鐵律

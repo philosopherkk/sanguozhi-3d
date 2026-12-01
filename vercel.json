@@ -1,4 +1,11 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "agent/*": false,
+      "harvest/*": false
+    }
+  },
   "rewrites": [
     { "source": "/api/grok/:path*", "destination": "https://grokipedia.com/:path*" }
   ]

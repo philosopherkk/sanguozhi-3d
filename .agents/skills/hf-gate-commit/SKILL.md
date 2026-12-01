@@ -1,6 +1,6 @@
 ---
 name: hf-gate-commit
-description: Run pre-commit self-checks, conditional mobile probe, build/lint/gates, push, and generate the final report for any scheduled historyfirst agent. Use before every commit and at wrap-up.
+description: Run pre-commit self-checks, conditional mobile probe, build/lint/gates, and generate the final report for any scheduled historyfirst agent (local commits only; daily 08:00 harvest pushes once). Use before every commit and at wrap-up.
 ---
 
 # gate-commit｜提交前自檢與收工流程
@@ -25,10 +25,9 @@ npm run lint > /tmp/lint.log 2>&1; echo lint=$?; tail -n 10 /tmp/lint.log
 sh scripts/agent-probe-if-ui.sh "${BASE:-origin/main}"
 npm run gates > /tmp/gates-after.log 2>&1; echo gates=$?; tail -n 20 /tmp/gates-after.log
 sh scripts/agent-report.sh <key> "${BASE:-origin/main}" > /tmp/report.txt
-git push --force-with-lease origin agent/<key>
-git ls-remote origin refs/heads/agent/<key>
 sh scripts/agent-run.sh end <key>
 ```
+- 本機代理一律只在本機 `agent/<key>` commit，**不執行 `git push`**（每日 08:00 HKT 由收割排程統一推一次並部署 Vercel／Pages）。
 - `agent-probe-if-ui.sh` 僅於改動 `.tsx`/`.css`/`.html` 時啟動 Chrome，其餘資料或腳本輪次會直接印 `mp=SKIP(no-ui-diff)`。
 - 若 `gates` 非 0，檢查 `/tmp/gates-after.log` 結尾「惡化」區；若是你的 commit 造成，先 `git revert` 再重驗。
 - 將 `/tmp/report.txt` 補齊完成項目、放棄清單與下輪建議作為最終輸出。
