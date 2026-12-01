@@ -4168,3 +4168,37 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 1. `factionArticles.ts` 尚有多條同類行（同一介面無引文欄，照本輪做法批量補標註即可）。
 2. 具 `quote` 欄而可補原文的條目仍會輪到，照 hf-accuracy 分級：qsrc 匹配→補 quote→記帳。
 3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
+
+
+## 第 71 輪（2026-12-01 22:36–22:44，接力 28 分鐘预算，按 12 項上限收工）
+
+### 1) 起點
+
+- `git rebase origin/main` 重放本分支 7 個 commit 至新 HEAD `ba7787d1`（up to date 後再 rebase 成功，無衝突）。BASE ＝ `ba7787d1`。
+- 計畫軌 citations 仍見底（剩 0 條）；佇列「出處具名但無原文」1023 條起跳。
+
+### 2) 本輪項目（172 項佇列行／6 個 commit，均為同口徑批量）
+
+1. `src/data/factionArticles.ts` 八行（馬超／韓遂、公孫氏、曹魏、蜀漢＋孫吳、西晉、其他／未定、五溪蠻）：`FactionArticleRef` 介面無 `quote` 欄，照第 70 輪口徑在 `source` 末補「；通說整理，非逐字引文」；每批 `git diff --stat` 核過只動 source 行（commit `ff0dc8b4`／`99862c1c`）。
+2. `src/data/factions.json` 十五行：JSON 無引文欄，正則批量補標註；18 行中 3 行（曹操／劉備／孫權）本來就無 `source` 欄、不入佇列，覆核確認未誤動（commit `e44c1469`）。
+3. `src/data/marchRoutes.ts` 四十八行：`MarchRoute` 介面無 `quote` 欄。⚠ 首批正則把標註插進多段串接（`'…' + '…'`）嘅第一段之後，令九條 source 文字順序漂移——即時用舊檔逐條對拍揪出 9 處，重写為「整段合併後先補標註」，覆核舊 48 新 48、超出標註範圍 0 處先 commit（`56d64899`）。教訓：**多段串接欄位要合併後再改，改完必逐條對拍舊文**。
+4. `src/data/people.json` 七十行：無 `quote` 欄（`Person` 型別有 `quote?`，本檔未用），補通說標註，JSON 重載驗證有效（commit `bf5bfc05`）。
+5. `src/data/personProfiles.ts` 三十一行：`PersonProfile` 介面無 `quote` 欄。⚠ 首次正則尾段 `(?:\s*\+\s*'…')+` 用 `+` 只匹配串接式，單段 source 全部 0 匹配——發現後改 `*` 重做，替換 31 塊、覆核 0 異常（commit `c9108c33`）。
+
+原因均為**結構無引文欄**；所涉《三國志》諸卷《後漢書》《晉書》在 Wikisource 均有正文，下輪如要為具 `quote?` 欄之結構（people.json）補逐字原文，照 hf-accuracy 分級做法可升級任何一條。
+
+### 3) 數字變動
+
+- 「出處具名但無原文」1023→882（本輪清 172 行，含 marchRoutes 48、people 70 兩批大檔）。
+- 帳本 427 不變（本輪無新逐字引文）；已查證 345、未查證 0、意譯 182；引文表錯誤 0、提醒 44。
+
+### 4) 收工閘門
+
+- tsc、build、lint、gates 全綠（與基線一致）；probe SKIP（無 UI 差異）；chars 0 項；selfcheck --commits 命中 0 處。
+- 資料檔每批改動前後各跑 `npx tsc -b`（皆 exit 0）；JSON 檔改後重載驗證。
+
+### 5) 剩餘佇列（交下輪）
+
+1. 「出處具名但無原文」尚 882 條：無引文欄結構照本輪口徑批量補標註；具 `quote` 欄者（如 battles、EraEvent 對應 READING）優先補原文。
+2. marchRoutes／people 等已標通說，若日後要升級逐字引文，本輪舊文可由 git 歷史取回比對。
+3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
