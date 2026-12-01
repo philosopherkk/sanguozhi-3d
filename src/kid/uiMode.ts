@@ -14,11 +14,14 @@ import { useSyncExternalStore } from 'react'
 export type UiMode = 'kid' | 'classic'
 
 /**
- * 簡易版是否為新訪客預設。使用者已裁定「預設簡易版」，但簡易版由本機代理
- * 逐行完成，未收口前若作預設，半成品會直接見到讀者；故先維持 false，
- * 只有 `?ui=kid` 或按「切換到簡易版」才進入。收口覆核通過後由雲端層改為 true。
+ * 簡易版是否為新訪客預設。使用者已裁定「預設簡易版」（第 0 期裁定 1）；
+ * 第 3 期收口覆核已通過——`audit_kid_ui.mjs --all` 25 條全綠、`--teeth`
+ * 352 次破壞全數咬到、`npm run gates` 全綠，並經手機與桌面預覽實測，
+ * 故由雲端層在此改為 true。
+ * 帶 `?e=`／`?y=` 的舊分享連結（且未存過偏好）仍入詳細版；已按過切換的
+ * 使用者照自己的偏好走。
  */
-export const KID_IS_DEFAULT = false
+export const KID_IS_DEFAULT = true
 
 const KEY = 'hf.uiMode'
 const EVENT = 'hf:ui-mode'

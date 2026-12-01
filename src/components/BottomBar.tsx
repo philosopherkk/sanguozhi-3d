@@ -27,6 +27,8 @@ import {
   useTopic,
   type AppTopic,
 } from '../state/TopicContext'
+import { setUiMode } from '../kid/uiMode'
+import { S } from '../kid/strings'
 
 const LEVELS: { id: ReadingLevel; label: string }[] = [
   { id: 'elementary', label: '小學' },
@@ -390,6 +392,14 @@ export function BottomBar() {
           onClick={() => toggle('bookmarks')}
         >
           書籤{prefs.bookmarks.length ? ` ${prefs.bookmarks.length}` : ''}
+        </button>
+        {/* 詳細版 → 簡易版：同一套 URL，換的是介面而非內容 */}
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          onClick={() => setUiMode('kid')}
+        >
+          {S.toKid}
         </button>
       </nav>
     </>

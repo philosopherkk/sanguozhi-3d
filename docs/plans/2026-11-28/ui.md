@@ -2,7 +2,8 @@
 
 > **排程中**（`ui` 軌道，`10 2,6,10,15,19` HKT，24/7 輪值；11-28 舊文寫 `10 2,14` 已過時）。
 > 四條裁定已於 2026-11-28 定案（見「裁定」）；第 0 期工具與骨架已交付，第 1–2 期 20 條已併入 main，
-> 第 3 期尚餘 5 條 `☐`。收口（`kid_probe` 全綠＋預設開關）由雲端層做，唔係代理行。
+> 第 3 期 5 條 `☐` 已全部完成並收口（12-01 雲端層）：`audit_kid_ui.mjs --all` 25 條全綠、
+> `--teeth` 咬足破壞、`kid_probe.mjs` 真瀏覽器全綠，`KID_IS_DEFAULT` 已改為 `true`（新訪客見簡易版）。
 > ⚠ 新開工作單**唔好另起日期目錄**：`agent-queue.mjs` 嘅 `planDir()` 只讀 `docs/plans/` 入面
 > 字典序最尾嗰個 `YYYY-MM-DD/`，新開一個會把現有五條軌道全部遮蔽（代理即刻收到「無此軌道」）。
 > 要 rolling 請把全部軌道一齊搬過去。
@@ -91,7 +92,7 @@
 
 第 0 期交付時嘅兩個偏差（雲端層決定，記低免得代理照舊文做）：
 
-- `uiMode.ts` 加咗 `KID_IS_DEFAULT = false`：裁定 1「預設簡易版」**收口覆核通過先開**，未完成之前新訪客仍見詳細版，只有 `?ui=kid` 或「切換到簡易版」先入簡易版——半成品唔可以直接見讀者。
+- `uiMode.ts` 嘅 `KID_IS_DEFAULT`：第 0 期交付時為 `false`（半成品唔可以直接見讀者，新訪客仍見詳細版，只有 `?ui=kid` 或「切換到簡易版」先入簡易版）；12-01 收口覆核通過後改為 `true`，即裁定 1「預設簡易版」生效。帶 `?e=`／`?y=` 嘅舊分享連結與已存過偏好者不受影響。
 - 故事資料拆成 `src/kid/stories.ts`（純函式：`storiesFrom`／`peopleFrom`／`storiesAt`／`prevStoryYear`／`nextStoryYear`）＋`src/kid/useKidStories.ts`（按時代動態載入 pack）；未接轉接器嘅時代 `status: 'unsupported'`，由 `KidShell` 設 `data-kid-legacy` 保留舊側欄。
 
 ## 第 1 期：三屏骨架（代理）
@@ -125,11 +126,11 @@
 
 ☑ src/kid/KidSettings.tsx｜`<div className="kid-settings">`：開合掣 `<button type="button" aria-expanded={open}><Icon name="settings" /><span>{S.settings}</span></button>`；展開後：`S.fontSize` 三粒（`setFontStep` 對應 `FONT_STEPS` 第 1／3／4 級，`<Icon name="text-size" />`＋`S.fontSmall／S.fontMid／S.fontBig`）、`S.dayNight` 兩粒（`setTheme`，`<Icon name="sun" />{S.day}`／`<Icon name="moon" />{S.night}`）、`S.level` 三粒（`setLevel('elementary'／'secondary'／'university')`＝`S.levelEasy／S.levelMid／S.levelDeep`）；目前選項 `aria-pressed`；最後 `setUiMode('classic')`＝`{S.toClassic}`；setter 全部用 `readingPrefs` 現有嘅｜驗收=node scripts/audit_kid_ui.mjs --require=settings
 ☑ src/kid/kid.css｜`.kid-settings button` `min-height`／`min-width` 用 `var(--kid-tap)`、`font-size: var(--kid-font)`；`.kid-settings [aria-pressed="true"]` `outline: 4px solid var(--accent)`｜驗收=node scripts/audit_kid_ui.mjs --require=settings-size
-☐ src/components/BottomBar.tsx｜詳細版底欄加一粒 `切換到簡易版`：`import { setUiMode } from '../kid/uiMode'`，`onClick={() => setUiMode('kid')}`，其他唔郁｜驗收=node scripts/audit_kid_ui.mjs --require=to-kid
-☐ src/kid/Breadcrumb.tsx｜`<ol className="kid-crumbs" aria-label={S.stepOf(props.step, S.steps.length)}>`；`S.steps.map((label, i) => <li aria-current={i + 1 === props.step ? 'step' : undefined} data-done={i + 1 <= props.step ? '' : undefined}>{label}</li>)`｜驗收=node scripts/audit_kid_ui.mjs --require=breadcrumb
-☐ src/kid/FirstVisit.tsx｜第一次入站：`localStorage.getItem('hf.kid.seen')` 讀；`props.dismissed` 變真時 `localStorage.setItem('hf.kid.seen', '1')` 並收起；未見過就顯示 `<p className="kid-hint"><Icon name="hand" size={48} />{S.hintPick}</p>`；唔准彈窗（`role="dialog"`／`<dialog>`／`aria-modal` 都唔准）｜驗收=node scripts/audit_kid_ui.mjs --require=onboarding
-☐ src/kid/TimeDock.tsx｜桌面鍵盤：`useEffect` 內 `window.addEventListener('keydown', onKey)`、清理時 `removeEventListener('keydown', onKey)`；`'ArrowLeft'`＝`step(-1)`、`'ArrowRight'`＝`step(1)`、`' '`＝播放／停，三個都 `e.preventDefault()`；焦點喺 `input, textarea, select` 或 `isContentEditable` 時直接 return｜驗收=node scripts/audit_kid_ui.mjs --require=keys
-☐ src/kid/kid.css｜`@media (prefers-reduced-motion: reduce)` 內 `.kid-shell * { transition: none; animation: none; scroll-behavior: auto }`｜驗收=node scripts/audit_kid_ui.mjs --require=motion
+☑ src/components/BottomBar.tsx｜詳細版底欄加一粒 `切換到簡易版`：`import { setUiMode } from '../kid/uiMode'`，`onClick={() => setUiMode('kid')}`，其他唔郁｜驗收=node scripts/audit_kid_ui.mjs --require=to-kid
+☑ src/kid/Breadcrumb.tsx｜`<ol className="kid-crumbs" aria-label={S.stepOf(props.step, S.steps.length)}>`；`S.steps.map((label, i) => <li aria-current={i + 1 === props.step ? 'step' : undefined} data-done={i + 1 <= props.step ? '' : undefined}>{label}</li>)`｜驗收=node scripts/audit_kid_ui.mjs --require=breadcrumb
+☑ src/kid/FirstVisit.tsx｜第一次入站：`localStorage.getItem('hf.kid.seen')` 讀；`props.dismissed` 變真時 `localStorage.setItem('hf.kid.seen', '1')` 並收起；未見過就顯示 `<p className="kid-hint"><Icon name="hand" size={48} />{S.hintPick}</p>`；唔准彈窗（`role="dialog"`／`<dialog>`／`aria-modal` 都唔准）｜驗收=node scripts/audit_kid_ui.mjs --require=onboarding
+☑ src/kid/TimeDock.tsx｜桌面鍵盤：`useEffect` 內 `window.addEventListener('keydown', onKey)`、清理時 `removeEventListener('keydown', onKey)`；`'ArrowLeft'`＝`step(-1)`、`'ArrowRight'`＝`step(1)`、`' '`＝播放／停，三個都 `e.preventDefault()`；焦點喺 `input, textarea, select` 或 `isContentEditable` 時直接 return｜驗收=node scripts/audit_kid_ui.mjs --require=keys
+☑ src/kid/kid.css｜`@media (prefers-reduced-motion: reduce)` 內 `.kid-shell * { transition: none; animation: none; scroll-behavior: auto }`｜驗收=node scripts/audit_kid_ui.mjs --require=motion
 
 ## 收口（雲端層覆核，唔係代理行）
 

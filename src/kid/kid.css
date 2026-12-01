@@ -338,3 +338,12 @@ html[data-ui='kid'] .people-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* 減少動態：使用者要求少郁，就一律唔郁（包括年份平滑捲動）*/
+@media (prefers-reduced-motion: reduce) {
+  .kid-shell * {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
