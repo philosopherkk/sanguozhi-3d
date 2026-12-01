@@ -183,7 +183,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '二十年夏五月，秀吉遂分渠帥行長、清正等率舟師逼釜山鎮，潛渡臨津。時朝鮮承平久，兵不習戰，昖又湎酒，弛備，猝島夷作難，望風皆潰。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
     layers: {
       elementary:
         '一五九二年四月，日軍在釜山登陸。朝鮮兩百年沒有戰事，城牆雖高、守兵卻未經訓練，城邑一座接一座崩解。二十天後王京漢城陷落，再一個月平壤也陷了。朝鮮王宣祖一路往北逃到義州，派使者向明朝求救。',
@@ -198,7 +198,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '昖棄王城，令次子琿攝國事，奔平壤。已，復走義州，願內屬。……而是時倭已入王京，毀墳墓，劫王子、陪臣，剽府庫，八道幾盡沒，旦暮且渡鴨綠江，請援之使絡繹於道。廷議以朝鮮為國藩籬，在所必爭。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
     layers: {
       elementary:
         '平壤也守不住，朝鮮王宣祖一路逃到邊境義州，向明朝請求接納與救援。明朝朝廷商議：朝鮮是藩籬，若義州失守，明朝的遼東門戶就暴露在日軍面前。於是決定出兵，先派小股部隊過江試探。',
@@ -226,7 +226,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '明年正月，如松督諸將進戰，大捷於平壤。行長渡大同江，遁還龍山。所失黃海、平安、京畿、江原四道並復，清正亦遁還王京。如松既勝，輕騎趨碧蹄館，敗，退駐開城。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
     layers: {
       elementary:
         '一五九三年正月初八，明軍攻破平壤，小西行長渡江西逃。佔著王京的日軍聽到消息，也向南撤。明軍輕騎追得太快，在碧蹄館受挫，雙方於是邊打邊談——戰事出現轉彎。',
@@ -241,7 +241,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '行長紿曰：「天朝幸按兵不動，我不久當還。以大同江為界，平壤以西盡屬朝鮮耳。」惟敬以聞。廷議倭詐未可信，乃趣應昌等進兵。……已而沈惟敬歸自釜山，同倭使來請款，而倭隨犯咸安、晉州，逼全羅，聲復漢江以南，以王京、漢江為界。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）',
     layers: {
       elementary:
         '平壤丟了之後，日軍卡在漢江以南，糧食也不夠，明朝官員沈惟敬便往來釜山談判。明朝打算封豐臣秀吉為「日本國王」、准許貿易；秀吉卻另外要地、要公主、要通婚——兩邊條件完全對不上。談判一破，戰事又起。',
@@ -256,7 +256,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '七月，倭奪梁山、三浪，遂入慶州，侵閑山。統制元均兵潰，遂失閑山。……八月，清正圍南原，乘夜猝攻，守將楊元遁。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對，中段略以「……」）',
     layers: {
       elementary:
         '一五九七年日軍再犯，又從釜山上陸，奪回慶尚道沿海。朝鮮水師經歷人事風波，元均倉促接掌，閑山島再失；明將楊元在南原也守不住。全州方向再度告急，朝鮮水師直到李舜臣復出才重新站住腳。',
@@ -271,7 +271,7 @@ export const IMJIN_READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E6%98%8E%E5%8F%B2/%E5%8D%B7320
     quote:
       '是月，福建都御史金學曾報七月九日平秀吉死，各倭俱有歸志。十一月，清正發舟先走，麻貴遂入島山、酉浦，劉綎攻奪曳橋。石曼子引舟師救行長，陳璘邀擊敗之。諸倭揚帆盡歸。',
-    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）；通說整理，非逐字引文',
+    source: '《明史》卷三百二十〈朝鮮傳〉（zh.wikisource 可逐字比對）',
     layers: {
       elementary:
         '一五九八年秋天，豐臣秀吉病死，前線日軍無心戀戰，各路相率放棄倭城退回海岸。明朝與朝鮮的水師在近海設伏攔截，露梁之役大破殿後的日本船隊。這一年年底，八道全部收復，歷時七年的戰爭結束。',
