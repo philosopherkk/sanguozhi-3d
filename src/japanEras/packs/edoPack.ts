@@ -736,6 +736,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1615-osaka',
       year: 1615,
+      critical: true,
       title: '大坂之陣；《武家諸法度》頒行',
       desc: '冬之陣（1614年底）與夏之陣（1615年5–6月）滅豐臣氏。戰後以《武家諸法度》（元和令）節制大名：廢置、修城、婚姻皆須幕府許可。',
       factions: ['幕府直轄', '諸藩'],
@@ -752,6 +753,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       location: '江戶',
       type: 'politics',
       source: '日本近世史通說（寛永體制）',
+      note: '參勤交代為控馭藩士之制令，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1637-shimabara',
@@ -763,7 +765,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本近世史通說',
       disputed: true,
-      note: '起事者人數與鎮壓軍動員數各方記載差異大，只宜約數。',
+      note: '起事者人數與鎮壓軍動員數各方記載差異大，只宜約數。一揆為幕府境內叛亂，鎮壓後領有未變，地圖色塊無政權進退，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1639-sakoku',
@@ -798,7 +800,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本近世史通說（通說整理，非逐字引文；舊稿掛《新羅東志》查無此書，已刪）',
       disputed: true,
-      note: '戰場位置、參戰コタン範圍與死者數均有爭議；阿伊努側無自己的文字記錄。',
+      note: '戰場位置、參戰コタン範圍與死者數均有爭議；阿伊努側無自己的文字記錄。役為蝦夷族群之衝突，未改蝦夷地之歸屬，地圖色塊無政權進退，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1716-yoshimune',
@@ -809,6 +811,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       location: '江戶',
       type: 'succession',
       source: '日本近世史通說',
+      note: '享保改革為幕府政務之更張，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1787-kansei',
@@ -848,7 +851,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本近世史通說；松前藩史料',
       disputed: true,
-      note: '起因細節與死者數各方記載不一。',
+      note: '起因細節與死者數各方記載不一。役未改蝦夷地之歸屬，地圖色塊無政權進退，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1739-eshi',
@@ -860,7 +863,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本近世史通說；『新羅之記録』系松前藩記錄（通說整理，非逐字引文）',
       disputed: true,
-      note: '事件規模、參與族群與處刑人數各方記載不一；中日文維基均無此役條目（日本維基「元文の蝦夷崩れ」查無，HTTP 404），同時期記述見元文4年成書之《北海随筆》。',
+      note: '事件規模、參與族群與處刑人數各方記載不一；中日文維基均無此役條目（日本維基「元文の蝦夷崩れ」查無，HTTP 404），同時期記述見元文4年成書之《北海随筆》。此事變於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1799-ezo-east',
@@ -872,7 +875,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本近世史通說；『徳川實紀』寛政期蝦夷地對應記載（通說整理，非逐字引文）',
       disputed: true,
-      note: '直轄範圍的西界各方界定不同，本圖用 CODH 舊國 K75–K85 合成的東蝦夷窗口示意。中文維基無條目，見日本維基「東蝦夷地」。',
+      note: '直轄範圍的西界各方界定不同，本圖用 CODH 舊國 K75–K85 合成的東蝦夷窗口示意。中文維基無條目，見日本維基「東蝦夷地」。直轄仍屬幕府之色，於地圖無新政權出現，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1804-kunashir',
@@ -884,7 +887,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '日本近世史通說（通說整理，非逐字引文）',
       disputed: true,
-      note: '起因與處分範圍記載有分歧；中日文維基均無此事件條目（日本維基「國後事件」查無，HTTP 404），故此條連結只指蝦夷地總條目。',
+      note: '起因與處分範圍記載有分歧；中日文維基均無此事件條目（日本維基「國後事件」查無，HTTP 404），故此條連結只指蝦夷地總條目。事件為邊防處分，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1807-ezo-all',
@@ -895,6 +898,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       location: '蝦夷地（箱館·松前）',
       type: 'politics',
       source: '日本近世史通說；『徳川實紀』文化期記載（通說整理，非逐字引文）',
+      note: '全蝦夷直轄仍屬幕府之色，松前上知於地圖無新政權出現，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1821-matsumae-return',
@@ -905,7 +909,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       location: '蝦夷地',
       type: 'politics',
       source: '日本近世史通說（通說整理，非逐字引文）',
-      note: '還領後松前藩的實際控制範圍比1807年前更弱，本圖仍以松前藩色示意。',
+      note: '還領後松前藩的實際控制範圍比1807年前更弱，本圖仍以松前藩色示意。還領為治理形勢之變化，地圖仍循松前藩色示意、無政權進退，非關鍵事變，不標 critical。',
     },
     {
       id: 'edo-1825-harai',
@@ -951,6 +955,7 @@ export const EDO_PACK: JapanDeepDivePack = {
     {
       id: 'edo-1867-hōkan',
       year: 1867,
+      critical: true,
       title: '大政奉還',
       desc: '慶喜把政權還給朝廷，試圖保住德川家的主導。同年王政復古，次年戊辰戰爭開始（見「幕末」）。',
       factions: ['幕府直轄', '諸藩'],

@@ -248,6 +248,7 @@ export const BAKUMATSU_EVENTS: EraEvent[] = [
   {
     id: '1866-satcho',
     year: 1866,
+    critical: true,
     title: '薩長同盟',
     desc: '薩摩與長州在倒幕上結盟。藩領沒有因為一紙同盟而在同一天重畫。',
     factions: ['薩長'],
@@ -268,6 +269,7 @@ export const BAKUMATSU_EVENTS: EraEvent[] = [
   {
     id: '1867-taisei',
     year: 1867,
+    critical: true,
     month: 11,
     day: 9,
     datePrecision: 'day',
@@ -297,6 +299,7 @@ export const BAKUMATSU_EVENTS: EraEvent[] = [
   {
     id: '1868-osei',
     year: 1868,
+    critical: true,
     month: 1,
     day: 3,
     datePrecision: 'day',

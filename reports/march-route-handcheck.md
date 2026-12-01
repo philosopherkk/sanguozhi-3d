@@ -925,3 +925,37 @@ blocked（佇列輸出照舊附 blocked 註）。本輪按限時式（45 分鐘�
 | 計畫軌 | 十二條仍 blocked（acceptance() 未改） |
 | 座標抽查 | 未到期（下批 r43） |
 | 指標 | 無斷言 82；佇列九條前裁之後為 my-1896 起連同 th／vn 線，下輪首項照佇列頭取 |
+
+## 第四十二輪（2026-12-01，BASE 95140f5f）
+
+**開工實錄**：r40、r41 已入 main（開工合併即 95140f5f）。`git log origin/main --since` 對路線檔目錄之 diff 只及 timeline.json 與 chengyuBridge.ts 新增，無幾何改動，scan_v 未重跑。前輪斷言註文所引十七字面複核全部在檔。計畫軌：`scripts/plan_verify.mjs` 之 acceptance() 括號熔入未修，march.md 十二條仍 blocked。
+
+**斷言（222→257 條，涉路線 27 條，my 包收官＋th 四包收官＋vn 首批）**：
+- my-1400-founder-march：起＝新加坡外港海面（en Singapore，距 7.6 km，容差 10）；終＝馬六甲河口（距 1.1 km，容差 5）。《馬來紀年》出走立寨之說，卡文已標文學作品，斷言只校節點與錨相符。
+- my-1409-ming-convoy-lane：終＝馬六甲河口外之洲（容差 10）；起點海峽北口海面屬航道示意，不斷言。
+- my-1446-constitution-overland：起＝馬六甲（距 1.1 km）；終點以北屬政令方向示意，不斷言。
+- my-1511-portuguese-approach：終＝被封海口（容差 10）；起點海面示意不斷言（果阿不入線）。
+- my-1511-sultan-retreat：起＝馬六甲；終點柔佛河口屬河口岸線示意，與 my-1641-johor 同案不斷言。my 包至此全數斷言或預裁。
+- th-1438-upriver：兩端大城—素可泰（距 0.0／0.4 km，容差 5）。th-1569-bayinnaung：終＝大城；起點距阿瓦（Inwa）錨 50 km 屬孔道示意，不斷言。th-1593-nongsarai：起＝大城；終點戰地諸家考訂不一，不斷言。th-1767-north-column：兩端清邁（2.0 km）—大城。th-1767-taksin-sea：終＝河口（en Bangkok，距 0.7 km，容差 10）；起點尖竹汶外海面距岸 26 km 不斷言。
+- th-1782-return：兩端暹粒（en Siem Reap，0.2 km）—京師曼谷（0.7 km，河口入據容差 10）。th-1855-bowring-sea 與 th-1893-gunboats-sea：終點皆當「入河口而止」之位錨曼谷（0.7 km，容差 10）；兩起點（暹羅灣南口、西貢外海面）屬航道示意，不斷言。th-1893-loei-occupation：終＝廊開河口岸線（en Nong Khai city，距 14.5 km，容差 15 單邊）；起點孔道示意不斷言。
+- th-1932-coup-column：終＝京師曼谷（容差 10）；起點「北方諸營」無名城。th-1941-japan-gulf-sea：終＝河口（容差 10）；起點東京灣外海面不斷言。th-1973-provinces-to-bangkok：終＝京師（2.2 km，容差 5）；起點雖近清邁錨，「北方與上游諸府」係眾府通稱非指名，不斷言。
+- th-1238-khmer-road：起＝吳哥（en Angkor，0.4 km）；終點上游戍城地望多說，不斷言。th-1292-south-road：兩端素可泰（0.4 km）—洛坤（en Nakhon Si Thammarat，0.5 km）；碑語誇飾之疑照註，斷言只校節點與城錨相符。th-1296-mengrai：兩端清萊（en Chiang Rai，0.3 km）—清邁（2.0 km）；中途芳城、恩威地望多說只校兩端。th-1351-uthong：終＝三水交會半島即大城（1.0 km）；起點素攀佛統之間諸說不一，不斷言。
+- vn-m111-louchuan-sea：終＝番禺（en Guangzhou，4.1 km，容差 10）。vn-m111-fupolu-land：終＝交趾部域（en Hanoi，12.4 km，容差 15）；起點桂陽漢縣非今城，不斷言。vn-938-nanhan-flotilla 與 vn-938-ngovu-land：兩終點同白藤江口（en Hai Phong，11.5 km，容差 15）；起點分別為北部灣海面與愛州多說，不斷言。vn-968-dinh-north 與 vn-968-dinh-south：兩起點＝華閭（英文與中文維基華閭條座標欄皆空，錨改用 Wikidata Q2421186 P625，距 5.9 km，容差 8，照集安前例存碼於註）；終點使君壘與驩愛地望多說，不斷言。
+
+**裁定（不斷言，全線或兩端）**：th-1909-malay-sea 自註「但示條約所及之海面與諸邦之位置」，兩端皆海面無名城；th-1941-west-campaign 線名馬德望、詩梳福在中段節點（線尾實至暹粒），非端點；th-1941-south-landings 登岸之所不指名城；vn-40-trungs-south 響應諸城在中段、線名不指端城。單端預裁另見各條註文。
+
+**座標抽查（前輪規畫之 r43 批，本輪行之）**：ASSERTS 每隔廿三條抽一條，剔海面與容異說條後實查六點（Sekigahara、京都御苑、遼陽、海參崴、鄴城 zh 條、隱含點），距 0.5—5.4 km 全部合格，零硬傷；累計 48 點。
+
+**勘誤（本輪自傷）**：斷言 label 混入簡體形 U+5E26 一次，落筆即掃發現，commit 前自糾；vn 收尾 commit 訊息混入簡體形 U+8BF8（「諸」之簡體）一次，agent-selfcheck --commits 於 commit 前報 0 命中（盲點三度再現），由 gates 之 audit:commit-msgs 咬出（hard 0→1），amend 改正後重跑 gates 通過。
+
+### 收工記錄（第四十二輪）
+
+| 項目 | 結果 |
+| --- | --- |
+| 本輪 commit | 斷言 7 支（my 2＋th 4＋vn 1）＋本報告，遠端 tip 見 push 輸出 |
+| check_route_landmarks | 斷言 257 條失敗 0（在冊路線 240）；無斷言 82→55 |
+| audit:chars / gates | 硬傷 0；gates exit=0（曾咬 commit 訊息簡體形 U+8BF8 一處，amend 後通過） |
+| scan_v | 未重跑：main diff 無幾何改動 |
+| 計畫軌 | 十二條仍 blocked（acceptance() 未改） |
+| 座標抽查 | r43 批已行：6 點合格，累計 48 點零硬傷 |
+| 指標 | 無斷言 55＝myp 原型包 12（前裁）＋日線 8（前裁）＋ko-1392＋my-1641-johor（前裁）＋th 3（本輪裁）＋vn 30（含本輪裁 vn-40）；真佇列剩 vn 29 行，下輪照佇列頭取 |

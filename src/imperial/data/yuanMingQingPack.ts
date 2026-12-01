@@ -685,6 +685,7 @@ export const YUAN_MING_QING_PACK: ImperialPack = {
     {
       id: 'ymq-1911',
       year: 1911,
+      critical: true,
       title: '辛亥革命',
       desc: '武昌起義，清帝退位在1912年。',
       factions: ['清'],

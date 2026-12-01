@@ -122,6 +122,7 @@ export const MINGUO_PACK: ImperialPack = {
     {
       id: 'mg-1912',
       year: 1912,
+      critical: true,
       title: '中華民國成立',
       desc: '南京臨時政府與清帝退位，進入共和時期。',
       factions: ['北洋'],
@@ -251,6 +252,7 @@ export const MINGUO_PACK: ImperialPack = {
     {
       id: 'mg-1916',
       year: 1916,
+      critical: true,
       title: '袁世凱死，北洋分裂',
       desc: '護國戰爭之後袁死。皖、直、奉與西南各省各自為政。',
       factions: ['皖系', '直系', '奉系', '滇系'],
@@ -270,6 +272,7 @@ export const MINGUO_PACK: ImperialPack = {
     {
       id: 'mg-1922',
       year: 1922,
+      critical: true,
       title: '第一次直奉戰爭',
       desc: '直系打敗奉系，奉軍退回東北。浙滬仍有皖系殘部。',
       factions: ['直系', '奉系', '皖系'],
@@ -344,6 +347,7 @@ export const MINGUO_PACK: ImperialPack = {
     {
       id: 'mg-1928',
       year: 1928,
+      critical: true,
       title: '北伐與東北易幟',
       desc: '國民政府名義統一。張作霖死於皇姑屯，張學良年底換旗。',
       factions: ['國民黨', '奉系', '西北軍', '晉系', '桂系'],
@@ -407,6 +411,7 @@ export const MINGUO_PACK: ImperialPack = {
     {
       id: 'mg-1937',
       year: 1937,
+      critical: true,
       title: '全面抗戰',
       desc: '七七事變後全國進入抗日戰爭。日軍佔東北與華北走廊。',
       factions: ['日軍', '國民黨', '共產黨', '晉系'],
@@ -467,6 +472,7 @@ export const MINGUO_PACK: ImperialPack = {
   {
       id: 'mg-1949-crossing',
       year: 1949,
+      critical: true,
       title: '渡江戰役，南京易手',
       desc: '四月20日以後共軍渡長江，23日佔南京；國民黨政權的中央行政相繼遷往廣州、重慶、成都，年底遷台。',
       factions: ['國民黨', '共產黨'],
