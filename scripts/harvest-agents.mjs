@@ -775,11 +775,11 @@ function toMs(v) {
   return 0
 }
 
-/** 該 session 的正式排程（排除本腳本貼的 catchup-*）；id 前綴帶時間序，取最新一條 */
+/** 該 session 的正式排程（排除本腳本貼的 catchup-* 與接力排程 relay-*）；id 前綴帶時間序，取最新一條 */
 async function liveAutomation(api, sessionID) {
   const r = await api.call('GET', `/api/experimental/automation?sessionID=${encodeURIComponent(sessionID)}`)
   if (r.error) return { error: r.error }
-  const list = (r.data || []).filter((a) => a && a.action && a.action.type === 'prompt' && !/^catchup-/.test(a.name || ''))
+  const list = (r.data || []).filter((a) => a && a.action && a.action.type === 'prompt' && !/^(?:catchup|relay)-/.test(a.name || ''))
   list.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')))
   return { auto: list[0] || null }
 }
