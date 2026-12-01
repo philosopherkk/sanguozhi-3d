@@ -195,9 +195,24 @@ const send = (method, params = {}, ms = 25000) =>
     })
     ws.send(JSON.stringify({ id, method, params }))
   })
-const ev = async (expression) =>
-  (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result
-    ?.result?.value
+/**
+ * ⚠ `send` 逾時會回 undefined（見上），唔能用 `.` 直接拆：12-01 頁面喺時代掃描
+ * 中途 crash，`undefined.result` 擲 TypeError 成支探針死喺中途（後果係「未量」而唔係「有失敗清單」）。
+ * 改做可選鏈之後：該項量度回 undefined → 計入失敗同 `stalls`，掃描繼續行完。
+ * `deadEvals` 俾 `waitFor` 喺頁面連環唔回覆時早退，唔使每下都食滿逾時。
+ */
+const EV_MS = 10000
+const DEAD_LIMIT = 3
+let deadEvals = 0
+const ev = async (expression) => {
+  const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, EV_MS)
+  if (r === undefined) {
+    deadEvals++
+    return undefined
+  }
+  deadEvals = 0
+  return r.result?.result?.value
+}
 await send('Page.enable')
 await send('Runtime.enable')
 
@@ -210,6 +225,8 @@ async function setViewport(w, h) {
 async function waitFor(expr, ms = 8000) {
   for (let t = 0; t < ms; t += 200) {
     if (await ev(expr)) return true
+    // 頁面連環唔回覆＝target 已死，再等淨係嘥時間（該項由 caller 判紅）
+    if (deadEvals >= DEAD_LIMIT) return false
     await sleep(200)
   }
   return false
@@ -264,8 +281,10 @@ const fail = (where, msg) => {
 async function screenChecks(where, w) {
   const min = w >= 1025 ? 56 : 64
   const small = await ev(TAP_SCAN(min))
-  if (small?.length) fail(where, `目標細過 ${min}px：${small.slice(0, 4).join('、')}${small.length > 4 ? ` 等 ${small.length} 個` : ''}`)
   const sw = await ev(`document.documentElement.scrollWidth`)
+  // 未量到唔當通過：頁面 crash 時 ev 回 undefined，唔可以當「冇問題」
+  if (small === undefined || sw === undefined) return fail(where, '頁面未回覆，未能量度')
+  if (small.length) fail(where, `目標細過 ${min}px：${small.slice(0, 4).join('、')}${small.length > 4 ? ` 等 ${small.length} 個` : ''}`)
   if (sw > w) fail(where, `橫向溢出 scrollWidth=${sw}`)
   if (exceptions) fail(where, `未捕捉例外 ${exceptions} 個`)
 }
