@@ -3,12 +3,37 @@
  * 規格見 docs/plans/2026-11-28/ui.md「time-dock」行
  * （驗收：node scripts/audit_kid_ui.mjs --require=time-dock）。
  */
+import { useEffect } from 'react'
 import { useEraYear } from '../lib/timelineBridge'
 import { Icon } from './icons'
 import { S } from './strings'
 
 export function TimeDock() {
   const { year, min, max, step, playing, play, stop } = useEraYear()
+
+  /** 桌面鍵盤：←／→ 換年、空白鍵播放或停。焦點喺輸入框時一律放行。 */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      if (t && (t.isContentEditable || t.closest('input, textarea, select'))) {
+        return
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        step(-1)
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        step(1)
+      } else if (e.key === ' ') {
+        e.preventDefault()
+        if (playing) stop()
+        else play()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [step, playing, play, stop])
+
   return (
     <nav className="kid-dock">
       <button
