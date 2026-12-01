@@ -4170,7 +4170,7 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
 
 
-## 第 71 輪（2026-12-01 22:36–22:44，接力 28 分鐘预算，按 12 項上限收工）
+## 第 71 輪（2026-12-01 22:36–22:44，接力 28 分鐘預算，按 12 項上限收工）
 
 ### 1) 起點
 
@@ -4181,7 +4181,7 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 
 1. `src/data/factionArticles.ts` 八行（馬超／韓遂、公孫氏、曹魏、蜀漢＋孫吳、西晉、其他／未定、五溪蠻）：`FactionArticleRef` 介面無 `quote` 欄，照第 70 輪口徑在 `source` 末補「；通說整理，非逐字引文」；每批 `git diff --stat` 核過只動 source 行（commit `ff0dc8b4`／`99862c1c`）。
 2. `src/data/factions.json` 十五行：JSON 無引文欄，正則批量補標註；18 行中 3 行（曹操／劉備／孫權）本來就無 `source` 欄、不入佇列，覆核確認未誤動（commit `e44c1469`）。
-3. `src/data/marchRoutes.ts` 四十八行：`MarchRoute` 介面無 `quote` 欄。⚠ 首批正則把標註插進多段串接（`'…' + '…'`）嘅第一段之後，令九條 source 文字順序漂移——即時用舊檔逐條對拍揪出 9 處，重写為「整段合併後先補標註」，覆核舊 48 新 48、超出標註範圍 0 處先 commit（`56d64899`）。教訓：**多段串接欄位要合併後再改，改完必逐條對拍舊文**。
+3. `src/data/marchRoutes.ts` 四十八行：`MarchRoute` 介面無 `quote` 欄。⚠ 首批正則把標註插進多段串接（`'…' + '…'`）之第一段之後，令九條 source 文字順序漂移——即時用舊檔逐條對拍揪出 9 處，重寫為「整段合併後先補標註」，覆核舊 48 新 48、超出標註範圍 0 處先 commit（`56d64899`）。教訓：**多段串接欄位要合併後再改，改完必逐條對拍舊文**。
 4. `src/data/people.json` 七十行：無 `quote` 欄（`Person` 型別有 `quote?`，本檔未用），補通說標註，JSON 重載驗證有效（commit `bf5bfc05`）。
 5. `src/data/personProfiles.ts` 三十一行：`PersonProfile` 介面無 `quote` 欄。⚠ 首次正則尾段 `(?:\s*\+\s*'…')+` 用 `+` 只匹配串接式，單段 source 全部 0 匹配——發現後改 `*` 重做，替換 31 塊、覆核 0 異常（commit `c9108c33`）。
 
