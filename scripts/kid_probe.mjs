@@ -326,6 +326,35 @@ for (const [w, h] of WIDTHS) {
     [`.kid-dock button[aria-label="${NEXT_YEAR}"]`],
     `${yearNow} !== ${JSON.stringify(before)} && /\\d/.test(${yearNow})`,
   )
+  // 年份軸：讀者要靠呢根滑杆跳年（空白年份無故事時唔准要讀者逐年空拖）
+  const axis = await ev(`(()=>{
+    const r = document.querySelector('.kid-timeline__range')
+    if (!r) return { err: '冇 .kid-timeline__range' }
+    const min = Number(r.min), max = Number(r.max)
+    if (!(max > min)) return { err: '年份範圍唔對：' + r.min + '～' + r.max }
+    const ticks = document.querySelectorAll('.kid-timeline__tick').length
+    if (!ticks) return { err: '年份軸冇任何「呢年有故事」圓點' }
+    const want = Math.round((min + max) / 2)
+    const before = document.querySelector('.kid-dock__year')?.textContent || ''
+    // 用原生 setter 先至等於手指拖：直接改 r.value 會俾 React 嘅 value tracker
+    // 當成人為賦值而吞走 onChange（同 timelineBridge 嘅處理一樣）。
+    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set
+    if (setter) setter.call(r, String(want))
+    else r.value = String(want)
+    r.dispatchEvent(new Event('input', { bubbles: true }))
+    r.dispatchEvent(new Event('change', { bubbles: true }))
+    return { want, before, ticks }
+  })()`)
+  if (!axis || axis.err) {
+    fail(at('年份軸'), (axis && axis.err) || '年份軸未回覆')
+  } else {
+    if (!(await waitFor(`Number(document.querySelector('.year-scrubber input')?.value) === ${axis.want}`, 4000))) {
+      fail(at('年份軸'), `拖到 ${axis.want} 年但年份未跟著改變（年份橋未通）`)
+    }
+    const after = await ev(yearNow)
+    if (after === axis.before) fail(at('年份軸'), `拖曳後年份大字仍係「${after}」`)
+    console.log(`  · 年份軸：圓點 ${axis.ticks} 個｜拖到 ${axis.want} 年 → ${after}`)
+  }
   await task(at('T3'), 1, ['.kid-tabs [role="tab"]:nth-child(3)'], `!!document.querySelector('[data-kid-map-full]')`)
   await task(
     at('T4'),

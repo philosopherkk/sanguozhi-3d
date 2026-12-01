@@ -16,6 +16,7 @@ import { KidHome } from './KidHome'
 import { KidSettings } from './KidSettings'
 import { KidTabs } from './KidTabs'
 import { NavCorner } from './NavCorner'
+import { LegacyNote } from './LegacyNote'
 import { PeopleGrid } from './PeopleGrid'
 import { StoryCard } from './StoryCard'
 import { TimeDock } from './TimeDock'
@@ -31,6 +32,11 @@ const HIDDEN_CHROME = [
   '.year-scrubber',
   '.bottom-bar',
   '.map-layer-bar',
+  // 舊地圖的說明條（內容是「勢力清單在右」），簡易版沒有右側清單，留下只會與圖例重疊。
+  '.map-stage__hint',
+  // 舊側欄（人物／大事清單）在簡易版一律由故事卡與人物格取代；
+  // 未接轉接器的時代有 LegacyNote 帶往詳細版，不得與簡易版頂欄並排。
+  '.side-rail',
 ]
 
 const STEP: Record<KidScreen, 1 | 2 | 3> = { home: 1, era: 2, machine: 3 }
@@ -112,6 +118,7 @@ export function KidShell({ children }: { children: ReactNode }) {
           <section className="kid-machine__panel">
             {stories && tab === 'story' ? <StoryCard /> : null}
             {stories && tab === 'people' ? <PeopleGrid /> : null}
+            {!stories ? <LegacyNote /> : null}
           </section>
           <TimeDock />
         </main>

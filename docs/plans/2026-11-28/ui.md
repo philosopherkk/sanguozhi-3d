@@ -132,6 +132,26 @@
 ☑ src/kid/TimeDock.tsx｜桌面鍵盤：`useEffect` 內 `window.addEventListener('keydown', onKey)`、清理時 `removeEventListener('keydown', onKey)`；`'ArrowLeft'`＝`step(-1)`、`'ArrowRight'`＝`step(1)`、`' '`＝播放／停，三個都 `e.preventDefault()`；焦點喺 `input, textarea, select` 或 `isContentEditable` 時直接 return｜驗收=node scripts/audit_kid_ui.mjs --require=keys
 ☑ src/kid/kid.css｜`@media (prefers-reduced-motion: reduce)` 內 `.kid-shell * { transition: none; animation: none; scroll-behavior: auto }`｜驗收=node scripts/audit_kid_ui.mjs --require=motion
 
+## 第 4 期：讀者回報嘅重疊與年份軸（雲端層，12-01）
+
+讀者實測兩件事：桌面版「字壓字」＋簡易版冇年份控件（冇事嘅年看起来係空白）。以下各行都已在真瀏覽器量過（`scripts/kid_probe.mjs --tasks` 390／768／1440 全綠；桌面重疊探針 1024／1440 重疊 0）。
+
+☑ src/kid/kid.css｜補齊所有只有 `className`、完全冇規則嘅 `kid-*` 類（實錄 10 個：`.kid-crumbs`、`.kid-home`、`.kid-home__name`、`.kid-era`、`.kid-hint`、`.kid-river__stamp`、`.kid-river__name`、`.kid-settings__panel`、`.kid-story__empty`、`.kid-story__nav`）；麵包屑要 `display: flex; list-style: none; padding: 0`＋`li { white-space: nowrap }`，否則 `<ol>` 食預設樣式變成直排項目符號清單（66px 闊、一字一行）｜驗收=node scripts/audit_kid_ui.mjs --require=class-coverage
+☑ scripts/audit_kid_ui.mjs｜新跨檔閘門 `class-coverage`：`src/kid/*.tsx` 出現過嘅 `kid-*` 類，喺 `kid.css` 必須有規則（逐類拆走規則都要變紅）｜驗收=node scripts/audit_kid_ui.mjs --require=class-coverage
+☑ scripts/audit_kid_ui.mjs｜`crumbs-size`：鎖住麵包屑與首次入站提示嘅橫排規則（`display: flex`／`list-style: none`／`padding: 0`／`li { white-space: nowrap }`／`.kid-hint` `display: flex`＋`gap`）｜驗收=node scripts/audit_kid_ui.mjs --require=crumbs-size
+☑ src/kid/kid.css｜地圖箱定高＋行高：`.kid-machine__map` `height: min(58dvh, 520px)`＋`overflow: hidden`；箱內 `.app-shell` `height: 100%`／`max-height: 100%`＋`grid-template-rows: minmax(0, 1fr)`；`.app-shell__main` 改單欄（`grid-template-columns`／`grid-template-rows` 都係 `minmax(0, 1fr)`）；桌面 `height: calc(100dvh - var(--kid-dock-h) - 96px)`。實錄：唔鎖行高時 `.app-shell__main` 高 0，放大制與「勢力範圍」全部堆喺箱頂互壓（1024 下 10 處重疊）｜驗收=node scripts/audit_kid_ui.mjs --require=map-fit
+☑ src/kid/kid.css｜箱內 `.map-2d__zoom-ui` 改放底部（`top: auto; bottom: 0.45rem`）：細箱內右上角會俾「勢力範圍」嘅展開掣蓋住（實錄 ＋制 73%、－制 18%）｜驗收=node scripts/audit_kid_ui.mjs --require=map-fit
+☑ src/kid/kid.css＋src/kid/KidShell.tsx｜`HIDDEN_CHROME` 加返 `.map-stage__hint` 與 `.side-rail`；`.side-rail` 要用 `html[data-ui='kid'] .side-rail`（`position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); visibility: hidden`），因為 `useEraYear()` 嘅年份橋靠 DOM 內嘅 `.year-scrubber`／側欄，**唔准 `display: none`**｜驗收=node scripts/audit_kid_ui.mjs --require=chrome-hidden
+☑ src/kid/TimeDock.tsx｜時光列改兩行：`<TimelineStrip />` ＋ 用 `<div className="kid-dock__row">` 包返原本四粒（規格鎖死時光列恰好 4 粒 `<button>`，年份軸唔准再加按鈕）｜驗收=node scripts/audit_kid_ui.mjs --require=time-dock
+☑ src/kid/TimelineStrip.tsx（新檔）＋ src/kid/strings.ts｜年份軸：`useEraYear()` 嘅 range 滑杆＋「邊一年有故事」圓點刻度（`MAX_TICKS = 60` 均勻抽稀），新字串 `S.timeline`／`S.timelineHint`；不得出現 `<button>`、亦不得直接查 `.year-scrubber`｜驗收=node scripts/audit_kid_ui.mjs --require=kid-timeline
+☑ src/kid/kid.css｜`.kid-timeline__range` `height: 64px`（探針 `TAP_SCAN` 連 `input` 一齊量：手機 ≥64／桌面 ≥56）、刻度行 `position: relative`＋圓點 `position: absolute` 對齊滑杆｜驗收=node scripts/audit_kid_ui.mjs --require=timeline-size
+☑ src/kid/kid.css｜`--kid-dock-h` 112px → 216px（時光列兩行實測高 196px）；`@media (max-width: 1024px)` 內 `.kid-dock__row` `flex-wrap: nowrap`＋收走按鈕文字（掣嘅 `aria-label`／圖示照留），令四粒排返一行。實錄：366px 內按鈕行撐到 192px、成條時光列 324px，蓋住下面嘅面板分頁（探針報「人物 tab 俾 kid-dock 遮住」）｜驗收=node scripts/audit_kid_ui.mjs --require=time-dock-size
+☑ src/kid/StoryCard.tsx＋src/kid/strings.ts｜空年唔止一句「今年冇故事」：再列最多 3 個「接下來有故事嘅年份」大掣（`.kid-story__soon`），讀者拖年份落到冇事嘅年都有嘢撳｜驗收=node scripts/audit_kid_ui.mjs --require=empty-state
+☑ src/kid/LegacyNote.tsx（新檔）＋ src/kid/KidShell.tsx｜未接故事包嘅時代唔再留白：故事位顯示說明卡＋`setUiMode('classic')` 出口，屏上標 `data-kid-legacy`｜驗收=node scripts/audit_kid_ui.mjs --require=legacy-note
+☑ scripts/kid_probe.mjs｜加「年份軸」實機檢查：圓點 >0、用**原生 setter** 拖到中間有故事嘅年份（直接改 `.value` 會俾 React 嘅 value tracker 吞走 `onChange`，同 `src/lib/timelineBridge.ts` 一樣）、`.year-scrubber` 嘅數值（記得 `Number(…)`）與 `.kid-dock__year` 都要跟住變｜驗收=node scripts/kid_probe.mjs --tasks
+☑ scripts/audit_kid_coverage.mjs（新檔）｜故事包覆蓋率盤點（只讀）：邊啲時代槽有故事包、邊啲冇；解析唔到清單即 exit 3（未量 ≠ 通過）｜驗收=node scripts/audit_kid_coverage.mjs --json
+☐ src/kid/useKidStories.ts＋src/kid/adapters/（本行准新增檔案）｜12 個未接故事包嘅時代補轉接器（中國 8：`xia`／`shang`／`xizhou`／`chunqiu`／`zhanguo`／`qin`／`han`／`sanguo`；日本 4：`heian`／`sengoku`／`bakumatsu`／`modern`）：把該時代 pack 嘅事件／人物映射成 `KidStory`／`KidPerson` 並入 `LOADERS`（轉接器新檔放 `src/kid/adapters/`）；做完簡易版就唔使再行說明卡，而家讀者入三國只見到「切去詳細版」｜驗收=node scripts/audit_kid_coverage.mjs --expect=45
+
 ## 收口（雲端層覆核，唔係代理行）
 
 - `node scripts/kid_probe.mjs`：45 個時代 × 390／768／1440 全綠；T1–T5 點擊數都 ≤ 上限；所有目標實測 ≥ 64px（手機）。

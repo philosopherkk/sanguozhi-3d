@@ -14,7 +14,8 @@
   --kid-year: 40px;
   --kid-gap: 16px;
   --kid-radius: 20px;
-  --kid-dock-h: 112px;
+  /* 時光列實際高度（年份軸＋按鈕行）；縮細會讓面板分頁被滑桿遮蓋。 */
+  --kid-dock-h: 216px;
   --kid-card: color-mix(in srgb, var(--accent) 16%, var(--bg));
   --kid-card-line: color-mix(in srgb, var(--accent) 55%, var(--bg));
   --kid-glow: var(--accent);
@@ -118,9 +119,10 @@
   bottom: 0;
   z-index: 50;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--kid-gap);
+  gap: 4px;
   padding: 8px 12px;
   padding-bottom: calc(8px + env(safe-area-inset-bottom));
   background: var(--bg);
@@ -146,6 +148,132 @@
   font-size: var(--kid-year);
   font-weight: 700;
   text-align: center;
+}
+
+/* 時光列分兩層：上層是年份軸，下層是四顆按鈕。 */
+.kid-dock__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kid-gap);
+}
+
+/* 年份軸：舊介面的年代滑桿在簡易版被視覺隱藏，讀者需要自己的一根粗滑桿；
+   圓點代表「這一年有故事」，避免在空白年份之間逐年空拖。
+   規格見 docs/plans/2026-11-28/ui.md「kid-timeline」行。 */
+.kid-timeline {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.kid-timeline__ticks {
+  position: relative;
+  height: 10px;
+}
+
+.kid-timeline__tick {
+  position: absolute;
+  top: 2px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--kid-card-line);
+}
+
+.kid-timeline__tick[data-current] {
+  background: var(--kid-glow);
+  transform: scale(1.6);
+}
+
+/* 滑桿是讀者最常用的控件，必須通過探針的觸控下限（手機 64px；不算入按鈕數目，所以不用 button）。 */
+.kid-timeline__range {
+  width: 100%;
+  height: 64px;
+  accent-color: var(--accent);
+}
+
+.kid-timeline__hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* 麵包屑：橫排三個步驟，以間隔點分隔；在頂欄置中，不得直排。 */
+.kid-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 16px;
+  list-style: none;
+}
+
+.kid-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.kid-crumbs li + li::before {
+  content: '\00b7';
+}
+
+.kid-crumbs li[data-done] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* 兩屏列表容器：窄屏依靠整頁捲動，不得撐破頂欄。 */
+.kid-home,
+.kid-era {
+  min-width: 0;
+}
+
+.kid-home__name {
+  font-weight: 700;
+}
+
+/* 第一次入站的提示：置中大字加卡片邊框，不用彈窗也要夠顯眼。 */
+.kid-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 12px;
+  padding: var(--kid-gap);
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  font-size: var(--kid-font);
+  text-align: center;
+}
+
+/* 沒有頭像的時代：用首字印章佔住頭像的位置，行列才不會高低不一。 */
+.kid-river__stamp {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--bg-deep);
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.kid-river__name {
+  font-weight: 700;
 }
 
 /* 三大分頁：等寬三欄，按鈕符合觸控下限。 */
@@ -196,7 +324,8 @@ html[data-ui='kid'] .app-header,
 html[data-ui='kid'] .era-bar,
 html[data-ui='kid'] .year-scrubber,
 html[data-ui='kid'] .bottom-bar,
-html[data-ui='kid'] .map-layer-bar {
+html[data-ui='kid'] .map-layer-bar,
+html[data-ui='kid'] .map-stage__hint {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -232,6 +361,73 @@ html[data-ui='kid'] .people-card {
 
 /* 人物格：欄數隨容器寬度增減，格寬下限為頭像加內距與描邊之寬；
    固定欄數於窄屏會撐破版面（實測 390px 視窗被撐至 459px）。 */
+/* 空年不能只說一句「沒有故事」：要列出附近哪幾年有內容，讓讀者一步跳過去。 */
+.kid-story__empty {
+  display: grid;
+  gap: var(--kid-gap);
+  justify-items: center;
+  padding: var(--kid-gap) 0;
+  text-align: center;
+}
+
+/* 前後故事兩粒掣：等寬、達觸控下限。 */
+.kid-story__nav {
+  display: flex;
+  gap: var(--kid-gap);
+  width: 100%;
+}
+
+.kid-story__nav button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--kid-tap);
+  padding: 8px 14px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  font-size: var(--kid-font);
+}
+
+.kid-story__soon {
+  width: 100%;
+}
+
+.kid-story__soon > p {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.kid-story__soon ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kid-story__soon button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--kid-tap);
+  padding: 8px 14px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  font-size: var(--kid-font);
+  text-align: start;
+}
+
+.kid-story__soon-year {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .kid-people__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--kid-people-min)), 1fr));
@@ -259,6 +455,24 @@ html[data-ui='kid'] .people-card {
 }
 
 /* 設定面板：按鈕達觸控下限，目前選項加粗描邊以便辨識已選狀態。 */
+.kid-settings {
+  position: relative;
+}
+
+.kid-settings__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  min-width: 224px;
+  padding: 12px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--bg);
+}
+
 .kid-settings button {
   min-height: var(--kid-tap);
   min-width: var(--kid-tap);
@@ -284,6 +498,14 @@ html[data-ui='kid'] .people-card {
 .kid-machine__map {
   position: relative;
   min-height: 50vh;
+  height: min(58dvh, 520px);
+  overflow: hidden;
+}
+
+/* 舊介面在箱內改以箱體為準（100dvh 會溢出箱外）。 */
+.kid-machine__map .app-shell {
+  height: 100%;
+  max-height: 100%;
 }
 
 .kid-shell[data-kid-map-full] .kid-machine__map {
@@ -294,13 +516,90 @@ html[data-ui='kid'] .people-card {
   display: none;
 }
 
-/* 有故事資料的時代：舊側欄由故事卡與人物格取代（視覺隱藏，保留 DOM）。 */
-.kid-shell:not([data-kid-legacy]) .side-rail {
+/* 舊側欄（人物／大事清單）一律視覺隱藏、保留 DOM：
+   簡易版自己有人物格與故事卡，兩套並排會在細地圖箱裡面撞字。
+   visibility 令隱藏內容不進入 Tab 順序（保留 DOM 讓年份橋照常讀到值）。 */
+html[data-ui='kid'] .side-rail {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  visibility: hidden;
+}
+
+/* 舊介面的行高本來靠整頁視口分配；入箱後四行 chrome 已抽離，
+   必須強制僅存的地圖行取得箱體全部高度（實錄：未改時 app-shell__main 高 0，
+   縮放按鈕與勢力範圍全部堆疊在箱頂互相遮蓋）。
+   同時改單欄：「地圖＋側欄」兩欄切到 480px 時圖上控件亦會互蓋。 */
+.kid-shell .kid-machine__map .app-shell {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.kid-shell .kid-machine__map .app-shell__main {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* 簡易版的地圖箱比整頁矮很多，舊介面放在右上角的縮放按鈕會被
+   「勢力範圍」面板的展開按鈕遮蓋（實錄 1024：＋鍵 73%、－鍵 18% 被遮），
+   箱內改放右下角，圖例在左下角，不會再相撞。 */
+.kid-shell .kid-machine__map .map-2d__zoom-ui {
+  top: auto;
+  bottom: 0.45rem;
+}
+
+/* 手機（含直向平板）：時光列四顆按鈕要排在一行。366px 放不下「播放＋自動走」
+   的文字，縮小 gap 之後收走那個詞（按鈕仍有 aria-label／圖示），年份亦不得直排。
+   實錄：未收走時按鈕行高 192px、整條時光列 324px，遮蓋下方的面板分頁。 */
+@media (max-width: 1024px) {
+  .kid-dock__row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .kid-dock__row > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .kid-dock__year {
+    font-size: 32px;
+  }
+
+  .kid-dock__row button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* 未接轉接器的時代：故事位置的說明與前往詳細版的出口。 */
+.kid-legacy {
+  display: grid;
+  gap: var(--kid-gap);
+  justify-items: center;
+  padding: var(--kid-gap) 0;
+  text-align: center;
+}
+
+.kid-legacy__text {
+  margin: 0;
+  font-size: var(--kid-font);
+}
+
+.kid-legacy button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--kid-tap);
+  padding: 8px 20px;
+  border: 2px solid var(--kid-card-line);
+  border-radius: var(--kid-radius);
+  background: var(--kid-card);
+  font-size: var(--kid-font);
 }
 
 @media (min-width: 1025px) {
@@ -332,6 +631,7 @@ html[data-ui='kid'] .people-card {
   .kid-machine__map {
     grid-row: 1 / span 2;
     min-height: calc(100dvh - var(--kid-dock-h) - 96px);
+    height: calc(100dvh - var(--kid-dock-h) - 96px);
   }
 
   .kid-shell[data-kid-map-full] .kid-machine {

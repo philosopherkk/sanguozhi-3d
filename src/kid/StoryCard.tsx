@@ -3,6 +3,7 @@
  * 規格見 docs/plans/2026-11-28/ui.md「story-card」行
  * （驗收：node scripts/audit_kid_ui.mjs --require=story-card）。
  */
+import { useMemo } from 'react'
 import { PersonPortrait } from '../components/PersonPortrait'
 import { useEraYear } from '../lib/timelineBridge'
 import { Icon } from './icons'
@@ -16,6 +17,22 @@ export function StoryCard() {
   const story = now[0]
   const prev = year === null ? null : prevStoryYear(stories, year)
   const next = year === null ? null : nextStoryYear(stories, year)
+  /**
+   * 空年不再只說一句「沒有故事」：許多年份本來就沒有記載，讀者需要的是
+   * 一眼看到附近哪些年份有事，並能一步跳過去。
+   */
+  const soon = useMemo(() => {
+    if (year === null) return []
+    const out: typeof stories = []
+    const used = new Set<number>()
+    for (const s of stories) {
+      if (s.year <= year || used.has(s.year)) continue
+      used.add(s.year)
+      out.push(s)
+      if (out.length === 3) break
+    }
+    return out
+  }, [stories, year])
   if (!story) {
     return (
       <article className="kid-story">
@@ -31,6 +48,21 @@ export function StoryCard() {
             <span>{S.nextStory}</span>
             <Icon name="next" />
           </button>
+          {soon.length > 0 ? (
+            <div className="kid-story__soon">
+              <p>{S.upcoming}</p>
+              <ul>
+                {soon.map((s) => (
+                  <li key={s.id}>
+                    <button type="button" onClick={() => setYear(s.year)}>
+                      <span className="kid-story__soon-year">{S.yearNumber(s.year)}</span>
+                      <span>{s.title}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </article>
     )

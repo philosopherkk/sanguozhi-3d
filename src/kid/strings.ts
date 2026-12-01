@@ -38,6 +38,10 @@ export const S = {
   toClassic: '切換到詳細版',
   toKid: '切換到簡易版',
   hintPick: '用手指點一張卡',
+  timeline: '年份軸',
+  timelineHint: '拖滑杆跳年，圓點那一年有故事',
+  upcoming: '其他故事',
+  legacyNote: '這個時代的故事還在寫，先看看詳細版吧',
   loading: '載入中',
   steps: ['選國家', '選時代', '時光機'] as const,
   /** 麵包屑的讀屏文字：第幾步、共幾步 */

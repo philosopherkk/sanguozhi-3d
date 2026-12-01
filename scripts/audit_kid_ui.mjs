@@ -18,11 +18,15 @@
  * 合格樣本（golden）由規格自動產生，`--teeth` 對每一項逐一拆掉／縮小，
  * 證明每個 id 都「改壞會紅」；teeth 有任何一項沒咬到即 exit 1。
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(fileURLToPath(import.meta.url), '..', '..')
+/** 簡易版嘅元件檔（跨檔檢查要逐檔睇 className）。 */
+const KID_TSX = readdirSync(join(ROOT, 'src/kid'))
+  .filter((f) => f.endsWith('.tsx'))
+  .sort()
 const CSS = 'src/kid/kid.css'
 
 // ───────────────────────── 共通工具 ─────────────────────────
@@ -100,6 +104,8 @@ function parseCss(src) {
 function mediaKind(media) {
   if (!media) return 'base'
   if (/prefers-reduced-motion\s*:\s*reduce/.test(media)) return 'reduce'
+  const max = media.match(/max-width\s*:\s*(\d+)px/)
+  if (max && Number(max[1]) <= 1024 && !/min-width/.test(media)) return 'mobile'
   const min = media.match(/min-width\s*:\s*(\d+)px/)
   if (min && Number(min[1]) >= 1025 && !/max-width/.test(media)) return 'desktop'
   return 'other'
@@ -290,6 +296,85 @@ const CHECKS = {
       N(/\.kid-dock button$/, '.kid-dock button', 'base', 'min-width', atLeast(64), 'var(--kid-tap)'),
       N(/\.kid-dock__year$/, '.kid-dock__year', 'base', 'font-size', atLeast(40), 'var(--kid-year)'),
       N(/\.kid-dock$/, '.kid-dock', 'desktop', 'max-width', is('720px'), '720px'),
+      // 時光列依家係兩行（年份軸＋按鈕行），實測高 196px；預留位再縮下去，
+      // 390px 下方面板分頁就會被滑桿遮蓋（探針實錄：人物 tab 被 kid-dock 遮擋）。
+      N(/^:root$/, ':root', 'base', '--kid-dock-h', atLeast(196), '216px'),
+    ],
+  },
+  'kid-timeline': {
+    file: 'src/kid/TimelineStrip.tsx',
+    desc: '年份軸：可拖滑杆＋有故事年份的刻度',
+    tokens: [
+      T('年份經 useEraYear()', /\buseEraYear\(\)/, 'const { year, min, max, setYear } = useEraYear()'),
+      T('故事年份經 useKidStories()', /\buseKidStories\(\)/, 'const { stories } = useKidStories()'),
+      T('容器 className="kid-timeline"', /className="kid-timeline"/, '<div className="kid-timeline">'),
+      T('刻度層 className="kid-timeline__ticks"', /className="kid-timeline__ticks"/, '<div className="kid-timeline__ticks" aria-hidden="true">'),
+      T('刻度掛 data-year={…}', /data-year=\{/, '<span className="kid-timeline__tick" data-year={y} />'),
+      T('滑杆 className="kid-timeline__range"', /className="kid-timeline__range"/, '<input className="kid-timeline__range" type="range" min={min} max={max} value={year} />'),
+      T('滑杆 type="range"', /type="range"/, ''),
+      T('拖曳即跳年 setYear(Number(…))', /setYear\(Number\(/, 'onChange={(e) => setYear(Number(e.target.value))}'),
+      T('滑杆有 aria-label={S.timeline}', /aria-label=\{S\.timeline\}/, 'aria-label={S.timeline}'),
+      T('提示用 S.timelineHint', /\bS\.timelineHint\b/, '<p className="kid-timeline__hint">{S.timelineHint}</p>'),
+      T('刻度太多要抽稀（MAX_TICKS）', /\bMAX_TICKS\b/, 'const MAX_TICKS = 60'),
+    ],
+    forbid: [
+      [
+        '年份軸不得自行查舊滑桿（年份只走 useEraYear）',
+        /year-scrubber/,
+        "document.querySelector('.year-scrubber input')",
+      ],
+      [
+        '刻度用 span 即可，不得另加按鈕（時光列的按鈕數由 time-dock 規格管）',
+        /<button/,
+        '<button type="button" onClick={() => setYear(y)}>X</button>',
+      ],
+    ],
+  },
+  'timeline-size': {
+    file: CSS,
+    desc: '年份軸寬度、刻度與滑杆高度',
+    needs: [
+      N(/\.kid-timeline$/, '.kid-timeline', 'base', 'position', is('relative'), 'relative'),
+      N(/\.kid-timeline$/, '.kid-timeline', 'base', 'width', is('100%'), '100%'),
+      N(/\.kid-timeline__ticks$/, '.kid-timeline__ticks', 'base', 'position', is('relative'), 'relative'),
+      N(/\.kid-timeline__tick$/, '.kid-timeline__tick', 'base', 'position', is('absolute'), 'absolute'),
+      N(/\.kid-timeline__range$/, '.kid-timeline__range', 'base', 'width', is('100%'), '100%'),
+      N(/\.kid-timeline__range$/, '.kid-timeline__range', 'base', 'height', atLeast(44), '44px'),
+      N(/\.kid-dock__row$/, '.kid-dock__row', 'base', 'display', is('flex'), 'flex'),
+      // 手機上四顆按鈕一定要排成一行，否則按鈕行會撐到 190px 遮蓋面板分頁。
+      N(
+        /^\.kid-dock__row$/,
+        '.kid-dock__row',
+        'mobile',
+        'flex-wrap',
+        is('nowrap'),
+        'nowrap',
+      ),
+    ],
+  },
+  'map-fit': {
+    file: CSS,
+    desc: '地圖箱給舊介面一個確定高度（內容不得鑽到時光列底下）',
+    needs: [
+      N(/\.kid-machine__map$/, '.kid-machine__map', 'base', 'height', like(/min\(|calc\(|\d/), 'min(58dvh, 520px)'),
+      N(/\.kid-machine__map$/, '.kid-machine__map', 'base', 'overflow', is('hidden'), 'hidden'),
+      N(/\.kid-machine__map \.app-shell$/, '.kid-machine__map .app-shell', 'base', 'height', is('100%'), '100%'),
+      N(/\.kid-machine__map \.app-shell$/, '.kid-machine__map .app-shell', 'base', 'max-height', is('100%'), '100%'),
+      N(/\.kid-machine__map \.app-shell$/, '.kid-machine__map .app-shell', 'base', 'grid-template-rows', is('minmax(0, 1fr)'), 'minmax(0, 1fr)'),
+      N(/\.kid-machine__map \.app-shell__main$/, '.kid-machine__map .app-shell__main', 'base', 'grid-template-columns', is('minmax(0, 1fr)'), 'minmax(0, 1fr)'),
+      N(/\.kid-machine__map \.app-shell__main$/, '.kid-machine__map .app-shell__main', 'base', 'grid-template-rows', is('minmax(0, 1fr)'), 'minmax(0, 1fr)'),
+      // 縮放按鈕在細箱內要避開勢力範圍面板（實錄：被展開按鈕遮蓋 73%）。
+      N(/\.kid-machine__map \.map-2d__zoom-ui$/, '.kid-machine__map .map-2d__zoom-ui', 'base', 'bottom', is('0.45rem'), '0.45rem'),
+    ],
+  },
+  'legacy-note': {
+    file: 'src/kid/LegacyNote.tsx',
+    desc: '未接轉接器的時代：故事位置有說明與去詳細版的出口',
+    tokens: [
+      T('容器 className="kid-legacy"', /className="kid-legacy"/, '<div className="kid-legacy">'),
+      T('說明用 S.legacyNote', /\bS\.legacyNote\b/, '<p className="kid-legacy__text">{S.legacyNote}</p>'),
+      T('出口用 S.toClassic', /\bS\.toClassic\b/, '<span>{S.toClassic}</span>'),
+      T('點擊即切去詳細版', /setUiMode\(.(classic).\)/, "onClick={() => setUiMode('classic')}"),
     ],
   },
   tabs: {
@@ -308,6 +393,24 @@ const CHECKS = {
       T('S.tabStory', /\bS\.tabStory\b/, ''),
       T('S.tabPeople', /\bS\.tabPeople\b/, ''),
       T('S.tabMap', /\bS\.tabMap\b/, ''),
+    ],
+  },
+  'class-coverage': {
+    file: CSS,
+    cross: true,
+    desc: 'tsx 用到嘅 kid-* 類喺 CSS 都要有規則',
+  },
+  'crumbs-size': {
+    file: CSS,
+    desc: '麵包屑橫排（無規則時會變成直排項目符號清單，一字一行壓住下方）',
+    needs: [
+      N(/^\.kid-crumbs$/, '.kid-crumbs', 'base', 'display', is('flex'), 'flex'),
+      N(/^\.kid-crumbs$/, '.kid-crumbs', 'base', 'list-style', like(/^none$/), 'none'),
+      N(/^\.kid-crumbs$/, '.kid-crumbs', 'base', 'padding', like(/^0(px)?$/), '0'),
+      N(/^\.kid-crumbs li$/, '.kid-crumbs li', 'base', 'white-space', is('nowrap'), 'nowrap'),
+      // 首次入站的提示：圖示與文字要排在同一行，不得疊在一起。
+      N(/^\.kid-hint$/, '.kid-hint', 'base', 'display', is('flex'), 'flex'),
+      N(/^\.kid-hint$/, '.kid-hint', 'base', 'gap', like(/\d+px/), '12px'),
     ],
   },
   'tabs-size': {
@@ -357,7 +460,17 @@ const CHECKS = {
   'chrome-hidden': {
     file: CSS,
     desc: '簡易版下視覺隱藏舊介面（保留 DOM）',
-    needs: ['.app-header', '.era-bar', '.year-scrubber', '.bottom-bar', '.map-layer-bar'].flatMap((c) => {
+    needs: [
+      '.app-header',
+      '.era-bar',
+      '.year-scrubber',
+      '.bottom-bar',
+      '.map-layer-bar',
+      // 舊地圖的說明條寫著「勢力清單在右」，簡易版沒右側清單，留着只與圖例重疊。
+      '.map-stage__hint',
+      // 舊側欄（人物／大事）由人物格與故事卡頂替，一律視覺隱藏。
+      '.side-rail',
+    ].flatMap((c) => {
       const re = new RegExp(`^(html)?\\[data-ui=kid\\] ${c.replace('.', '\\.')}$`)
       const ex = `[data-ui="kid"] ${c}`
       return [
@@ -370,9 +483,11 @@ const CHECKS = {
     }),
     forbidCss: [
       {
-        label: '舊介面不准 display:none（年份橋與手機閘門要它留在 DOM）',
+        label: '舊介面不得用 display:none（年份橋與手機閘門要它留在 DOM）',
         test: (r) =>
-          r.sels.some((s) => /\.(app-header|era-bar|year-scrubber|bottom-bar|map-layer-bar)\b/.test(s)) &&
+          r.sels.some((s) =>
+            /\.(app-header|era-bar|year-scrubber|bottom-bar|map-layer-bar|map-stage__hint|side-rail)\b/.test(s),
+          ) &&
           /^none\b/.test(r.decls.get('display') ?? ''),
         ex: '[data-ui="kid"] .era-bar { display: none }',
       },
@@ -408,6 +523,9 @@ const CHECKS = {
       T('S.noStory', /\bS\.noStory\b/, '<p>{S.noStory}</p>'),
       T('跳去下一個有故事嘅年份 nextStoryYear(…)', /\bnextStoryYear\(/, '<button type="button" onClick={() => setYear(nextStoryYear(stories, year))}>'),
       T('S.nextStory', /\bS\.nextStory\b/, '{S.nextStory}</button></div>'),
+      T('空年也要列附近故事 S.upcoming', /\bS\.upcoming\b/, '<p>{S.upcoming}</p>'),
+      T('附近故事清單 className="kid-story__soon"', /className="kid-story__soon"/, '<div className="kid-story__soon"><ul>'),
+      T('清單逐條可跳 setYear(s.year)', /setYear\(s\.year\)/, 'onClick={() => setYear(s.year)}'),
     ],
   },
   'people-grid': {
@@ -579,7 +697,7 @@ function runTsx(check, src) {
 
 function testNeed(need, decls, vars) {
   const v = decls.get(need.prop)
-  const where = `${need.ex}${need.media === 'base' ? '' : `（${need.media === 'desktop' ? '@media (min-width: 1025px)' : '@media (prefers-reduced-motion: reduce)'}）`}`
+  const where = `${need.ex}${need.media === 'base' ? '' : `（${MEDIA_HEAD[need.media] ?? need.media}）`}`
   if (v === undefined) return `缺：${where} { ${need.prop} }`
   const t = need.test
   const resolved = resolveVars(v, vars).trim()
@@ -609,15 +727,51 @@ function runCss(check, src) {
   return out
 }
 
+/**
+ * 跨檔檢查：`src/kid/*.tsx` 用到嘅 `kid-*` 類喺 `kid.css` 一定要有規則。
+ * 12-01 讀者回報「文字重疊」，其中一個根因就係 10 個類只有 className、冇任何 CSS：
+ * `<ol className="kid-crumbs">` 落去變成直排項目符號清單，66px 闊、一字一行。
+ */
+/** tsx 入面寫死（非模板）嘅 `kid-*` 類名。 */
+function usedKidClasses(read) {
+  const used = new Set()
+  for (const name of KID_TSX) {
+    const src = read(`src/kid/${name}`)
+    if (src === null) continue
+    for (const m of src.matchAll(/className="([^"{}]+)"/g)) {
+      for (const cls of m[1].split(/\s+/)) if (/^kid-/.test(cls)) used.add(cls)
+    }
+  }
+  return used
+}
+
+function classCoverageProblems(read) {
+  const used = usedKidClasses(read)
+  if (!used.size) return ['解析唔到任何 kid-* 類（未量 = 未過）']
+  const css = read('src/kid/kid.css')
+  if (css === null) return ['找不到 src/kid/kid.css']
+  const defined = new Set([...css.matchAll(/\.(kid-[a-z0-9_-]+)/g)].map((m) => m[1]))
+  const missing = [...used].filter((c) => !defined.has(c)).sort()
+  if (missing.length) {
+    return [`${missing.length} 個類只有 className、完全冇規則：${missing.join('、')}（會食瀏覽器預設樣式）`]
+  }
+  return []
+}
+
 function run(id, read = readRepo) {
   const check = CHECKS[id]
+  if (check.cross) return classCoverageProblems(read)
   const src = read(check.file)
   return check.needs || check.forbidCss ? runCss(check, src) : runTsx(check, src)
 }
 
 // ───────────────────────── 自測（teeth） ─────────────────────────
 
-const MEDIA_HEAD = { desktop: '@media (min-width: 1025px)', reduce: '@media (prefers-reduced-motion: reduce)' }
+const MEDIA_HEAD = {
+  desktop: '@media (min-width: 1025px)',
+  mobile: '@media (max-width: 1024px)',
+  reduce: '@media (prefers-reduced-motion: reduce)',
+}
 
 function goldenCss(needs, skip = -1, shrink = -1) {
   let css = TOKENS_CSS
@@ -650,6 +804,21 @@ function teeth() {
   }
   for (const [id, check] of Object.entries(CHECKS)) {
     const asFile = (content) => (p) => (p === check.file ? content : readRepo(p))
+    if (check.cross) {
+      // 合格樣本：每個類一條規則；逐個拆走都要變紅（拆掉規則＝套用瀏覽器預設樣式）。
+      const used = [...usedKidClasses(readRepo)].sort()
+      const line = (c) => `.${c} { color: red; }`
+      const golden = used.map(line).join('\n') + '\n'
+      if (run(id, asFile(golden)).length) {
+        fail(`${id}：合格樣本不過`)
+        continue
+      }
+      for (const c of used) {
+        bites++
+        if (!run(id, asFile(golden.replace(line(c), ''))).length) fail(`${id}：拆走 .${c} 的規則仍綠`)
+      }
+      continue
+    }
     if (check.needs) {
       const golden = goldenCss(check.needs)
       const g = run(id, asFile(golden))
@@ -659,7 +828,7 @@ function teeth() {
         if (!run(id, asFile(goldenCss(check.needs, i))).length) fail(`${id}：拆走 ${n.ex} { ${n.prop} } 仍綠`)
         if (!run(id, asFile(goldenCss(check.needs, -1, i))).length) fail(`${id}：${n.ex} { ${n.prop} } 改壞仍綠`)
       })
-      // 設計 token 縮細：用 var(--kid-*) 的最小值必須跟住變紅
+      // 設計 token 縮細：用 var(--kid-*) 的最小值必須跟著變紅
       if (check.needs.some((n) => n.test.kind === 'min' && /var\(--kid-/.test(n.val))) {
         bites++
         const tiny = golden.replace(/--kid-tap: 64px/, '--kid-tap: 40px').replace(/--kid-font: 22px/, '--kid-font: 14px').replace(/--kid-year: 40px/, '--kid-year: 20px')
