@@ -12,7 +12,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -210,
     datesNote: '前221年稱始皇帝，前210年崩於沙丘。',
     summary: '滅六國，分郡縣，稱皇帝。東巡途中病死。',
-    source: '《史記·秦始皇本紀》',
+    source: '《史記·秦始皇本紀》；通說整理，非逐字引文',
   },
   {
     id: 'li-si',
@@ -25,7 +25,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -208,
     datesNote: '前208年被腰斬。生年未詳。',
     summary: '主郡縣、統一文字。始皇死後與趙高合謀改詔。',
-    source: '《史記·李斯列傳》',
+    source: '《史記·李斯列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -40,7 +40,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -208,
     datesNote: '前209年七月起事，次年被殺。',
     summary: '與吳廣在大澤鄉起兵，入陳稱王。西進的周文敗於戲。',
-    source: '《史記·陳涉世家》',
+    source: '《史記·陳涉世家》；通說整理，非逐字引文',
   },
   {
     id: 'wu-guang',
@@ -53,7 +53,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -208,
     datesNote: '與陳勝同起，不久被部下所殺。',
     summary: '大澤鄉起事的另一首領。沒有活到陳勝稱王的結束。',
-    source: '《史記·陳涉世家》',
+    source: '《史記·陳涉世家》；通說整理，非逐字引文',
   },
   {
     id: 'xiang-yu',
@@ -66,7 +66,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -202,
     datesNote: '前202年死於烏江。',
     summary: '巨鹿破秦，分封諸侯，自號西楚霸王。垓下兵敗。',
-    source: '《史記·項羽本紀》',
+    source: '《史記·項羽本紀》；通說整理，非逐字引文',
   },
   {
     id: 'liu-bang',
@@ -79,7 +79,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -195,
     datesNote: '前202年即皇帝位，前195年卒。',
     summary: '先入關中，後在彭城大敗，靠滎陽相持與垓下滅楚。',
-    source: '《史記·高祖本紀》；《漢書·高帝紀》',
+    source: '《史記·高祖本紀》；《漢書·高帝紀》；通說整理，非逐字引文',
   },
   {
     id: 'xiao-he',
@@ -92,7 +92,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -193,
     datesNote: '相國，前193年卒。',
     summary: '守關中、轉運軍糧，漢軍能在滎陽相持，後勤靠他。',
-    source: '《史記·蕭相國世家》',
+    source: '《史記·蕭相國世家》；通說整理，非逐字引文',
   },
   {
     id: 'zhang-liang',
@@ -106,7 +106,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -186,
     datesNote: '卒年約前186。生年未詳。',
     summary: '勸劉邦先入關、燒棧道，又主連結英布、彭越。',
-    source: '《史記·留侯世家》',
+    source: '《史記·留侯世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -120,7 +120,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -196,
     datesNote: '前196年被殺。',
     summary: '定魏、代、趙、齊。垓下之戰從齊地南下。',
-    source: '《史記·淮陰侯列傳》',
+    source: '《史記·淮陰侯列傳》；通說整理，非逐字引文',
   },
   {
     id: 'han-wendi',
@@ -133,7 +133,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -157,
     datesNote: '在位前180–前157。',
     summary: '與景帝並稱文景。減輕賦役，尚未大舉出塞。',
-    source: '《史記·孝文本紀》；《漢書·文帝紀》',
+    source: '《史記·孝文本紀》；《漢書·文帝紀》；通說整理，非逐字引文',
   },
   {
     id: 'han-jingdi',
@@ -146,7 +146,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -141,
     datesNote: '在位前157–前141。',
     summary: '用晁錯削藩，引發七國之亂，周亞夫平定。',
-    source: '《史記·孝景本紀》；《漢書·景帝紀》',
+    source: '《史記·孝景本紀》；《漢書·景帝紀》；通說整理，非逐字引文',
   },
   {
     id: 'zhou-yafu',
@@ -159,7 +159,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -143,
     datesNote: '前143年下獄，不食死。',
     summary: '以梁國拖住吳楚，再斷其糧道，平七國之亂。',
-    source: '《史記·絳侯周勃世家》',
+    source: '《史記·絳侯周勃世家》；通說整理，非逐字引文',
   },
   {
     id: 'han-wudi',
@@ -172,7 +172,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -87,
     datesNote: '在位前141–前87。',
     summary: '用衛青、霍去病伐匈奴，又平南越。塞外沒有因此變成郡縣。',
-    source: '《史記·孝武本紀》；《漢書·武帝紀》',
+    source: '《史記·孝武本紀》；《漢書·武帝紀》；通說整理，非逐字引文',
   },
   {
     id: 'wei-qing',
@@ -185,7 +185,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -106,
     datesNote: '前106年卒。生年未詳。',
     summary: '多次出塞。前119年與霍去病分路漠北。',
-    source: '《史記·衛將軍驃騎列傳》',
+    source: '《史記·衛將軍驃騎列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -199,7 +199,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: -117,
     datesNote: '前117年卒，年二十四。',
     summary: '取河西。前119年出代，深入塞外。',
-    source: '《史記·衛將軍驃騎列傳》',
+    source: '《史記·衛將軍驃騎列傳》；通說整理，非逐字引文',
   },
   {
     id: 'wang-mang',
@@ -212,7 +212,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: 23,
     datesNote: '公元9年建新，23年死於漸臺。',
     summary: '代漢自立。昆陽大敗後，更始軍入長安，王莽被殺。',
-    source: '《漢書·王莽傳》；《後漢書·光武帝紀》',
+    source: '《漢書·王莽傳》；《後漢書·光武帝紀》；通說整理，非逐字引文',
   },
   {
     id: 'liu-xiu',
@@ -225,7 +225,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: 57,
     datesNote: '公元25年稱帝，57年卒。生於前5年前後。',
     summary: '昆陽破新軍，再定河北，都洛陽，是東漢光武帝。',
-    source: '《後漢書·光武帝紀》',
+    source: '《後漢書·光武帝紀》；通說整理，非逐字引文',
     disputed: true,
     note: '生年有前6、前5兩說。活動自昆陽前一年計。',
   },
@@ -240,7 +240,7 @@ export const QINHAN_PEOPLE: QinHanPerson[] = [
     activeTo: 183,
     datesNote: '中平元年病死。本節只收到183年，起兵在184年。',
     summary: '以太平道教化冀州。184年才正式起兵，見三國一節。',
-    source: '《後漢書·皇甫嵩傳》',
+    source: '《後漢書·皇甫嵩傳》；通說整理，非逐字引文',
     disputed: true,
   },
 ]
