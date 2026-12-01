@@ -38,24 +38,19 @@
 ☑ src/countries/malaysia/mymalaccaPack.ts｜依同檔 `shadeNotes[1446]`「北婆羅洲不著色」及史實（馬六甲未轄砂拉越），將 `1446`/`1489` 之 `my_sarawak` 改為 `F.minor` 並移除 `my_sabah` 著色（同步改 `shadeNotes[1446]`）｜驗收=`test -f src/countries/malaysia/mymalaccaPack.ts && test -z "$(grep -n '1446: {.*my_sarawak: F.malacca' src/countries/malaysia/mymalaccaPack.ts)" && test -z "$(grep -n '1489: {.*my_sarawak: F.malacca' src/countries/malaysia/mymalaccaPack.ts)" && node scripts/country_check.mjs src/countries/malaysia/mymalaccaPack.ts`
 ☑ src/countries/korea/kojoseonPack.ts:169｜六路巡幸路線的 note 寫「咸興—甲山—楚山」，但 `points` 末兩點 `P(128.2, 41.0), P(129.8, 42.4)` 走向豆滿江口（鍾城／慶興），楚山在鴨綠江（西），二者不相符；把 note 的「楚山」改成實際終點地名（鍾城或慶興），或改用真正走向楚山的點，二者擇一並在報告寫明取捨｜驗收=`test -f src/countries/korea/kojoseonPack.ts && test -z "$(grep -n '咸興—甲山—楚山' src/countries/korea/kojoseonPack.ts)" && node scripts/country_check.mjs src/countries/korea/kojoseonPack.ts`
 
-## P1 批次
+## P1 批次（工作單）
 
-### 批次 A：`src/geo/asiaCountryDomains.ts`（雲端生成腳本落地後執行）
-- A1：以 Natural Earth 1:10m admin-1/admin-0 生成器取代 `KOREA_DOMAINS`/`THAILAND_DOMAINS`/`VIETNAM_DOMAINS`/`MALAYSIA_DOMAINS` 手繪多邊形，改存靜態 SVG `d` 字串（投影沿用 `asiaPx`）。
-- A2：補齊分治/割讓必需之細分區塊：`ko_central_n`（開城・鐵原，38 線／停戰線以北）與 `ko_central_s`（漢城・漢江），以及 `vn_central_n`（清化—廣平，17 度線以北）與 `vn_central_s`（順化—芽莊）。
-- A3：更新 `ASIA_COUNTRY_GEOMETRY_PROVENANCE` 之 `source` 欄位，如實列明 Natural Earth 圖層與要素鍵（仍維持 `approx: true` 直到接入歷史地圖集矢量化）。
-
-### 批次 B：`src/countries/korea/komodernPack.ts` 與 `src/countries/korea/kogoryeoPack.ts`
-- B1（`komodernPack.ts`）：將 `1950` 與 `1987` 快照改用 `ko_central_n`／`ko_central_s`，反映 38 線與休戰線南北分界，不把漢城歸北或把開城歸南。
-- B2（`kogoryeoPack.ts`）：核對 `918`（後三國）與 `1231`（蒙麗戰前）`ko_liaodong` 歸屬，若無固定控制權（契丹/金/元邊境游動）則不強制替無實控勢力著色。
-
-### 批次 C：`src/countries/vietnam/vnmodernPack.ts` 與 `src/countries/vietnam/vndynastyPack.ts`
-- C1（`vnmodernPack.ts`）：將 `1954` 與 `1968` 快照改用 `vn_central_n`（`F.drv`）與 `vn_central_s`（`F.sviet`/`F.rgv`），消除現版 17 度線被 `vn_central` 整體吞入南越之誤差。
-- C2（`vndynastyPack.ts`）：核對 `1288`、`1407`、`1428`（1471 滅占城前）`vn_central_s` 應維持 `F.champa`，僅 `vn_central_n` 屬陳・明・後黎。
+☑ src/geo/asiaCountryDomains.ts｜批次 A1／A2：建立 `scripts/gen_asia_country_domains.mjs`，將 16 塊與新增之 38 線／17 度線南北分塊（`ko_central_n`／`ko_central_s`、`vn_central_n`／`vn_central_s`）全面與 Natural Earth 1:10m 陸地求交集剪裁出海岸線，並於 `scripts/check_country_ring_landmarks.py` 補齊 `polys()` 與 8 條新斷言｜驗收=npm run audit:country-rings && npm run audit:country-rings:teeth
+☑ src/data/territory/provenance.ts｜批次 A3：更新 `ASIA_COUNTRY_GEOMETRY_PROVENANCE` 之 `source` 欄，誠實列明 Natural Earth 1:10m 海岸剪裁與 `approx: true` 示意界線口徑｜驗收=`test -f src/data/territory/provenance.ts && grep -q '1:10m' src/data/territory/provenance.ts && node --experimental-strip-types scripts/audit-chars.ts src/data/territory/provenance.ts`
+☐ src/countries/korea/komodernPack.ts｜批次 B1：將 `1950` 與 `1987` 快照改用 `ko_central_n`／`ko_central_s` 並更新 `shadeNotes`（停戰線後開城歸北、漢城歸南，1950 反映開戰後南推而不再用單塊 `ko_central` 混同）｜驗收=`test -f src/countries/korea/komodernPack.ts && grep -q 'ko_central_n' src/countries/korea/komodernPack.ts && grep -q 'ko_central_s' src/countries/korea/komodernPack.ts && node scripts/country_check.mjs src/countries/korea/komodernPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜批次 B2：核對 `918` 與 `1231` 之 `ko_liaodong` 歸屬——`1231` 遼東已非契丹主控（改 `F.mongol` 或移除無實控著色並於 `shadeNotes[918]`、`shadeNotes[1231]` 寫明遼／金／元邊境流動，不以舊說留 `ko_liaodong: F.khitan` 於 `1231`）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -z "$(sed -n '/1231:/,/1388:/p' src/countries/korea/kogoryeoPack.ts | grep 'ko_liaodong: F\.khitan')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/vietnam/vnmodernPack.ts｜批次 C1：將 `1954` 與 `1968` 快照改用 `vn_central_n`（`F.drv`）與 `vn_central_s`（`F.sviet`／`F.rgv`）並更新 `shadeNotes`，反映 17 度線南北分治而不把清化—廣平畫入南越｜驗收=`test -f src/countries/vietnam/vnmodernPack.ts && grep -q 'vn_central_n' src/countries/vietnam/vnmodernPack.ts && grep -q 'vn_central_s' src/countries/vietnam/vnmodernPack.ts && node scripts/country_check.mjs src/countries/vietnam/vnmodernPack.ts`
+☐ src/countries/vietnam/vndynastyPack.ts｜批次 C2：將 `1288`、`1407`、`1428`（1471 年滅占城前）改用 `vn_central_n`（`F.tran`/`F.ming`/`F.houle`）與 `vn_central_s`（`F.champa`）並更新 `shadeNotes`，修正占城未亡前整條中圻被抹除之誤差｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -q 'vn_central_n' src/countries/vietnam/vndynastyPack.ts && grep -q 'vn_central_s' src/countries/vietnam/vndynastyPack.ts && node scripts/country_check.mjs src/countries/vietnam/vndynastyPack.ts`
+☐ src/countries/malaysia/mycolonialPack.ts｜批次 D1：補齊 `shadeNotes[1511]` 與 `shadeNotes[1786]`（目前兩年在 `territoryByYear` 有著色卻無 `shadeNotes`），明寫葡／英當時僅控馬六甲與檳榔嶼等港口據點、半島內陸仍屬馬來諸邦｜驗收=`test -f src/countries/malaysia/mycolonialPack.ts && test -n "$(sed -n '/shadeNotes:/,/emptyHint:/p' src/countries/malaysia/mycolonialPack.ts | grep -E '1511:')" && test -n "$(sed -n '/shadeNotes:/,/emptyHint:/p' src/countries/malaysia/mycolonialPack.ts | grep -E '1786:')" && node scripts/country_check.mjs src/countries/malaysia/mycolonialPack.ts`
+☐ src/countries/malaysia/mymerdekaPack.ts｜批次 D2：核對 `1957`／`1963`／`1965` 之 `my_singapore` 歸屬，並於 `shadeNotes[1965]` 補註 1965 年 8 月新加坡脫離聯邦獨立（僅限新加坡島、不含柔佛南岸）｜驗收=`test -f src/countries/malaysia/mymerdekaPack.ts && test -n "$(sed -n '/shadeNotes:/,/emptyHint:/p' src/countries/malaysia/mymerdekaPack.ts | grep '不含柔佛南岸')" && node scripts/country_check.mjs src/countries/malaysia/mymerdekaPack.ts`
 
 ### 批次 D：`src/countries/malaysia/mycolonialPack.ts` 與 `src/countries/malaysia/mymerdekaPack.ts`
-- D1（`mycolonialPack.ts`）：檢視 `1511`/`1641`/`1786`/`1824` 快照，半島葡/荷/英僅控馬六甲或海峽港口，修正 `shadeNotes` 或切分海峽殖民地與馬來諸邦（不以整片半島代表單一港口）。
-- D2（`mymerdekaPack.ts`）：依 `1957` 獨立與 `1963` 馬來西亞成立、`1965` 新加坡分離，核對 `my_singapore` 僅覆蓋新加坡島而不包柔佛南岸。
+- 上列 `☐` 行已取代舊段落；跑完該行驗收再 `--done=<N>` 勾選。
 
 > ⚠ **邊界類五行（`src/geo/asiaCountryDomains.ts`：朝鮮半島、馬來三塊、泰國兩塊、越南三塊＋金邊）已改成逐點斷言驗收**：`python3 scripts/check_country_ring_landmarks.py --only=<domain>` 會把地名逐個作 radiating 判斷，離界不足十公里（新山一條放兩公里）也算不穩。2026-11-29 以現行色塊跑全檔為 `56 條斷言／失敗 13 條`，即這五行進場時全紅，改好才綠；本工具尚未入 `gate-ci`，待五行清零再由「`audit:country-rings` 接入閘門」一條接上。
 
