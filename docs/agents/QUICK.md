@@ -48,8 +48,8 @@ sh scripts/agent-run.sh left <key>          # LEFT 繼續；TIMEUP／STOP／NOT_
 1. 每完成一項（已 commit）就跑 `sh scripts/agent-run.sh left <key>`。
 2. 印 `LEFT`＝預算還有很多，**立刻領下一項繼續做**，不要提早收工。
 3. 印 `TIMEUP`／`STOP`／`NOT_OWNER`＝開始收尾（跑全量閘門、push、報告、`end <key>`）。
-4. 單輪預算 45 分鐘（`HF_AGENT_BUDGET_MIN`）；排程是每一小時一支，留 15 分鐘讓下一支準時開工。
-5. 單輪上限 12 項；同一個檔連續失敗兩次就記 blocked，換下一項。
+4. 單輪預算由開工指令決定（正式整點輪 30 分鐘 `start <key> 30`，接力輪由排程腳本填入 12–28 分鐘）；以鎖檔第四行為準，預留緩衝讓下一輪無縫接上。
+5. `accuracy`／`enrich`／`march`／`map` **不設項數上限**（做到 `left <key>` 印 `TIMEUP` 為止，同一個檔連續失敗兩次才跳過）；`ui` 維持每輪上限 6 項以保品質。
 
 **唯一可以提早收工的情況**：佇列真的空了（`agent-queue.mjs` 印「待辦 0 條」、或 plan 剩 0 條）。
 這種情況照流程收工，並在報告第一行寫 `QUEUE_EMPTY`；不准自己捏造工作來湊時數。
