@@ -22,10 +22,6 @@
     "exit": 0,
     "fail": 0
   },
-  "audit:kid-ui:teeth": {
-    "exit": 0,
-    "fail": 0
-  },
   "audit:ranges": {
     "exit": 0,
     "fail": 0,

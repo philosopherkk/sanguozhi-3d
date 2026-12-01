@@ -18,8 +18,6 @@ import {
   writeTimelineToUrl,
 } from './lib/timelineUrl'
 import { BottomBar } from './components/BottomBar'
-import { KidShell } from './kid/KidShell'
-import { useUiMode } from './kid/uiMode'
 import './App.css'
 import './mobile.css'
 
@@ -759,11 +757,10 @@ function UrlBridge() {
 }
 
 function App() {
-  const mode = useUiMode()
   return (
     <TopicProvider>
       <UrlBridge />
-      {mode === 'kid' ? <KidShell><TopicRoot /></KidShell> : <TopicRoot />}
+      <TopicRoot />
       <PortraitGallery />
       <BottomBar />
     </TopicProvider>

@@ -45,7 +45,7 @@ const HARD_MIN = Number(process.env.HF_AGENT_HARD_MIN || 90)
 const BUDGET_DEFAULT = Number(process.env.HF_AGENT_BUDGET_MIN || 45)
 const HB_MIN = Number(process.env.HF_AGENT_HB_MIN || 35)
 
-const WEIGHTS = { enrich: 8, accuracy: 5, march: 5, map: 3, ui: 3 }
+const WEIGHTS = { enrich: 9, accuracy: 6, march: 6, map: 3 }
 const MIN_BUDGET = 12
 const MAX_BUDGET = 28
 const CRON_BUFFER_MIN = 6
@@ -167,9 +167,8 @@ function eligibleKeys(todo) {
   return {
     enrich: true, // 有計畫行＋289 三層＋122 關鍵事變
     accuracy: true, // 有 1,020+ 出處具名無原文
-    march: (todo.march ?? 0) > 0, // 若 plan 清空仍可跑，現有 20 條
-    map: (todo.map ?? 0) > 0, // map P1 清零前跑 P1
-    ui: (todo.ui ?? 0) > 0, // ui 剩 0 條時即刻停派，唔燒空輪
+    march: (todo.march ?? 0) > 0, // 現有 20 條 P0/P1/日本路線
+    map: (todo.map ?? 0) > 0, // map P1
   }
 }
 
@@ -296,13 +295,13 @@ function selftest() {
   assert(w22.ok && w22.budget === 28, `21:22 should cap at 28m budget, got ${JSON.stringify(w22)}`)
 
   // 2. Weighted picker tests
-  const agents = ['enrich', 'accuracy', 'march', 'map', 'ui'].map((k) => ({ key: k, paused: false }))
-  const st = { lastKey: 'accuracy', runs: { accuracy: [1], enrich: [1], march: [], map: [], ui: [] } }
-  const picked1 = pickNextAgent(agents, st, { enrich: true, accuracy: true, march: true, map: true, ui: false }, 10_000)
-  assert(picked1 && picked1.key === 'march', `expected march (0 runs, ui empty), got ${picked1?.key}`)
-  const st2 = { lastKey: 'march', runs: { accuracy: [1], enrich: [1], march: [1], map: [1], ui: [] } }
-  const picked2 = pickNextAgent(agents, st2, { enrich: true, accuracy: true, march: true, map: true, ui: false }, 10_000)
-  assert(picked2 && picked2.key === 'enrich', `expected enrich (1/8 lowest ratio), got ${picked2?.key}`)
+  const agents = ['enrich', 'accuracy', 'march', 'map'].map((k) => ({ key: k, paused: false }))
+  const st = { lastKey: 'accuracy', runs: { accuracy: [1], enrich: [1], march: [], map: [] } }
+  const picked1 = pickNextAgent(agents, st, { enrich: true, accuracy: true, march: true, map: true }, 10_000)
+  assert(picked1 && picked1.key === 'march', `expected march (0 runs), got ${picked1?.key}`)
+  const st2 = { lastKey: 'march', runs: { accuracy: [1], enrich: [1], march: [1], map: [1] } }
+  const picked2 = pickNextAgent(agents, st2, { enrich: true, accuracy: true, march: true, map: true }, 10_000)
+  assert(picked2 && picked2.key === 'enrich', `expected enrich (1/9 lowest ratio), got ${picked2?.key}`)
   const p = relayPrompt('5. sh scripts/agent-run.sh start accuracy\n6. ok', 'accuracy', 24)
   assert(p.includes('start accuracy 24') && p.startsWith('【接力輪】'), 'relayPrompt injection')
   console.log('relay-dispatch --selftest — ALL PASS')
@@ -400,7 +399,7 @@ async function main() {
 
   const fireAt = hktIso(new Date(nowMs + 60_000))
   const name = `relay-${target.key}-${stamp.replace(/[-:T]/g, '')}`
-  const msg = `${stamp} FIRE ${target.key}（預算 ${win.budget}m，距下輪 ${win.minsToNext}m，ui待=${todo.ui ?? 0}）→ ${name}`
+  const msg = `${stamp} FIRE ${target.key}（預算 ${win.budget}m，距下輪 ${win.minsToNext}m）→ ${name}`
   console.log(msg)
   if (DRY) return
 
