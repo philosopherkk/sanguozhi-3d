@@ -22,7 +22,7 @@ export const CHINA_PLACES_PROVENANCE: ChinaPlaceProvenanceRow[] = [
     coord_confidence: 'approx',
     coord_note:
       '東漢、魏初帝都所在；像素為現代東亞地勢底圖上手動對齊，非典籍記載之經緯或里數換算。',
-    source: '《後漢書·郡國志》；《三國志·魏書·武帝紀》',
+    source: '《後漢書·郡國志》；《三國志·魏書·武帝紀》；通說整理，非逐字引文',
   },
   {
     name: '成都',
