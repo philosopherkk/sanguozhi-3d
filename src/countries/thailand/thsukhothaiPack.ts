@@ -424,22 +424,22 @@ export const THSUKHOTHAI_PACK: JapanDeepDivePack = {
     1238: [
       { faction: F.sukhothai, name: '邦克蘭考', role: '新立之王，號室利·因陀羅鐵', source: '《阿瑜陀耶編年》；通說整理' },
       { faction: F.ngoenyang, name: '帕鑾', role: '耀國底之頭人，約而北守', source: '《阿瑜陀耶編年》；通說整理' },
-      { faction: F.khmer, name: '高棉留守官將', role: '守素可泰城，名各本不同', source: '《素可泰碑銘》追述' },
+      { faction: F.khmer, name: '高棉留守官將', role: '守素可泰城，名各本不同', source: '《素可泰碑銘》追述；通說整理，非逐字引文' },
     ],
     1292: [
-      { faction: F.sukhothai, name: '蘭甘亨', role: '製字立碑之王', source: '《蘭甘亨碑銘》' },
-      { faction: F.ngoenyang, name: '孟萊', role: '耀國底之王，未築清邁之先', source: '《孟萊王傳》' },
+      { faction: F.sukhothai, name: '蘭甘亨', role: '製字立碑之王', source: '《蘭甘亨碑銘》；通說整理，非逐字引文' },
+      { faction: F.ngoenyang, name: '孟萊', role: '耀國底之王，未築清邁之先', source: '《孟萊王傳》；通說整理，非逐字引文' },
       { faction: F.lakkon, name: '洛坤首長', role: '碑所稱南方附庸之實主', source: '《阿瑜陀耶編年》；通說整理' },
     ],
     1296: [
-      { faction: F.lanna, name: '孟萊', role: '築清邁而都之', source: '《清邁編年史》' },
-      { faction: F.sukhothai, name: '蘭甘亨', role: '與孟萊結約之南端', source: '《清邁編年史》' },
+      { faction: F.lanna, name: '孟萊', role: '築清邁而都之', source: '《清邁編年史》；通說整理，非逐字引文' },
+      { faction: F.sukhothai, name: '蘭甘亨', role: '與孟萊結約之南端', source: '《清邁編年史》；通說整理，非逐字引文' },
       { faction: F.khmer, name: '闍耶跋摩八世', role: '廢大乘、復事濕婆，國勢遂分', source: '《吳哥碑銘》；通說整理' },
     ],
     1351: [
-      { faction: F.ayutthaya, name: '烏通', role: '建都稱王，上號羅摩羅跋一世', source: '《阿瑜陀耶編年》' },
-      { faction: F.sukhothai, name: '素可泰後王', role: '移其向於新都', source: '《阿瑜陀耶編年》' },
-      { faction: F.lanna, name: '清邁之主', role: '守山口與南方之盟', source: '《蘭納編年》；世系有異說' },
+      { faction: F.ayutthaya, name: '烏通', role: '建都稱王，上號羅摩羅跋一世', source: '《阿瑜陀耶編年》；通說整理，非逐字引文' },
+      { faction: F.sukhothai, name: '素可泰後王', role: '移其向於新都', source: '《阿瑜陀耶編年》；通說整理，非逐字引文' },
+      { faction: F.lanna, name: '清邁之主', role: '守山口與南方之盟', source: '《蘭納編年》；世系有異說；通說整理，非逐字引文' },
     ],
   },
   shadeNotes: {

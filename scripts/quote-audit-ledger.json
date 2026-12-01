@@ -2038,5 +2038,30 @@
     "stamp": "687b2336",
     "page": "後漢書/卷24",
     "at": "2026-11-30"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-938": {
+    "stamp": "79e3d6bd",
+    "page": "新五代史/卷65",
+    "at": "2026-12-01"
+  },
+  "src/data/timelineDetails.ts#194-liuzhang-yizhou": {
+    "stamp": "750da52b",
+    "page": "資治通鑑/卷061",
+    "at": "2026-12-01"
+  },
+  "src/data/timelineDetails.ts#198-lubu-xiapi": {
+    "stamp": "c580c624",
+    "page": "資治通鑑/卷062",
+    "at": "2026-12-01"
+  },
+  "src/data/timelineDetails.ts#199-yuan-shu-death": {
+    "stamp": "51d9cd4c",
+    "page": "資治通鑑/卷063",
+    "at": "2026-12-01"
+  },
+  "src/data/timelineDetails.ts#205-huangjin-end": {
+    "stamp": "18ba6eff",
+    "page": "後漢書/卷09",
+    "at": "2026-12-01"
   }
 }
