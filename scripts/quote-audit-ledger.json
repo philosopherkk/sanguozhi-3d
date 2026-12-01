@@ -2128,5 +2128,10 @@
     "stamp": "421de733",
     "page": "三國志/卷64",
     "at": "2026-12-01"
+  },
+  "src/qinhan/data/chengyuBridge.ts#suwu": {
+    "stamp": "34b09265",
+    "page": "漢書/卷054",
+    "at": "2026-12-01"
   }
 }
