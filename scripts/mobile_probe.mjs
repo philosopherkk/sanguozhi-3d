@@ -7,6 +7,8 @@
  *   node scripts/mobile_probe.mjs --narrow        只測 390 寬（快）
  *   node scripts/mobile_probe.mjs --breakpoints   只測斷點回歸（400／768／1024／1440）
  *
+ * 一次最多 5 個時代（MOBILE_PROBE_MAX_ERAS 放寬）；超量會直接 exit 3 並列好分批指令。
+ *
  * 390×844 每個時代檢查：
  *   load     主區有內容、頁面沒有未捕捉例外
  *   width    scrollWidth ≤ 390（無橫向溢出）
@@ -23,10 +25,13 @@
  *   1440×900 載入、無例外、無橫向溢出
  *
  * 找不到 Chrome：印 SKIP 並以 0 結束。有任何時代失敗：結束碼 1。
+ * 環境問題（可用記憶體唔夠、CDP 呼叫逾時／renderer 崩潰）：結束碼 3＝未量，
+ *   唔准當通過——呢啲情況低下嘅「主區無內容／無溢出」全部係假的。
  * 時代清單讀自 src/state/TopicContext.tsx，新增時代會自動納入。
  */
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,8 +41,20 @@ const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')
 const narrowOnly = process.argv.includes('--narrow')
 const breakpointsOnly = process.argv.includes('--breakpoints')
 const pick = arg('eras')?.split(',')
-const VITE_PORT = 5197
-const CDP_PORT = 9467
+/** ⚠ 端口要問系統攞：寫死＋`--strictPort` 會令自己嘅 vite 起唔到，探針卻量住
+ *  另一個工作區（甚至讀者開住嘅 dev server）嘅頁面＝假綠（kid_probe 12-01 實錄）。 */
+function freePort() {
+  return new Promise((resolve, reject) => {
+    const srv = createServer()
+    srv.on('error', reject)
+    srv.listen(0, '127.0.0.1', () => {
+      const { port } = srv.address()
+      srv.close(() => resolve(port))
+    })
+  })
+}
+const VITE_PORT = await freePort()
+const CDP_PORT = await freePort()
 const TAP_MIN_PX = 44 // src/mobile.css --tap-min: 2.75rem (44px)
 const BREAKPOINT_DEFAULT_ERAS = [
   'sanguo',
@@ -118,12 +135,57 @@ function eraList() {
   ]
 }
 
+/**
+ * 環境檢查：呢支探針要養住 vite＋Chrome，而本機模型常駐食住幾十 GB。
+ * 記憶體唔夠時 Chrome 會俾系統殺，CDP 呼叫之後永不回覆（node 以 13 結束，
+ * 連失敗清單都冇），或者量返一堆「無內容／無溢出」嘅假結果。唔夠就 exit 3。
+ */
+function assertMemory(when) {
+  let freeMB = null
+  let swapMB = null
+  try {
+    const out = execFileSync('vm_stat', { encoding: 'utf8' })
+    const page = Number(out.match(/page size of (\d+) bytes/)?.[1] || 4096)
+    const pages = (label) => Number(out.match(new RegExp(`Pages ${label}:\\s+(\\d+)\\.`))?.[1] || 0)
+    freeMB = Math.round(((pages('free') + pages('speculative')) * page) / 1048576)
+  } catch {
+    /* 非 macOS：跳過檢查 */
+  }
+  try {
+    const out = execFileSync('sysctl', ['-n', 'vm.swapusage'], { encoding: 'utf8' })
+    const m = out.match(/free\s*=\s*([\d.]+)M/)
+    if (m) swapMB = Math.round(Number(m[1]))
+  } catch {
+    /* 同上 */
+  }
+  const need = Number(process.env.MOBILE_PROBE_MIN_MB || 800)
+  if (freeMB === null || freeMB + (swapMB ?? 0) >= need) return
+  console.log(
+    `mobile_probe — ${when}：可用記憶體唔夠（free ${freeMB}MB＋swap ${swapMB ?? '?'}MB < ${need}MB）。` +
+      `模型常駐時 Chrome 撐到一半會俾系統殺，嗰時嘅「主區無內容／無橫向溢出」全部係假結果。\n` +
+      `處理：先收掉模型或關返食記憶體嘅 app，或者用 MOBILE_PROBE_MIN_MB=<MB> 放寬。\n未量 = 未過`,
+  )
+  process.exit(3)
+}
+assertMemory('啟動前')
+
 const tmp = mkdtempSync(join(tmpdir(), 'hf-probe-'))
+// 直送 node＋vite.js（同 kid_probe）：`npx vite` 嘅 kill() 只殺 wrapper，真身留低霸住端口；
+// stdio:'ignore' 更令 vite 起唔到時完全冇跡象，探針照樣落 about:blank 量一圈
+const viteBin = join(ROOT, 'node_modules/vite/bin/vite.js')
+let viteErr = ''
+let viteExit = null
 const vite = spawn(
-  'npx',
-  ['vite', '--host', '::1', '--port', String(VITE_PORT), '--strictPort'],
-  { cwd: ROOT, stdio: 'ignore' },
+  process.execPath,
+  [viteBin, '--host', '::1', '--port', String(VITE_PORT), '--strictPort'],
+  { cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe'] },
 )
+vite.stderr.on('data', (d) => {
+  viteErr += d
+})
+vite.on('exit', (code) => {
+  viteExit = code
+})
 const chrome = spawn(
   CHROME,
   [
@@ -162,13 +224,25 @@ if (!targets?.length) {
   console.log('mobile_probe — SKIP（Chrome 無法啟動）')
   process.exit(0)
 }
+let viteReady = false
 for (let i = 0; i < 80; i++) {
+  if (viteExit !== null) break
   try {
-    if ((await fetch(`http://[::1]:${VITE_PORT}/`)).ok) break
+    if ((await fetch(`http://[::1]:${VITE_PORT}/`)).ok) {
+      viteReady = true
+      break
+    }
   } catch {
     /* vite 尚未就緒 */
   }
   await sleep(500)
+}
+if (!viteReady) {
+  console.log(
+    `mobile_probe — 自己嘅 vite 未起（退出碼 ${viteExit}）：${viteErr.trim().slice(0, 300) || '無 stderr'}\n未量 = 未過，唔准當綠`,
+  )
+  cleanup()
+  process.exit(3)
 }
 
 const ws = new WebSocket(targets.find((t) => t.type === 'page').webSocketDebuggerUrl)
@@ -176,31 +250,77 @@ await new Promise((r) => (ws.onopen = r))
 let nextId = 0
 const waiting = new Map()
 let exceptions = 0
+let stalls = 0
+let unmeasured = 0
+let pageDead = false
 ws.onmessage = (m) => {
   const d = JSON.parse(m.data)
   if (d.id && waiting.has(d.id)) {
     waiting.get(d.id)(d)
     waiting.delete(d.id)
   } else if (d.method === 'Runtime.exceptionThrown') exceptions++
+  else if (d.method === 'Inspector.targetCrashed') pageDead = true
 }
+/**
+ * ⚠ 一定要有逾時：頁面俾系統殺咗之後 CDP 永不回覆，12-01 成支探針頂死喺斷點回歸
+ *  第 7 個時代，node 只有 unsettled top-level await（結束碼 13，連失敗清單都冇）。
+ *  逾時回 undefined → 該項量度由 `unmeasured` 計帳，末端判「未量」。
+ */
+const SEND_MS = Number(process.env.MOBILE_PROBE_SEND_MS || 25000)
+/** 累積幾多次無回覆就當環境撐唔住、即刻中止：繼續行落去只會交出一份全部
+ *  「主區無內容」嘅報告，睇落好似頁面壞咗，實際係 Chrome 已死。 */
+const STALL_LIMIT = Number(process.env.MOBILE_PROBE_STALL_LIMIT || 20)
 const send = (method, params = {}) =>
   new Promise((r) => {
+    if (pageDead) {
+      stalls++
+      r(undefined)
+      return
+    }
     const id = ++nextId
-    waiting.set(id, r)
+    const timer = setTimeout(() => {
+      stalls++
+      waiting.delete(id)
+      r(undefined)
+      if (stalls >= STALL_LIMIT) {
+        console.log(
+          `\nmobile_probe — 未量：${stalls} 次 CDP 呼叫無回覆${pageDead ? '（renderer 已崩潰）' : ''}，` +
+            `中止喺度嘅量度（繼續行落去只會交出一份「主區無內容」嘅假失敗清單）。上面嘅 ✓ 唔可信。\n未量 = 未過`,
+        )
+        cleanup()
+        process.exit(3)
+      }
+    }, SEND_MS)
+    waiting.set(id, (d) => {
+      clearTimeout(timer)
+      r(d)
+    })
     ws.send(JSON.stringify({ id, method, params }))
   })
-const ev = async (expression) =>
-  (await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result
-    ?.result?.value
+const ev = async (expression) => {
+  const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+  if (r === undefined) {
+    unmeasured++
+    return undefined
+  }
+  return r.result?.result?.value
+}
+/** 一個項目量完就要知有冇「未量到」：ev 回 undefined 時 `s > w` 呢類比較係 false，
+ *  唔加呢行就會靜靜當「無橫向溢出」通過。 */
+const unmeasuredFails = (fails, from) => {
+  if (unmeasured > from) fails.push(`${unmeasured - from} 項量度無回覆（未量，唔准當合格）`)
+}
 await send('Page.enable')
 await send('Runtime.enable')
+await send('Inspector.enable')
 
 async function setViewport(w, h) {
   const mobile = w < 701
   await send('Emulation.setDeviceMetricsOverride', {
     width: w,
     height: h,
-    deviceScaleFactor: 2,
+    // 斷言全部係 CSS 像素，位圖縮到 1 可以慳一半記憶體（本機模型常駐，記憶體係稀缺資源）
+    deviceScaleFactor: 1,
     mobile,
   })
   await send('Emulation.setTouchEmulationEnabled', { enabled: mobile })
@@ -212,7 +332,8 @@ async function load(era, c) {
   for (let i = 0; i < 24; i++) {
     await sleep(500)
     const n = await ev(`(document.querySelector('.app-shell__main')?.innerText||'').length`)
-    if (n > 100) break
+    // 無回覆（undefined）＝頁面已經俾系統殺：繼續等只會拖住成支探針，即刻返
+    if (n === undefined || n > 100) break
   }
   await sleep(400)
   return ev(`(document.querySelector('.app-shell__main')?.innerText||'').length`)
@@ -335,6 +456,7 @@ async function runBreakpointSuite(bpEras) {
   console.log('\n── 斷點與批次 5 回歸（400／768／1024／1440） ──')
   for (const [era, c] of bpEras) {
     const fails = []
+    const un0b = unmeasured
     const isResponsiveLayerEra = RESPONSIVE_LAYER_ERAS.has(era)
 
     // 400×760：首次訪客（清 localStorage）≤640px 預設狀態與觸控下限
@@ -418,6 +540,7 @@ async function runBreakpointSuite(bpEras) {
     const sw1440 = await ev('document.documentElement.scrollWidth')
     if (sw1440 > 1440) fails.push(`1440:橫向溢出 ${sw1440}`)
 
+    unmeasuredFails(fails, un0b)
     bpResults.push({ era, fails })
     console.log(
       `${fails.length ? '✗' : '✓'} ${era.padEnd(13)} 400/768/1024/1440${fails.length ? '  ' + fails.join('；') : ' ok'}`,
@@ -428,14 +551,33 @@ async function runBreakpointSuite(bpEras) {
 
 const results = []
 const eras = eraList().filter(([e]) => !pick || pick.includes(e))
+
+/** 一個 renderer 換太多時代會越撐越大，中途俾系統殺（kid_probe 12-01 實錄：
+ *  第 9 個時代起成批假紅）。超量就即刻講分批，唔准靠重試碰運氣。 */
+function chunkCheck(list, flag) {
+  const max = Number(process.env.MOBILE_PROBE_MAX_ERAS || 5)
+  if (list.length <= max) return
+  const chunks = []
+  for (let i = 0; i < list.length; i += max) {
+    chunks.push(list.slice(i, i + max).map(([e]) => e).join(','))
+  }
+  console.log(
+    `mobile_probe — 一次掃 ${list.length} 個時代會撐爆 renderer（上限 ${max}，見檔頭）。請分批跑：` +
+      chunks.map((c) => `\n  node scripts/mobile_probe.mjs ${flag} --eras=${c}`).join('') +
+      `\n（要放寬：MOBILE_PROBE_MAX_ERAS=<N>）\n未量 = 未過`,
+  )
+  process.exit(3)
+}
 if (!eras.length) {
   console.log('mobile_probe — 沒有符合的時代')
   process.exit(1)
 }
 
 if (!breakpointsOnly) {
+  chunkCheck(eras, narrowOnly ? '--narrow' : '')
   for (const [era, c] of eras) {
     const fails = []
+    const un0 = unmeasured
     await setViewport(390, 844)
     const text = await load(era, c)
     if (!(text > 100)) fails.push('load:主區無內容')
@@ -490,6 +632,7 @@ if (!breakpointsOnly) {
       }
       wide = ' 768/1440 ok'
     }
+    unmeasuredFails(fails, un0)
     results.push({ era, fails })
     console.log(
       `${fails.length ? '✗' : '✓'} ${era.padEnd(13)} docH=${docH} swipe=${dy} trap=${m?.pct ?? '?'}% overlap=${tt?.overlap ?? '?'} title=${tt?.titleCut ? 'CUT' : 'ok'}${fails.length ? '  ' + fails.join('；') : wide}`,
@@ -502,7 +645,17 @@ if (breakpointsOnly || !narrowOnly) {
   const bpEras = pick
     ? eras
     : eraList().filter(([e]) => BREAKPOINT_DEFAULT_ERAS.includes(e))
+  chunkCheck(bpEras, '--breakpoints')
   bpResults = await runBreakpointSuite(bpEras)
+}
+
+if (pageDead || stalls) {
+  console.log(
+    `\nmobile_probe — 未量：${stalls} 次 CDP 呼叫無回覆${pageDead ? '（renderer 已崩潰）' : ''}。` +
+      `呢啲唔係頁面失敗，係環境（記憶體／Chrome）撐唔住；上面嘅 ✓ 唔可信。\n未量 = 未過`,
+  )
+  cleanup()
+  process.exit(3)
 }
 
 const allResults = [...results, ...bpResults]
