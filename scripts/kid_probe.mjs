@@ -339,7 +339,22 @@ for (const [w, h] of WIDTHS) {
 
 if (!tasksOnly) {
   await setViewport(390, 844)
-  const eras = eraList().filter(([e]) => !pick || pick.includes(e))
+  const all = eraList()
+  if (pick) {
+    const known = new Set(all.map(([e]) => e))
+    const ghost = pick.filter((p) => !known.has(p))
+    if (ghost.length) {
+      console.log(`kid_probe — --eras 嘅 ${ghost.join(',')} 唔係已知時代（打錯字會靜靜量 0 個＝假綠），未量 = 未過`)
+      cleanup()
+      process.exit(3)
+    }
+  }
+  const eras = all.filter(([e]) => !pick || pick.includes(e))
+  if (pick && !eras.length) {
+    console.log(`kid_probe — --eras 指定的時代全都不存在（${pick.join(',')}），未量 = 未過`)
+    cleanup()
+    process.exit(3)
+  }
   console.log(`— 時代掃描 390×844（${eras.length} 個）`)
   for (const [era, c] of eras) {
     process.stdout.write(`${era} `)
