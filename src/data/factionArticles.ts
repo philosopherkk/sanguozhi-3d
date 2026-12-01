@@ -104,21 +104,21 @@ export const FACTION_ARTICLES: Partial<Record<FactionId, FactionArticleRef>> = {
     grokipediaSlug: 'Eastern_Wu',
     zhwikiTitle: '孫吳',
     blurb: '孫氏據江東，後稱帝，與魏、蜀鼎立。',
-    source: '《三國志·吳書·吳主傳》',
+    source: '《三國志·吳書·吳主傳》；通說整理，非逐字引文',
   },
   西晉: {
     title: '西晉',
     grokipediaSlug: 'Western_Jin_(266–316)',
     zhwikiTitle: '西晉',
     blurb: '司馬炎代魏，太康元年滅吳，接收孫吳郡縣。五溪蠻等未入編戶。',
-    source: '《晉書·武帝紀》',
+    source: '《晉書·武帝紀》；通說整理，非逐字引文',
   },
   其他: {
     title: '其他／未定',
     grokipediaSlug: 'Three_Kingdoms',
     zhwikiTitle: '三國',
     blurb: '地圖上尚未歸入主要割據色塊的地區或過渡勢力。',
-    source: '《後漢書·郡國志》',
+    source: '《後漢書·郡國志》；通說整理，非逐字引文',
     disputed: true,
     note: '地圖示意分類，尚待逐區對讀紀傳出典。',
   },
@@ -128,7 +128,7 @@ export const FACTION_ARTICLES: Partial<Record<FactionId, FactionArticleRef>> = {
     zhwikiTitle: '五溪蠻',
     blurb:
       '武陵沅水上游五溪羈縻，不是荊州全境，也不是獨立王朝。280 年不併入西晉編戶。曹魏未曾領有武陵。',
-    source: '《後漢書·南蠻傳》',
+    source: '《後漢書·南蠻傳》；通說整理，非逐字引文',
   },
 }
 
