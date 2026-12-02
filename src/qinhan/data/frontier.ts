@@ -14,7 +14,7 @@ export const QINHAN_FRONTIER_ZONES: QinHanFrontierZone[] = [
     id: 'saiwai-north',
     name: '塞外·匈奴',
     source:
-      '《史記·匈奴列傳》；《漢書·匈奴傳》。此圈在幽、并北緣之外，不是郡。武帝以後匈奴遠徙，塞外並未變成編戶。',
+      '《史記·匈奴列傳》；《漢書·匈奴傳》。此圈在幽、并北緣之外，不是郡。武帝以後匈奴遠徙，塞外並未變成編戶。；通說整理，非逐字引文',
     from: -221,
     to: 183,
     ring: [
@@ -32,7 +32,7 @@ export const QINHAN_FRONTIER_ZONES: QinHanFrontierZone[] = [
     id: 'saiwai-hexi',
     name: '塞外·河西',
     source:
-      '《史記·衛將軍驃騎列傳》。河西在四郡設置之前是匈奴、月氏活動的走廊，不先塗成漢郡。',
+      '《史記·衛將軍驃騎列傳》。河西在四郡設置之前是匈奴、月氏活動的走廊，不先塗成漢郡。；通說整理，非逐字引文',
     from: -221,
     to: -112,
     ring: [

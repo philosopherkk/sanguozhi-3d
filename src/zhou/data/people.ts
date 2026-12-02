@@ -17,7 +17,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -720,
     datesNote: '東遷在前770，卒於前720。生年未詳。',
     summary: '東遷洛邑，王室不再能直接號令諸侯。',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '生年未詳，活動年只計在位。',
   },
@@ -33,7 +33,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -643,
     datesNote: '在位前685–前643。',
     summary: '用管仲，九合諸侯，是春秋第一位霸主。',
-    source: '《史記·齊太公世家》；《左傳》',
+    source: '《史記·齊太公世家》；《左傳》；通說整理，非逐字引文',
   },
   {
     id: 'guan-zhong',
@@ -46,7 +46,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -645,
     datesNote: '相桓公，卒於前645。',
     summary: '助桓公成霸。卒後齊政漸亂。',
-    source: '《史記·管晏列傳》',
+    source: '《史記·管晏列傳》；通說整理，非逐字引文',
   },
   {
     id: 'jin-wen',
@@ -60,7 +60,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -628,
     datesNote: '約前697–前628。在位自前636。',
     summary: '流亡多年後返晉。城濮敗楚，被周襄王策命為侯伯。',
-    source: '《左傳》僖公二十三至二十八年；《史記·晉世家》',
+    source: '《左傳》僖公二十三至二十八年；《史記·晉世家》；通說整理，非逐字引文',
   },
   {
     id: 'xian-zhen',
@@ -73,7 +73,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -627,
     datesNote: '城濮為中軍帥；前627年死於對狄之役。生年未詳。',
     summary: '城濮之戰晉中軍主帥。崤之役主張擊秦。',
-    source: '《左傳》僖公二十八年、三十三年',
+    source: '《左傳》僖公二十八年、三十三年；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -88,7 +88,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -632,
     datesNote: '城濮敗後自殺。生年未詳。',
     summary: '楚令尹，城濮之戰楚軍主將。',
-    source: '《左傳》僖公二十七年、二十八年',
+    source: '《左傳》僖公二十七年、二十八年；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -102,7 +102,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -626,
     datesNote: '在位前671–前626。',
     summary: '楚勢北上，城濮敗於晉。後為其子所逼。',
-    source: '《史記·楚世家》；《左傳》僖公二十八年',
+    source: '《史記·楚世家》；《左傳》僖公二十八年；通說整理，非逐字引文',
   },
   {
     id: 'qin-mu',
@@ -115,7 +115,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -621,
     datesNote: '在位前659–前621。',
     summary: '向東爭鄭，崤之戰三帥被俘。其後轉而向西收戎。',
-    source: '《左傳》僖公三十二、三十三年；《史記·秦本紀》',
+    source: '《左傳》僖公三十二、三十三年；《史記·秦本紀》；通說整理，非逐字引文',
   },
   {
     id: 'mengming',
@@ -128,7 +128,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -624,
     datesNote: '崤之戰被俘，後獲釋。生年未詳。',
     summary: '百里奚之子，秦師東征的主將之一。',
-    source: '《左傳》僖公三十三年',
+    source: '《左傳》僖公三十三年；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -142,7 +142,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -496,
     datesNote: '在位前514–前496。',
     summary: '用伍員、孫武。前506年柏舉敗楚，攻入郢。',
-    source: '《左傳》定公四年；《史記·吳太伯世家》',
+    source: '《左傳》定公四年；《史記·吳太伯世家》；通說整理，非逐字引文',
   },
   {
     id: 'wu-zixu',
@@ -156,7 +156,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -484,
     datesNote: '自楚奔吳，前484年被夫差賜死。',
     summary: '為報父兄之仇，引導吳師入郢。後來反對夫差北上與對越寬縱。',
-    source: '《左傳》；《史記·伍子胥列傳》',
+    source: '《左傳》；《史記·伍子胥列傳》；通說整理，非逐字引文',
   },
   {
     id: 'sun-wu',
@@ -169,7 +169,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -506,
     datesNote: '生卒未詳。史記記其見闔閭，柏舉之役常與伍員並提。',
     summary: '以兵法見吳王。入郢之役的具體職任，傳文沒有細寫。',
-    source: '《史記·孫子吳起列傳》',
+    source: '《史記·孫子吳起列傳》；通說整理，非逐字引文',
     disputed: true,
     note: '生卒與是否親臨柏舉，後世有爭論。',
   },
@@ -184,7 +184,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -489,
     datesNote: '在位前515–前489。',
     summary: '吳入郢時出奔，後得秦師與申包胥之助復國。',
-    source: '《左傳》定公四年、五年；《史記·楚世家》',
+    source: '《左傳》定公四年、五年；《史記·楚世家》；通說整理，非逐字引文',
   },
   {
     id: 'shen-baoxu',
@@ -197,7 +197,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -505,
     datesNote: '入郢當年哭秦庭。生卒未詳。',
     summary: '到秦國求援，秦哀公出兵，楚得以復郢。',
-    source: '《左傳》定公四年、五年；《史記·伍子胥列傳》',
+    source: '《左傳》定公四年、五年；《史記·伍子胥列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -211,7 +211,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -473,
     datesNote: '在位前495–前473。',
     summary: '夫椒敗越，其後北上爭霸。前473年越滅吳，夫差自殺。',
-    source: '《左傳》哀公元年、二十二年；《史記·吳太伯世家》',
+    source: '《左傳》哀公元年、二十二年；《史記·吳太伯世家》；通說整理，非逐字引文',
   },
   {
     id: 'goujian',
@@ -224,7 +224,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -465,
     datesNote: '約前496即位，卒於前465。',
     summary: '夫椒戰敗後忍辱，前473年滅吳，又北上會諸侯。',
-    source: '《左傳》；《史記·越王勾踐世家》',
+    source: '《左傳》；《史記·越王勾踐世家》；通說整理，非逐字引文',
   },
   {
     id: 'fan-li',
@@ -237,7 +237,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -468,
     datesNote: '助勾踐滅吳後離越。生卒未詳。',
     summary: '勾踐的主要謀臣。滅吳後離開，沒有留在朝中。',
-    source: '《史記·越王勾踐世家》',
+    source: '《史記·越王勾踐世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -251,7 +251,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -472,
     datesNote: '滅吳前後主政，其後被勾踐賜死。生年未詳。',
     summary: '與范蠡一同輔勾踐。滅吳後沒有全身而退。',
-    source: '《史記·越王勾踐世家》',
+    source: '《史記·越王勾踐世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -266,7 +266,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -453,
     datesNote: '前453年被趙、魏、韓所滅。生年未詳。',
     summary: '晉六卿中最後坐大的一家。逼韓、魏決水灌晉陽，反被三家所滅。',
-    source: '《史記·趙世家》',
+    source: '《史記·趙世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -281,7 +281,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -425,
     datesNote: '卒於前425。生年未詳。',
     summary: '守晉陽，聯合魏、韓滅智伯，三家分晉由此定局。',
-    source: '《史記·趙世家》',
+    source: '《史記·趙世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -295,7 +295,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -446,
     datesNote: '參與滅智。卒年未詳，此處只標到約前446。',
     summary: '與韓康子一起倒向趙氏，共分智氏之地。',
-    source: '《史記·魏世家》',
+    source: '《史記·魏世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -309,7 +309,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -446,
     datesNote: '參與滅智。卒年未詳。',
     summary: '三家之一。韓氏後來的根據地在豫西、新鄭一帶。',
-    source: '《史記·韓世家》',
+    source: '《史記·韓世家》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -324,7 +324,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -319,
     datesNote: '在位前369–前319。前361年遷都大梁。',
     summary: '把都城遷到大梁。桂陵、馬陵兩次敗於齊，魏勢由盛轉衰。',
-    source: '《史記·魏世家》；《資治通鑑》卷一、卷二',
+    source: '《史記·魏世家》；《資治通鑑》卷一、卷二；通說整理，非逐字引文',
   },
   {
     id: 'sun-bin',
@@ -337,7 +337,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -341,
     datesNote: '生卒未詳。桂陵、馬陵兩役見於史記。',
     summary: '被龐涓施以刖刑後入齊。桂陵引兵走大梁，馬陵又以減灶誘魏軍。',
-    source: '《史記·孫子吳起列傳》',
+    source: '《史記·孫子吳起列傳》；通說整理，非逐字引文',
     disputed: true,
     note: '減灶與龐涓自剄的細節出自史記敘事，不是戰場文書。',
   },
@@ -352,7 +352,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -341,
     datesNote: '史記記其死於馬陵。生年未詳。',
     summary: '魏將。馬陵中伏，史記寫他自剄。',
-    source: '《史記·孫子吳起列傳》',
+    source: '《史記·孫子吳起列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -366,7 +366,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -341,
     datesNote: '桂陵、馬陵時為齊將。生卒未詳。',
     summary: '孫臏的主將。馬陵之役齊軍由其掛名統率。',
-    source: '《史記·孫子吳起列傳》',
+    source: '《史記·孫子吳起列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -380,7 +380,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -251,
     datesNote: '在位前306–前251。',
     summary: '在位期間取巴蜀之後的漢中、拔郢，並在長平大敗趙軍。',
-    source: '《史記·秦本紀》',
+    source: '《史記·秦本紀》；通說整理，非逐字引文',
   },
   {
     id: 'bai-qi',
@@ -393,7 +393,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -257,
     datesNote: '前257年被賜死。',
     summary: '伊闕大破韓魏，其後拔郢、戰長平。坑殺降卒之數，史記所載後世有爭論。',
-    source: '《史記·白起王翦列傳》',
+    source: '《史記·白起王翦列傳》；通說整理，非逐字引文',
     disputed: true,
     note: '長平坑殺人數取史記，不宜當成精確人口。',
   },
@@ -408,7 +408,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -245,
     datesNote: '在位前265–前245。',
     summary: '長平之役換將趙括，趙軍崩潰，國勢大損。',
-    source: '《史記·趙世家》',
+    source: '《史記·趙世家》；通說整理，非逐字引文',
   },
   {
     id: 'zhao-kuo',
@@ -421,7 +421,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -260,
     datesNote: '前260年死於長平。生年未詳。',
     summary: '取代廉頗後出兵決戰，死於長平。',
-    source: '《史記·廉頗藺相如列傳》',
+    source: '《史記·廉頗藺相如列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -435,7 +435,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -245,
     datesNote: '長平前主軍。卒年、卒地未詳。',
     summary: '堅壁對秦。被趙括取代後，趙軍在長平失敗。',
-    source: '《史記·廉頗藺相如列傳》',
+    source: '《史記·廉頗藺相如列傳》；通說整理，非逐字引文',
     disputed: true,
     note: '卒年未詳，活動年收到前245以便檢索。',
   },
@@ -450,7 +450,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -235,
     datesNote: '為相，前235年死。',
     summary: '秦王政親政前的主政者。統一戰爭的直接指揮已是王翦等人。',
-    source: '《史記·呂不韋列傳》',
+    source: '《史記·呂不韋列傳》；通說整理，非逐字引文',
   },
   {
     id: 'ying-zheng',
@@ -463,7 +463,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -210,
     datesNote: '前259–前210。前247年即位，前221年稱皇帝。',
     summary: '自前230年起逐一滅韓、趙、魏、楚、燕、齊。',
-    source: '《史記·秦始皇本紀》',
+    source: '《史記·秦始皇本紀》；通說整理，非逐字引文',
   },
   {
     id: 'li-si',
@@ -476,7 +476,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -208,
     datesNote: '入秦後仕至丞相。生年通常估在前280前後。',
     summary: '主張乘勢滅諸侯。統一後主持郡縣與文字制度。',
-    source: '《史記·李斯列傳》',
+    source: '《史記·李斯列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -490,7 +490,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -221,
     datesNote: '滅趙、滅楚的主將。卒年未詳。',
     summary: '以重兵緩進滅楚。前228年亦與滅趙有關。',
-    source: '《史記·白起王翦列傳》',
+    source: '《史記·白起王翦列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -504,7 +504,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -221,
     datesNote: '王翦之子。滅魏、收燕、滅齊。生卒未詳。',
     summary: '引水灌大梁；前221年自燕南下，俘齊王建。',
-    source: '《史記·秦始皇本紀》《白起王翦列傳》',
+    source: '《史記·秦始皇本紀》《白起王翦列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -519,7 +519,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -637,
     datesNote: '在位前650–前637。',
     summary: '靠秦回國，後背約。韓原被俘，以太子為質才得歸。',
-    source: '《左傳》僖公十五年；《史記·晉世家》',
+    source: '《左傳》僖公十五年；《史記·晉世家》；通說整理，非逐字引文',
   },
   {
     id: 'chu-zhuang',
@@ -532,7 +532,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -591,
     datesNote: '在位前613–前591。',
     summary: '邲之戰敗晉，問鼎中原，是楚的霸主。',
-    source: '《左傳》宣公十二年；《史記·楚世家》',
+    source: '《左傳》宣公十二年；《史記·楚世家》；通說整理，非逐字引文',
   },
   {
     id: 'xun-linfu',
@@ -545,7 +545,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -593,
     datesNote: '邲之戰為中軍帥。生年未詳。',
     summary: '邲之戰晉中軍主帥。戰敗請死，晉侯未殺。',
-    source: '《左傳》宣公十二年',
+    source: '《左傳》宣公十二年；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -559,7 +559,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -284,
     datesNote: '在位至前284年，死於莒。',
     summary: '滅宋後樹敵。樂毅破齊時出走，被淖齒所殺。',
-    source: '《史記·田敬仲完世家》《樂毅列傳》',
+    source: '《史記·田敬仲完世家》《樂毅列傳》；通說整理，非逐字引文',
   },
   {
     id: 'yue-yi',
@@ -572,7 +572,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -271,
     datesNote: '伐齊在前284年。後奔趙，卒年未詳。',
     summary: '濟西破齊，入臨淄。燕昭王死後被疑，奔趙，沒有死在田單之役。',
-    source: '《史記·樂毅列傳》',
+    source: '《史記·樂毅列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -586,7 +586,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -264,
     datesNote: '即墨反攻約在前279年。生卒未詳。',
     summary: '從即墨反攻，收復齊城，迎襄王回臨淄。火牛見史記。',
-    source: '《史記·田單列傳》',
+    source: '《史記·田單列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -600,7 +600,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -265,
     datesNote: '閼與之戰約在前269年。卒年未詳。',
     summary: '解閼與之圍，封馬服君。兒子趙括後來敗於長平。',
-    source: '《史記·廉頗藺相如列傳》',
+    source: '《史記·廉頗藺相如列傳》；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -614,7 +614,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -243,
     datesNote: '號信陵君。前243年卒。救趙在前257年。',
     summary: '竊符救趙，解邯鄲之圍。事後留趙，不敢立即回魏。',
-    source: '《史記·魏公子列傳》',
+    source: '《史記·魏公子列傳》；通說整理，非逐字引文',
   },
   {
     id: 'xia-yu',
@@ -627,7 +627,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -2000,
     datesNote: '在位年是後世排的，不是出土文字。',
     summary: '《夏本紀》以禹為夏的開端。沒有同時代文字證明他的疆域。',
-    source: '《史記·夏本紀》',
+    source: '《史記·夏本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '活動年只為了在夏的時段裡找得到人，不是生卒。',
   },
@@ -642,7 +642,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -1192,
     datesNote: '殷墟甲骨的武丁時期約在前13世紀。絕對年份有不同排法。',
     summary: '甲骨文裡材料最多的商王。卜辭可證征伐和祭祀，不能推出冀州整格都是王畿。',
-    source: '殷墟甲骨；《史記·殷本紀》',
+    source: '殷墟甲骨；《史記·殷本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '活動年取甲骨分期的約數。',
   },
@@ -657,7 +657,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -1046,
     datesNote: '《殷本紀》的紂。亡年傳統繫於武王伐紂，年份有異說。',
     summary: '商的末王。周人的文獻把他寫成失德，甲骨則只證明晚商仍在殷墟活動。',
-    source: '《史記·殷本紀》；殷墟甲骨',
+    source: '《史記·殷本紀》；殷墟甲骨；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -671,7 +671,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -1043,
     datesNote: '伐紂之年傳統多繫前1046，另有前1027等說。',
     summary: '克商，都豐鎬。在位很短。關中色塊大於王畿。',
-    source: '《史記·周本紀》；利簋等西周金文',
+    source: '《史記·周本紀》；利簋等西周金文；通說整理，非逐字引文',
     disputed: true,
   },
   {
@@ -685,7 +685,7 @@ export const ZHOU_PEOPLE: ZhouPerson[] = [
     activeTo: -1030,
     datesNote: '卒年未詳。活動年只計武王、成王之際。',
     summary: '金文和《魯周公世家》都說他輔成王、營成周。不是東遷以後的周天子。',
-    source: '西周金文；《史記·魯周公世家》',
+    source: '西周金文；《史記·魯周公世家》；通說整理，非逐字引文',
     disputed: true,
   },
 ]

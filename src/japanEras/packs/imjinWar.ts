@@ -245,9 +245,9 @@ const PLACES = [
 }))
 
 export const IMJIN_FACTIONS: EraFaction[] = [
-  { id: IMJIN_F.jp, name: '日軍（豐臣政權出擊軍）', color: '#DC2626', activeFrom: 1592, activeTo: 1598, source: '《明史·朝鮮傳》稱「倭」；本圖用「日軍」為中性記稱' },
-  { id: IMJIN_F.ming, name: '明軍（東征軍）', color: '#2563EB', activeFrom: 1592, activeTo: 1598, source: '《明史》卷二百四《宋應昌傳》、卷三百二十《朝鮮傳》' },
-  { id: IMJIN_F.joseon, name: '朝鮮（宣祖朝廷與諸道義兵）', color: '#059669', activeFrom: 1592, activeTo: 1598, source: '朝鮮《宣祖實錄》轉述；八道官軍與義兵' },
+  { id: IMJIN_F.jp, name: '日軍（豐臣政權出擊軍）', color: '#DC2626', activeFrom: 1592, activeTo: 1598, source: '《明史·朝鮮傳》稱「倭」；本圖用「日軍」為中性記稱；通說整理，非逐字引文' },
+  { id: IMJIN_F.ming, name: '明軍（東征軍）', color: '#2563EB', activeFrom: 1592, activeTo: 1598, source: '《明史》卷二百四《宋應昌傳》、卷三百二十《朝鮮傳》；通說整理，非逐字引文' },
+  { id: IMJIN_F.joseon, name: '朝鮮（宣祖朝廷與諸道義兵）', color: '#059669', activeFrom: 1592, activeTo: 1598, source: '朝鮮《宣祖實錄》轉述；八道官軍與義兵；通說整理，非逐字引文' },
 ]
 
 export const IMJIN_WINDOW: DeepDiveMapWindow = {

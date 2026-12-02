@@ -14,7 +14,7 @@ export const ZHOU_FRONTIER_ZONES: ZhouFrontierZone[] = [
     id: 'rongdi',
     name: '戎狄，非編戶',
     source:
-      '《左傳》記諸戎、狄；《史記·匈奴列傳》追述戎狄居北。此圈只標隴右塞外，不是郡縣。',
+      '《左傳》記諸戎、狄；《史記·匈奴列傳》追述戎狄居北。此圈只標隴右塞外，不是郡縣。；通說整理，非逐字引文',
     from: -770,
     to: -221,
     ring: [

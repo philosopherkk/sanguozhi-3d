@@ -17,7 +17,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/曹操",
     "grokipedia_url": "https://grokipedia.com/page/Cao_Cao",
-    "source": "《三國志·魏書·武帝紀》"
+    "source": "《三國志·魏書·武帝紀》；通說整理，非逐字引文"
   },
   {
     "id": "cao-pi",
@@ -37,7 +37,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/曹丕",
     "grokipedia_url": "https://grokipedia.com/page/Cao_Pi",
-    "source": "《三國志·魏書·文帝紀》"
+    "source": "《三國志·魏書·文帝紀》；通說整理，非逐字引文"
   },
   {
     "id": "cao-rui",
@@ -57,7 +57,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/曹叡",
     "grokipedia_url": "https://grokipedia.com/page/Cao_Rui",
-    "source": "《三國志·魏書·明帝紀》",
+    "source": "《三國志·魏書·明帝紀》；通說整理，非逐字引文",
     "disputed": true,
     "note": "生年史無明文，常據在位與年齡推測。"
   },
@@ -84,7 +84,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/司馬懿",
     "grokipedia_url": "https://grokipedia.com/page/Sima_Yi",
-    "source": "《晉書·宣帝紀》；《三國志》相關紀傳"
+    "source": "《晉書·宣帝紀》；《三國志》相關紀傳；通說整理，非逐字引文"
   },
   {
     "id": "sima-zhao",
@@ -104,7 +104,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/司馬昭",
     "grokipedia_url": "https://grokipedia.com/page/Sima_Zhao",
-    "source": "《晉書·文帝紀》"
+    "source": "《晉書·文帝紀》；通說整理，非逐字引文"
   },
   {
     "id": "sima-yan",
@@ -129,7 +129,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/司馬炎",
     "grokipedia_url": "https://grokipedia.com/page/Emperor_Wu_of_Jin",
-    "source": "《晉書·武帝紀》"
+    "source": "《晉書·武帝紀》；通說整理，非逐字引文"
   },
   {
     "id": "liu-bei",
@@ -154,7 +154,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/劉備",
     "grokipedia_url": "https://grokipedia.com/page/Liu_Bei",
-    "source": "《三國志·蜀書·先主傳》"
+    "source": "《三國志·蜀書·先主傳》；通說整理，非逐字引文"
   },
   {
     "id": "liu-shan",
@@ -174,7 +174,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/劉禪",
     "grokipedia_url": "https://grokipedia.com/page/Liu_Shan",
-    "source": "《三國志·蜀書·後主傳》",
+    "source": "《三國志·蜀書·後主傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "傳有「泰始七年薨於洛陽」，卒年 271 有據；傳無享年，生年 207 乃據通行年表推算，非史文所載。"
   },
@@ -201,7 +201,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/諸葛亮",
     "grokipedia_url": "https://grokipedia.com/page/Zhuge_Liang",
-    "source": "《三國志·蜀書·諸葛亮傳》"
+    "source": "《三國志·蜀書·諸葛亮傳》；通說整理，非逐字引文"
   },
   {
     "id": "guan-yu",
@@ -225,7 +225,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/關羽",
     "grokipedia_url": "https://grokipedia.com/page/Guan_Yu",
-    "source": "《三國志·蜀書·關羽傳》",
+    "source": "《三國志·蜀書·關羽傳》；通說整理，非逐字引文",
     "note": "生年不詳；建安二十四年冬被殺，公曆常跨 219/220。"
   },
   {
@@ -250,7 +250,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/張飛",
     "grokipedia_url": "https://grokipedia.com/page/Zhang_Fei",
-    "source": "《三國志·蜀書·張飛傳》"
+    "source": "《三國志·蜀書·張飛傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhao-yun",
@@ -274,7 +274,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/趙雲",
     "grokipedia_url": "https://grokipedia.com/page/Zhao_Yun",
-    "source": "《三國志·蜀書·趙雲傳》"
+    "source": "《三國志·蜀書·趙雲傳》；通說整理，非逐字引文"
   },
   {
     "id": "ma-chao",
@@ -299,7 +299,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/馬超",
     "grokipedia_url": "https://grokipedia.com/page/Ma_Chao",
-    "source": "《三國志·蜀書·馬超傳》"
+    "source": "《三國志·蜀書·馬超傳》；通說整理，非逐字引文"
   },
   {
     "id": "huang-zhong",
@@ -323,7 +323,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/黃忠",
     "grokipedia_url": "https://grokipedia.com/page/Huang_Zhong",
-    "source": "《三國志·蜀書·黃忠傳》"
+    "source": "《三國志·蜀書·黃忠傳》；通說整理，非逐字引文"
   },
   {
     "id": "pang-tong",
@@ -348,7 +348,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/龐統",
     "grokipedia_url": "https://grokipedia.com/page/Pang_Tong",
-    "source": "《三國志·蜀書·龐統傳》"
+    "source": "《三國志·蜀書·龐統傳》；通說整理，非逐字引文"
   },
   {
     "id": "fa-zheng",
@@ -378,7 +378,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/法正",
     "grokipedia_url": "https://grokipedia.com/page/Fa_Zheng",
-    "source": "《三國志·蜀書·法正傳》"
+    "source": "《三國志·蜀書·法正傳》；通說整理，非逐字引文"
   },
   {
     "id": "wei-yan",
@@ -397,7 +397,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/魏延",
     "grokipedia_url": "https://grokipedia.com/page/Wei_Yan",
-    "source": "《三國志·蜀書·魏延傳》"
+    "source": "《三國志·蜀書·魏延傳》；通說整理，非逐字引文"
   },
   {
     "id": "jiang-wei",
@@ -422,7 +422,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/姜維",
     "grokipedia_url": "https://grokipedia.com/page/Jiang_Wei",
-    "source": "《三國志·蜀書·姜維傳》",
+    "source": "《三國志·蜀書·姜維傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "傳有「魏將士憤發，殺會及維」，死事有據；《通鑑》卷七八繫於咸熙元年（公元二六四年），有「眾格斬維，爭前殺會」。傳無享年，生年 202 乃據通行年表推算，非史文所載。"
   },
@@ -444,7 +444,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/馬謖",
     "grokipedia_url": "https://grokipedia.com/page/Ma_Su",
-    "source": "《三國志·蜀書·馬謖傳》"
+    "source": "《三國志·蜀書·馬謖傳》；通說整理，非逐字引文"
   },
   {
     "id": "sun-jian",
@@ -463,7 +463,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/孫堅",
     "grokipedia_url": "https://grokipedia.com/page/Sun_Jian",
-    "source": "《三國志·吳書·孫破虜討逆傳》",
+    "source": "《三國志·吳書·孫破虜討逆傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年異說並存：本傳繫初平三年（一九二），裴注引張璠《漢紀》、《吳歷》以爲初平二年（一九一）死，裴氏以爲「此爲是而本傳誤也」，《英雄記》則記載初平四年正月。本站從裴說定卒年。《吳錄》稱「堅時年三十七」，然本傳無享年明文，生年不載。"
   },
@@ -485,7 +485,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/孫策",
     "grokipedia_url": "https://grokipedia.com/page/Sun_Ce",
-    "source": "《三國志·吳書·孫破虜討逆傳》"
+    "source": "《三國志·吳書·孫破虜討逆傳》；通說整理，非逐字引文"
   },
   {
     "id": "sun-quan",
@@ -510,7 +510,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/孫權",
     "grokipedia_url": "https://grokipedia.com/page/Sun_Quan",
-    "source": "《三國志·吳書·吳主傳》"
+    "source": "《三國志·吳書·吳主傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhou-yu",
@@ -530,7 +530,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/周瑜",
     "grokipedia_url": "https://grokipedia.com/page/Zhou_Yu",
-    "source": "《三國志·吳書·周瑜傳》"
+    "source": "《三國志·吳書·周瑜傳》；通說整理，非逐字引文"
   },
   {
     "id": "lu-su",
@@ -550,7 +550,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/魯肅",
     "grokipedia_url": "https://grokipedia.com/page/Lu_Su",
-    "source": "《三國志·吳書·魯肅傳》"
+    "source": "《三國志·吳書·魯肅傳》；通說整理，非逐字引文"
   },
   {
     "id": "lu-meng",
@@ -570,7 +570,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/呂蒙",
     "grokipedia_url": "https://grokipedia.com/page/Lu_Meng",
-    "source": "《三國志·吳書·呂蒙傳》",
+    "source": "《三國志·吳書·呂蒙傳》；通說整理，非逐字引文",
     "note": "本傳不繫卒年；《資治通鑑》卷六十八繫之於建安二十四年（公元二一九年），傳稱年四十二，故生卒作一七八—二一九。建安二十四年十二月已值公元二二〇年初，故年表或作二二〇。"
   },
   {
@@ -596,7 +596,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/陸遜",
     "grokipedia_url": "https://grokipedia.com/page/Lu_Xun_(Three_Kingdoms)",
-    "source": "《三國志·吳書·陸遜傳》"
+    "source": "《三國志·吳書·陸遜傳》；通說整理，非逐字引文"
   },
   {
     "id": "lu-kang",
@@ -616,7 +616,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/陸抗",
     "grokipedia_url": "https://grokipedia.com/page/Lu_Kang_(Three_Kingdoms)",
-    "source": "《三國志·吳書·陸抗傳》"
+    "source": "《三國志·吳書·陸抗傳》；通說整理，非逐字引文"
   },
   {
     "id": "sun-hao",
@@ -636,7 +636,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/孫皓",
     "grokipedia_url": "https://grokipedia.com/page/Sun_Hao",
-    "source": "《三國志·吳書·三嗣主傳》",
+    "source": "《三國志·吳書·三嗣主傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "本傳無皓卒文及享年，《三國志》本文、《晉書·武帝紀》、《資治通鑑》皆未見書皓之卒，卒年二八四出通說，故標 disputed。生年二四二據本文「迎立皓，時年二十三」（其歲「於魏咸熙元年」，即元興元年、公元二六四年）。"
   },
@@ -657,7 +657,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/董卓",
     "grokipedia_url": "https://grokipedia.com/page/Dong_Zhuo",
-    "source": "《三國志·魏書·董卓傳》"
+    "source": "《三國志·魏書·董卓傳》；通說整理，非逐字引文"
   },
   {
     "id": "lu-bu",
@@ -676,7 +676,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/呂布",
     "grokipedia_url": "https://grokipedia.com/page/Lu_Bu",
-    "source": "《三國志·魏書·呂布傳》"
+    "source": "《三國志·魏書·呂布傳》；通說整理，非逐字引文"
   },
   {
     "id": "yuan-shao",
@@ -700,7 +700,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/袁紹",
     "grokipedia_url": "https://grokipedia.com/page/Yuan_Shao",
-    "source": "《三國志·魏書·袁紹傳》"
+    "source": "《三國志·魏書·袁紹傳》；通說整理，非逐字引文"
   },
   {
     "id": "yuan-shu",
@@ -724,7 +724,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/袁術",
     "grokipedia_url": "https://grokipedia.com/page/Yuan_Shu",
-    "source": "《三國志·魏書·袁術傳》"
+    "source": "《三國志·魏書·袁術傳》；通說整理，非逐字引文"
   },
   {
     "id": "liu-biao",
@@ -744,7 +744,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/劉表",
     "grokipedia_url": "https://grokipedia.com/page/Liu_Biao",
-    "source": "《三國志·魏書·劉表傳》",
+    "source": "《三國志·魏書·劉表傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年有據：本傳「建安十三年，太祖征表，未至，表病死」。生年一四二出後世年表推算，本傳無年壽明文（僅裴注引謝承《漢書》記其「時年十七」進諫王暢事，不繫歲），故標 disputed。"
   },
@@ -765,7 +765,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/劉璋",
     "grokipedia_url": "https://grokipedia.com/page/Liu_Zhang_(warlord)",
-    "source": "《三國志·蜀書·劉二牧傳》"
+    "source": "《三國志·蜀書·劉二牧傳》；通說整理，非逐字引文"
   },
   {
     "id": "gongsun-yuan",
@@ -784,7 +784,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/公孫淵",
     "grokipedia_url": "https://grokipedia.com/page/Gongsun_Yuan",
-    "source": "《三國志·魏書·公孫度傳》"
+    "source": "《三國志·魏書·公孫度傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhang-liao",
@@ -814,7 +814,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/張遼",
     "grokipedia_url": "https://grokipedia.com/page/Zhang_Liao",
-    "source": "《三國志·魏書·張遼傳》",
+    "source": "《三國志·魏書·張遼傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "傳僅「領魯相，時年二十八」；魯相在建安元—三年間，生年約 169—171，現行 169 為取下限推算。"
   },
@@ -840,7 +840,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/徐晃",
     "grokipedia_url": "https://grokipedia.com/page/Xu_Huang",
-    "source": "《三國志·魏書·徐晃傳》"
+    "source": "《三國志·魏書·徐晃傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhang-he",
@@ -869,7 +869,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/張郃",
     "grokipedia_url": "https://grokipedia.com/page/Zhang_He",
-    "source": "《三國志·魏書·張郃傳》"
+    "source": "《三國志·魏書·張郃傳》；通說整理，非逐字引文"
   },
   {
     "id": "xiahou-dun",
@@ -893,7 +893,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/夏侯惇",
     "grokipedia_url": "https://grokipedia.com/page/Xiahou_Dun",
-    "source": "《三國志·魏書·夏侯惇傳》"
+    "source": "《三國志·魏書·夏侯惇傳》；通說整理，非逐字引文"
   },
   {
     "id": "xiahou-yuan",
@@ -912,7 +912,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/夏侯淵",
     "grokipedia_url": "https://grokipedia.com/page/Xiahou_Yuan",
-    "source": "《三國志·魏書·夏侯淵傳》"
+    "source": "《三國志·魏書·夏侯淵傳》；通說整理，非逐字引文"
   },
   {
     "id": "guo-jia",
@@ -932,7 +932,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/郭嘉",
     "grokipedia_url": "https://grokipedia.com/page/Guo_Jia",
-    "source": "《三國志·魏書·郭嘉傳》"
+    "source": "《三國志·魏書·郭嘉傳》；通說整理，非逐字引文"
   },
   {
     "id": "xun-yu",
@@ -952,7 +952,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/荀彧",
     "grokipedia_url": "https://grokipedia.com/page/Xun_Yu",
-    "source": "《三國志·魏書·荀彧傳》",
+    "source": "《三國志·魏書·荀彧傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年與年壽有據：本傳「彧疾留壽春，以憂薨，時年五十」，下文「明年，太祖遂爲魏公矣」（建安十七年薨，故生卒作一六三—二一二）。死因有異說：本文以爲憂薨，裴注引《魏氏春秋》則以爲太祖饋之空器、「於是飲藥而卒」，二說並存，故標 disputed。"
   },
@@ -974,7 +974,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/荀攸",
     "grokipedia_url": "https://grokipedia.com/page/Xun_You",
-    "source": "《三國志·魏書·荀攸傳》"
+    "source": "《三國志·魏書·荀攸傳》；通說整理，非逐字引文"
   },
   {
     "id": "jia-xu",
@@ -1008,7 +1008,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/賈詡",
     "grokipedia_url": "https://grokipedia.com/page/Jia_Xu",
-    "source": "《三國志·魏書·賈詡傳》",
+    "source": "《三國志·魏書·賈詡傳》；通說整理，非逐字引文",
     "note": "192–199 年事張繡；「其他」表張繡勢力（未單列 faction）。"
   },
   {
@@ -1034,7 +1034,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/程昱",
     "grokipedia_url": "https://grokipedia.com/page/Cheng_Yu",
-    "source": "《三國志·魏書·程昱傳》"
+    "source": "《三國志·魏書·程昱傳》；通說整理，非逐字引文"
   },
   {
     "id": "dian-wei",
@@ -1052,7 +1052,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/典韋",
     "grokipedia_url": "https://grokipedia.com/page/Dian_Wei",
-    "source": "《三國志·魏書·典韋傳》"
+    "source": "《三國志·魏書·典韋傳》；通說整理，非逐字引文"
   },
   {
     "id": "xu-chu",
@@ -1076,7 +1076,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/許褚",
     "grokipedia_url": "https://grokipedia.com/page/Xu_Chu",
-    "source": "《三國志·魏書·許褚傳》",
+    "source": "《三國志·魏書·許褚傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年約黃初／太和間，傳文未確書。"
   },
@@ -1102,7 +1102,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/于禁",
     "grokipedia_url": "https://grokipedia.com/page/Yu_Jin",
-    "source": "《三國志·魏書·于禁傳》"
+    "source": "《三國志·魏書·于禁傳》；通說整理，非逐字引文"
   },
   {
     "id": "pang-de",
@@ -1126,7 +1126,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/龐德",
     "grokipedia_url": "https://grokipedia.com/page/Pang_De",
-    "source": "《三國志·魏書·龐德傳》"
+    "source": "《三國志·魏書·龐德傳》；通說整理，非逐字引文"
   },
   {
     "id": "deng-ai",
@@ -1145,7 +1145,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/鄧艾",
     "grokipedia_url": "https://grokipedia.com/page/Deng_Ai",
-    "source": "《三國志·魏書·鄧艾傳》",
+    "source": "《三國志·魏書·鄧艾傳》；通說整理，非逐字引文",
     "note": "鄧艾傳無享年，生年不列。"
   },
   {
@@ -1166,7 +1166,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/鍾會",
     "grokipedia_url": "https://grokipedia.com/page/Zhong_Hui",
-    "source": "《三國志·魏書·鍾會傳》"
+    "source": "《三國志·魏書·鍾會傳》；通說整理，非逐字引文"
   },
   {
     "id": "cao-shuang",
@@ -1185,7 +1185,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/曹爽",
     "grokipedia_url": "https://grokipedia.com/page/Cao_Shuang",
-    "source": "《三國志·魏書·曹爽傳》"
+    "source": "《三國志·魏書·曹爽傳》；通說整理，非逐字引文"
   },
   {
     "id": "huangfu-song",
@@ -1204,7 +1204,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/皇甫嵩",
     "grokipedia_url": "https://grokipedia.com/page/Huangfu_Song",
-    "source": "《後漢書·皇甫嵩傳》",
+    "source": "《後漢書·皇甫嵩傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年傳無明文，僅序『尋李傕作亂，嵩亦病卒』；李傕作亂在今公元一九四年，卒年約在是年前後，通說以為一九五年。"
   },
@@ -1226,7 +1226,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/漢獻帝",
     "grokipedia_url": "https://grokipedia.com/page/Emperor_Xian_of_Han",
-    "source": "《後漢書·孝獻帝紀》；《三國志·魏書·文帝紀》"
+    "source": "《後漢書·孝獻帝紀》；《三國志·魏書·文帝紀》；通說整理，非逐字引文"
   },
   {
     "id": "zhang-zhao",
@@ -1251,7 +1251,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/張昭",
     "grokipedia_url": "https://grokipedia.com/page/Zhang_Zhao_(Eastern_Wu)",
-    "source": "《三國志·吳書·張昭傳》"
+    "source": "《三國志·吳書·張昭傳》；通說整理，非逐字引文"
   },
   {
     "id": "gan-ning",
@@ -1270,7 +1270,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/甘寧",
     "grokipedia_url": "https://grokipedia.com/page/Gan_Ning",
-    "source": "《三國志·吳書·甘寧傳》",
+    "source": "《三國志·吳書·甘寧傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "卒年傳無確載，約黃武前。"
   },
@@ -1292,7 +1292,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/太史慈",
     "grokipedia_url": "https://grokipedia.com/page/Taishi_Ci",
-    "source": "《三國志·吳書·太史慈傳》"
+    "source": "《三國志·吳書·太史慈傳》；通說整理，非逐字引文"
   },
   {
     "id": "huang-gai",
@@ -1310,7 +1310,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/黃蓋",
     "grokipedia_url": "https://grokipedia.com/page/Huang_Gai",
-    "source": "《三國志·吳書·黃蓋傳》",
+    "source": "《三國志·吳書·黃蓋傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "生卒年不詳。"
   },
@@ -1337,7 +1337,7 @@
     "role": "謀士",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/諸葛瑾",
     "grokipedia_url": "https://grokipedia.com/page/Zhuge_Jin",
-    "source": "《三國志·吳書·諸葛瑾傳》"
+    "source": "《三國志·吳書·諸葛瑾傳》；通說整理，非逐字引文"
   },
   {
     "id": "jiang-wan",
@@ -1356,7 +1356,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/蔣琬",
     "grokipedia_url": "https://grokipedia.com/page/Jiang_Wan",
-    "source": "《三國志·蜀書·蔣琬傳》"
+    "source": "《三國志·蜀書·蔣琬傳》；通說整理，非逐字引文"
   },
   {
     "id": "fei-yi",
@@ -1375,7 +1375,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/費禕",
     "grokipedia_url": "https://grokipedia.com/page/Fei_Yi",
-    "source": "《三國志·蜀書·費禕傳》"
+    "source": "《三國志·蜀書·費禕傳》；通說整理，非逐字引文"
   },
   {
     "id": "yang-hu",
@@ -1400,7 +1400,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/羊祜",
     "grokipedia_url": "https://grokipedia.com/page/Yang_Hu",
-    "source": "《晉書·羊祜傳》"
+    "source": "《晉書·羊祜傳》；通說整理，非逐字引文"
   },
   {
     "id": "du-yu",
@@ -1420,7 +1420,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/杜預",
     "grokipedia_url": "https://grokipedia.com/page/Du_Yu",
-    "source": "《晉書·杜預傳》",
+    "source": "《晉書·杜預傳》；通說整理，非逐字引文",
     "note": "傳無卒年紀年；《武帝紀》太康五年「閏月，鎮南大將軍、當陽侯杜預卒」，太康五年即二八四年，卒年從本紀。"
   },
   {
@@ -1441,7 +1441,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/王濬",
     "grokipedia_url": "https://grokipedia.com/page/Wang_Jun_(Jin_dynasty)",
-    "source": "《晉書·王濬傳》",
+    "source": "《晉書·王濬傳》；通說整理，非逐字引文",
     "note": "卒據本傳「太康六年卒，時年八十」，太康六年即二八五年。"
   },
   {
@@ -1466,7 +1466,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/韓遂",
     "grokipedia_url": "https://grokipedia.com/page/Han_Sui",
-    "source": "《三國志·魏書·武帝紀》；《三國志·蜀書·馬超傳》"
+    "source": "《三國志·魏書·武帝紀》；《三國志·蜀書·馬超傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhang-lu",
@@ -1485,7 +1485,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/張魯",
     "grokipedia_url": "https://grokipedia.com/page/Zhang_Lu_(warlord)",
-    "source": "《三國志·魏書·張魯傳》",
+    "source": "《三國志·魏書·張魯傳》；通說整理，非逐字引文",
     "disputed": true,
     "note": "據漢中，政教合一；降曹操後封列侯。卒年傳無明文，僅序「魯薨，諡之曰原侯」；建安二十年降曹操，本傳「封閬中侯，邑萬戶」，通說以為翌年卒，今從通說系二一六年。"
   },
@@ -1511,7 +1511,7 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/滿寵",
     "grokipedia_url": "https://grokipedia.com/page/Man_Chong",
-    "source": "《三國志·魏書·滿寵傳》"
+    "source": "《三國志·魏書·滿寵傳》；通說整理，非逐字引文"
   },
   {
     "id": "zhuge-ke",
@@ -1531,7 +1531,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/諸葛恪",
     "grokipedia_url": "https://grokipedia.com/page/Zhuge_Ke",
-    "source": "《三國志·吳書·諸葛恪傳》"
+    "source": "《三國志·吳書·諸葛恪傳》；通說整理，非逐字引文"
   },
   {
     "id": "chen-qun",
@@ -1555,7 +1555,7 @@
     "role": "政治",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/陳群",
     "grokipedia_url": "https://grokipedia.com/page/Chen_Qun",
-    "source": "《三國志·魏書·陳群傳》"
+    "source": "《三國志·魏書·陳群傳》；通說整理，非逐字引文"
   },
   {
     "id": "wang-ping",
@@ -1579,6 +1579,6 @@
     "role": "軍事",
     "zhwiki_url": "https://zh.wikipedia.org/zh-tw/王平_(三國)",
     "grokipedia_url": "https://grokipedia.com/page/Wang_Ping_(Three_Kingdoms)",
-    "source": "《三國志·蜀書·王平傳》"
+    "source": "《三國志·蜀書·王平傳》；通說整理，非逐字引文"
   }
 ]
