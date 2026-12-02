@@ -247,8 +247,8 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
   territoryByYear: {
     1897: { ko_liaodong: F.qing, ko_north: F.empire, ko_central: F.empire, ko_southwest: F.empire, ko_southeast: F.empire },
     1910: { ko_liaodong: F.qing, ko_north: F.rokers, ko_central: F.rokers, ko_southwest: F.rokers, ko_southeast: F.rokers },
-    1950: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central: F.dprk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
-    1987: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central: F.rokkuk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
+    1950: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central_n: F.dprk, ko_central_s: F.dprk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
+    1987: { ko_liaodong: F.prc, ko_north: F.dprk, ko_central_n: F.dprk, ko_central_s: F.rokkuk, ko_southwest: F.rokkuk, ko_southeast: F.rokkuk },
   },
   keyYears: [1897, 1910, 1950, 1987],
   routes: ROUTES,
@@ -429,9 +429,9 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     1910:
       '合邦之後半島盡屬總督府，遼東亦於次年入中華民國版圖；間島韓人之歸屬依1909年界約，本圖從大界。',
     1950:
-      '本年之快照取開戰初勢：三八線以北之政令出自平壤，人民軍之推進以專條之戰線圖為準，色塊不逐月隨變。',
+      '本年之快照取開戰後南推之勢：人民軍越三八線而南，中部政令一時出自軍政，東南仍為洛東江橋頭堡；戰線逐月之變以專條之戰線圖為準，色塊不逐月隨變。',
     1987:
-      '分治四十年後之定格：北方為世襲之主體國家，南方為直接選舉之民主國；遼東屬中華人民共和國。',
+      '分治四十年後之定格：北方為世襲之主體國家，南方為直接選舉之民主國；中部以停戰線為界，開城在其北、漢城在其南；遼東屬中華人民共和國。',
   },
   emptyHint: '此年無登錄專條。試 1897、1910、1950、1987。',
   detailFor: (id) => DETAILS[id],

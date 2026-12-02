@@ -1,19 +1,7 @@
 {
   "_comment": "路線海陸判定的存量債帳本（scripts/audit_map_accuracy.mjs 讀）。四國（韓國／泰國／越南／馬來西亞）103 條路線的 points 寫成 P(經度, 緯度)，此前閘門的 [x, y] 正則一條都認不到，覆蓋恆為 0；2026-11-28 解析器補上後才第一次看到這些缺陷。口徑：入帳者降為 info（基線的 warn 是 0，warn 也算惡化），未入帳的新命中一律照 fail／warn 計；修好卻沒刪 id 會判 route-allowlist-stale，所以這張清單只能縮短。新增條目＝加新債，要人工批准。座標修正排程代理照 docs/plans/2026-11-28/march.md 執行；每修一條就要由對應清單刪除該 id。",
   "_added": "2026-11-28",
-  "sea-route-over-land": [
-    "my-1786-light-arrival",
-    "myp3-1965-sea-kl-to-melaka",
-    "th-1893-gunboats-sea",
-    "th-1941-japan-gulf-sea",
-    "vn-1975-evacuation-sea",
-    "vn-1986-rice-export",
-    "vn-1802-nguyen-sea",
-    "vn-1858-french-saigon",
-    "vn-1945-french-return"
-  ],
-  "land-route-crosses-sea": [
-    "vn-1789-tayson-north"
-  ],
+  "sea-route-over-land": [],
+  "land-route-crosses-sea": [],
   "land-route-sea-point": []
 }

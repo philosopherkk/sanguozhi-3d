@@ -208,5 +208,23 @@
     "char": "実",
     "context": "東照宮御実紀",
     "reason": "帳本 page 欄係 ja.wikisource 頁題「東照宮御実紀/卷五」原識別碼，屬可追蹤識別碼照原形；改字即無法回溯頁名。錨「東照宮御実紀」喺該行先至豁免"
+  },
+  {
+    "file": "src/chengyu/data/idioms.json",
+    "char": "脱",
+    "context": "脱亜入欧",
+    "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
+  },
+  {
+    "file": "src/chengyu/data/idioms.json",
+    "char": "亜",
+    "context": "脱亜入欧",
+    "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
+  },
+  {
+    "file": "src/chengyu/data/idioms.json",
+    "char": "欧",
+    "context": "脱亜入欧",
+    "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
   }
 ]
