@@ -1748,11 +1748,14 @@ function sleepSec(sec) {
 /**
  * 等 CI 轉綠，期間每 20 秒刷新鎖心跳。紅燈或逾時不 die()：PR 已經在那裡，
  * 人工看完仍可自行 `--land`，這裡只負責不在紅燈時落地。
+ * ⚠ 開好 PR 後前 5–15 秒 GitHub 尚未建出 check-run（`total === 0`），
+ *    必須先等最多 90 秒讓檢查出現，唔可以一開門見 `0/0` 就當綠燈落地（12-02 實錄）。
  * @returns {boolean} 綠燈（或只剩可忽略項）→ true
  */
 function waitForCi(num) {
   const deadline = Date.now() + ciWaitMin * 60_000
-  console.log(`\n等 CI（最多 ${ciWaitMin} 分鐘）。鎖仍在手上，其間五支排程開工只會收到 BUSY。`)
+  const regDeadline = Date.now() + 90_000
+  console.log(`\n等 CI（最多 ${ciWaitMin} 分鐘）。鎖仍在手上，其間四支排程開工只會收到 BUSY。`)
   let last = ''
   while (Date.now() < deadline) {
     beat()
@@ -1763,6 +1766,10 @@ function waitForCi(num) {
       console.log(`⚠ 讀 CI 失敗，稍後重試：${String(e.stderr || e).trim().slice(0, 120)}`)
     }
     const v = ciVerdict(rollup)
+    if (!v.total && Date.now() < regDeadline) {
+      sleepSec(15)
+      continue
+    }
     const line =
       `  ${new Date().toTimeString().slice(0, 8)} CI ${v.total - v.pending.length}/${v.total} 完成` +
       (v.pending.length ? `（未結：${v.pending.join('、')}）` : '')
