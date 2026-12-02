@@ -447,11 +447,21 @@ function frameDiffYears(rows) {
   return out
 }
 /** factions 陣體 → [{ id, name, af, at }] */
-function factionRows(body) {
+function factionRows(body, fmap = new Map()) {
   const rows = []
   for (const b of scanObjects(body || '')) {
-    const name = literal(b, 'name')
-    const id = literal(b, 'id')
+    let name = literal(b, 'name')
+    if (name === 'F') {
+      const j = rhsStart(b, 'name')
+      const fm = j >= 0 ? /^\s*F\.([A-Za-z_$][\w$]*)/.exec(b.slice(j)) : null
+      if (fm && fmap.has(fm[1])) name = fmap.get(fm[1])
+    }
+    let id = literal(b, 'id')
+    if (id === 'F') {
+      const j = rhsStart(b, 'id')
+      const fm = j >= 0 ? /^\s*F\.([A-Za-z_$][\w$]*)/.exec(b.slice(j)) : null
+      if (fm && fmap.has(fm[1])) id = fmap.get(fm[1])
+    }
     const af = literal(b, 'activeFrom')
     const at = literal(b, 'activeTo')
     if (!name || (af === undefined && at === undefined)) continue
@@ -501,9 +511,10 @@ function packSlot(label, dir, file) {
   const keyYears = valueFor(packBody, 'keyYears', '[')
   if (keyYears !== null) for (const y of numberList(keyYears)) mark(crit, y, 'keyYear')
 
+  const fmap = fConst(text)
   const facBody = valueFor(packBody, 'factions', '[')
   const idName = new Map()
-  for (const f of factionRows(facBody)) {
+  for (const f of factionRows(facBody, fmap)) {
     if (f.id) idName.set(f.id, f.name)
     mark(crit, f.af, `政權出現:${f.name}`)
     mark(crit, f.at, `政權退出:${f.name}`)
@@ -543,7 +554,6 @@ function packSlot(label, dir, file) {
   const tbyBody = valueFor(packBody, 'territoryByYear', '{') ||
     localConst(text, 'territoryByYear', '{')
   if (tbyBody !== null) {
-    const fmap = fConst(text)
     const rows = []
     for (const e of keyedEntries(tbyBody)) {
       const set = frameFactions(e.text, fmap)
