@@ -141,21 +141,33 @@ function computeWindow(nowMs) {
   return { ok: true, budget: Math.min(MAX_BUDGET, budget), minsToNext }
 }
 
-/** 讀最新日期目錄下各 plan 檔仲剩幾多 `☐` 行 */
+/** 讀最新日期目錄下各 plan 檔仲剩幾多 `☐` 行；若對應本機 agent/<track> 分支較新，先讀分支內進度以免重複派空單 */
 function planTodoCounts() {
   const base = join(ROOT, 'docs', 'plans')
   const out = {}
+  const BRANCH_FOR_TRACK = { march: 'agent/march', map: 'agent/map', enrichment: 'agent/enrich', citations: 'agent/accuracy' }
   try {
     const dirs = readdirSync(base).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
     if (!dirs.length) return out
-    const dir = join(base, dirs[dirs.length - 1])
+    const dirName = dirs[dirs.length - 1]
+    const dir = join(base, dirName)
     for (const f of readdirSync(dir)) {
       if (!f.endsWith('.md')) continue
       const track = f.replace(/\.md$/, '')
-      const todo = readFileSync(join(dir, f), 'utf8')
-        .split('\n')
-        .filter((l) => /^\s*☐/.test(l)).length
-      out[track] = todo
+      let text = ''
+      const br = BRANCH_FOR_TRACK[track]
+      if (br) {
+        try {
+          text = execFileSync('git', ['-C', ROOT, 'show', `refs/heads/${br}:docs/plans/${dirName}/${f}`], {
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore'],
+          })
+        } catch {
+          text = ''
+        }
+      }
+      if (!text) text = readFileSync(join(dir, f), 'utf8')
+      out[track] = text.split('\n').filter((l) => /^\s*☐/.test(l)).length
     }
   } catch {
     /* ignore */
@@ -370,6 +382,10 @@ async function main() {
         if (Number.isFinite(lastMs) && nowMs - lastMs < 4 * 60_000) {
           console.log(`${stamp} SKIP 剛有排程喺 ${Math.round((nowMs - lastMs) / 1000)} 秒前觸發`)
           return
+        }
+        // 清理超過 2 小時已完嘅一次性 relay-* 紀錄，避免 opencode.db 堆積
+        if (item.status === 'done' && /^relay-/.test(item.name || '') && Number.isFinite(lastMs) && nowMs - lastMs > 2 * 3600_000) {
+          await api.call('DELETE', `/api/experimental/automation/${item.id}`)
         }
       }
     }

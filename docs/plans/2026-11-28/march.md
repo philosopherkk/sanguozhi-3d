@@ -65,11 +65,26 @@
 ☐ src/japanEras/packs/edoPack.ts｜日本補線（1615 大坂之陣）：為 `edo-1615-osaka` 補 `edo-1615-osaka-siege`（德川軍由京都二條 `[691.0, 753.2]` 南下赴大坂城 `[680.1, 776.9]`，引《徳川実紀》元和元年記）｜驗收=`test -f src/japanEras/packs/edoPack.ts && grep -q 'edo-1615-osaka-siege' src/japanEras/packs/edoPack.ts && node scripts/audit_map_accuracy.mjs --route=edo-1615-osaka-siege`
 ☐ src/japanEras/packs/edoPack.ts｜日本補線（1637 島原・天草之亂）：為 `edo-1637-shimabara` 補 `edo-1637-shimabara-expedition`（幕府征討使自大坂／中國筋海陸南赴長崎島原原城方向 `[400.0, 855.0]`，引《徳川実紀》寬永十四—十五年記）｜驗收=`test -f src/japanEras/packs/edoPack.ts && grep -q 'edo-1637-shimabara-expedition' src/japanEras/packs/edoPack.ts && node scripts/audit_map_accuracy.mjs --route=edo-1637-shimabara-expedition`
 
-### 待前置事件卡完成後開單之 P1 候選（由 `enrichment.md` 先補事件卡）
-- **韓國 `koancientPack.ts`**：`ko-612-sui`（612 薩水）、`ko-645-anshi`（645 安市城）、`ko-663-baekgang-sea`（663 白村江，與 `asukaPack.ts` 互照）
-- **泰國 `thayutthayaPack.ts`／`thchakriPack.ts`**：`th-1548-tabinshwehti`（1548 第一次圍大城）、`th-1785-nine-armies`（1785 九軍之役）、`th-1827-vientiane`（1827 入永珍）；`1352..1437` 空窗（1378／1409）仍待先擴槽界
-- **越南 `vndynastyPack.ts`／`vnnguyenPack.ts`**：`vn-1407-ming-invasion`、`vn-1427-chilang`、`vn-1786-tayson-first-north`、`vn-1883-thuan-an-sea`、`vn-1885-can-vuong`
-- **馬來西亞 `mymalaccaPack.ts`／`mycolonialPack.ts`／`mymerdekaPack.ts`**：`my-1456-batu-pahat-sea`、`my-1819-raffles-singapore`、`my-1841-brooke-sarawak`、`my-1942-singapore-fall`
+## P2 批次（前置事件卡已於 12-02 補齊，現解鎖之 15 條四國路線）
+
+> 下列 15 條四國 P1 路線對應年份事件卡已在 `origin/main` 就緒，每條補齊座標與史料來源後須同步喺 `scripts/check_route_landmarks.py` 補端點 `ASSERTS`（或於兩步內補妥），再跑該行 `驗收=`（皆須 exit 0）。
+
+☐ src/countries/korea/koancientPack.ts｜補 `ko-612-sui`（612，`land`，隋軍渡鴨淥江趨平壤與薩水退軍，引《隋書·高麗傳》註明古戰場示意）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -q 'ko-612-sui' src/countries/korea/koancientPack.ts && node scripts/audit_map_accuracy.mjs --route=ko-612-sui`
+☐ src/countries/korea/koancientPack.ts｜補 `ko-645-anshi`（645，`land`，唐太宗渡遼澤拔遼東城圍安市城，引《舊唐書·高麗傳》註明示意）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -q 'ko-645-anshi' src/countries/korea/koancientPack.ts && node scripts/audit_map_accuracy.mjs --route=ko-645-anshi`
+☐ src/countries/korea/koancientPack.ts｜補 `ko-663-baekgang-sea`（663，`sea`，唐羅水軍會白村江口，全水點不落陸，與 `asukaPack.ts` 互照）｜驗收=`test -f src/countries/korea/koancientPack.ts && grep -q 'ko-663-baekgang-sea' src/countries/korea/koancientPack.ts && node scripts/audit_map_accuracy.mjs --route=ko-663-baekgang-sea`
+☐ src/countries/thailand/thayutthayaPack.ts｜補 `th-1548-tabinshwehti`（1548，`land`，東吁德彬瑞蒂經三塔關首次圍大城，標通說整理示意）｜驗收=`test -f src/countries/thailand/thayutthayaPack.ts && grep -q 'th-1548-tabinshwehti' src/countries/thailand/thayutthayaPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1548-tabinshwehti`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `vn-1407-ming-invasion`（1407，`land`，張輔分道自鎮南關入東都）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -q 'vn-1407-ming-invasion' src/countries/vietnam/vndynastyPack.ts && node scripts/audit_map_accuracy.mjs --route=vn-1407-ming-invasion`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `vn-1427-chilang`（1427，`land`，藍山義軍支棱—昌江伏擊柳昇線）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -q 'vn-1427-chilang' src/countries/vietnam/vndynastyPack.ts && node scripts/audit_map_accuracy.mjs --route=vn-1427-chilang`
+☐ src/countries/vietnam/vndynastyPack.ts｜補 `vn-1786-tayson-first-north`（1786，`land` 或 `sea`，阮惠自富春北取昇龍扶黎滅鄭；若用 `sea` 須全線不落陸）｜驗收=`test -f src/countries/vietnam/vndynastyPack.ts && grep -q 'vn-1786-tayson-first-north' src/countries/vietnam/vndynastyPack.ts && node scripts/audit_map_accuracy.mjs --route=vn-1786-tayson-first-north`
+☐ src/countries/vietnam/vnnguyenPack.ts｜補 `vn-1883-thuan-an-sea`（1883，`sea`，法艦自峴港外海北襲順化順安砲台外海，全水點）｜驗收=`test -f src/countries/vietnam/vnnguyenPack.ts && grep -q 'vn-1883-thuan-an-sea' src/countries/vietnam/vnnguyenPack.ts && node scripts/audit_map_accuracy.mjs --route=vn-1883-thuan-an-sea`
+☐ src/countries/vietnam/vnnguyenPack.ts｜補 `vn-1885-can-vuong`（1885，`land`，咸宜帝與尊室說自順化北奔廣治—宣光勤王線）｜驗收=`test -f src/countries/vietnam/vnnguyenPack.ts && grep -q 'vn-1885-can-vuong' src/countries/vietnam/vnnguyenPack.ts && node scripts/audit_map_accuracy.mjs --route=vn-1885-can-vuong`
+☐ src/countries/malaysia/mymalaccaPack.ts｜補 `my-1456-batu-pahat-sea`（1456，`sea`，敦霹靂扼麻坡—峇株巴轄海峽卻大城水師，全水點）｜驗收=`test -f src/countries/malaysia/mymalaccaPack.ts && grep -q 'my-1456-batu-pahat-sea' src/countries/malaysia/mymalaccaPack.ts && node scripts/audit_map_accuracy.mjs --route=my-1456-batu-pahat-sea`
+☐ src/countries/malaysia/mycolonialPack.ts｜補 `my-1819-raffles-singapore`（1819，`sea`，萊佛士自檳榔嶼—馬六甲外海南航淡馬錫海峽，全水點）｜驗收=`test -f src/countries/malaysia/mycolonialPack.ts && grep -q 'my-1819-raffles-singapore' src/countries/malaysia/mycolonialPack.ts && node scripts/audit_map_accuracy.mjs --route=my-1819-raffles-singapore`
+☐ src/countries/malaysia/mycolonialPack.ts｜補 `my-1841-brooke-sarawak`（1841，`sea`，布魯克自新加坡渡海入古晉外海平亂，全水點）｜驗收=`test -f src/countries/malaysia/mycolonialPack.ts && grep -q 'my-1841-brooke-sarawak' src/countries/malaysia/mycolonialPack.ts && node scripts/audit_map_accuracy.mjs --route=my-1841-brooke-sarawak`
+☐ src/countries/thailand/thchakriPack.ts｜補 `th-1785-nine-armies`（1785，`land`，貢榜五路犯暹與拉瑪一世迎擊線）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -q 'th-1785-nine-armies' src/countries/thailand/thchakriPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1785-nine-armies`
+☐ src/countries/thailand/thchakriPack.ts｜補 `th-1827-vientiane`（1827，`land`，曼谷遣師經呵叻渡湄公河入永珍）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -q 'th-1827-vientiane' src/countries/thailand/thchakriPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1827-vientiane`
+☐ src/countries/malaysia/mymerdekaPack.ts｜補 `my-1942-singapore-fall`（1942，`land`，日軍沿馬來半島南下渡柔佛海峽入新加坡）｜驗收=`test -f src/countries/malaysia/mymerdekaPack.ts && grep -q 'my-1942-singapore-fall' src/countries/malaysia/mymerdekaPack.ts && node scripts/audit_map_accuracy.mjs --route=my-1942-singapore-fall`
+（泰國 `1352..1437` 空窗之 `1378`/`1409` 仍待決定是否擴槽界。）
 
 ## 工具缺口（要雲端那層我來建）
 
