@@ -201,6 +201,16 @@
 ☑ src/countries/thailand/thchakriPack.ts｜補 `1827` 年曼谷征討昭阿努・入永珍事件卡（標通說整理＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -qE 'year:\s*1827\b' src/countries/thailand/thchakriPack.ts && node scripts/country_check.mjs src/countries/thailand/thchakriPack.ts`
 ☑ src/countries/malaysia/mymerdekaPack.ts｜補 `1942` 年新加坡英軍降伏與日據開始事件卡（標通說整理＋`DETAILS`/`READINGS` 三層；注意傷亡數字標 `disputed: true`）｜驗收=`test -f src/countries/malaysia/mymerdekaPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/malaysia/mymerdekaPack.ts | grep -E 'year:\s*1942\b')" && node scripts/country_check.mjs src/countries/malaysia/mymerdekaPack.ts`
 
+## P2 收官工作單（成語最後 1 世紀＋高麗關鍵年清零）
+
+☐ src/chengyu/data/idioms.json｜補齊 15 世紀（`1400–1499`，全庫唯一尚欠之世紀）第 3 條成語並接到既有 `event`（例：`1449` 土木堡或 `1467` 應仁之亂／室町時期，須經 `scripts/qsrc.py` 查核史書／軍記原文，將 `audit:chengyu-coverage` 之 `缺口總數` 由 1 降至 0）｜驗收=`test -f src/chengyu/data/idioms.json && node scripts/audit_chengyu_coverage.mjs | grep -q '缺口總數 0'`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `892`（後百濟甄萱起兵，引《三國史記》《高麗史》通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*892\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `901`（弓裔立後高句麗／泰封，引《三國史記》通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*901\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `907`（契丹耶律阿保機建國稱帝，引《遼史》或通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*907\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `926`（契丹滅渤海國，引《遼史》《高麗史》通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*926\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `935`（新羅敬順王降高麗，千年新羅終，引《三國史記》《高麗史》通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*935\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+☐ src/countries/korea/kogoryeoPack.ts｜補高麗關鍵年事件卡 `936`（高麗滅後百濟統一後三國，引《高麗史》通說整理＋`critical: true`＋`DETAILS`/`READINGS` 三層）｜驗收=`test -f src/countries/korea/kogoryeoPack.ts && test -n "$(sed -n '/events:/,$p' src/countries/korea/kogoryeoPack.ts | grep -E 'year:\s*936\b')" && node scripts/country_check.mjs src/countries/korea/kogoryeoPack.ts`
+
 ## 禁止事項
 
 - 嚴禁灌水：不得把 `desc` 換句話說充當 `causes`/`course`，不得在三層重述同一句話，不得在同模組 ≥3 個事件使用相同 ≥12 字樣板句，不得寫「影響深遠」「具有重要意義」等空話。

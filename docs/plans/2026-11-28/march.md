@@ -84,6 +84,8 @@
 ☐ src/countries/thailand/thchakriPack.ts｜補 `th-1785-nine-armies`（1785，`land`，貢榜五路犯暹與拉瑪一世迎擊線）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -q 'th-1785-nine-armies' src/countries/thailand/thchakriPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1785-nine-armies`
 ☐ src/countries/thailand/thchakriPack.ts｜補 `th-1827-vientiane`（1827，`land`，曼谷遣師經呵叻渡湄公河入永珍）｜驗收=`test -f src/countries/thailand/thchakriPack.ts && grep -q 'th-1827-vientiane' src/countries/thailand/thchakriPack.ts && node scripts/audit_map_accuracy.mjs --route=th-1827-vientiane`
 ☐ src/countries/malaysia/mymerdekaPack.ts｜補 `my-1942-singapore-fall`（1942，`land`，日軍沿馬來半島南下渡柔佛海峽入新加坡）｜驗收=`test -f src/countries/malaysia/mymerdekaPack.ts && grep -q 'my-1942-singapore-fall' src/countries/malaysia/mymerdekaPack.ts && node scripts/audit_map_accuracy.mjs --route=my-1942-singapore-fall`
+☐ src/japanEras/packs/modernJapanPack.ts｜重畫 `mj-1905-tsushima`（1905，`sea`，第 48 輪手查發現原線起訖距對馬／鬱陵島偏差 139–201 km）：改為對馬海峽東水道至鬱陵島海戰水域 `[[129.40, 34.35], [129.85, 35.20], [130.85, 37.50]]`（全水點不落陸）｜驗收=`test -f src/japanEras/packs/modernJapanPack.ts && grep -q '129.4, 34.35\|129.40, 34.35' src/japanEras/packs/modernJapanPack.ts && node scripts/audit_map_accuracy.mjs --route=mj-1905-tsushima`
+☐ scripts/check_route_landmarks.py｜為重畫後之 `mj-1905-tsushima` 補齊端點 `ASSERTS`（起＝對馬海峽水域 `(129.40, 34.35)` 20 km、訖＝鬱陵島沖水域 `(130.86, 37.50)` 25 km）｜驗收=python3 scripts/check_route_landmarks.py --only=mj-1905-tsushima
 （泰國 `1352..1437` 空窗之 `1378`/`1409` 仍待決定是否擴槽界。）
 
 ## 工具缺口（要雲端那層我來建）
