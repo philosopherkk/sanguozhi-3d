@@ -22,7 +22,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '失位之年未詳。活動年放在仲康之後、少康之前。',
     summary:
       '《夏本紀》只說仲康死後兒子相繼位，相死後少康繼位，中間幾乎沒有事蹟。相被殺、夏祀中斷，寫在《左傳》，不在本紀的詳細敘事裡。',
-    source: '《史記·夏本紀》；《左傳》襄公四年、哀公元年',
+    source: '《史記·夏本紀》；《左傳》襄公四年、哀公元年；通說整理，非逐字引文',
     disputed: true,
     note: '前1870前後是架子，不是紀年。',
   },
@@ -38,7 +38,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '活動年蓋在滅相到少康滅澆之間。地望未定。',
     summary:
       '《左傳》哀公元年借伍員的口，說過澆殺斟灌、伐斟鄩，滅夏后相。少康後來滅澆於過。過和戈在哪裡沒有定論，不畫行軍。',
-    source: '《左傳》哀公元年、襄公四年',
+    source: '《左傳》哀公元年、襄公四年；通說整理，非逐字引文',
     disputed: true,
     note: '澆是寒浞之子，不是夏后。一成、一旅不能換算成兵籍。',
   },
@@ -54,7 +54,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '去紂與受封的年份未詳。活動年只蓋帝乙末年到克商之後不久。',
     summary:
       '《殷本紀》寫微子數諫不聽，於是離去。《宋微子世家》稱微子開，說他是帝乙首子、紂的庶兄，克商後受封於宋。宋沒有單獨的色塊，人不改掛周。',
-    source: '《史記·殷本紀》《宋微子世家》',
+    source: '《史記·殷本紀》《宋微子世家》；通說整理，非逐字引文',
     disputed: true,
     note: '持祭器造於軍門是世家敘事，甲骨不能復原。',
   },
@@ -70,7 +70,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '死年未詳。放在帝辛末年的架子上，商時段的最後一年仍看得到。',
     summary:
       '《殷本紀》說比干強諫，紂怒，剖其心。情節激烈，甲骨不能復原。文獻裡有這位諫臣，不能把剖心換成可核的行刑記錄。',
-    source: '《史記·殷本紀》',
+    source: '《史記·殷本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '生年未詳。活動年不是壽數。',
   },
@@ -102,7 +102,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '生卒未詳。活動年只蓋克商前後。世家裡的高齡不採用。',
     summary:
       '《齊太公世家》說呂尚佐武王克商，封於營丘。營丘後世比定齊地，不是克商當天就佔有青州整格。渭陽相遇是史公敘事，後世小說的師徒設定不採用。',
-    source: '《史記·齊太公世家》《周本紀》',
+    source: '《史記·齊太公世家》《周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '本姓姜、氏呂，世家兩說並存。色塊不因此改到青州。',
   },
@@ -118,7 +118,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '在位年數未詳。前1000前後只放在成王與昭王之間，和昭王的活動年略有重疊，因為兩邊都是架子。',
     summary:
       '《周本紀》說成王死後太子釗即位，是為康王，並說成康之際刑錯四十餘年不用。四十餘年是約數。本紀把〈康誥〉繫在康王即位，和傳世〈康誥〉講封康叔，不是同一件事。',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '金文有冊命，不能證明「四十餘年不用」這個數字。',
   },
@@ -134,7 +134,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '生卒未詳。活動年放在穆王世的架子上。',
     summary:
       '《周本紀》寫穆王要征犬戎，祭公謀父諫，主張耀德不觀兵。穆王還是出兵，得四白狼、四白鹿。諫辭裡的五服是禮制距離，不能畫成疆域。',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '《穆天子傳》的西行不採用。祭公沒有留下可以上色的封邑。',
   },
@@ -150,7 +150,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '活動年放在宣王世。兮甲盤的「五年」換算成公元，仍是繫聯，不是器上的數字。',
     summary:
       '《詩·小雅·六月》有「文武吉甫」，並寫玁狁。兮甲盤記兮甲從王伐玁狁。把兮甲和尹吉甫說成同一人，是後人的比定，盤銘沒有寫「吉甫」二字。',
-    source: '《詩·小雅·六月》；兮甲盤',
+    source: '《詩·小雅·六月》；兮甲盤；通說整理，非逐字引文',
     disputed: true,
     note: '詩序說尹吉甫作詩，是後加的話，不當作他的自署。',
   },
@@ -166,7 +166,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '諫料民在宣王三十九年，即前789年。生卒未詳，活動年蓋宣王一世。',
     summary:
       '《周本紀》寫宣王喪南國之師以後，料民於太原，仲山甫諫阻。本紀只留一句。諫辭的長篇在《國語》，不把它當成現場記錄。他沒有可以畫的封邑邊界。',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '《詩·大雅·烝民》也寫到仲山甫。詩不是戶籍。',
   },
@@ -182,7 +182,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '戰國書把他放在厲王身邊。沒有生卒，活動年只蓋厲王出奔之前。',
     summary:
       '這個名字不見於《史記》本紀，也不見於自名長父的金文。《呂氏春秋·當染》說厲王染於虢公長父，《墨子·所染》作厲公長父。兩書是說理，不是冊命。不畫虢的封地。',
-    source: '《呂氏春秋·當染》；《墨子·所染》',
+    source: '《呂氏春秋·當染》；《墨子·所染》；通說整理，非逐字引文',
     disputed: true,
     note: '不與虢季子白、虢文公合成同一個人。金文的虢仲不能逕讀成這個名字。',
   },
@@ -214,7 +214,7 @@ export const EARLY_DYNASTY_MORE_PEOPLE: ZhouPerson[] = [
     datesNote: '諫籍田在宣王早年。本紀沒有寫月份。生卒未詳。',
     summary:
       '《周本紀》寫宣王不修籍於千畝，虢文公諫，王不聽。這個千畝和三十九年的戰地同名，不能合成一件事。諫辭長篇在《國語》，本紀只有一句。',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '不與銅器上的虢季子白、戰國書裡的虢公長父直接等同。',
   },
@@ -229,7 +229,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['夏'],
     location: '未寫地名，不畫行軍',
     type: 'politics',
-    source: '《史記·夏本紀》',
+    source: '《史記·夏本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '前1888不是紀年，只插在太康失國與寒浞之間。本紀作中康。',
     causes:
@@ -266,7 +266,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['夏'],
     location: '仍只在司隸示意',
     type: 'politics',
-    source: '《左傳》襄公四年、哀公元年',
+    source: '《左傳》襄公四年、哀公元年；通說整理，非逐字引文',
     disputed: true,
     note: '前1870不是紀年。少康的恢復見前1850年那一條，這裡不重複。《左傳》襄公四年與哀公元年兩段是春秋人轉述古事；本次查證已可在《春秋左氏傳》襄公、哀公兩頁逐字比對，原卷句讀作全形斷句號，引文照錄時換作逗號。年數與地望仍然無據。',
     causes:
@@ -307,7 +307,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['商'],
     location: '桐宮（隨亳的異說移動，不畫線）',
     type: 'politics',
-    source: '《史記·殷本紀》',
+    source: '《史記·殷本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '前1560不是紀年。《尚書·太甲》不當作當時檔案。竹書另有伊尹自立之說。',
     causes:
@@ -344,7 +344,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['商'],
     location: '亳（地點未定）',
     type: 'politics',
-    source: '《史記·殷本紀》《尚書·無逸》',
+    source: '《史記·殷本紀》《尚書·無逸》；通說整理，非逐字引文',
     disputed: true,
     note: '前1460不是紀年。桑穀生長的速度，各書有一暮、七日等不同寫法，這裡不取成測量。',
     causes:
@@ -381,7 +381,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['商'],
     location: '殷；河渭之間（不畫巡狩線）',
     type: 'politics',
-    source: '《史記·殷本紀》',
+    source: '《史記·殷本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '前1130不是紀年。射天與震死只見本紀，不升格成已證事實。本紀又於武乙記「殷復去亳，徙河北」，河北沒有坐標，不畫徙都線。',
     causes:
@@ -418,7 +418,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['商'],
     location: '殷墟',
     type: 'politics',
-    source: '《史記·殷本紀》《宋微子世家》《論語·微子》',
+    source: '《史記·殷本紀》《宋微子世家》《論語·微子》；通說整理，非逐字引文',
     disputed: true,
     note: '前1100不是紀年。亡國的故事仍放在帝辛與前1046年的牧野，不在本年。',
     causes:
@@ -456,7 +456,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '鎬京、成周',
     type: 'politics',
-    source: '《史記·周本紀》《魯周公世家》',
+    source: '《史記·周本紀》《魯周公世家》；通說整理，非逐字引文',
     disputed: true,
     note: '前1035年放在營成周之後，不是金文裡的公元。《周禮》不當作周公旦的檔案。',
     causes:
@@ -496,7 +496,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '曲阜',
     type: 'politics',
-    source: '《史記·魯周公世家》',
+    source: '《史記·魯周公世家》；通說整理，非逐字引文',
     disputed: true,
     note: '前1040年是東征之後的架子。費誓的成篇年代另有討論，不畫伐淮夷的線。',
     causes:
@@ -534,7 +534,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '宗周（鎬京）',
     type: 'politics',
-    source: '《史記·周本紀》；傳世《尚書》〈康誥〉〈顧命〉',
+    source: '《史記·周本紀》；傳世《尚書》〈康誥〉〈顧命〉；通說整理，非逐字引文',
     disputed: true,
     note: '前1000年不是紀年，只放在成王與昭王之間。四十餘年不換成刑獄統計。〈康誥〉主命者舊說不一，不取定說。',
     causes:
@@ -578,7 +578,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '犬戎（西北方向，不畫箭咀）',
     type: 'war',
-    source: '《史記·周本紀》；《詩經·周頌·時邁》（祭公引「周文公之頌」）',
+    source: '《史記·周本紀》；《詩經·周頌·時邁》（祭公引「周文公之頌」）；通說整理，非逐字引文',
     disputed: true,
     note: '前965年不是紀年。四白狼、四白鹿是本紀的寫法。《穆天子傳》的西王母不採用。昭王之死本紀只書「其卒不赴告，諱之也」，死因不取異說。',
     causes:
@@ -619,7 +619,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '太原（地點未定，不畫箭咀）',
     type: 'politics',
-    source: '《史記·周本紀》；《國語·周語上》（仲山父諫料民、虢文公諫不籍千畝，韋昭注）',
+    source: '《史記·周本紀》；《國語·周語上》（仲山父諫料民、虢文公諫不籍千畝，韋昭注）；通說整理，非逐字引文',
     disputed: true,
     note: '前789年是宣王三十九年，共和以後可以連續計算。有爭議的是太原、千畝在哪裡，不是這一年的算法。本紀原文作「既亡南國之師」，《國語》作「既喪」，引文的字句留給校勘覆核。',
     causes:
@@ -663,7 +663,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '洛之陽（不畫箭咀）',
     type: 'war',
-    source: '虢季子白盤；兮甲盤；《史記·周本紀》',
+    source: '虢季子白盤；兮甲盤；《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '盤銘不寫「宣王」。前816年只在宣王十二年這個假設下成立。另有系年之說依《竹書紀年》以此器為携惠王（携王）十二年器（zh.wikisource「虢季子白盘銘文」頁題解即作「携惠王十二年器」，中文維基同），若從彼說則前816這個年份全盤改寫，故本條保持 disputed、不取定數。不與前827年的即位條合成同一次戰爭。',
     causes:
@@ -706,7 +706,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '申、鎬京（不另畫南下的線）',
     type: 'politics',
-    source: '《史記·周本紀》',
+    source: '《史記·周本紀》；通說整理，非逐字引文',
     disputed: true,
     note: '前779年是幽王三年，本紀用來寫嬖愛褒姒。聯兵本身沒有另給紀年。被殺於驪山仍見前771年那一條。',
     causes:
@@ -745,7 +745,7 @@ export const EARLY_DYNASTY_MORE_EVENTS: ZhouTimelineEvent[] = [
     factions: ['周'],
     location: '彘',
     type: 'politics',
-    source: '《史記·周本紀》；《國語·周語上》（魯武公一章，本篇不繫年）',
+    source: '《史記·周本紀》；《國語·周語上》（魯武公一章，本篇不繫年）；通說整理，非逐字引文',
     disputed: true,
     note: '前828年是共和十四年，由前841連續算來。有爭議的是二相還是共伯和，不是厲王死於彘這一年。',
     causes:

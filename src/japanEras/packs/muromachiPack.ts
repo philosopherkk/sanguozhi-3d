@@ -465,7 +465,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
         faction: F.shugo,
         name: '細川勝元／山名宗全',
         role: '東西軍',
-        source: '《應仁記》',
+        source: '《應仁記》；通說整理，非逐字引文',
       },
       { faction: F.ashikaga, name: '足利義政', role: '將軍', source: '日本中世史通說' },
     ],

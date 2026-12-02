@@ -4138,3 +4138,160 @@ commit `0fdce470`（帳本 252 行）；push --force-with-lease `10c9687c...0fdc
 1. `battles.json` 仲有多條同類（本次只食晒每批列出的頭四條），下輪照本輪做法：查卷→補 quote→記帳→逐條 commit；卷次速查：明帝紀03、齊王紀04、曹休傳09、樂進傳17、王平傳43、周瑜傳54、陸遜傳58、諸葛恪傳64。
 2. 引文遇原卷簡式字形（如「惊」）或西曆夾注：截段或「……」分段，兩段各自驗證。
 3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）；PR #200 仍待合併。
+
+
+## 第 70 輪（2026-12-01 21:10–21:25，達 12 項上限收工）
+
+### 1) 起點
+
+- 主線已合併各分支成果（73f26ddd 等），本輪 BASE ＝ `c2b91710`（rebase 顯示 up to date）。
+- 計畫軌 citations 仍見底（剩 0 條）；佇列「出處具名但無原文」1035 條起跳。
+
+### 2) 本輪項目（13 項佇列行／6 個 commit）
+
+1. `src/qinhan/data/chengyuBridge.ts#suwu`（未查證行）：`classicQuote`「天雨雪，武臥嚙雪與旃毛並咽之，數日不死。」已存在，`qsrc.py '漢書/卷054'` 匹配 1 處，無需改資料，直接 `--mark`（漢書/卷054）＋`--check` exit 0。帳本 426→427，已查證 344→345。
+2. `src/data/chinaPlacesProvenance.ts` 四行（洛陽／成都＋建業／許）：`ChinaPlaceProvenanceRow` 介面無 `quote` 欄，照 leaders 行既定口徑在 `source` 末補「；通說整理，非逐字引文」，原因係**結構無引文欄**（所涉《後漢書·郡國志》《三國志》諸卷在 Wikisource 均有正文）。
+3. `src/data/factionArticles.ts` 八行（黃巾／董卓／東漢朝廷／袁紹／袁術／呂布／劉表／劉璋）：`FactionArticleRef` 介面同樣無 `quote` 欄，同口徑補通說標註；分兩批 commit，`git diff` 每批核過只動 source 四行。
+
+### 3) 數字變動
+
+- 「出處具名但無原文」1035→1027→1023（本輪清 12 行，佇列頭條已推進至新檔）。
+- 帳本 426→427；已查證 345、未查證 0、意譯 182；引文表錯誤 0、提醒 44。
+
+### 4) 收工閘門
+
+- tsc、build、lint、gates 全綠（與基線一致）；probe SKIP（無 UI 差異）；chars 0 項；selfcheck --commits 命中 0 處／6 個 commit。
+- 資料檔改動前後各跑 `npx tsc -b`（皆 exit 0）。
+
+### 5) 剩餘佇列（交下輪）
+
+1. `factionArticles.ts` 尚有多條同類行（同一介面無引文欄，照本輪做法批量補標註即可）。
+2. 具 `quote` 欄而可補原文的條目仍會輪到，照 hf-accuracy 分級：qsrc 匹配→補 quote→記帳。
+3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
+
+
+## 第 71 輪（2026-12-01 22:36–22:44，接力 28 分鐘預算，按 12 項上限收工）
+
+### 1) 起點
+
+- `git rebase origin/main` 重放本分支 7 個 commit 至新 HEAD `ba7787d1`（up to date 後再 rebase 成功，無衝突）。BASE ＝ `ba7787d1`。
+- 計畫軌 citations 仍見底（剩 0 條）；佇列「出處具名但無原文」1023 條起跳。
+
+### 2) 本輪項目（172 項佇列行／6 個 commit，均為同口徑批量）
+
+1. `src/data/factionArticles.ts` 八行（馬超／韓遂、公孫氏、曹魏、蜀漢＋孫吳、西晉、其他／未定、五溪蠻）：`FactionArticleRef` 介面無 `quote` 欄，照第 70 輪口徑在 `source` 末補「；通說整理，非逐字引文」；每批 `git diff --stat` 核過只動 source 行（commit `ff0dc8b4`／`99862c1c`）。
+2. `src/data/factions.json` 十五行：JSON 無引文欄，正則批量補標註；18 行中 3 行（曹操／劉備／孫權）本來就無 `source` 欄、不入佇列，覆核確認未誤動（commit `e44c1469`）。
+3. `src/data/marchRoutes.ts` 四十八行：`MarchRoute` 介面無 `quote` 欄。⚠ 首批正則把標註插進多段串接（`'…' + '…'`）之第一段之後，令九條 source 文字順序漂移——即時用舊檔逐條對拍揪出 9 處，重寫為「整段合併後先補標註」，覆核舊 48 新 48、超出標註範圍 0 處先 commit（`56d64899`）。教訓：**多段串接欄位要合併後再改，改完必逐條對拍舊文**。
+4. `src/data/people.json` 七十行：無 `quote` 欄（`Person` 型別有 `quote?`，本檔未用），補通說標註，JSON 重載驗證有效（commit `bf5bfc05`）。
+5. `src/data/personProfiles.ts` 三十一行：`PersonProfile` 介面無 `quote` 欄。⚠ 首次正則尾段 `(?:\s*\+\s*'…')+` 用 `+` 只匹配串接式，單段 source 全部 0 匹配——發現後改 `*` 重做，替換 31 塊、覆核 0 異常（commit `c9108c33`）。
+
+原因均為**結構無引文欄**；所涉《三國志》諸卷《後漢書》《晉書》在 Wikisource 均有正文，下輪如要為具 `quote?` 欄之結構（people.json）補逐字原文，照 hf-accuracy 分級做法可升級任何一條。
+
+### 3) 數字變動
+
+- 「出處具名但無原文」1023→882（本輪清 172 行，含 marchRoutes 48、people 70 兩批大檔）。
+- 帳本 427 不變（本輪無新逐字引文）；已查證 345、未查證 0、意譯 182；引文表錯誤 0、提醒 44。
+
+### 4) 收工閘門
+
+- tsc、build、lint、gates 全綠（與基線一致）；probe SKIP（無 UI 差異）；chars 0 項；selfcheck --commits 命中 0 處。
+- 資料檔每批改動前後各跑 `npx tsc -b`（皆 exit 0）；JSON 檔改後重載驗證。
+
+### 5) 剩餘佇列（交下輪）
+
+1. 「出處具名但無原文」尚 882 條：無引文欄結構照本輪口徑批量補標註；具 `quote` 欄者（如 battles、EraEvent 對應 READING）優先補原文。
+2. marchRoutes／people 等已標通說，若日後要升級逐字引文，本輪舊文可由 git 歷史取回比對。
+3. 工具缺口建議不變（`--mark=` 等號式、`--live` 紀傳名誤配、雙十協定對讀）。
+
+## 七二、2026-12-02 接力輪（agent/accuracy，24 分鐘，本地提交）
+
+- 本線 72 接力輪：起點 origin/main `69cf835e`（rebase 重放上一輪 14 個 commit），終點 `ee26e2ec`，本輪共 44 個 commit（43 個資料提交＋1 個豁免檔提交）。
+- 本線本倉規則更新：hf-gate-commit 改為一律不 push，本地 commit 保留，交每日 08:00 收割排程統一推；本輪全程未 push。
+
+### 改動
+1. 上半場（資料檔補「；通說整理，非逐字引文」）：population.json 4 條、provenance.ts 1 條、ringProvenance.ts 75 條、timeline.json 37 條、unregisteredHouseholds.ts 8 條、japanFringeWindows.ts 14 條、heian/data/history.ts 22 條；另修訂本線第七十一節報告內三處自傷錯字（預算、之、重寫），全檔 selfcheck 由 sc=1 轉 0。
+2. 下半場（imperial／japanEras／japanHistory／qinhan／sengoku／zhou 各包同口徑批量）：civilWarPack 63、jinPack 18、liaosongPack 43、minguoPack 19、nanbeiPack 41、suiPack 17、tangPack 34、prcPack 16、wudaiPack 46、yuanMingQingPack 46、asukaPack 34、azuchiPack 2、edoPack 14、imjinWar 3、imjinWarEvents 19、kamakuraPack 10、muromachiPack 3、naraPack 28、japanHistory 三張表 71、qinhan 八檔 151、sengoku marchRoutes 17、zhou 八檔 181——共標註 997 條，超出範圍 0。
+3. 上述結構均無 `quote` 欄（快照層、路線層、地名人物欄、JSON 表），標註理由為結構無欄位，非該書無正文；已有 quote 欄之檔一律跳過。
+4. `reports/chars-allowlist.json` 新增三條帶錨豁免：people.json 與 timeline.json 之「應徳三年條」（《百鍊抄》原文題名）、timeline.json 之「國史大辞典」（日本辭書原題名）。
+
+### 指標
+- 「出處具名但無原文」佇列：882 → 0（見底）；明標意譯／通說由 189 增至 227。
+- audit:quotes：已查證 300｜未查證 0｜意譯 227；帳本戳記 427 條未變。
+- 閘門：tsc 0、build 0、lint 0、gates 0、audit:chars 0、agent-selfcheck sc 0（新增 1,248 行／命中 0／粵語虛詞新增 0）、probe 跳過（無使用者介面改動）。
+
+### 工具缺口與教訓
+- ⚠ 批量正則只認單引號會靜默漏掉雙引號 JSON 式之檔（civilWarPack 首次標註 0 處），改認單雙引號兩式後正常；批量腳本必須輸出「總行／標註／超出範圍」三數核對。
+- 我方自寫報告亦會混入簡體與口語字（預算、重寫、口語虛詞三類本輪均出現過），commit 前必須跑一次全檔 agent-selfcheck，不能只跑 --commits。
+- 佇列由 1,023 降至 0 共兩輪半接力；下輪起本清單已空，常規工作回到帳本覆核與 --live 抽查。
+
+## 七三、2026-12-02 接力輪（agent/accuracy，QUEUE_EMPTY 後轉帳本複核）
+
+QUEUE_EMPTY：主佇列「待辦 0 條」且「出處具名但無原文」清單已空（第七十二輪見底），citations 計畫軌道亦見底（0／12）。提前收工條件成立，本輪轉做帳本抽樣複核，抽樣即揭發並修復一項真確性事故。
+
+### 事故：批量通說標註誤傷已查證條目（第七十一、七十二輪遺留）
+- 抽樣複核（帳本 427 條隨機抽 10，逐條 audit_quotes --check）中 7 條 exit=1；追查證實第七十二輪批量標註腳本只檢查「source 欄有書名號且無通說字樣」，未檢查該條目是否已有逐字引文欄，遂把「；通說整理，非逐字引文」尾綴補在 44 條已戳記 verified 條目（吾妻鏡、續日本紀、日本書紀、大日本編年史、建武式目、太平記、德川實紀、明史朝鮮傳等已逐字核對之出處）上，令其戳記作廢、被歸類為意譯。
+- 修復：按帳本戳記逐檔移除該尾綴（edoPack 10、asukaPack 9、naraPack 8、imjinWarEvents 6、heian/history 7、kamakuraPack 1、muromachiPack 2、azuchiPack 1，共 44 行，逐檔 commit）；修復後 44 條逐條 --check 全數 exit 0（戳記相符，verified 身分恢復）。
+- 追加兜底掃描：全 repo 搜同尾綴且鄰近有引文欄之行共 191 處，逐處判讀，其餘皆為歷輪故意之「通說整理」前置標註或註解；另發現飛鳥包註解層 4 條事件行被補尾綴後與行內「已逐字核對」宣稱矛盾。此 4 條屬 EraEvent（無 quote 欄，第五十二、五十三輪已裁定），先試補 quote 欄而 tsc 報 TS2353，遂撤回，改標「（事件層標註：本條非逐字引文，逐字原文見同 id 深讀條）」，佇列維持歸零。
+- 教訓（已記入記憶）：批量補標註腳本必須先排除「同條目有 quote 欄」與「帳本已戳記」兩類行；補完必須重跑 audit:quotes --stats 比對「已查證」數只能升不能降。
+
+### 指標
+- 查證狀態：已查證 300 → 345、意譯 227 → 182、未查證 0。
+- 帳本舊帳另類：people.json／qinhan places.ts 等無 quote 欄結構之歷史戳記（如 lu-su、zhang-zhao、pengcheng）--check 必報「無逐字引文欄」，屬結構性舊帳，非本日漂移，未入佇列，留待雲端層裁定是否清帳。
+- 閘門：build 0、lint 0、gates 0、audit:chars 0、agent-selfcheck sc 0、probe 跳過（無使用者介面改動）。
+- 本輪共 11 個 commit（8＋1＋撤回 1＋改標 1），未 push，交每日 08:00 收割排程統一推。
+
+### 下輪建議
+1. 若雲端要清結構性舊帳：帳本內無 quote 欄結構之戳記（抽樣見 3 條）宜由工具自動除帳或改欄，避免 --check 誤導。
+2. 意譯 182 條長尾：東亞各國 pack 多數確無漢文原典，優先複核朝鮮王朝實錄與大越史記全書兩系（歷輪證實有正文）。
+3. 批量標註類工作暫緩，直至工具端在 agent-queue 加「已有引文欄跳過」防護。
+
+## 七四、2026-12-02 排程輪（agent/accuracy，QUEUE_EMPTY 即收）
+
+QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」清單為空；citations 計畫軌道同樣見底（剩 0 條／共 12 條）。本輪零資料改動，屬只讀複核輪。
+
+### 抽樣複核（帳本 seed 74，讀取性質）
+- 自帳本 427 條隨機抽 10，逐條 audit_quotes --check：7 條 exit 0（kunyang、az-1593-pyongyang、nb-577、bi、nb-383、194-liuzhang-yizhou、ls-1004），第七十三輪修復於本日維持穩定。
+- 失敗 3 條皆為 people.json（liu-biao、lu-meng、zhang-zhao），報「無逐字引文欄」，屬歷輪已裁定之結構性舊帳（該結構無引文欄，舊戳必然不過），非當日漂移，仍留待雲端層裁定是否由工具除帳。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、gates 0（無惡化）、probe 跳過（無使用者介面改動）、agent-selfcheck --commits 命中 0 處／71 個 commit。
+- 本輪無新 commit（未推之本地 commit 仍為 71 個，第七十一至七十三輪累積），交每日 08:00 收割排程統一推。
+
+### 下輪建議
+1. 意譯 182 條長尾：優先複核朝鮮王朝實錄與大越史記全書兩系（歷輪證實 zh 站有漢文正文）。
+2. 結構舊帳（people.json 等無 quote 欄結構之帳本戳記）宜由工具層除帳或改欄，避免 --check 抽樣持續誤報。
+3. 批量標註類工作維持暫停，直至工具端在 agent-queue 加「已有引文欄跳過」防護。
+
+## 七五、2026-12-02 接力輪（agent/accuracy，預算十九分鐘，QUEUE_EMPTY）
+
+QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」清單為空；citations 計畫軌道剩 0 條／共 12 條。本輪與上一輪同為只讀複核輪，零資料改動。
+
+### 抽樣複核（帳本 seed 75，讀取性質）
+- 隨機抽 8 條逐條 audit_quotes --check：6 條 exit 0；失敗 2 條（qinhan/data/places.ts#kunyang、zhou/data/marchRoutes.ts#zhaoling）皆報「無逐字引文欄」，屬結構性舊帳（與 people.json 同模式，帳本對無引文欄結構留有舊戳），非當日漂移；真漂移零條。
+- 查證狀態維持穩定：已查證 345、未查證 0、意譯 182、引文已改 0。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、gates 0（無惡化）、audit:chars 0 項、probe 跳過（無使用者介面改動）、agent-selfcheck --commits 命中 0 處／72 個 commit。
+- 本輪新增 commit 僅本報告一筆；依本輪指示，收工時推送 origin/agent/accuracy（僅限本機分支内容，推送結果以指令輸出為憑，見報告輸出段）。
+
+### 下輪建議
+1. 意譯 182 條長尾：優先掃朝鮮王朝實錄與大越史記全書兩系（歷輪證實 zh 站有漢文正文）。
+2. 結構舊帳（places.ts／marchRoutes.ts／people.json 等無 quote 欄結構之帳本戳記）宜由工具層除帳或改欄，消除抽樣誤報。
+3. 批量標註類工作維持暫停，直至工具端加「已有引文欄跳過」防護。
+
+## 七六、2026-12-02 接力輪（agent/accuracy，預算二十八分鐘，QUEUE_EMPTY）
+
+QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」清單為空；citations 計畫軌道剩 0 條／共 12 條。本輪零資料改動，屬只讀複核輪。
+
+### 抽樣複核（帳本 seed 76，讀取性質）
+- 隨機抽 10 條逐條 audit_quotes --check：9 條 exit 0；失敗 1 條（timeline.json#189-dongzhuo）報「無逐字引文欄」，屬結構性舊帳（與 people.json 同模式），非當日漂移；真漂移零條。
+- 查證狀態維持穩定：已查證 345、未查證 0、意譯 182、引文已改 0。三輪抽樣（seed 74／75／76，共 28 條）真漂移累計零條，第七十三輪修復後帳本穩定。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、gates 0（無惡化）、audit:chars 0 項、probe 跳過（無使用者介面改動）、agent-selfcheck --commits 命中 0 處／73 個 commit。
+- 本輪新增 commit 僅本報告一筆，收工時隨指示推送 origin/agent/accuracy。
+
+### 下輪建議
+1. 結構舊帳已三輪抽樣各中 1–3 條（people.json／places.ts／marchRoutes.ts／timeline.json 無引文欄結構），建議雲端層以工具批量除帳（帳本刪除無 quote 欄結構之條目），抽樣誤報可徹底消除。
+2. 意譯 182 條長尾：優先掃朝鮮王朝實錄與大越史記全書兩系。
+3. 佇列既見底，排程可考慮降低 accuracy 輪次密度，或改派其他軌道。

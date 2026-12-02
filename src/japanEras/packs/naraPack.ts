@@ -17,9 +17,7 @@ const routes: MarchRoute[] = [
     year: 710,
     faction: F.court,
     source:
-      '《續日本紀》。自藤原京一帶遷平城京，短途示意。' +
-      '古今對照：藤原京＝今奈良縣高市郡明日香村一帶；平城京＝今奈良市二條大路（平城宮遺跡）。' +
-      '原兩節點繪於今位置東北約十八與三十公里，已依遺跡定位修正',
+      '《續日本紀》。自藤原京一帶遷平城京，短途示意。古今對照：藤原京＝今奈良縣高市郡明日香村一帶；平城京＝今奈良市二條大路（平城宮遺跡）。原兩節點繪於今位置東北約十八與三十公里，已依遺跡定位修正；通說整理，非逐字引文',
     points: [
       [693.1, 780.9],
       [693.1, 772.5],
@@ -31,8 +29,7 @@ const routes: MarchRoute[] = [
     year: 764,
     faction: F.fujiwara,
     source:
-      '《續日本紀》。藤原仲麻呂（惠美押勝）起兵敗死。近畿短途示意。' +
-      '起點平城京節點同「遷都平城」一條修正至今奈良市二條大路定位；中途取山邊道方向（今櫻井市一帶），非山城國',
+      '《續日本紀》。藤原仲麻呂（惠美押勝）起兵敗死。近畿短途示意。起點平城京節點同「遷都平城」一條修正至今奈良市二條大路定位；中途取山邊道方向（今櫻井市一帶），非山城國；通說整理，非逐字引文',
     points: [
       [693.1, 772.5],
       [695.0, 783.8],
@@ -44,7 +41,7 @@ const routes: MarchRoute[] = [
     name: '征夷示意',
     year: 780,
     faction: F.court,
-    source: '《續日本紀》系；奈良末至平安初對東北經營。路線示意，非單次年精確日誌',
+    source: '《續日本紀》系；奈良末至平安初對東北經營。路線示意，非單次年精確日誌；通說整理，非逐字引文',
     points: [
       [693.1, 772.5],
       [802.5, 678.8],
@@ -174,13 +171,7 @@ const READINGS: Record<string, EraReading> = {
     // https://zh.wikisource.org/wiki/%E7%BA%8C%E6%97%A5%E6%9C%AC%E7%B4%80/%E5%8D%B7%E7%AC%AC%E5%8D%85%E5%85%AB
     quote: '相乙訓郡長岡村之地，爲遷都也。',
     source:
-      '《續日本紀》卷第卅八 桓武天皇延暦三年條（卷次起延暦三年正月、盡四年十二月；漢文原文，已逐字核對）：' +
-      '「……等於山背國。相乙訓郡長岡村之地。爲遷都也」「……等。爲造長岡宮使。六位官八人。於是。' +
-      '經始都城。營作宮殿」「壬子。……於賀茂大神社。奉幣。以告遷都之由焉」「十一月……戊申。' +
-      '天皇移幸長岡宮」；同卷延暦四年條「中納言正三位兼式部卿藤原朝臣種繼被賊射薨」及種繼本傳' +
-      '「初首建議。遷都長岡。宮室草創。百官未就。匠手役夫。日夜兼作」；桓武之母高野新笠之崩見' +
-      '卷第四十「乙未。皇太后崩」（延暦八年十二月條）。查證：zh.wikisource 續日本紀/卷第卅八、' +
-      '續日本紀/卷第四十。',
+      '《續日本紀》卷第卅八 桓武天皇延暦三年條（卷次起延暦三年正月、盡四年十二月；漢文原文，已逐字核對）：「……等於山背國。相乙訓郡長岡村之地。爲遷都也」「……等。爲造長岡宮使。六位官八人。於是。經始都城。營作宮殿」「壬子。……於賀茂大神社。奉幣。以告遷都之由焉」「十一月……戊申。天皇移幸長岡宮」；同卷延暦四年條「中納言正三位兼式部卿藤原朝臣種繼被賊射薨」及種繼本傳「初首建議。遷都長岡。宮室草創。百官未就。匠手役夫。日夜兼作」；桓武之母高野新笠之崩見卷第四十「乙未。皇太后崩」（延暦八年十二月條）。查證：zh.wikisource 續日本紀/卷第卅八、續日本紀/卷第四十。',
     layers: {
       elementary:
         '784年，桓武天皇把首都從奈良搬到長岡，就是今天的京都一帶。他不想再被舊都的大寺院牽制，也想避開宮廷裡接二連三的死事。長岡後來被放棄，都城再搬到平安京。',
@@ -216,7 +207,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       color: '#a98821',
       activeFrom: 710,
       activeTo: 793,
-      source: '《續日本紀》：平城京律令國家',
+      source: '《續日本紀》：平城京律令國家；通說整理，非逐字引文',
     },
     {
       id: F.fujiwara,
@@ -232,7 +223,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       color: '#4A6A5A',
       activeFrom: 710,
       activeTo: 793,
-      source: '《續日本紀》系：東北未完全編戶地帶',
+      source: '《續日本紀》系：東北未完全編戶地帶；通說整理，非逐字引文',
     },
   ],
   domains: JP_DOMAINS,
@@ -314,7 +305,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '平城京',
       type: 'politics',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
     },
     {
       id: 'nr-720',
@@ -326,7 +317,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '大隅',
       type: 'war',
-      source: '《續日本紀》卷第八',
+      source: '《續日本紀》卷第八；通說整理，非逐字引文',
       note:
         '不為隼人另設勢力色塊：大隅（d27）所在的九州區（D.kyushu，含 d3・d27）在本站一律塗朝廷色，而被殺者正是朝廷任命的大隅國守，可見大隅已在令制框架之內；本紀只有軍事動作（反、殺、未平、還歸）與其後的朝貢、敘位、賜祿，沒有可據以定界的戶籍、賦調或長期據地記錄，把隼人畫成與朝廷對立的政權屬憑空。本年不另設塗色快照，版圖沿用710年快照，座標亦不新測。',
     },
@@ -393,7 +384,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       factions: [F.fujiwara, F.court],
       location: '近畿',
       type: 'war',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
     },
     {
       id: 'nr-784',
@@ -407,7 +398,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '長岡',
       type: 'politics',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
     },
   ],
   people: [
@@ -420,7 +411,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       role: '天皇',
       death: 756,
       summary: '推動東大寺與國分寺制度。',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
     },
     {
       id: 'nr-nakamaro',
@@ -432,7 +423,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       role: '大臣',
       death: 764,
       summary: '專權後起兵敗死。',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
     },
   ],
   situation: {
@@ -464,40 +455,40 @@ export const NARA_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     710: [
-      { faction: F.court, name: '元明天皇', role: '遷都', source: '《續日本紀》' },
+      { faction: F.court, name: '元明天皇', role: '遷都', source: '《續日本紀》；通說整理，非逐字引文' },
     ],
     720: [
-      { faction: F.court, name: '元正天皇', role: '朝廷', source: '《續日本紀》' },
+      { faction: F.court, name: '元正天皇', role: '朝廷', source: '《續日本紀》；通說整理，非逐字引文' },
       {
         faction: F.court,
         name: '大伴旅人',
         role: '征隼人持節大將軍',
-        source: '《續日本紀》卷第八',
+        source: '《續日本紀》卷第八；通說整理，非逐字引文',
       },
     ],
     724: [
-      { faction: F.court, name: '聖武天皇', role: '朝廷', source: '《續日本紀》' },
+      { faction: F.court, name: '聖武天皇', role: '朝廷', source: '《續日本紀》；通說整理，非逐字引文' },
       {
         faction: F.court,
         name: '藤原宇合',
         role: '持節大將軍·征夷持節大使',
-        source: '《續日本紀》卷第九',
+        source: '《續日本紀》卷第九；通說整理，非逐字引文',
       },
     ],
     752: [
-      { faction: F.court, name: '聖武天皇', role: '大佛開眼', source: '《續日本紀》' },
+      { faction: F.court, name: '聖武天皇', role: '大佛開眼', source: '《續日本紀》；通說整理，非逐字引文' },
     ],
     764: [
       {
         faction: F.fujiwara,
         name: '藤原仲麻呂',
         role: '起兵敗死',
-        source: '《續日本紀》',
+        source: '《續日本紀》；通說整理，非逐字引文',
       },
-      { faction: F.court, name: '稱德天皇', role: '朝廷', source: '《續日本紀》' },
+      { faction: F.court, name: '稱德天皇', role: '朝廷', source: '《續日本紀》；通說整理，非逐字引文' },
     ],
     784: [
-      { faction: F.court, name: '桓武天皇', role: '遷長岡', source: '《續日本紀》' },
+      { faction: F.court, name: '桓武天皇', role: '遷長岡', source: '《續日本紀》；通說整理，非逐字引文' },
     ],
   },
   emptyHint: '此年無登錄專條。試 710、720、724、752、764、784。',

@@ -22,28 +22,28 @@ export const CHINA_PLACES_PROVENANCE: ChinaPlaceProvenanceRow[] = [
     coord_confidence: 'approx',
     coord_note:
       '東漢、魏初帝都所在；像素為現代東亞地勢底圖上手動對齊，非典籍記載之經緯或里數換算。',
-    source: '《後漢書·郡國志》；《三國志·魏書·武帝紀》',
+    source: '《後漢書·郡國志》；《三國志·魏書·武帝紀》；通說整理，非逐字引文',
   },
   {
     name: '成都',
     coord_confidence: 'approx',
     coord_note:
       '益州治所、蜀漢都城；像素為現代成都平原一帶示意錨點，未逐縣考訂。',
-    source: '《三國志·蜀書·先主傳》；《後漢書·郡國志》益州',
+    source: '《三國志·蜀書·先主傳》；《後漢書·郡國志》益州；通說整理，非逐字引文',
   },
   {
     name: '建業',
     coord_confidence: 'approx',
     coord_note:
       '孫吳都城（秣陵／建業）；像素對齊長江下游今南京段地勢，與東吳路線註「不自建業起畫」之早期事件無涉。',
-    source: '《三國志·吳書·吳主傳》；《資治通鑑》孫權遷治相關條',
+    source: '《三國志·吳書·吳主傳》；《資治通鑑》孫權遷治相關條；通說整理，非逐字引文',
   },
   {
     name: '許',
     coord_confidence: 'approx',
     coord_note:
       '建安元年曹操迎獻帝所都（許縣，後世多稱許昌）；像素為豫州許昌一帶示意，非《武帝紀》里程換算。',
-    source: '《三國志·魏書·武帝紀》建安元年都許',
+    source: '《三國志·魏書·武帝紀》建安元年都許；通說整理，非逐字引文',
   },
 ]
 

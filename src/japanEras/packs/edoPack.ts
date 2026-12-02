@@ -661,7 +661,7 @@ export const EDO_PACK: JapanDeepDivePack = {
   factions: [
     { id: F.bakufu, name: F.bakufu, color: '#2a4a5a', activeFrom: 1603, activeTo: 1868, source: '日本近世史通說' },
     { id: F.han, name: F.han, color: '#6a5a4a', activeFrom: 1603, activeTo: 1868, source: '日本近世史通說' },
-    { id: F.matsumae, name: F.matsumae, color: '#8a6a4a', activeFrom: 1604, activeTo: 1868, source: '松前黑印記載（《德川實紀》系）' },
+    { id: F.matsumae, name: F.matsumae, color: '#8a6a4a', activeFrom: 1604, activeTo: 1868, source: '松前黑印記載（《德川實紀》系）；通說整理，非逐字引文' },
     { id: F.ainu, name: F.ainu, color: '#5a6a5a', activeFrom: 1603, activeTo: 1868, source: '日本近世史通說；阿伊努自有領域' },
     { id: F.ryukyu, name: F.ryukyu, color: '#4a7a6a', activeFrom: 1603, activeTo: 1868, source: '琉球王國通說；1609年後為薩摩附庸' },
     // 德川江戶含幕末：戊辰行軍線沿用「幕末」專題的勢力名，配色一致
@@ -1125,10 +1125,10 @@ export const EDO_PACK: JapanDeepDivePack = {
     }),
   },
   leadersByYear: {
-    1603: [{ faction: '幕府直轄', name: '德川家康', role: '征夷大將軍', source: '《德川實紀》' }],
+    1603: [{ faction: '幕府直轄', name: '德川家康', role: '征夷大將軍', source: '《德川實紀》；通說整理，非逐字引文' }],
     1615: [
-      { faction: '幕府直轄', name: '德川秀忠', role: '第二代將軍', source: '《德川實紀》' },
-      { faction: '幕府直轄', name: '德川家康', role: '大御台（駿府）', source: '《德川實紀》' },
+      { faction: '幕府直轄', name: '德川秀忠', role: '第二代將軍', source: '《德川實紀》；通說整理，非逐字引文' },
+      { faction: '幕府直轄', name: '德川家康', role: '大御台（駿府）', source: '《德川實紀》；通說整理，非逐字引文' },
     ],
     1635: [{ faction: '幕府直轄', name: '德川家光', role: '第三代將軍', source: '日本近世史通說' }],
     1669: [

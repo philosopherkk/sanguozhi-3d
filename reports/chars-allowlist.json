@@ -211,20 +211,26 @@
   },
   {
     "file": "src/chengyu/data/idioms.json",
-    "char": "脱",
-    "context": "脱亜入欧",
-    "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
-  },
-  {
-    "file": "src/chengyu/data/idioms.json",
-    "char": "亜",
-    "context": "脱亜入欧",
-    "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
-  },
-  {
-    "file": "src/chengyu/data/idioms.json",
     "char": "欧",
     "context": "脱亜入欧",
     "reason": "idioms.json 日語条目『脱亜入欧』之 lemma 為近代定型日本用語，照日文字形，不作正體化（計畫行明示保留）；本條引文另行逐字核對 ja.wikisource。錨「脱亜入欧」喺該行先至豁免"
+  },
+  {
+    "file": "src/japanHistory/data/people.json",
+    "char": "徳",
+    "context": "《百鍊抄》",
+    "reason": "「應徳三年條」係日文史料原字形題名（《百鍊抄》卷次標記），屬可逐字比對之出處原文，照原形保留；我方補註「通說整理」部分為正體。錨「《百鍊抄》」喺該行先豁免"
+  },
+  {
+    "file": "src/japanHistory/data/timeline.json",
+    "char": "徳",
+    "context": "《百鍊抄》",
+    "reason": "同 people.json 條：「應徳三年十一月條」為原字形史料題名，照原形。錨「《百鍊抄》」喺該行先豁免"
+  },
+  {
+    "file": "src/japanHistory/data/timeline.json",
+    "char": "辞",
+    "context": "國史大辞典",
+    "reason": "「國史大辞典」係日本辭書原題名（日文用字），屬可追蹤識別碼照原形；我方敘述部分正體。錨「國史大辞典」喺該行先豁免"
   }
 ]

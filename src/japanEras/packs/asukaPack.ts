@@ -34,9 +34,7 @@ const routes: MarchRoute[] = [
     faction: F.court,
     kind: 'sea',
     source:
-      '《日本書紀》；《舊唐書》相關紀。倭軍援百濟，於白村江敗於唐羅。海路各點一律取海面：玄界灘—壹岐水道—對馬西沖—' +
-      '巨濟外海—珍島外海—錦江河口。古今對照：白村江即錦江（今錦江／金江河口），泗沘即今扶余。' +
-      '原線自姬路、太宰府一帶陸上起畫，與 kind: sea 自相矛盾，已改為自九州西岸出海',
+      '《日本書紀》；《舊唐書》相關紀。倭軍援百濟，於白村江敗於唐羅。海路各點一律取海面：玄界灘—壹岐水道—對馬西沖—巨濟外海—珍島外海—錦江河口。古今對照：白村江即錦江（今錦江／金江河口），泗沘即今扶余。原線自姬路、太宰府一帶陸上起畫，與 kind: sea 自相矛盾，已改為自九州西岸出海；通說整理，非逐字引文',
     points: [
       [404.8, 828.8],
       [379.8, 827.0],
@@ -52,9 +50,7 @@ const routes: MarchRoute[] = [
     year: 672,
     faction: F.court,
     source:
-      '《日本書紀》。大海人皇子自吉野起兵，經美濃入飛鳥。陸上示意。' +
-      '古今對照：吉野＝今奈良縣吉野郡吉野町（金峰山寺一帶）；飛鳥＝今奈良縣高市郡明日香村一帶。' +
-      '原吉野、飛鳥兩節點俱偏北，已依今定位南移（飛鳥約三十六公里、吉野約十五公里）',
+      '《日本書紀》。大海人皇子自吉野起兵，經美濃入飛鳥。陸上示意。古今對照：吉野＝今奈良縣吉野郡吉野町（金峰山寺一帶）；飛鳥＝今奈良縣高市郡明日香村一帶。原吉野、飛鳥兩節點俱偏北，已依今定位南移（飛鳥約三十六公里、吉野約十五公里）；通說整理，非逐字引文',
     points: [
       [697.6, 788.0],
       [726.0, 731.6],
@@ -232,7 +228,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       color: '#a1875f',
       activeFrom: 538,
       activeTo: 709,
-      source: '《日本書紀》系；天皇／大王與改新後中央',
+      source: '《日本書紀》系；天皇／大王與改新後中央；通說整理，非逐字引文',
     },
     {
       id: F.soga,
@@ -240,7 +236,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       color: '#8B3A3A',
       activeFrom: 538,
       activeTo: 645,
-      source: '《日本書紀》；蘇我氏專權至乙巳之變',
+      source: '《日本書紀》；蘇我氏專權至乙巳之變；通說整理，非逐字引文',
     },
     {
       id: F.mononobe,
@@ -248,7 +244,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       color: '#4A5A8A',
       activeFrom: 538,
       activeTo: 587,
-      source: '《日本書紀》；物部氏與蘇我氏爭佛教／軍事',
+      source: '《日本書紀》；物部氏與蘇我氏爭佛教／軍事；通說整理，非逐字引文',
     },
     {
       id: F.local,
@@ -363,7 +359,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       factions: [F.soga, F.mononobe],
       location: '河內／大和',
       type: 'war',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
     {
       id: 'as-592-suiko',
@@ -374,7 +370,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       location: '飛鳥',
       type: 'politics',
       source:
-        '《日本書紀》卷第廿一 崇峻天皇五年十二月條、卷第廿二 推古天皇元年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿一》「馬子宿禰詐於羣臣曰……乃使東漢直駒弑于天皇」（原頁作「弑」，「弒」之異體，照錄不轉寫）、《日本書紀/卷第廿二》「冬十二月壬申朔己卯，皇后即天皇位」）。崇峻五年折算西曆592年',
+        '《日本書紀》卷第廿一 崇峻天皇五年十二月條、卷第廿二 推古天皇元年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿一》「馬子宿禰詐於羣臣曰……乃使東漢直駒弑于天皇」（原頁作「弑」，「弒」之異體，照錄不轉寫）、《日本書紀/卷第廿二》「冬十二月壬申朔己卯，皇后即天皇位」）。崇峻五年折算西曆592年（事件層標註：本條非逐字引文，逐字原文見同 id 深讀條）',
       note: '推古即位一條下有原注「於豐浦宮」；「豐浦」與「豐御食」異寫。',
       critical: true,
     },
@@ -387,7 +383,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       location: '飛鳥',
       type: 'politics',
       source:
-        '《日本書紀》卷第廿二 推古天皇十一年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿二》「十二月戊辰朔壬申，始行冠位。大德、小德……并十二階」一條）；次條十二年春正月「始賜冠位於諸臣」',
+        '《日本書紀》卷第廿二 推古天皇十一年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿二》「十二月戊辰朔壬申，始行冠位。大德、小德……并十二階」一條）；次條十二年春正月「始賜冠位於諸臣」（事件層標註：本條非逐字引文，逐字原文見同 id 深讀條）',
       note:
         '冠位以紫、青、赤、黃、白、黑六色及大小相配為十二階，無世襲之文；「大仁」「小仁」等目次，書紀與後出記載互有出入，通說取十二階之數。',
       critical: true,
@@ -401,7 +397,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       location: '飛鳥',
       type: 'politics',
       source:
-        '《日本書紀》卷第廿二 推古天皇十二年條「親肇作憲法十七條」及同年「一曰：以和爲貴，無忤爲宗」（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿二》；「以和爲貴」下接「人皆有黨，亦少達者」）。推古十二年折算西曆604年',
+        '《日本書紀》卷第廿二 推古天皇十二年條「親肇作憲法十七條」及同年「一曰：以和爲貴，無忤爲宗」（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第廿二》；「以和爲貴」下接「人皆有黨，亦少達者」）。推古十二年折算西曆604年（事件層標註：本條非逐字引文，逐字原文見同 id 深讀條）',
       disputed: true,
       note:
         '書紀「憲法」指訓條典式，非近世意義之憲法；成文年代、是否出於聖德太子之手皆有異說，故本條列為爭議。',
@@ -416,7 +412,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       factions: [F.court, F.soga],
       location: '飛鳥',
       type: 'politics',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
     {
       id: 'as-663',
@@ -426,7 +422,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '白村江／九州',
       type: 'war',
-      source: '《日本書紀》；中國史書相關紀',
+      source: '《日本書紀》；中國史書相關紀；通說整理，非逐字引文',
       note: '白村江之敗改變外援與西防之策，然本槽政權欄與色塊本年如舊、無出現或退出，非關鍵事變，不標 critical；防壘之築別見後續條。',
     },
     {
@@ -438,7 +434,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '吉野—美濃—飛鳥',
       type: 'war',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
     {
       id: 'as-700',
@@ -450,7 +446,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       factions: [F.court],
       location: '飛鳥',
       type: 'politics',
-      source: '《續日本紀》',
+      source: '《續日本紀》；通說整理，非逐字引文',
       disputed: true,
       note:
         '系年兩口徑：《續日本紀》卷第一只於文武天皇四年（700）六月甲午條記詔命撰定；律令完成與頒行通說在大寶元年（701）。本條以700為本文可核之詔命年，頒行之年屬通說。',
@@ -464,7 +460,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       location: '倭（藤原京）',
       type: 'politics',
       source:
-        '《日本書紀》卷第三十 持統天皇八年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第三十》「十二月庚戌朔乙卯，遷居藤原宮」一條）。持統八年十二月之折算：以歲次言為694年，若依西曆換算其日已在695年初',
+        '《日本書紀》卷第三十 持統天皇八年十二月條（漢文原文，已逐字核對 zh.wikisource《日本書紀/卷第三十》「十二月庚戌朔乙卯，遷居藤原宮」一條）。持統八年十二月之折算：以歲次言為694年，若依西曆換算其日已在695年初（事件層標註：本條非逐字引文，逐字原文見同 id 深讀條）',
       note:
         '藤原京為首見有條坊制實跡的都城，「首個」之說通說如此，考古上坊條之完備程度仍有討論。',
       critical: true,
@@ -480,7 +476,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       role: '大臣',
       death: 626,
       summary: '推動佛教，專權於飛鳥。',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
     {
       id: 'as-nakatomi',
@@ -491,7 +487,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       role: '謀主',
       death: 669,
       summary: '與中大兄謀乙巳之變，後賜藤原姓。',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
     {
       id: 'as-tenmu',
@@ -503,7 +499,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       role: '天皇',
       death: 686,
       summary: '壬申之亂勝者，強化律令與皇權。',
-      source: '《日本書紀》',
+      source: '《日本書紀》；通說整理，非逐字引文',
     },
   ],
   situation: {
@@ -542,21 +538,21 @@ export const ASUKA_PACK: JapanDeepDivePack = {
   },
   leadersByYear: {
     538: [
-      { faction: F.soga, name: '蘇我稻目', role: '大臣', source: '《日本書紀》' },
-      { faction: F.mononobe, name: '物部尾輿', role: '大連', source: '《日本書紀》' },
+      { faction: F.soga, name: '蘇我稻目', role: '大臣', source: '《日本書紀》；通說整理，非逐字引文' },
+      { faction: F.mononobe, name: '物部尾輿', role: '大連', source: '《日本書紀》；通說整理，非逐字引文' },
     ],
     587: [
-      { faction: F.soga, name: '蘇我馬子', role: '大臣', source: '《日本書紀》' },
+      { faction: F.soga, name: '蘇我馬子', role: '大臣', source: '《日本書紀》；通說整理，非逐字引文' },
     ],
     645: [
-      { faction: F.court, name: '中大兄皇子', role: '改新主導', source: '《日本書紀》' },
+      { faction: F.court, name: '中大兄皇子', role: '改新主導', source: '《日本書紀》；通說整理，非逐字引文' },
     ],
     672: [
-      { faction: F.court, name: '大海人皇子', role: '壬申勝者', source: '《日本書紀》' },
+      { faction: F.court, name: '大海人皇子', role: '壬申勝者', source: '《日本書紀》；通說整理，非逐字引文' },
     ],
     700: [
-      { faction: F.court, name: '文武天皇', role: '詔撰律令', source: '《續日本紀》' },
-      { faction: F.court, name: '藤原不比等', role: '主持撰定律令', source: '《續日本紀》' },
+      { faction: F.court, name: '文武天皇', role: '詔撰律令', source: '《續日本紀》；通說整理，非逐字引文' },
+      { faction: F.court, name: '藤原不比等', role: '主持撰定律令', source: '《續日本紀》；通說整理，非逐字引文' },
     ],
   },
   emptyHint: '此年無登錄專條。試 538、645、663、672、700。',
