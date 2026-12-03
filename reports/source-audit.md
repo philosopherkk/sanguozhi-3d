@@ -4498,3 +4498,20 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 ### 下輪建議
 1.（維持第一優先）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json 兩檔為大宗），除帳後抽樣誤報即可消除。
 2. 佇列自第八十九輪起連續十一輪見底（110 條抽樣真漂移零條）；如無新入帳內容，可考慮降低本軌道輪次密度。
+
+## 一〇〇、2026-12-03 接力輪（agent/accuracy，預算三十分鐘，QUEUE_EMPTY）
+
+QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」清單為空；citations 計畫軌道見底。本輪零資料改動，屬只讀複核輪。
+
+### 抽樣複核（帳本 seed 100，讀取性質）
+- 隨機抽 10 條逐條 audit_quotes --check：7 條 exit 0；失敗 3 條逐條覆核全部報「無逐字引文欄」（people.json#dong-zhuo、people.json#xu-chu、marchRoutes.ts#zhaoling），屬結構性舊帳，非當日漂移；真漂移零條。
+- 本輪新見 marchRoutes.ts（路線結構無引文欄）入列，結構舊帳涉及檔案至此為 people.json、timeline.json、marchRoutes.ts 三類；除帳範圍建議同步擴大。
+- 查證狀態維持穩定：已查證 352、未查證 0、意譯 194、引文已改 0。連抽十二輪（seed 89–100，共 120 條）真漂移累計零條，帳本穩定。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、gates 0（無惡化，成語 shortage 3 → 1 屬改善）、audit:chars 硬傷 0、probe 跳過（無使用者介面改動）。
+- 本輪新增 commit 僅本報告一筆；照指示不推送（每日 08:00 由收割排程統一推送）。
+
+### 下輪建議
+1.（維持第一優先）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts 為已知三類），除帳後抽樣誤報即可消除。
+2. 佇列自第八十九輪起連續十二輪見底（120 條抽樣真漂移零條）；如無新入帳內容，可考慮降低本軌道輪次密度。
