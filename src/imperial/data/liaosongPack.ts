@@ -118,6 +118,12 @@ export const LIAOSONG_PACK: ImperialPack = {
       a.yecheng,
       a.kaifeng,
     ]),
+    line('ls-beihan', '宋滅北漢', 979, '宋',
+      '《宋史·太宗紀》。太平興國四年正月太宗親征，自東京北出，渡河循太行東麓北上，二月圍太原，分兵略定汾、沁諸州以絕遼援，四月劉繼元面縛出降，北漢平。通說整理，非逐字引文。本線取師行之道，中點取鄴城之野（今安陽、臨漳一帶，黎陽渡口之北）；同年六月之高梁河之敗係北伐遼之異事，不併入本線（同歲異事不並指）。', [
+      a.kaifeng,
+      a.yecheng,
+      a.taiyuan,
+    ]),
     line('ls-jingkang', '金軍陷汴', 1127, '金', '《宋史·欽宗紀》。', [
       a.yecheng,
       a.kaifeng,

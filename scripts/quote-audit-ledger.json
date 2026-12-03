@@ -2133,5 +2133,40 @@
     "stamp": "34b09265",
     "page": "漢書/卷054",
     "at": "2026-12-01"
+  },
+  "src/countries/korea/koancientPack.ts#ko-612": {
+    "stamp": "5afa9586",
+    "page": "資治通鑑/卷181",
+    "at": "2026-12-02"
+  },
+  "src/countries/korea/koancientPack.ts#ko-645": {
+    "stamp": "f12f150",
+    "page": "舊唐書/卷199上",
+    "at": "2026-12-02"
+  },
+  "src/countries/korea/koancientPack.ts#ko-663": {
+    "stamp": "dddd5664",
+    "page": "舊唐書/卷199上",
+    "at": "2026-12-02"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1046-yueyanglu": {
+    "stamp": "d418dc02",
+    "page": "岳陽樓記",
+    "at": "2026-12-02"
+  },
+  "src/imperial/data/wudaiPack.ts#wd-926": {
+    "stamp": "b63ac6a8",
+    "page": "資治通鑑/卷275",
+    "at": "2026-12-02"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1521-zhiliangzhi": {
+    "stamp": "576f6572",
+    "page": "明史/卷17",
+    "at": "2026-12-02"
+  },
+  "src/qinhan/data/chengyuBridge.ts#liangji": {
+    "stamp": "976724a2",
+    "page": "後漢書/卷34",
+    "at": "2026-12-02"
   }
 }
