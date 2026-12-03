@@ -15,7 +15,9 @@ type ContentDockProps = {
   chengyuLabel?: string
   /** 分頁 id 前綴，避免多個 dock 在同一頁衝突 */
   dockId?: string
-  /** 分頁列右側的操作（例如「顯示地圖」），與分頁同列以保持常駐可見 */
+  /** 內容區是否展開（行動版可隨時收起文字欄） */
+  bodyOpen?: boolean
+  /** 分頁列右側的操作（例如「收起／回到地圖」），與分頁同列以保持常駐可見 */
   trailing?: ReactNode
 }
 
@@ -70,6 +72,7 @@ export function ContentDock({
   peopleLabel = '人物',
   chengyuLabel = '成語',
   dockId,
+  bodyOpen = true,
   trailing,
 }: ContentDockProps) {
   const [internalTab, setInternalTab] = useState<ContentDockTab>('events')
@@ -86,7 +89,6 @@ export function ContentDock({
   // 一按「人物」就落在名單中段。窄屏另把分頁列對齊主區頂端，
   // 因為那是唯一的捲動容器（桌面的內層捲軸歸零即可）。
   const selectTab = (next: ContentDockTab) => {
-    if (next === tab) return
     setTab(next)
     if (bodyRef.current) bodyRef.current.scrollTop = 0
     if (usesDocumentScroll()) {
@@ -103,7 +105,10 @@ export function ContentDock({
   }
 
   return (
-    <section className="content-dock" aria-label="紀事、人物與成語">
+    <section
+      className={bodyOpen ? 'content-dock' : 'content-dock content-dock--body-collapsed'}
+      aria-label="紀事、人物與成語"
+    >
       <div className="content-dock__head">
         <div className="content-dock__tabs" role="tablist" aria-label="內容切換">
           {tabs.map((t) => (
@@ -125,15 +130,17 @@ export function ContentDock({
         {trailing ? <div className="content-dock__tools">{trailing}</div> : null}
       </div>
 
-      <div
-        className="content-dock__body"
-        ref={bodyRef}
-        role="tabpanel"
-        id={`${idBase}-panel-${tab}`}
-        aria-labelledby={`${idBase}-tab-${tab}`}
-      >
-        {panelForTab(tab, events, people, chengyu)}
-      </div>
+      {bodyOpen ? (
+        <div
+          className="content-dock__body"
+          ref={bodyRef}
+          role="tabpanel"
+          id={`${idBase}-panel-${tab}`}
+          aria-labelledby={`${idBase}-tab-${tab}`}
+        >
+          {panelForTab(tab, events, people, chengyu)}
+        </div>
+      ) : null}
     </section>
   )
 }

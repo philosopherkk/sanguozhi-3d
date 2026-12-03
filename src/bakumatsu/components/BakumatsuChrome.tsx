@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
+import { EraAppHeader } from '../../components/EraAppHeader'
 import { layoutTicks } from '../../lib/tickCollisions'
 import { useTrackWidth } from '../../lib/useTrackWidth'
 import { EraBar } from '../../components/EraBar'
-import { TopicSwitcher } from '../../components/TopicSwitcher'
 import { BAKUMATSU_KEY_YEARS } from '../data/territory'
 import { useBakumatsuYear } from '../state/BakumatsuYearContext'
 
@@ -35,47 +35,21 @@ export function BakumatsuHeader() {
   const atStart = year <= yearMin && (month == null || month <= 1)
   const atEnd = year >= yearMax && (month == null || month >= 12)
   return (
-    <header className="app-header">
-      <div className="app-header__brand">
-        <h1 className="app-header__title">幕末</h1>
-        <p className="app-header__tag">江戶末年 · 1853–1868</p>
-      </div>
-      <TopicSwitcher />
-      <div className="app-header__year-block">
-        <button
-          type="button"
-          className="app-header__step"
-          aria-label={month == null ? '上一年' : '上一月'}
-          onClick={() => step(-1)}
-          disabled={atStart}
-        >
-          −
-        </button>
-        <div className="app-header__year" aria-live="polite">
-          <span className="app-header__num">{year}</span>
-          <span className="app-header__era">年</span>
-          {month != null ? <span className="app-header__era">{month}月</span> : null}
-          {era ? <span className="app-header__nengo">{era}</span> : null}
-        </div>
-        <button
-          type="button"
-          className="app-header__step"
-          aria-label={month == null ? '下一年' : '下一月'}
-          onClick={() => step(1)}
-          disabled={atEnd}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          className="app-header__play"
-          onClick={togglePlay}
-          aria-pressed={playing}
-        >
-          {playing ? '暫停' : '播放'}
-        </button>
-      </div>
-    </header>
+    <EraAppHeader
+      title="幕末"
+      subtitle="江戶末年 · 1853–1868"
+      yearLabel={String(year)}
+      monthLabel={month != null ? `${month}月` : null}
+      nengo={era}
+      onStepPrev={() => step(-1)}
+      onStepNext={() => step(1)}
+      disablePrev={atStart}
+      disableNext={atEnd}
+      prevLabel={month == null ? '上一年' : '上一月'}
+      nextLabel={month == null ? '下一年' : '下一月'}
+      playing={playing}
+      onTogglePlay={togglePlay}
+    />
   )
 }
 
@@ -127,9 +101,14 @@ export function BakumatsuYearScrubber() {
             key={t.year}
             type="button"
             className={
-              territoryYear === t.year
+              (territoryYear === t.year
                 ? 'year-scrubber__tick is-active'
-                : 'year-scrubber__tick'
+                : 'year-scrubber__tick') +
+              (t.pct <= 4
+                ? ' year-scrubber__tick--start'
+                : t.pct >= 96
+                  ? ' year-scrubber__tick--end'
+                  : '')
             }
             style={{
               left: `${t.pct}%`,

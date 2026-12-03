@@ -25,41 +25,10 @@ const SNAP_LABELS: Partial<Record<number, string>> = {
   280: '滅吳',
 }
 
-function TerritoryNote() {
-  const [open, setOpen] = usePersistedOpen('territory-note', false)
-  const preview =
-    TERRITORY_NOTE.length > 48
-      ? `${TERRITORY_NOTE.slice(0, 48)}…`
-      : TERRITORY_NOTE
-
-  return (
-    <div className="year-scrubber__note-block">
-      <p
-        className={
-          open
-            ? 'year-scrubber__note'
-            : 'year-scrubber__note year-scrubber__note--preview'
-        }
-        id="territory-note-body"
-      >
-        {open ? TERRITORY_NOTE : preview}
-      </p>
-      <button
-        type="button"
-        className="year-scrubber__note-toggle"
-        aria-expanded={open}
-        aria-controls="territory-note-body"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {open ? '收起' : '疆域說明'}
-      </button>
-    </div>
-  )
-}
-
 export function YearScrubber() {
   const { year, setYear, yearMin, yearMax, territoryYear, monthFilter, setMonthFilter } =
     useYear()
+  const [noteOpen, setNoteOpen] = usePersistedOpen('territory-note', false)
   const snapLabel = SNAP_LABELS[territoryYear]
   const monthDense = yearHasMonthDensity(timelineEvents, year)
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
@@ -78,7 +47,18 @@ export function YearScrubber() {
           年表 · 疆域採 {territoryYear}
           {snapLabel ? `（${snapLabel}）` : ''}
         </span>
-        <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+        <div className="year-scrubber__meta-actions">
+          <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+          <button
+            type="button"
+            className="year-scrubber__note-toggle"
+            aria-expanded={noteOpen}
+            aria-controls="territory-note-body"
+            onClick={() => setNoteOpen((value) => !value)}
+          >
+            {noteOpen ? '收起說明 ▴' : '疆域說明 ▾'}
+          </button>
+        </div>
       </div>
 
       <input
@@ -141,7 +121,11 @@ export function YearScrubber() {
         />
       ) : null}
 
-      <TerritoryNote />
+      {noteOpen ? (
+        <p className="year-scrubber__note" id="territory-note-body">
+          {TERRITORY_NOTE}
+        </p>
+      ) : null}
     </div>
   )
 }

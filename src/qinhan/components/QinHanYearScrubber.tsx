@@ -1,4 +1,5 @@
 import { layoutTicks } from '../../lib/tickCollisions'
+import { usePersistedOpen } from '../../lib/usePersistedOpen'
 import { useTrackWidth } from '../../lib/useTrackWidth'
 import { formatQinHanYear } from '../lib/formatYear'
 import { useQinHanYear } from '../state/QinHanYearContext'
@@ -16,6 +17,7 @@ export function QinHanYearScrubber() {
   const { year, setYear, yearMin, yearMax, territoryYear, snapshot } =
     useQinHanYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  const [noteOpen, setNoteOpen] = usePersistedOpen('qinhan-territory-note', false)
   const laid = layoutTicks(TICKS, yearMin, yearMax, year, ticksWidth)
 
   return (
@@ -24,7 +26,17 @@ export function QinHanYearScrubber() {
         <span>
           年表 · 疆域採 {formatQinHanYear(territoryYear)}（{snapshot.label}）
         </span>
-        <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+        <div className="year-scrubber__meta-actions">
+          <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+          <button
+            type="button"
+            className="year-scrubber__note-toggle"
+            aria-expanded={noteOpen}
+            onClick={() => setNoteOpen((v) => !v)}
+          >
+            {noteOpen ? '收起說明 ▴' : '疆域說明 ▾'}
+          </button>
+        </div>
       </div>
 
       <input
@@ -77,7 +89,7 @@ export function QinHanYearScrubber() {
         ))}
       </div>
 
-      <p className="year-scrubber__note">{snapshot.note}</p>
+      {noteOpen ? <p className="year-scrubber__note">{snapshot.note}</p> : null}
     </div>
   )
 }

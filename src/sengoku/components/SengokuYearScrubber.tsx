@@ -3,6 +3,8 @@ import { SENGOKU_KEY_YEARS } from '../data/territoryControl'
 import timelineData from '../data/timeline.json'
 import { TimelineMonthBar } from '../../components/TimelineMonthBar'
 import { yearHasMonthDensity } from '../../lib/timelineDate'
+import { layoutTicks } from '../../lib/tickCollisions'
+import { useTrackWidth } from '../../lib/useTrackWidth'
 import type { SengokuTimelineEvent } from '../types'
 
 const timelineEvents = timelineData as SengokuTimelineEvent[]
@@ -20,6 +22,14 @@ export function SengokuYearScrubber() {
   const { year, setYear, yearMin, yearMax, territoryYear, monthFilter, setMonthFilter } =
     useSengokuYear()
   const monthDense = yearHasMonthDensity(timelineEvents, year)
+  const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  const laid = layoutTicks(
+    SCRUB_YEARS.map((y) => ({ year: y, label: ERA[y] })),
+    yearMin,
+    yearMax,
+    territoryYear,
+    ticksWidth,
+  )
 
   return (
     <div className="year-scrubber year-scrubber--compact" role="group" aria-label="戰國年份">
@@ -42,24 +52,37 @@ export function SengokuYearScrubber() {
           compact
         />
       ) : null}
-      <div className="year-scrubber__ticks">
-        {SCRUB_YEARS.map((y) => (
+      <div ref={ticksRef} className="year-scrubber__ticks">
+        {laid.map((t) => (
           <button
-            key={y}
+            key={t.year}
             type="button"
             className={
-              territoryYear === y
+              (territoryYear === t.year
                 ? 'year-scrubber__tick is-active'
-                : 'year-scrubber__tick'
+                : 'year-scrubber__tick') +
+              (t.pct <= 4
+                ? ' year-scrubber__tick--start'
+                : t.pct >= 96
+                  ? ' year-scrubber__tick--end'
+                  : '')
             }
-            style={{
-              left: `${((y - yearMin) / (yearMax - yearMin)) * 100}%`,
-            }}
-            onClick={() => setYear(y)}
+            style={{ left: `${t.pct}%` }}
+            onClick={() => setYear(t.year)}
+            title={`${t.year}${t.label ? ` ${t.label}` : ''}`}
           >
-            <span className="year-scrubber__tick-year">{y}</span>
-            {ERA[y] ? (
-              <span className="year-scrubber__tick-label">{ERA[y]}</span>
+            <span
+              className={
+                t.showYear
+                  ? 'year-scrubber__tick-year'
+                  : 'year-scrubber__tick-dot'
+              }
+              style={t.faint ? { opacity: 0.25 } : undefined}
+            >
+              {t.showYear ? t.year : t.showDot ? '·' : ''}
+            </span>
+            {t.showLabel && t.label ? (
+              <span className="year-scrubber__tick-label">{t.label}</span>
             ) : null}
           </button>
         ))}

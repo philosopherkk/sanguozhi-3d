@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { OPEN_PORTRAIT_GALLERY_EVENT } from '../lib/uiEvents'
 import { PersonPortrait, withBase } from './PersonPortrait'
 
 type PortraitRow = {
@@ -72,6 +73,12 @@ export function PortraitGallery() {
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    const onOpen = () => setOpen(true)
+    window.addEventListener(OPEN_PORTRAIT_GALLERY_EVENT, onOpen)
+    return () => window.removeEventListener(OPEN_PORTRAIT_GALLERY_EVENT, onOpen)
+  }, [])
+
+  useEffect(() => {
     const controller = new AbortController()
     // manifest 放在 public/ 下，部署在 base（例如 /sanguozhi-3d/）時根絕對路徑會 404，
     // 因此與頭像一樣經 withBase 解析；Vercel 的根路徑部署結果不變。
@@ -109,19 +116,8 @@ export function PortraitGallery() {
     })
   }, [rows, era, query])
 
-  return (
-    <>
-      <button
-        type="button"
-        className="portrait-gallery__trigger"
-        aria-label="開啟人物圖鑑"
-        aria-expanded={open}
-        onClick={() => setOpen(true)}
-      >
-        人物圖鑑
-      </button>
-      {open ? (
-        <div className="portrait-gallery" role="dialog" aria-modal="true" aria-label="人物圖鑑">
+  return open ? (
+    <div className="portrait-gallery" role="dialog" aria-modal="true" aria-label="人物圖鑑">
           <button
             type="button"
             className="portrait-gallery__backdrop"
@@ -189,7 +185,5 @@ export function PortraitGallery() {
             )}
           </section>
         </div>
-      ) : null}
-    </>
-  )
+  ) : null
 }

@@ -5,7 +5,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { CollapsiblePowerBoard } from '../components/CollapsiblePowerBoard'
 import { FactionSituationPanel } from '../components/FactionSituationPanel'
 import { MapRouteLegend } from '../components/map/MapRouteLegend'
 import { MARCH_ROUTE_SAME_YEAR } from '../components/map/RouteOverlay'
@@ -90,7 +89,7 @@ function Dock({
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? '收起' : '展開'}
+          {open ? '收起 ▴' : '展開 ▾'}
         </button>
       </header>
       {open ? <div className="zhou-dock__body">{children}</div> : null}
@@ -173,13 +172,10 @@ export function EraTerritoryDock({ pack }: { pack: JapanDeepDivePack }) {
       defaultOpenDesktop={true}
       defaultOpenMobile={false}
     >
-      <CollapsiblePowerBoard
-        title={
-          <>
-            勢力佔區（{territoryYear} 快照）· 點選看人口、戰力、經濟
-          </>
-        }
-      >
+      <div className="power-board power-board--embedded" aria-label="勢力疆域比較">
+        <p className="power-board__sub">
+          勢力佔區（{territoryYear} 快照）· 點選看人口、戰力、經濟
+        </p>
         {selectedFaction && situation ? (
           <FactionSituationPanel
             name={nameFor(selectedFaction)}
@@ -221,7 +217,7 @@ export function EraTerritoryDock({ pack }: { pack: JapanDeepDivePack }) {
             )
           })}
         </ul>
-      </CollapsiblePowerBoard>
+      </div>
     </Dock>
   )
 }

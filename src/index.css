@@ -3,6 +3,7 @@
 :root {
   --font-display: 'Noto Serif TC', 'Songti TC', 'PingFang TC', serif;
   --font-body: 'Noto Serif TC', 'Songti TC', 'PingFang TC', serif;
+  --font-ui: 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, sans-serif;
 
   --bg: #141914;
   --bg-deep: #0c100c;

@@ -285,10 +285,12 @@
   .app-footer__toggle,
   .panel-more,
   .topic-switch button,
+  .topic-switch__atlas-btn,
   .reading-controls button,
   .timeline-title-link,
   .zhou-dock__bar button,
   .app-header__play,
+  .timeline-nav button,
   /* 本輪新增（393×852 實測，上一版完全未覆蓋，min-height 皆為 auto/0）：
        .power-board__row--btn 241×38（平安/江戶/中華人民共和國 三頁的勢力榜行，
          點一下展開該勢力詳情；.zhou-dock__body 本身 overflow-y:auto，加高可滾，安全）
@@ -393,10 +395,12 @@
   .app-footer__toggle,
   .panel-more,
   .topic-switch button,
+  .topic-switch__atlas-btn,
   .reading-controls button,
   .timeline-title-link,
   .zhou-dock__bar button,
   .app-header__play,
+  .timeline-nav button,
   .map-layer-bar button,
   /* 同上：勢力榜行在平板（768×1024 實測 241×38）同樣不足 44px */
   .power-board__row--btn {
@@ -1130,9 +1134,58 @@
    觸控無滾輪）、圖層列、國號註記。由下而上固定為：標題單行 → 圖層列 →
    註記（最多兩行），各自留出自身高度，互不遮蓋。 */
 @media (max-width: 700px) {
-  /* 縮放鈕避開地圖左上、右上的浮動資訊卡（卡底約 64px） */
+  /* 縮放鈕改置右側中線，避免遮擋右上角浮層 */
   .map-2d__zoom-ui {
-    top: 2.2rem;
+    top: 50%;
+    bottom: auto;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    flex-direction: column;
+  }
+
+  /* 窄屏隱藏左下角長說明提示，避免在地圖限高下壓住版圖 */
+  .map-stage__overlay--bl {
+    display: none;
+  }
+
+  /* 窄屏底欄「閱讀深度」按鈕同享 44px 觸控高度與橫捲不擠壓 */
+  .difficulty-control--bar .difficulty-control__btn {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    font-size: 0.9rem;
+    padding-inline: 0.4rem;
+  }
+
+  .bottom-bar {
+    justify-content: flex-start;
+  }
+
+  .era-bar__arrow {
+    display: none;
+  }
+
+  .app-header__controls {
+    width: auto;
+    margin-left: auto;
+    justify-content: flex-end;
+  }
+
+  .app-header__difficulty {
+    display: none;
+  }
+
+  .atlas-nav {
+    padding: 0.45rem;
+  }
+
+  .atlas-nav__countries {
+    grid-template-columns: 1fr;
+  }
+
+  .atlas-nav__close,
+  .atlas-nav__clear,
+  .atlas-nav__era {
+    min-height: var(--tap-min);
   }
 
   /* 底圖標題分兩行：地名一行、快照與操作提示一行。原本單行 + ellipsis
@@ -1162,11 +1215,17 @@
   }
 
   .map-2d__dynasty-hint {
-    bottom: calc(6.4rem + var(--safe-bottom, 0px));
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
+    top: 0.35rem;
+    bottom: auto;
+    left: 0.4rem;
+    transform: none;
+    max-width: calc(100% - 10.5rem);
+    text-align: left;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    padding: 0.2rem 0.45rem;
+    display: block;
+    overflow: visible;
   }
 }
 

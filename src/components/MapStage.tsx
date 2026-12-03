@@ -23,7 +23,7 @@ export function MapStage() {
           defaultOpenMobile={false}
           className="map-stage-dock--tr"
         >
-          <PowerBoard embedded />
+          <PowerBoard embedded expanded />
         </MapDock>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { usePersistedOpenResponsive } from '../lib/usePersistedOpen'
 import { usesDocumentScroll } from '../lib/scrollRoot'
 import { ContentDock, type ContentDockTab } from './ContentDock'
@@ -12,7 +12,10 @@ type AppSideRailProps = {
   storageKey?: string
 }
 
-/** 側欄：桌面預設展開；窄螢幕預設收合為「大事／人物／成語」標籤。展開時以分頁呈現。 */
+/**
+ * 側欄文字框：桌面預設展開並可一鍵收起為細條分頁軌（快捷鍵 [ 或 ]）；
+ * 手機預設展開以維持整頁捲動可及性，並提供一鍵「收起／展開」文字區與「回地圖」鈕。
+ */
 export function AppSideRail({
   year,
   events,
@@ -20,38 +23,53 @@ export function AppSideRail({
   chengyu,
   storageKey = 'side-rail',
 }: AppSideRailProps) {
-  // 窄螢幕預設展開：行動版把地圖與內容分成兩屏後，「收合只剩一排標籤」
-  // 會讓第二屏變成一條被拉滿的空欄（實測截圖所見）。地圖已經獨立成第一屏，
-  // 收合在手機上沒有意義，故預設展開；工具列的「顯示地圖」仍可回到第一屏。
   const [open, setOpen] = usePersistedOpenResponsive(storageKey, {
     desktop: true,
     mobile: true,
   })
+  const [mobileBodyOpen, setMobileBodyOpen] = useState(true)
   const [tab, setTab] = useState<ContentDockTab>('events')
+
+  useEffect(() => {
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return
+      const target = ev.target as HTMLElement | null
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+      if (ev.key === '[' || ev.key === ']') {
+        ev.preventDefault()
+        setOpen((cur) => !cur)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [setOpen])
 
   const expand = (next: ContentDockTab) => {
     setTab(next)
     setOpen(true)
+    setMobileBodyOpen(true)
   }
 
-  const toolbarLabel = chengyu != null ? '紀事 · 人物 · 成語' : '紀事 · 人物'
+  const handleTabChange = (next: ContentDockTab) => {
+    setTab(next)
+    setMobileBodyOpen(true)
+  }
 
-  // 窄屏是自然捲動的長頁，地圖與內容同在一個捲動容器內，
-  // 「顯示地圖」應把頁面捲回地圖而不是收合側欄（收合會把剛看的內容藏起來）；
-  // 桌面版地圖與側欄並列，維持原本的收合行為。
-  const backToMap = () => {
-    if (window.matchMedia('(max-width: 700px)').matches) {
-      if (usesDocumentScroll()) {
-        window.scrollTo({ top: 0 })
-        return
-      }
-      const scroller = document.querySelector<HTMLElement>('.app-shell__main')
-      if (scroller) {
-        scroller.scrollTo({ top: 0 })
-        return
-      }
+  const scrollBackToMap = () => {
+    if (usesDocumentScroll()) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
-    setOpen(false)
+    const scroller = document.querySelector<HTMLElement>('.app-shell__main')
+    if (scroller) scroller.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -60,35 +78,60 @@ export function AppSideRail({
       data-collapsed={open ? undefined : ''}
     >
       {open ? (
-        <>
-          <div className="side-rail__toolbar">
-            <span className="side-rail__label">{toolbarLabel}</span>
-          </div>
-          <div className="app-shell__side app-shell__side--tabs">
-            <ContentDock
-              dockId={storageKey}
-              year={year}
-              events={events}
-              people={people}
-              chengyu={chengyu}
-              tab={tab}
-              onTabChange={setTab}
-              trailing={
+        <div className="app-shell__side app-shell__side--tabs">
+          <ContentDock
+            dockId={storageKey}
+            year={year}
+            events={events}
+            people={people}
+            chengyu={chengyu}
+            tab={tab}
+            onTabChange={handleTabChange}
+            bodyOpen={mobileBodyOpen}
+            trailing={
+              <>
                 <button
                   type="button"
-                  className="side-rail__map-first"
-                  aria-expanded={open}
-                  onClick={backToMap}
+                  className="side-rail__map-first side-rail__map-first--mobile"
+                  aria-expanded={mobileBodyOpen}
+                  title={mobileBodyOpen ? '收起文字內容區' : '展開文字內容區'}
+                  onClick={() => setMobileBodyOpen((cur) => !cur)}
                 >
-                  <span className="side-rail__map-first--mobile">回到地圖</span>
-                  <span className="side-rail__map-first--desktop">顯示地圖</span>
+                  {mobileBodyOpen ? '收起 ▴' : '展開 ▾'}
                 </button>
-              }
-            />
-          </div>
-        </>
+                <button
+                  type="button"
+                  className="side-rail__map-first side-rail__map-first--mobile"
+                  aria-label="回到地圖"
+                  onClick={scrollBackToMap}
+                >
+                  回地圖
+                </button>
+                <button
+                  type="button"
+                  className="side-rail__map-first side-rail__map-first--desktop"
+                  aria-expanded={open}
+                  title="收起右側文字欄（快捷鍵 [ 或 ]）"
+                  onClick={() => setOpen(false)}
+                >
+                  收起文字欄 ▸
+                </button>
+              </>
+            }
+          />
+        </div>
       ) : (
-        <div className="side-rail__chips" role="group" aria-label="開啟側欄">
+        <div className="side-rail__chips" role="group" aria-label="展開右側文字欄">
+          <button
+            type="button"
+            className="side-rail__chip side-rail__chip--expand"
+            aria-label="展開文字欄"
+            title="展開文字欄（快捷鍵 [ 或 ]）"
+            aria-expanded={false}
+            onClick={() => expand(tab)}
+          >
+            ◂ 展開
+          </button>
           <button
             type="button"
             className="side-rail__chip"

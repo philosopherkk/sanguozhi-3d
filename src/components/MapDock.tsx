@@ -40,7 +40,7 @@ export function MapDock({
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
-          {open ? '收起' : '展開'}
+          {open ? '收起 ▴' : '展開 ▾'}
         </button>
       </header>
       {open ? <div className="zhou-dock__body">{children}</div> : null}

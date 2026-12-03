@@ -81,7 +81,7 @@ function Dock({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? '收起' : '展開'}
+          {open ? '收起 ▴' : '展開 ▾'}
         </button>
       </header>
       {open ? <div className="zhou-dock__body">{children}</div> : null}
