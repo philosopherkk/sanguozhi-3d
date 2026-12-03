@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { PortraitGallery } from './components/PortraitGallery'
+import { AtlasNavigator } from './components/AtlasNavigator'
 import {
   countryLabelForTopic,
   eraSlotsForTopic,
@@ -761,6 +762,7 @@ function App() {
     <TopicProvider>
       <UrlBridge />
       <TopicRoot />
+      <AtlasNavigator />
       <PortraitGallery />
       <BottomBar />
     </TopicProvider>

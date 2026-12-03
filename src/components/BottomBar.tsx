@@ -10,13 +10,11 @@ import {
   FONT_STEPS,
   removeBookmark,
   setFontStep,
-  setLevel,
   setTheme,
   toggleBookmark,
   useReadingPrefs,
   yearLabel,
   type Bookmark,
-  type ReadingLevel,
 } from '../lib/readingPrefs'
 import { useCollapseOnScroll } from '../lib/useCollapseOnScroll'
 import { writeTimelineToUrl } from '../lib/timelineUrl'
@@ -27,12 +25,8 @@ import {
   useTopic,
   type AppTopic,
 } from '../state/TopicContext'
-
-const LEVELS: { id: ReadingLevel; label: string }[] = [
-  { id: 'elementary', label: '小學' },
-  { id: 'secondary', label: '中學' },
-  { id: 'university', label: '大學' },
-]
+import { openPortraitGallery } from '../lib/uiEvents'
+import { DifficultyControl } from './DifficultyControl'
 
 type Panel = 'search' | 'bookmarks' | null
 
@@ -66,7 +60,7 @@ function eraLabel(topic: AppTopic, era: string): string {
   return eraSlotsForTopic(topic).find((s) => s.id === era)?.label ?? era
 }
 
-/** 固定於畫面底部的常駐設定列：字級、黑白底、閱讀程度、搜尋與書籤。 */
+/** 固定於畫面底部的常駐設定列：字級、主題、閱讀深度、人物圖鑑、搜尋與書籤。 */
 export function BottomBar() {
   const prefs = useReadingPrefs()
   const { topic, activeEra, setEraForTopic, setTopic } = useTopic()
@@ -91,7 +85,6 @@ export function BottomBar() {
     [],
   )
 
-  // 面板開啟時 Escape 一律關面板（搜尋框以外還有書籤列）。
   useEffect(() => {
     if (!panel) return
     const onKey = (ev: globalThis.KeyboardEvent) => {
@@ -130,8 +123,6 @@ export function BottomBar() {
   }
 
   const jumpToHit = (hit: Hit, index: number) => {
-    // 命中記錄是 DOM 參照；換過年份或分頁後該節點已不在文件裡，
-    // scrollIntoView 會靜靜失敗，所以要先確認。
     if (!hit.el.isConnected) {
       setHits([])
       setCursor(-1)
@@ -180,8 +171,6 @@ export function BottomBar() {
 
   const goBookmark = (b: Bookmark) => {
     const slot = eraSlotsForTopic(b.topic).find((s) => s.id === b.era)
-    // 時代鍵與國家不配的書籤（舊版本殘留或手改過存檔）會把時代畫面
-    // 變成一片空白，因此寧可不跳，也不把它交回 TopicContext。
     if (!slot) {
       say(`書籤的時代「${b.era}」已不存在，請刪除後重新加入。`)
       return
@@ -361,20 +350,17 @@ export function BottomBar() {
           aria-pressed={prefs.theme === 'light'}
           onClick={() => setTheme(prefs.theme === 'dark' ? 'light' : 'dark')}
         >
-          {prefs.theme === 'dark' ? '白底' : '黑底'}
+          {prefs.theme === 'dark' ? '淺色' : '深色'}
         </button>
-        <div className="bottom-bar__group" role="group" aria-label="閱讀程度">
-          {LEVELS.map((lv) => (
-            <button
-              key={lv.id}
-              type="button"
-              aria-pressed={prefs.level === lv.id}
-              onClick={() => setLevel(lv.id)}
-            >
-              {lv.label}
-            </button>
-          ))}
-        </div>
+        <DifficultyControl variant="bar" />
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟人物圖鑑"
+          onClick={openPortraitGallery}
+        >
+          圖鑑
+        </button>
         <button
           type="button"
           className="bottom-bar__solo"

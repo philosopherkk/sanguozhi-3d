@@ -5,7 +5,6 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react'
-import { CollapsiblePowerBoard } from '../../components/CollapsiblePowerBoard'
 import { FactionSituationPanel } from '../../components/FactionSituationPanel'
 import { MapRouteLegend } from '../../components/map/MapRouteLegend'
 import { MARCH_ROUTE_SAME_YEAR } from '../../components/map/RouteOverlay'
@@ -90,7 +89,7 @@ function Dock({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? '收起' : '展開'}
+          {open ? '收起 ▴' : '展開 ▾'}
         </button>
       </header>
       {open ? <div className="zhou-dock__body">{children}</div> : null}
@@ -229,13 +228,10 @@ export function ImperialTerritoryDock() {
       defaultOpenDesktop={true}
       defaultOpenMobile={false}
     >
-      <CollapsiblePowerBoard
-        title={
-          <>
-            勢力疆域（{territoryYear} 快照）· 點選看人口、戰力、經濟
-          </>
-        }
-      >
+      <div className="power-board power-board--embedded" aria-label="勢力疆域比較">
+        <p className="power-board__sub">
+          勢力疆域（{territoryYear} 快照）· 百分比按本時代示意塊面積，點選看詳情
+        </p>
         {selectedFaction && view ? (
           <FactionSituationPanel
             name={imperialFactionName(pack, selectedFaction)}
@@ -245,9 +241,6 @@ export function ImperialTerritoryDock() {
             onClose={() => selectFaction(null)}
           />
         ) : null}
-        <p className="power-board__sub">
-          百分比按本時代的示意塊面積，不是東漢州格，也不是縣界。
-        </p>
         <ul className="power-board__list">
           {rows.map(({ faction, n, percent }) => {
             const active = selectedFaction === faction
@@ -290,7 +283,7 @@ export function ImperialTerritoryDock() {
             )
           })}
         </ul>
-      </CollapsiblePowerBoard>
+      </div>
     </Dock>
   )
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { setLevel, useReadingPrefs } from '../lib/readingPrefs'
+import { useReadingPrefs } from '../lib/readingPrefs'
+import { DifficultyControl } from './DifficultyControl'
 
 export type ReadingLevel = 'elementary' | 'secondary' | 'university'
 
@@ -8,12 +9,6 @@ export interface ReadingLayers {
   secondary: string
   university: string
 }
-
-const LEVELS: { id: ReadingLevel; label: string }[] = [
-  { id: 'elementary', label: '小學生' },
-  { id: 'secondary', label: '中學生' },
-  { id: 'university', label: '大學生' },
-]
 
 export interface ClassicDetailContent {
   year: number
@@ -47,6 +42,31 @@ export interface ClassicDetailContent {
   note?: string
 }
 
+function Paragraphs({
+  text,
+  className,
+}: {
+  text: string
+  className?: string
+}) {
+  const parts = text
+    .split(/\n{2,}/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (parts.length <= 1) {
+    return <p className={className}>{text}</p>
+  }
+  return (
+    <div className="event-detail__paras">
+      {parts.map((para, idx) => (
+        <p key={idx} className={className}>
+          {para}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 export function ClassicDetailModal({
   detail,
   onClose,
@@ -56,21 +76,19 @@ export function ClassicDetailModal({
 }) {
   const { level } = useReadingPrefs()
   const boxRef = useRef<HTMLDivElement>(null)
-  // onClose 每次 render 都可能換參考；ref 置後（非 render 期間寫）令焦點效果只在開合時跑一次
   const onCloseRef = useRef(onClose)
   useEffect(() => {
     onCloseRef.current = onClose
   })
 
-  // 鍵盤無障礙：對焦入窗（否則 Tab 會穿到彈窗後面）、Esc 關閉、
-  // Tab 環圈不外洩、關閉後還原觸發點焦點。
+  // 鍵盤無障礙：對焦入窗、Esc 關閉、Tab 環圈不外洩、關閉後還原觸發點焦點。
   useEffect(() => {
     const box = boxRef.current
     if (!box) return
     const opener = document.activeElement as HTMLElement | null
     box.focus({ preventScroll: true })
     const FOCUSABLE =
-      'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      'a[href], button:not([disabled]), input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
@@ -79,7 +97,7 @@ export function ClassicDetailModal({
       }
       if (e.key !== 'Tab') return
       const items = [...box.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-        (el) => el.offsetParent !== null
+        (el) => el.offsetParent !== null,
       )
       if (items.length === 0) {
         e.preventDefault()
@@ -104,6 +122,46 @@ export function ClassicDetailModal({
     }
   }, [])
 
+  const hasQuote = Boolean(detail.classicQuote && detail.classicQuote.trim())
+  const quoteHeading = detail.quoteHeading ?? '典籍原文'
+
+  const quoteSection = hasQuote ? (
+    level === 'elementary' ? (
+      <details className="event-detail__quote event-detail__quote--fold">
+        <summary>展開{quoteHeading}</summary>
+        <blockquote>
+          <Paragraphs text={detail.classicQuote!} />
+          {detail.classicSource ? <cite>{detail.classicSource}</cite> : null}
+        </blockquote>
+      </details>
+    ) : (
+      <section className="event-detail__quote">
+        <h4>{quoteHeading}</h4>
+        <blockquote>
+          <Paragraphs text={detail.classicQuote!} />
+          {detail.classicSource ? <cite>{detail.classicSource}</cite> : null}
+        </blockquote>
+      </section>
+    )
+  ) : null
+
+  const layerTitle =
+    level === 'elementary'
+      ? '簡明導讀'
+      : level === 'university'
+        ? '進階史料解析'
+        : '標準通史導讀'
+
+  const layerSection = (
+    <section className="event-detail__layer-card">
+      <h4>{layerTitle}</h4>
+      <Paragraphs
+        text={detail.layers[level]}
+        className="event-detail__paraphrase event-detail__paraphrase--long"
+      />
+    </section>
+  )
+
   return (
     <div
       className="event-detail"
@@ -115,50 +173,33 @@ export function ClassicDetailModal({
     >
       <div className="event-detail__panel event-detail__panel--wide">
         <header className="event-detail__header">
-          <h3 id="event-detail-title">
-            {detail.yearLabel ?? detail.year} · {detail.title}
-          </h3>
+          <div className="event-detail__title-wrap">
+            <span className="event-detail__year-badge">
+              {detail.yearLabel ?? detail.year}
+            </span>
+            <h3 id="event-detail-title">{detail.title}</h3>
+          </div>
           <button type="button" className="event-detail__close" onClick={onClose}>
             關閉
           </button>
         </header>
+
+        <div className="event-detail__level-bar">
+          <DifficultyControl variant="modal" />
+        </div>
+
         <div className="event-detail__body">
-          <section className="event-detail__quote">
-            <h4>{detail.quoteHeading ?? '典籍原文'}</h4>
-            <blockquote>
-              <p>{detail.classicQuote}</p>
-              <cite>{detail.classicSource}</cite>
-            </blockquote>
-          </section>
-          <section>
-            <h4>語譯（分程度）</h4>
-            <div className="level-tabs" role="tablist" aria-label="語譯程度">
-              {LEVELS.map((lv) => (
-                <button
-                  key={lv.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={level === lv.id}
-                  className={
-                    level === lv.id ? 'level-tabs__btn is-active' : 'level-tabs__btn'
-                  }
-                  onClick={() => setLevel(lv.id)}
-                >
-                  {lv.label}
-                </button>
-              ))}
-            </div>
-            <p className="event-detail__paraphrase event-detail__paraphrase--long">
-              {detail.layers[level]}
-            </p>
-          </section>
+          {level === 'university' ? quoteSection : null}
+          {layerSection}
+          {level === 'secondary' ? quoteSection : null}
+
           <section>
             <h4>起因</h4>
-            <p>{detail.causes}</p>
+            <Paragraphs text={detail.causes} />
           </section>
           <section>
             <h4>經過</h4>
-            <p>{detail.course}</p>
+            <Paragraphs text={detail.course} />
           </section>
           <section>
             <h4>關鍵人物</h4>
@@ -173,8 +214,14 @@ export function ClassicDetailModal({
           </section>
           <section>
             <h4>結果與影響</h4>
-            <p>{detail.outcome}</p>
+            <Paragraphs text={detail.outcome} />
+            {detail.outcomeSource ? (
+              <p className="person-source">論述依據：{detail.outcomeSource}</p>
+            ) : null}
           </section>
+
+          {level === 'elementary' ? quoteSection : null}
+
           {detail.entrySource ? (
             <p className="person-source">出典：{detail.entrySource}</p>
           ) : null}

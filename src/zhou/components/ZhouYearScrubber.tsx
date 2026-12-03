@@ -1,4 +1,5 @@
 import { layoutTicks } from '../../lib/tickCollisions'
+import { usePersistedOpen } from '../../lib/usePersistedOpen'
 import { useTrackWidth } from '../../lib/useTrackWidth'
 import {
   formatZhouMonth,
@@ -36,6 +37,7 @@ export function ZhouYearScrubber() {
   const onStage =
     lateStage != null && lateStage.year === year && lateStage.month === month
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  const [noteOpen, setNoteOpen] = usePersistedOpen('zhou-territory-note', false)
   const laid = layoutTicks(TICKS, yearMin, yearMax, year, ticksWidth)
 
   return (
@@ -44,7 +46,17 @@ export function ZhouYearScrubber() {
         <span>
           年表 · 疆域採 {formatZhouYear(territoryYear)}（{snapshot.label}）
         </span>
-        <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+        <div className="year-scrubber__meta-actions">
+          <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
+          <button
+            type="button"
+            className="year-scrubber__note-toggle"
+            aria-expanded={noteOpen}
+            onClick={() => setNoteOpen((v) => !v)}
+          >
+            {noteOpen ? '收起說明 ▴' : '疆域說明 ▾'}
+          </button>
+        </div>
       </div>
 
       <input
@@ -97,7 +109,7 @@ export function ZhouYearScrubber() {
         ))}
       </div>
 
-      <p className="year-scrubber__note">{snapshot.note}</p>
+      {noteOpen ? <p className="year-scrubber__note">{snapshot.note}</p> : null}
 
       {year >= LATE_FROM ? (
         <div className="late-stage-bar" aria-label="戰國尾逐段">

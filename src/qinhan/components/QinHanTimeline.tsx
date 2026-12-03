@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react'
 import { ClassicDetailModal } from '../../components/ClassicDetailModal'
+import { TimelineNavBar } from '../../components/TimelineNavBar'
+import { pickCardReading } from '../../lib/readingLevels'
+import { useReadingPrefs } from '../../lib/readingPrefs'
 import { qinHanFactionColor } from '../lib/factionColors'
 import { formatQinHanYear } from '../lib/formatYear'
 import { QINHAN_TIMELINE, type QinHanTimelineEvent } from '../data/timeline'
@@ -8,22 +11,33 @@ import type { QinHanEventType } from '../types'
 
 export function QinHanTimeline() {
   const { year, setYear, yearMin, yearMax } = useQinHanYear()
+  const { level } = useReadingPrefs()
   const [showAll, setShowAll] = useState(false)
+  const [onlyCritical, setOnlyCritical] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
 
+  const allInRange = useMemo(
+    () => QINHAN_TIMELINE.filter((e) => e.year >= yearMin && e.year <= yearMax),
+    [yearMin, yearMax],
+  )
+
+  const eraEvents = useMemo(
+    () => (onlyCritical ? allInRange.filter((e) => e.critical) : allInRange),
+    [allInRange, onlyCritical],
+  )
+
   const yearEvents = useMemo(
-    () => QINHAN_TIMELINE.filter((e) => e.year === year),
-    [year],
+    () => eraEvents.filter((e) => e.year === year),
+    [eraEvents, year],
   )
 
   const nearby = useMemo(() => {
-    return QINHAN_TIMELINE.filter(
-      (e) => e.year !== year && e.year >= yearMin && e.year <= yearMax,
-    )
+    return eraEvents
+      .filter((e) => e.year !== year)
       .map((e) => ({ e, dist: Math.abs(e.year - year) }))
       .sort((a, b) => a.dist - b.dist || a.e.year - b.e.year)
-      .slice(0, showAll ? QINHAN_TIMELINE.length : 6)
-  }, [year, showAll, yearMin, yearMax])
+      .slice(0, showAll ? eraEvents.length : 6)
+  }, [eraEvents, year, showAll])
 
   const openEvent = openId
     ? QINHAN_TIMELINE.find((e) => e.id === openId)
@@ -43,9 +57,20 @@ export function QinHanTimeline() {
         </p>
       </header>
 
+      <TimelineNavBar
+        items={allInRange}
+        year={year}
+        onJumpYear={setYear}
+        onlyCritical={onlyCritical}
+        onToggleCritical={setOnlyCritical}
+        formatYear={formatQinHanYear}
+      />
+
       {yearEvents.length === 0 ? (
         <p className="empty-hint">
-          此年無登錄專條。試前209（陳勝）、前202（垓下）、前119（漠北）、23（昆陽）。
+          {onlyCritical
+            ? '此年無關鍵事變登錄。可按上方「下一大事」跳轉。'
+            : '此年無登錄專條。試前209（陳勝）、前202（垓下）、前119（漠北）、23（昆陽）。'}
         </p>
       ) : (
         <ol className="timeline-list">
@@ -53,6 +78,7 @@ export function QinHanTimeline() {
             <TimelineItem
               key={e.id}
               e={e}
+              level={level}
               active
               onOpen={() => setOpenId(e.id)}
             />
@@ -66,6 +92,7 @@ export function QinHanTimeline() {
           <TimelineItem
             key={e.id}
             e={e}
+            level={level}
             onJump={() => setYear(e.year)}
             onOpen={() => setOpenId(e.id)}
           />
@@ -76,7 +103,7 @@ export function QinHanTimeline() {
         className="panel-more"
         onClick={() => setShowAll((v) => !v)}
       >
-        {showAll ? '收起年表' : `顯示更多（共 ${QINHAN_TIMELINE.length} 條）`}
+        {showAll ? '收起年表' : `顯示更多（共 ${eraEvents.length} 條）`}
       </button>
 
       {openEvent ? (
@@ -104,18 +131,35 @@ export function QinHanTimeline() {
 
 function TimelineItem({
   e,
+  level,
   active,
   onJump,
   onOpen,
 }: {
   e: QinHanTimelineEvent
+  level: ReturnType<typeof useReadingPrefs>['level']
   active?: boolean
   onJump?: () => void
   onOpen: () => void
 }) {
   const label = formatQinHanYear(e.year)
+  const reading = pickCardReading(level, {
+    desc: e.desc,
+    layers: e.layers,
+    classicQuote: e.classicQuote,
+    source: e.source,
+    note: e.note,
+  })
+  const itemClass = [
+    'timeline-item',
+    active ? 'is-active' : '',
+    e.critical ? 'timeline-item--critical' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <li className={active ? 'timeline-item is-active' : 'timeline-item'}>
+    <li className={itemClass}>
       {onJump ? (
         <button
           type="button"
@@ -130,12 +174,19 @@ function TimelineItem({
           {label}
         </time>
       )}
-      <div>
-        <button type="button" className="timeline-title-link" onClick={onOpen}>
-          <strong>{e.title}</strong>
-          <span className="timeline-title-link__hint">詳情</span>
-        </button>
-        <span className="timeline-type">{labelType(e.type)}</span>
+      <div className="timeline-item__body">
+        <div className="timeline-item__head">
+          <button type="button" className="timeline-title-link" onClick={onOpen}>
+            <strong>{e.title}</strong>
+            <span className="timeline-title-link__hint">詳情</span>
+          </button>
+          <span className="timeline-item__badges">
+            <span className="timeline-type">{labelType(e.type)}</span>
+            {e.critical ? (
+              <span className="timeline-critical-badge">關鍵事變</span>
+            ) : null}
+          </span>
+        </div>
         <div className="timeline-factions">
           {e.factions.map((f) => (
             <span
@@ -148,10 +199,13 @@ function TimelineItem({
             </span>
           ))}
         </div>
-        <p>{e.desc}</p>
+        <p>{reading.text}</p>
+        {reading.quotePreview ? (
+          <p className="person-quote">「{reading.quotePreview}」</p>
+        ) : null}
         <p className="timeline-loc">{e.location}</p>
-        <p className="person-source">{e.source}</p>
-        {e.note ? <p className="person-note">{e.note}</p> : null}
+        {reading.showSource ? <p className="person-source">{e.source}</p> : null}
+        {reading.showNote && e.note ? <p className="person-note">{e.note}</p> : null}
       </div>
     </li>
   )

@@ -29,7 +29,7 @@ export function CollapsiblePowerBoard({
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? '收起' : '展開'}
+          {open ? '收起 ▴' : '展開 ▾'}
         </button>
       </div>
       {open ? children : null}

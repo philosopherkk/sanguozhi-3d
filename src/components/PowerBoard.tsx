@@ -7,7 +7,13 @@ import { TerritoryGeometryProvenanceNote } from './TerritoryGeometryProvenanceNo
 import { useSelection } from '../state/SelectionContext'
 import { useYear } from '../state/YearContext'
 
-export function PowerBoard({ embedded = false }: { embedded?: boolean }) {
+export function PowerBoard({
+  embedded = false,
+  expanded: forcedExpanded,
+}: {
+  embedded?: boolean
+  expanded?: boolean
+}) {
   const { year, control, territoryYear, activeFactions } = useYear()
   const { selectedFaction, selectFaction, clearFaction } = useSelection()
   const [expanded, setExpanded] = useState(false)
@@ -19,8 +25,7 @@ export function PowerBoard({ embedded = false }: { embedded?: boolean }) {
     ? wuxiLegendNote(year)
     : null
   const maxPercent = rows[0]?.percent ?? 1
-  // 所有場合一律先收起，點「展開」才顯示完整列表
-  const showFull = expanded
+  const showFull = forcedExpanded ?? expanded
   const rootClass = embedded ? 'power-board power-board--embedded' : 'power-board'
 
   return (
@@ -44,23 +49,12 @@ export function PowerBoard({ embedded = false }: { embedded?: boolean }) {
         </button>
       </header>
       ) : (
-        <header className="power-board__head">
-          <div>
-            <h2 className="power-board__title">勢力疆域</h2>
-            <p className="power-board__sub power-board__sub--embedded">
-              {year} 年 · 點選勢力，左方開啟本年檢視
-              {territoryYear !== year ? `（底圖 ${territoryYear}）` : ''}
-            </p>
-          </div>
-          <button
-            type="button"
-            className="power-board__toggle"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((v) => !v)}
-          >
-            {expanded ? '收起' : '展開'}
-          </button>
-        </header>
+        <div className="power-board__sub-bar">
+          <p className="power-board__sub power-board__sub--embedded">
+            {year} 年 · 點選勢力開啟本年檢視
+            {territoryYear !== year ? `（底圖 ${territoryYear}）` : ''}
+          </p>
+        </div>
       )}
 
       {selectedFaction ? (

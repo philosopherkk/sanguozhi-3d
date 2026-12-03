@@ -3,10 +3,10 @@ import { ChengyuPanel } from '../chengyu/components/ChengyuPanel'
 import { localesForJapanTrack } from '../chengyu/lib/filterByYear'
 import { AppSideRail } from '../components/AppSideRail'
 import { CollapsibleAppFooter } from '../components/CollapsibleAppFooter'
+import { EraAppHeader } from '../components/EraAppHeader'
 import { EraBar } from '../components/EraBar'
 import { layoutTicks } from '../lib/tickCollisions'
 import { useTrackWidth } from '../lib/useTrackWidth'
-import { TopicSwitcher } from '../components/TopicSwitcher'
 import type { JapanDeepDivePack } from './deepDiveTypes'
 import { DeepDiveMapStage } from './DeepDiveMapStage'
 import { DeepDiveSelectionProvider, useDeepDiveSelection } from './DeepDiveSelectionContext'
@@ -18,44 +18,20 @@ function DeepDiveHeader({ pack }: { pack: JapanDeepDivePack }) {
   const { year, month, step, playing, togglePlay, yearMin, yearMax } =
     useDeepDiveYear()
   return (
-    <header className="app-header">
-      <div className="app-header__brand">
-        <h1 className="app-header__title">{pack.title}</h1>
-        <p className="app-header__tag">{pack.tag}</p>
-      </div>
-      <TopicSwitcher />
-      <div className="app-header__year-block">
-        <button
-          type="button"
-          className="app-header__step"
-          aria-label={month == null ? '上一年' : '上一月'}
-          onClick={() => step(-1)}
-          disabled={year <= yearMin && (month == null || month <= 1)}
-        >
-          −
-        </button>
-        <div className="app-header__year" aria-live="polite">
-          <span className="app-header__num">{year}</span>
-          <span className="app-header__era">{month == null ? '年' : `年${month}月`}</span>
-        </div>
-        <button
-          type="button"
-          className="app-header__step"
-          aria-label={month == null ? '下一年' : '下一月'}
-          onClick={() => step(1)}
-          disabled={year >= yearMax && (month == null || month >= 12)}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          className={playing ? 'app-header__play is-active' : 'app-header__play'}
-          onClick={togglePlay}
-        >
-          {playing ? '暫停' : '播放'}
-        </button>
-      </div>
-    </header>
+    <EraAppHeader
+      title={pack.title}
+      subtitle={pack.tag}
+      yearLabel={String(year)}
+      monthLabel={month != null ? `${month}月` : null}
+      onStepPrev={() => step(-1)}
+      onStepNext={() => step(1)}
+      disablePrev={year <= yearMin && (month == null || month <= 1)}
+      disableNext={year >= yearMax && (month == null || month >= 12)}
+      prevLabel={month == null ? '上一年' : '上一月'}
+      nextLabel={month == null ? '下一年' : '下一月'}
+      playing={playing}
+      onTogglePlay={togglePlay}
+    />
   )
 }
 
@@ -104,13 +80,14 @@ function DeepDiveYearScrubber({ pack }: { pack: JapanDeepDivePack }) {
             key={t.year}
             type="button"
             className={
-              year === t.year
+              (year === t.year
                 ? 'year-scrubber__tick is-active'
-                : t.pct <= 0
-                  ? 'year-scrubber__tick year-scrubber__tick--start'
-                  : t.pct >= 100
-                    ? 'year-scrubber__tick year-scrubber__tick--end'
-                    : 'year-scrubber__tick'
+                : 'year-scrubber__tick') +
+              (t.pct <= 4
+                ? ' year-scrubber__tick--start'
+                : t.pct >= 96
+                  ? ' year-scrubber__tick--end'
+                  : '')
             }
             style={{ left: `${t.pct}%`, opacity: t.faint ? 0.25 : undefined }}
             onClick={() => setYear(t.year)}

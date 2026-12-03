@@ -5,7 +5,10 @@ import timelineData from '../data/timeline.json'
 import { timelineDetailFor } from '../data/timelineDetails'
 import { ClassicDetailModal } from './ClassicDetailModal'
 import { TimelineMonthBar } from './TimelineMonthBar'
+import { TimelineNavBar } from './TimelineNavBar'
 import { factionColor } from '../lib/factionColors'
+import { pickCardReading } from '../lib/readingLevels'
+import { useReadingPrefs } from '../lib/readingPrefs'
 import {
   filterEventsForYearView,
   formatTimelineDate,
@@ -25,17 +28,24 @@ export function TimelinePanel({
   rail?: boolean
 }) {
   const { year, setYear, monthFilter, setMonthFilter } = useYear()
+  const { level } = useReadingPrefs()
   const [showAll, setShowAll] = useState(false)
+  const [onlyCritical, setOnlyCritical] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
+
+  const visibleEvents = useMemo(
+    () => (onlyCritical ? events.filter((e) => e.critical) : events),
+    [onlyCritical],
+  )
 
   const { dated, yearOnly } = useMemo(
     () =>
       filterEventsForYearView({
-        events,
+        events: visibleEvents,
         year,
         monthFilter,
       }),
-    [year, monthFilter],
+    [visibleEvents, year, monthFilter],
   )
   const yearBattles = useMemo(() => {
     let list = battles.filter((b) => b.year === year)
@@ -54,12 +64,12 @@ export function TimelinePanel({
   const monthDense = yearHasMonthDensity(events, year)
 
   const nearby = useMemo(() => {
-    return events
+    return visibleEvents
       .filter((e) => e.year !== year)
       .map((e) => ({ e, dist: Math.abs(e.year - year) }))
       .sort((a, b) => a.dist - b.dist || a.e.year - b.e.year)
-      .slice(0, showAll ? events.length : rail ? 4 : 6)
-  }, [year, showAll, rail])
+      .slice(0, showAll ? visibleEvents.length : rail ? 4 : 6)
+  }, [visibleEvents, year, showAll, rail])
 
   const nearbyJumpYears = useMemo(() => {
     const years: number[] = []
@@ -96,6 +106,14 @@ export function TimelinePanel({
         </p>
       </header>
 
+      <TimelineNavBar
+        items={events}
+        year={year}
+        onJumpYear={setYear}
+        onlyCritical={onlyCritical}
+        onToggleCritical={setOnlyCritical}
+      />
+
       {monthDense ? (
         <TimelineMonthBar
           year={year}
@@ -107,7 +125,7 @@ export function TimelinePanel({
 
       {eventCount === 0 && yearBattles.length === 0 ? (
         <p className="empty-hint">
-          此年無登錄專條。
+          {onlyCritical ? '此年無關鍵事變登錄。' : '此年無登錄專條。'}
           {nearbyJumpYears.length > 0 ? (
             <>
               {' '}
@@ -137,6 +155,7 @@ export function TimelinePanel({
             <TimelineItem
               key={e.id}
               e={e}
+              level={level}
               active
               onOpen={() => setOpenId(e.id)}
             />
@@ -152,6 +171,7 @@ export function TimelinePanel({
               <TimelineItem
                 key={e.id}
                 e={e}
+                level={level}
                 active
                 onOpen={() => setOpenId(e.id)}
               />
@@ -193,6 +213,7 @@ export function TimelinePanel({
           <TimelineItem
             key={e.id}
             e={e}
+            level={level}
             onJump={() => setYear(e.year)}
             onOpen={() => setOpenId(e.id)}
           />
@@ -203,7 +224,7 @@ export function TimelinePanel({
         className="panel-more"
         onClick={() => setShowAll((v) => !v)}
       >
-        {showAll ? '收起年表' : `顯示更多（共 ${events.length - 1} 條可跳轉）`}
+        {showAll ? '收起年表' : `顯示更多（共 ${visibleEvents.length} 條）`}
       </button>
 
       {openEvent && detail ? (
@@ -238,18 +259,35 @@ export function TimelinePanel({
 
 function TimelineItem({
   e,
+  level,
   active,
   onJump,
   onOpen,
 }: {
   e: TimelineEvent
+  level: ReturnType<typeof useReadingPrefs>['level']
   active?: boolean
   onJump?: () => void
   onOpen: () => void
 }) {
   const label = formatTimelineDate(e)
+  const reading = pickCardReading(level, {
+    desc: e.desc,
+    layers: READING_LAYERS[e.id]?.layers,
+    classicQuote: READING_LAYERS[e.id]?.quote,
+    source: e.source,
+    note: e.note,
+  })
+  const itemClass = [
+    'timeline-item',
+    active ? 'is-active' : '',
+    e.critical ? 'timeline-item--critical' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <li className={active ? 'timeline-item is-active' : 'timeline-item'}>
+    <li className={itemClass}>
       {onJump ? (
         <button
           type="button"
@@ -264,12 +302,19 @@ function TimelineItem({
           {label}
         </time>
       )}
-      <div>
-        <button type="button" className="timeline-title-link" onClick={onOpen}>
-          <strong>{e.title}</strong>
-          <span className="timeline-title-link__hint">詳情</span>
-        </button>
-        <span className="timeline-type">{labelType(e.type)}</span>
+      <div className="timeline-item__body">
+        <div className="timeline-item__head">
+          <button type="button" className="timeline-title-link" onClick={onOpen}>
+            <strong>{e.title}</strong>
+            <span className="timeline-title-link__hint">詳情</span>
+          </button>
+          <span className="timeline-item__badges">
+            <span className="timeline-type">{labelType(e.type)}</span>
+            {e.critical ? (
+              <span className="timeline-critical-badge">關鍵事變</span>
+            ) : null}
+          </span>
+        </div>
         <div className="timeline-factions">
           {e.factions.map((f) => (
             <span
@@ -282,10 +327,13 @@ function TimelineItem({
             </span>
           ))}
         </div>
-        <p>{e.desc}</p>
+        <p>{reading.text}</p>
+        {reading.quotePreview ? (
+          <p className="person-quote">「{reading.quotePreview}」</p>
+        ) : null}
         <p className="timeline-loc">{e.location}</p>
-        <p className="person-source">{e.source}</p>
-        {e.note ? <p className="person-note">{e.note}</p> : null}
+        {reading.showSource ? <p className="person-source">{e.source}</p> : null}
+        {reading.showNote && e.note ? <p className="person-note">{e.note}</p> : null}
       </div>
     </li>
   )
