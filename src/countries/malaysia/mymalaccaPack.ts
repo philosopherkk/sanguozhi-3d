@@ -395,7 +395,7 @@ export const MYMALACCA_PACK: JapanDeepDivePack = {
       factions: [F.malacca, F.ming, F.siam],
       location: '京師、滿剌加、大城',
       type: 'politics',
-      source: '《明史·外國傳·滿剌加》永樂十七年條；中華書局點校本同。',
+      source: '《明史·外國傳·滿剌加》永樂十七年條；中華書局點校本同；逐字原文見本包事件 my-1420 條，路線示意為通說整理，非逐字引文。',
       critical: true,
       disputed: true,
       note: '本包紀年之標於1420年標君親入朝；《明史》於永樂十七年紀其王朝謝與訴暹羅事，去歲今年之抵京與辭歸，年月難必其恰合，本包但取紀年之標之年為分期之準，故標 disputed。人名從《明史》本傳之原形，不更以他系譯名；襲封之嗣王，諸系譜世次互異，故本條稱其君，不強指其名。',
