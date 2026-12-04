@@ -53,7 +53,9 @@
 ## 三、本機代理運作鐵律與環境護欄
 
 1. **模型鎖與單線互斥**：
-   - 工作區內本機模型鎖定為 `strata/unsloth-ud-iq4_xs-v31`，開工必驗 `node scripts/agent-model-check.mjs`；**絕不**在代理工作區改用雲端模型。
+   - 工作區內本機模型鎖定為 **`ollama/qwen4-35b-a3b-q8`**（禁用舊 `strata/unsloth-ud-iq4_xs-v31`），開工必驗 `node scripts/agent-model-check.mjs`；**絕不**在代理工作區改用雲端模型。
+   - **Qwen4 思考模型任務量設定**：`qwen4-35b-a3b-q8` 帶思考鏈（thinking），單輪時間預算設 **25 分鐘**（接力輪 10–25 分鐘），每輪上限 **`enrich` 6 項、`accuracy`／`march`／`map` 8 項**（每次只取 `--todo=1..2`，讀檔不超過 40 行），確保推理精準不超上下文。
+   - 若於 Terminal 執行 `sudo sh /tmp/hf-install-v2/install.sh`，將把四個 worktree 之 `schg` 鎖檔、`common.txt` 與 root 看門狗一併切換至 `ollama/qwen4-35b-a3b-q8`（`WW2` 側之 `.opencode/opencode.json` 與 `agent-model-check.mjs` 亦須對應維持 `ollama/qwen4-35b-a3b-q8`）。
    - 互斥鎖 `$HOME/.historyfirst-agent.lock`（`scripts/agent-run.sh`）由 `historyfirst` 四軌與 `WW2` 共用，任何時刻最多僅有一支跑動。
 2. **只本地 commit、每日 08:00 統一推送一次**：
    - 四支代理只在本機 `agent/<key>` commit，**絕不執行 `git push`**（已更新 `QUICK.md`、`hf-gate-commit`、`v2/prompts/common.txt`；`vercel.json` 已封鎖 `agent/*` 與 `harvest/*` 自動預覽建置）。
