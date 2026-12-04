@@ -46,8 +46,8 @@ const BUDGET_DEFAULT = Number(process.env.HF_AGENT_BUDGET_MIN || 45)
 const HB_MIN = Number(process.env.HF_AGENT_HB_MIN || 35)
 
 const WEIGHTS = { enrich: 9, accuracy: 6, march: 6, map: 3 }
-const MIN_BUDGET = 12
-const MAX_BUDGET = 28
+const MIN_BUDGET = 10
+const MAX_BUDGET = 25
 const CRON_BUFFER_MIN = 6
 
 function readFirst(paths) {
@@ -262,17 +262,24 @@ function opencodeApi() {
 
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
+  let base = 'http://127.0.0.1:11434/v1'
+  let apiKey = ''
   try {
     const cfg = JSON.parse(readFileSync(file, 'utf8'))
-    const st = ((cfg.providers || {}).strata || {}).settings || {}
-    const base = (st.baseURL || 'http://127.0.0.1:47831/v1').replace(/\/$/, '')
+    const st = ((cfg.providers || {}).ollama || {}).settings || {}
+    if (st.baseURL) base = st.baseURL.replace(/\/$/, '')
+    if (st.apiKey) apiKey = st.apiKey
+  } catch {
+    /* default local ollama endpoint */
+  }
+  try {
     const res = await fetch(`${base}/models`, {
-      headers: { Authorization: `Bearer ${st.apiKey || ''}` },
+      headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
       signal: AbortSignal.timeout(6000),
     })
     if (!res.ok) return false
     const body = await res.json()
-    return (body.data || []).some((m) => String(m.id || '').includes('unsloth'))
+    return (body.data || []).some((m) => String(m.id || '').includes('qwen4-35b-a3b-q8'))
   } catch {
     return false
   }
@@ -306,7 +313,7 @@ function selftest() {
   const w50 = computeWindow(at(21, 50))
   assert(w50.ok && w50.budget === 14, `21:50 should get 14m budget, got ${JSON.stringify(w50)}`)
   const w22 = computeWindow(at(21, 22))
-  assert(w22.ok && w22.budget === 28, `21:22 should cap at 28m budget, got ${JSON.stringify(w22)}`)
+  assert(w22.ok && w22.budget === 25, `21:22 should cap at 25m budget, got ${JSON.stringify(w22)}`)
 
   // 2. Weighted picker tests
   const agents = ['enrich', 'accuracy', 'march', 'map'].map((k) => ({ key: k, paused: false }))

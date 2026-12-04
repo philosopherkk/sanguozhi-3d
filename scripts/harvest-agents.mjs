@@ -556,23 +556,25 @@ function parseSessions(doc, keys) {
 /** 探測本機模型端點；回 ok=false 代表排程這段時間一定做不成事 */
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
-  let cfg
+  let base = 'http://127.0.0.1:11434/v1'
+  let apiKey = ''
   try {
-    cfg = JSON.parse(readFileSync(file, 'utf8'))
+    const cfg = JSON.parse(readFileSync(file, 'utf8'))
+    const st = ((cfg.providers || {}).ollama || {}).settings || {}
+    if (st.baseURL) base = st.baseURL
+    if (st.apiKey) apiKey = st.apiKey
   } catch {
-    return { ok: null, note: `讀不到 ${file}` }
+    /* 讀不到設定檔時退回本機 Ollama 預設端點 */
   }
-  const st = ((cfg.providers || {}).strata || {}).settings || {}
-  const base = st.baseURL || 'http://127.0.0.1:47831/v1'
   try {
     const res = await fetch(`${base.replace(/\/$/, '')}/models`, {
-      headers: { Authorization: `Bearer ${st.apiKey || ''}` },
+      headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
       signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return { ok: false, note: `${base} 回 HTTP ${res.status}` }
     const body = await res.json()
     const ids = (body.data || []).map((m) => m.id)
-    return { ok: ids.some((i) => String(i || '').includes('unsloth')), note: `${base} → ${JSON.stringify(ids)}` }
+    return { ok: ids.some((i) => String(i || '').includes('qwen4-35b-a3b-q8')), note: `${base} → ${JSON.stringify(ids)}` }
   } catch (e) {
     return { ok: false, note: `${base}：${String(e.message || e).slice(0, 60)}` }
   }

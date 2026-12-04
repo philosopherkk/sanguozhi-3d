@@ -1,6 +1,6 @@
 # 地圖疆域幾何規劃（韓國・泰國・越南・馬來西亞）
 
-> 執行模型：`strata/unsloth-ud-iq4_xs-v31`（每輪最多 4 項、單軌執行）。所有幾何改動須遵守**來源紀律**：僅可採用可追溯之公開向量來源（Natural Earth `ne_10m_admin_0_countries`／`ne_10m_admin_1_states_provinces` 或 `world-atlas@2` 圖層＋要素鍵）或具名歷史地圖集；未完成追蹤之手繪多邊形必須保留 `approx: true` 與示意標記，供閘門誠實計數。
+> 執行模型：`ollama/qwen4-35b-a3b-q8`（單軌執行，見 `QUICK.md` 任務量上限）。所有幾何改動須遵守**來源紀律**：僅可採用可追溯之公開向量來源（Natural Earth `ne_10m_admin_0_countries`／`ne_10m_admin_1_states_provinces` 或 `world-atlas@2` 圖層＋要素鍵）或具名歷史地圖集；未完成追蹤之手繪多邊形必須保留 `approx: true` 與示意標記，供閘門誠實計數。
 
 ## 現況數字
 
