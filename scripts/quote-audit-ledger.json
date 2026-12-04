@@ -2168,5 +2168,100 @@
     "stamp": "976724a2",
     "page": "後漢書/卷34",
     "at": "2026-12-02"
+  },
+  "src/countries/korea/kogoryeoPack.ts#ko-1125": {
+    "stamp": "d492a8f",
+    "page": "金史/卷3",
+    "at": "2026-12-03"
+  },
+  "src/countries/korea/kogoryeoPack.ts#ko-1206": {
+    "stamp": "92484a4b",
+    "page": "元史/卷1",
+    "at": "2026-12-03"
+  },
+  "src/countries/malaysia/mymalaccaPack.ts#my-1420": {
+    "stamp": "ada143b5",
+    "page": "明史/卷325",
+    "at": "2026-12-03"
+  },
+  "src/countries/vietnam/vndynastyPack.ts#vn-1225": {
+    "stamp": "12bd3990",
+    "page": "大越史記全書/本紀卷之四",
+    "at": "2026-12-03"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-905": {
+    "stamp": "7e2db13",
+    "page": "資治通鑑/卷265",
+    "at": "2026-12-03"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-939": {
+    "stamp": "7a6059c0",
+    "page": "大越史記全書/外紀卷之五",
+    "at": "2026-12-03"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-965": {
+    "stamp": "9ddb05c4",
+    "page": "大越史記全書/外紀卷之五",
+    "at": "2026-12-03"
+  },
+  "src/countries/vietnam/vnnorthPack.ts#vn-980": {
+    "stamp": "27afedf5",
+    "page": "大越史記全書/本紀卷之一",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1072-xihe": {
+    "stamp": "b28f446",
+    "page": "宋史/卷015",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1124-xili": {
+    "stamp": "50e6e994",
+    "page": "遼史/卷29",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1218-xiliend": {
+    "stamp": "2765b52d",
+    "page": "元史/卷1",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1227-xixia": {
+    "stamp": "13a125ca",
+    "page": "元史/卷1",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-1253-dali": {
+    "stamp": "7bfd88b7",
+    "page": "元史/卷3",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-968": {
+    "stamp": "efea5406",
+    "page": "大越史記全書/本紀卷之一",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/tangPack.ts#tang-701": {
+    "stamp": "9518f723",
+    "page": "舊唐書/卷199下",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/tangPack.ts#tang-820": {
+    "stamp": "fdfe72f7",
+    "page": "資治通鑑/卷241",
+    "at": "2026-12-03"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1420": {
+    "stamp": "133f807b",
+    "page": "明史/卷327",
+    "at": "2026-12-03"
+  },
+  "src/japanEras/packs/azuchiPack.ts#az-1592": {
+    "stamp": "673c03e4",
+    "page": "明史/卷320",
+    "at": "2026-12-03"
+  },
+  "src/japanEras/packs/azuchiPack.ts#az-1597": {
+    "stamp": "a4e4dd24",
+    "page": "明史/卷320",
+    "at": "2026-12-03"
   }
 }
