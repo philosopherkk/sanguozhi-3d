@@ -4585,3 +4585,112 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 ### 下輪建議
 1.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
 2. 收割批次之新條目多屬「出處具名而帳未落」，下輪開工先跑佇列即可領貨。
+
+## 一〇五、2026-12-04 補跑輪（agent/accuracy，預算二十分鐘）
+
+本日至第一〇三節所載之輪後，曾有兩輪因 worldwarpedia 持鎖而領鎖不獲（start 印 BUSY），該兩輪未作任何改動。本補跑輪以二十分鐘預算開工，佇列仍見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。
+
+### 抽樣覆核（seed 107，十條）
+- 以帳本隨機抽十條，逐條跑 --check：九條通過（exit 0）；一條報「無逐字引文欄」——lateStages.ts 之 baying，屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過九條涵蓋秦漢紀年、戰國深讀、幕末、南北朝包、唐包、深讀檔、奈良包、晉包等檔類，逐字戳記相符。
+- 收割新增五條明標意譯／通說（206 → 211），帳本戳記總數不變；查證狀態：已查證 371｜未查證 0｜引文已改 0。累計 seed 89–107 各輪抽樣，真引文漂移仍為零。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（與基線一致）、selfcheck 命中 0、probe 跳過（無使用者介面改動）。
+- 本輪除本報告外無其他改動；照指示不推送（每日 08:00 由收割排程統一推送）；補跑輪務必釋放鎖門，以免阻塞整點排程。
+
+### 下輪建議
+1.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
+2. 排程與 worldwarpedia 預算窗口相撞時領鎖必 BUSY，宜錯開整點。
+
+## 一〇六、2026-12-04 接力輪（agent/accuracy，預算三十分鐘）
+
+本輪佇列見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。
+
+### 抽樣覆核（seed 108，十條）
+- 以帳本隨機抽十條，逐條跑 --check：八條通過（exit 0）；兩條報「無逐字引文欄」——people.json 之 sun-jian 與 lateStages.ts 之 yanyu（本檔第二度抽中，判一致），皆屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過八條涵蓋唐包、成語橋、戰役檔、元明清包、周包紀年、江戶包等檔類，逐字戳記相符；其中 ymq-1420 為第一〇一輪新落帳條目，複核仍過。
+- 查證狀態穩定：已查證 371｜未查證 0｜意譯 211｜引文已改 0；歷輪抽樣真引文漂移仍為零。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（與基線一致）、selfcheck 命中 0、probe 跳過（無使用者介面改動）。
+- 本輪除本報告外無其他改動；照指示不推送（每日 08:00 由收割排程統一推送）。
+
+### 下輪建議
+1.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
+2. 收割批次之新條目多屬「出處具名而帳未落」，下輪開工先跑佇列即可領貨。
+
+## 一〇七、2026-12-04 補跑輪（agent/accuracy，預算二十分鐘）
+
+本補跑輪以二十分鐘預算開工，佇列仍見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。
+
+### 抽樣覆核（seed 109，十條）
+- 以帳本隨機抽十條，逐條跑 --check：九條通過（exit 0）；一條報「無逐字引文欄」——people.json 之 sima-yi，屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過九條為周包七條（紀年檔三、紀年補檔三、早期檔一）與唐包二條，逐字戳記相符。
+- 查證狀態穩定：已查證 371｜未查證 0｜意譯 211｜引文已改 0；歷輪抽樣真引文漂移仍為零。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（與基線一致）、selfcheck 命中 0、probe 跳過（無使用者介面改動）。
+- 本輪除本報告外無其他改動；照指示不推送；補跑輪務必釋放鎖門，以免阻塞整點排程。
+
+### 下輪建議
+1.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
+2. 收割批次之新條目多屬「出處具名而帳未落」，下輪開工先跑佇列即可領貨。
+
+## 一〇八、2026-12-05 接力輪（agent/accuracy，預算二十五分鐘）
+
+本輪佇列見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。開工時 rebase 無衝突。
+
+### 抽樣覆核（seed 112，十條）
+- 以帳本隨機抽十條，逐條跑 --check：九條通過（exit 0）；一條報「無逐字引文欄」——timeline.json 之 192-dongzhuo-killed，屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過九條涵蓋奈良包、成語橋、幕末史話、戰國深讀、深讀檔、南北朝包、周包、秦漢紀年等檔類，逐字戳記相符。
+- 查證狀態穩定：已查證 371｜未查證 0｜意譯 211｜引文已改 0；歷輪抽樣真引文漂移仍為零。
+
+### 環境依賴修復（本輪重點）
+- 閘門初跑報紅：上游 1702dd0f 把「詞典覆蓋率」納入閘門後，本機 Python 缺 opencc、numpy、pillow 三包，致 verify_chars_opencc.py 與 check_route_landmarks.py 相繼崩潰，audit:plans 十六項皆同因（非本輪提交所致，亦未改任何腳本）。
+- 以使用者層級安裝修復：python3 -m pip install --user --break-system-packages 依序補 opencc-python-reimplemented、numpy、pillow，僅落使用者目錄，未觸系統目錄與倉庫檔案。
+- 修復後複驗：plan_verify.mjs 通過 125｜失敗 0｜跳過 1；audit:plans 惡化訊號清除；全閘重跑轉綠，成語覆蓋 shortage 3 → 1 屬改善。audit:geo 亦因 numpy 到位而恢復執行。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（無惡化）、selfcheck 命中 0、probe 跳過（無使用者介面改動）。
+- 本輪除本報告外無倉庫改動；照指示不推送（每日 08:00 由收割排程統一推送）。
+
+### 下輪建議
+1. 本機另兩支代理（march、map）如於其他 worktree 跑 audit_geo／check_route_landmarks，依賴已隨使用者目錄安裝，應無需重複處理。
+2.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
+
+## 一〇九、2026-12-05 接力輪（agent/accuracy，預算三十七分鐘）
+
+本輪佇列見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。開工時 rebase 無衝突。今日凌晨另有一輪因 map 持鎖未領貨即止，未入冊，記此備查。
+
+### 抽樣覆核（seed 113，十條）
+- 以帳本隨機抽十條，逐條跑 --check：九條通過（exit 0）；一條報「無逐字引文欄」——marchRoutes.ts 之 chu-yue，屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過九條涵蓋早周包、行軍路線、遼宋包、馬六甲包、唐包、周包紀年、深讀敘事等檔類，逐字戳記相符。
+- 查證狀態穩定：已查證 371｜未查證 0｜意譯 211｜引文已改 0；歷輪抽樣真引文漂移仍為零。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（無惡化，成語覆蓋 shortage 3 → 1 維持改善）、probe 跳過（無使用者介面改動）。
+- 上一輪補裝之本機依賴（opencc、numpy、pillow）生效：本輪閘門一次轉綠，audit:geo 與工作單複驗皆正常執行，無需重複處理。
+- 本輪除本報告外無倉庫改動；照指示不推送（每日 08:00 由收割排程統一推送）。
+
+### 下輪建議
+1.（維持）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類），抽樣噪音即可清零。
+2. 每日收割後帳本會新增未戳記條目，開工先跑佇列領貨；若見底再以抽樣覆核補位。
+
+## 一一〇、2026-12-05 接力輪（agent/accuracy，預算四十分鐘）
+
+本輪佇列見底：待辦 0 條且備選清單空（plan 之 citations 軌道亦見底），依指示以 QUEUE_EMPTY 收工，改行讀取性覆核。開工時 rebase 無衝突。
+
+### 抽樣覆核（seed 114，十條）
+- 以帳本隨機抽十條，逐條跑 --check：七條通過（exit 0）；三條報「無逐字引文欄」——people.json 之 cao-pi 與 liu-biao、timeline.json 之 189-dongzhuo，皆屬無 quote 欄結構之舊帳，非引文漂移，不重新落帳。
+- 通過七條涵蓋秦漢紀年、壬辰戰事（鳴鹿門海戰）、明治時期（日俄戰爭、馬關條約）、深讀檔、戰國周包等檔類，逐字戳記相符。
+- 查證狀態穩定：已查證 371｜未查證 0｜意譯 211｜引文已改 0；歷輪抽樣真引文漂移仍為零。
+- 本輪十條抽中三條結構舊帳（比例高於前幾輪），再次印證帳本中該類條目佔比不小，建議雲端層盡快批量處理。
+
+### 閘門與收尾
+- tsc 0、build 0、lint 0、audit:chars 硬傷 0、gates 0（無惡化，成語覆蓋 shortage 3 → 1 維持改善）、probe 跳過（無使用者介面改動）。
+- 本輪除本報告外無倉庫改動；照指示不推送（每日 08:00 由收割排程統一推送）。
+
+### 下輪建議
+1.（加重）雲端層批量刪除帳本中無 quote 欄結構之條目（people.json、timeline.json、marchRoutes.ts、lateStages.ts 四類）：本輪十抽三中，抽樣覆核之有效訊號已被稀釋，此項宜列為最高優先。
+2. 每日收割後帳本會新增未戳記條目，開工先跑佇列領貨；若見底再以抽樣覆核補位。
