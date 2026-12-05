@@ -340,11 +340,13 @@ const DEFAULT_CRONS = {
   map: '10 7,15,23 * * *',
   march: '10 1,5,10,14,18,20 * * *',
 }
-/** 排程登記表：root 那份是看門狗讀的權威，v2 那份是來源；兩個位置都試，讀不到才退回內建值 */
+/** 排程登記表：root 那份是看門狗讀的權威，v2 那份是來源；兩個位置都試，讀不到才退回內建值。
+ *  來源份 2026-12-06 起喺 `~/.agent-runtime/v2/`：舊位 `~/Documents/my-project/.agent-runtime/`
+ *  受 macOS TCC 保護，而 T3 Code 無「Documents Folder」授權 → 代理嘅子行程一讀就 `EPERM`。 */
 const REGISTRY_FILES = [
   process.env.HF_SCHEDULE_REGISTRY,
   '/Library/Application Support/historyfirst/schedule-registry.json',
-  join(homedir(), 'Documents/my-project/.agent-runtime/v2/schedule-registry.json'),
+  join(homedir(), '.agent-runtime', 'v2', 'schedule-registry.json'),
 ].filter(Boolean)
 
 /** 五欄 cron 的單欄解析：`*`、`a`、`a-b`、`*\/N`、`a-b/N`、`a,b`；不合法回 null */

@@ -54,7 +54,9 @@ test -f .opencode/opencode.json \
 
 兩條都要核（只查 strata 存在，擋不住「留 allow、抽走 deny-all」的改動）。
 該檔權限為 `444`（唯讀）。若遭破壞，由使用者或協調者跑
-`sh ~/Documents/my-project/.agent-runtime/ensure-model-lock.sh` 復原；**agent 不准自行復原或改寫**。
+`sh ~/.agent-runtime/ensure-model-lock.sh` 復原；**agent 不准自行復原或改寫**。
+（2026-12-06 該檔與整個 runtime 目錄已遷至 `~/.agent-runtime/`：舊位 `~/Documents/my-project/.agent-runtime/`
+受 macOS TCC 保護，而執行代理嘅 app 無「Documents Folder／Full Disk Access」授權，代理一讀就 `Operation not permitted`。）
 
 若任何工具回報 `Model unavailable` 或 `Blocked by configuration policy`：**即視為本輪失敗**，
 於報告貼出訊息原文；不准改用其他模型續跑，不准嘗試解除鎖定。
