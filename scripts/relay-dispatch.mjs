@@ -260,12 +260,24 @@ function opencodeApi() {
   return { port, call }
 }
 
+/**
+ * 模型鎖：排程只准打 strata 端點。端點只要指向 Ollama（11434 或任何含 ollama 嘅 host）就一律拒 —
+ * 使用者明令不准用 Ollama（medgemma2:26b 食 20 GB GPU），而且 2026-12-04 試過一次全線切過去，
+ * 成條排程靜食 ECONNREFUSED。純函式，--selftest 直接種失敗驗佢。
+ */
+function endpointAllowed(base) {
+  const s = String(base || '')
+  if (!s) return false
+  return !/11434|ollama/i.test(s)
+}
+
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
   try {
     const cfg = JSON.parse(readFileSync(file, 'utf8'))
     const st = ((cfg.providers || {}).strata || {}).settings || {}
     const base = (st.baseURL || 'http://127.0.0.1:47831/v1').replace(/\/$/, '')
+    if (!endpointAllowed(base)) return false
     const res = await fetch(`${base}/models`, {
       headers: { Authorization: `Bearer ${st.apiKey || ''}` },
       signal: AbortSignal.timeout(6000),
@@ -301,6 +313,14 @@ function selftest() {
   assert(!computeWindow(at(8, 10)).ok, '08:10 harvest window must skip')
   assert(!computeWindow(at(7, 52)).ok, '07:52 harvest window must skip')
   assert(computeWindow(at(6, 30)).ok, '06:30 no longer harvest window, should run')
+  // Model lock: an Ollama endpoint must never be probed (11434 or a host naming ollama).
+  assert(
+    endpointAllowed('http://127.0.0.1:8080/v1') &&
+      !endpointAllowed('http://127.0.0.1:11434/v1') &&
+      !endpointAllowed('http://Ollama.local/v1') &&
+      !endpointAllowed(''),
+    'model lock must refuse any Ollama endpoint'
+  )
   assert(!computeWindow(at(21, 11)).ok, '21:11 ramp window must skip')
   assert(!computeWindow(at(21, 55)).ok, '21:55 <18m to next :10 must skip')
   const w50 = computeWindow(at(21, 50))

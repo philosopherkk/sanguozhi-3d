@@ -553,6 +553,17 @@ function parseSessions(doc, keys) {
   return out
 }
 
+/**
+ * 模型鎖：排程只准打 strata 端點。端點只要指向 Ollama（11434 或任何含 ollama 嘅 host）就一律拒 —
+ * 使用者明令不准用 Ollama（medgemma2:26b 食 20 GB GPU），而且 2026-12-04 試過一次全線切過去，
+ * 成條排程靜食 ECONNREFUSED。純函式，--selftest 直接種失敗驗佢。
+ */
+function endpointAllowed(base) {
+  const s = String(base || '')
+  if (!s) return false
+  return !/11434|ollama/i.test(s)
+}
+
 /** 探測本機模型端點；回 ok=false 代表排程這段時間一定做不成事 */
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
@@ -564,6 +575,7 @@ async function probeModel() {
   }
   const st = ((cfg.providers || {}).strata || {}).settings || {}
   const base = st.baseURL || 'http://127.0.0.1:47831/v1'
+  if (!endpointAllowed(base)) return { ok: false, note: `模型鎖拒絕非 strata 端點（${base}）` }
   try {
     const res = await fetch(`${base.replace(/\/$/, '')}/models`, {
       headers: { Authorization: `Bearer ${st.apiKey || ''}` },
@@ -1134,6 +1146,15 @@ function selftest() {
   ok('cron 解析：範圍與步長', !!cronParse('*/15 9-17/2 1,15 1 */2'))
   ok('cron 解析：越界要拒絕', cronParse('60 0 * * *') === null && cronParse('* 24 * * *') === null && cronParse('a 0 * * *') === null)
   ok('cron 解析：欄數不對要拒絕', cronParse('10 8 * *') === null)
+  // 模型鎖：Ollama 端點（11434／host 含 ollama／空）一律拒，strata 先過 — 呢行就係種落嘅失敗驗證
+  ok(
+    '模型鎖：Ollama 端點一律拒',
+    endpointAllowed('http://127.0.0.1:8080/v1') === true &&
+      endpointAllowed('http://127.0.0.1:11434/v1') === false &&
+      endpointAllowed('http://Ollama.local/v1') === false &&
+      endpointAllowed('') === false,
+    [endpointAllowed('http://127.0.0.1:8080/v1'), endpointAllowed('http://127.0.0.1:11434/v1')]
+  )
   const at = (iso) => new Date(iso).getTime()
   ok('cron 命中：正點觸發', cronAt(cs, at('2026-11-30T11:10:00+08:00')))
   ok('cron 命中：錯過的分鐘不觸發', !cronAt(cs, at('2026-11-30T11:11:00+08:00')))
