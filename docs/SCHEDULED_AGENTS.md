@@ -1,7 +1,7 @@
 # 排程 Agent 規章（2026-11-11 立，OpenCode 原生排程）
 
 > 本檔為五支排程 agent 的共同鐵律。各 agent 每輪開工前必讀本檔與 `AGENTS.md`。
-> 執行環境：OpenCode 背景服務（桌面 app），本機模型 `ollama/qwen4-35b-a3b-q8`。
+> 執行環境：OpenCode 背景服務（桌面 app），本機模型 `strata/unsloth-ud-iq4_xs-v31`。
 > 併發上限：**任何時刻最多一支** agent 執行（本機模型一次只載一個；由 `scripts/agent-run.sh` 互斥鎖把關）。
 > 每支 agent 的逐步手冊在 `docs/agents/`（README.md 加各自的 `<key>.md`），排程提示只負責開工 bootstrap。
 
@@ -23,18 +23,18 @@
 
 ## 0.5 模型鐵律（與真確性同級）
 
-**本專案所有排程 agent 只准由本機模型 `ollama/qwen4-35b-a3b-q8`（Ollama Qwen4 35B-A3B Q8）執行。**
-不得改用、回退或借用任何雲端模型（poe／xai／openai／anthropic 等一律禁止）或舊模型。理由：內容查證屬本機
+**本專案所有排程 agent 只准由本機模型 `strata/unsloth-ud-iq4_xs-v31`（Unsloth UD IQ4 XS v31）執行。**
+不得改用、回退或借用任何雲端模型（poe／xai／openai／anthropic 等一律禁止）。理由：內容查證屬本機
 資料，且本機模型可 24 小時輪值。
 
 機制（已生效，實測過）：
 - 每個排程 worktree 根目錄有 `.opencode/opencode.json`（已列入 `.gitignore`，各 worktree 一份），內容為
   1. `model` 與 `agents.build/plan/general/explore/title/summary/compaction` 全部 pin 在
-     `ollama/qwen4-35b-a3b-q8`；**尤其 `explore`／`general` 等 subagent 與 `title`／`summary`／
+     `strata/unsloth-ud-iq4_xs-v31`；**尤其 `explore`／`general` 等 subagent 與 `title`／`summary`／
      `compaction` 等輔助 agent 不會自動繼承工作階段的模型**，未 pin 就會偷偷用雲端模型（實測過會漏）。
-  2. `policies`：先 `provider.use * deny`，再 `provider.use ollama allow`——其他 provider 從目錄中消失，
+  2. `policies`：先 `provider.use * deny`，再 `provider.use strata allow`——其他 provider 從目錄中消失，
      選了會直接報 `Model unavailable`，不是提示而是硬擋。
-- 排程工作階段（session）本身亦已存 `model=ollama/qwen4-35b-a3b-q8`。
+- 排程工作階段（session）本身亦已存 `model=strata/unsloth-ud-iq4_xs-v31`。
 - 該鎖定檔由 **root 擁有、444、並設 `schg`（系統不可變旗標）**：連檔案擁有者都無法修改或刪除
   （`chmod`／`rm`／`git clean` 對它會報 `Operation not permitted`）。有一支 root LaunchDaemon
   （`com.historyfirst.model-watchdog`，每 15 分鐘）負責驗證內容、把被改動的排程與會話模型改回來，
@@ -48,11 +48,11 @@
 ```bash
 test -f .opencode/opencode.json \
   && grep -q '"action": "provider.use", "resource": "\*", "effect": "deny"' .opencode/opencode.json \
-  && grep -q '"resource": "ollama", "effect": "allow"' .opencode/opencode.json \
+  && grep -q '"resource": "strata", "effect": "allow"' .opencode/opencode.json \
   && echo MODEL_LOCK_OK || echo MODEL_LOCK_MISSING
 ```
 
-兩條都要核（只查 ollama 存在，擋不住「留 allow、抽走 deny-all」的改動）。
+兩條都要核（只查 strata 存在，擋不住「留 allow、抽走 deny-all」的改動）。
 該檔權限為 `444`（唯讀）。若遭破壞，由使用者或協調者跑
 `sh ~/Documents/my-project/.agent-runtime/ensure-model-lock.sh` 復原；**agent 不准自行復原或改寫**。
 
@@ -133,8 +133,8 @@ npm run lint           # 0 error
 | `agent/map` | `10 7,15,23 * * *` | 3 |
 
 每日共 24 輪整點骨幹（2026-12-01 裁定停用簡易版、`ui` 軌道功成身退，把 3 輪配額全數撥予內容與行軍線；每小時 `:10` 一支、無連鐘點），另加**無縫接力調度器**（`scripts/relay-dispatch.mjs`，每 5 分鐘 `*/5 * * * *` 以 0-token shell 自動化檢查）：
-- 正式 `:10` 輪預算調為 **25 分鐘**（`sh scripts/agent-run.sh start <key> 25`），配合 `qwen4-35b-a3b-q8` 思考模型每輪項數適度收斂（`enrich` 上限 **6 項**、`accuracy`／`march`／`map` 上限 **8 項**，或做到 `left <key>` 印 `TIMEUP` 為止），避免單輪上下文過長拖慢推論。
-- 任何一輪提早結束、只要鎖已放開、模型在線且距下一輪 `:10` ≥ 16 分鐘（且避開 07:50–08:35 每日收割窗），接力排程即依權重（`enrich:9, accuracy:6, march:6, map:3`，自動略過已真空的計畫軌道、絕不連投同一支）起出 10–25 分鐘接力輪，讓本機模型 24/7 近乎無間斷跑滿而絕不雙開。
+- 正式 `:10` 輪預算調為 **30 分鐘**（`sh scripts/agent-run.sh start <key> 30`），且四支軌道全面**取消「上限 12 項」限制**（純受 `left <key>` 的 `TIMEUP` 控制；過去 `accuracy` 3 分鐘做完 12 條就空等 50 分鐘）。
+- 任何一輪提早結束、只要鎖已放開、模型在線且距下一輪 `:10` ≥ 18 分鐘（且避開 07:50–08:35 每日收割窗），接力排程即依權重（`enrich:9, accuracy:6, march:6, map:3`，自動略過已真空的計畫軌道、絕不連投同一支）起出 12–28 分鐘接力輪，讓本機模型 24/7 近乎無間斷跑滿而絕不雙開。
 - **每日 08:00 統一推送一次**（2026-12-01 起）：四支代理只在本機 `agent/<key>` commit，**收工不執行 `git push`**，免除全天候輪次重複觸發 Vercel 預覽而爆額度；`vercel.json` 亦停用 `agent/*` 與 `harvest/*` 自動部署，只讓 `main` 建置。每日 `08:00`（`0 8 * * *`）由 `每日收割 agent 分支` 執行 `harvest-agents.mjs --apply --and-land --wait=35`，全站每日只向 GitHub／Vercel 推送並部署一次。
 - 舊版單輪 45 分鐘預設（`HF_AGENT_BUDGET_MIN`）保留作未傳 `$3` 時的兜底。
 
@@ -164,7 +164,7 @@ LaunchAgent `com.historyfirst.strata-keepalive`（300 秒）負責，詳情見 `
 排程「正常觸發」與「有成果」是兩件事，而排程側永遠報正常。11-29 夜至 11-30 晨，本機模型（Strata.app 傾聽 `127.0.0.1:47831`）停擺，五支 automation 全部 `last_outcome=fired`、`failures=0`、`run_count` 照加，整晚卻零 commit；事後只能靠 watchdog log 的連環「本機模型 endpoint 不可用」與分支頭時間才看得出。判測因此寫進收割報告（唯讀報告自帶，`--check-output` 為只看哨兵、靜默時 exit 3 的形態）：
 
 - 判準：由排程登記表（root 的 `schedule-registry.json` 為準，讀不到退回內建值）取各支 cron，數「距上一次成果至今應已觸發幾多輪」，達到門檻（`--silent=N`，預設 2 輪）即判靜默。上次成果以**主線上的收割 commit** 為主來源（`--land` 會把每支分支頭指回 main，只看分支頭會讓一支停擺被其他支掩蓋），查無紀錄才退回分支頭時間，報告會註明用的是哪個。
-- 靜默時自動探測本機模型端點（Ollama `http://127.0.0.1:11434/v1/models` 檢查 `qwen4-35b-a3b-q8`）：`🔴 端點不可用`＝靜默失敗，要立刻修（把 Ollama 開回來）；`🟠 端點正常`＝可能只是佇列已空或每輪都被 BUSY 擋，查該軌道的 agent 報告即可。`--no-probe` 可關掉探測。
+- 靜默時自動探測本機模型端點（`~/.config/opencode/opencode.json` 的 strata `baseURL`／`apiKey`）：`🔴 端點不可用`＝靜默失敗，要立刻修（把 Strata.app 開回來）；`🟠 端點正常`＝可能只是佇列已空或每輪都被 BUSY 擋，查該軌道的 agent 報告即可。`--no-probe` 可關掉探測。
 - 同一種靜默每 6 小時只記帳一次到 `~/.historyfirst-reaper/harvest-alerts.log`（判準是「上次報過的那次靜默之後有沒有出新成果」，出新成果就會再報），避免 06:35 排程與人工重跑把同一件事寫好幾遍。
 - 五支同時靜默會另印一行提示：那通常是排程側或模型側整體故障，不是五支剛好同時沒事做。
 
