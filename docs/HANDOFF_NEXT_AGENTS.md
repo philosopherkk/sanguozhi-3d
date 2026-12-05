@@ -1,7 +1,8 @@
 # 本機代理接手交接文件（HistoryFirst｜2026-12-04）
 
-> **目前排程狀態**：本專案全部 7 條排程自動化（`accuracy`、`enrich`、`map`、`march`、`每日收割 agent 分支`、`補跑被吃掉嘅排程時段`、`非同步接力排程`）已透過 API **全面暫停（`paused`）**，且 `~/Documents/my-project/.agent-runtime/v2/schedule-registry.json` 四支已設 `paused: true` 並備妥至 `/tmp/hf-install-v2`。
-> 註：`WW2` 專案側仍有 `ww2-keep-awake`／`ww2-relay-net`（`active`），與本專案共用同一把互斥鎖 `$HOME/.historyfirst-agent.lock`。
+> **目前排程狀態（2026-12-06 修正）**：本專案嘅排程自動化**全部 `active`**，唔再係 12-04 寫嗰段「全面暫停」：四條軌道 `accuracy`／`enrich`／`map`／`march`（cron 照登記表輪值）＋`每日收割 agent 分支`（`0 8 * * *`，用 `--apply --and-land`）＋`補跑被吃掉嘅排程時段`（`15 * * * *`）＋`非同步接力排程`（零 token shell 派工）＋`watchdog-relay-cron`。權威登記表：**`/Library/Application Support/historyfirst/schedule-registry.json`**（root 444＋`schg`，watchdog 讀呢份）；來源份喺 **`~/.agent-runtime/v2/schedule-registry.json`**，改完用 `sh ~/.agent-runtime/v2/stage-v2.sh` 再 `sudo sh /tmp/hf-install-v2/install.sh`。
+> 遷移註：12-06 把整個 runtime 目錄由 `~/Documents/my-project/.agent-runtime/` 搬到 `~/.agent-runtime/`（TCC 令代理讀唔到 `~/Documents`），舊目錄已冇任何程式碼引用；`~/.agent-runtime/v2/stage-v2.sh` 有護欄：registry 出現 `"paused": true` 即 `REFUSE`（12-05 舊份四條全部 paused，裝落去會靜靜熄晒四條軌道）。
+> 註：`WW2` 專案側嘅 `ww2-keep-awake` 亦係 `active`（`sqlite3 ~/.local/share/opencode/opencode.db "select name from automation where status='active'"` 可核），與本專案共用同一把互斥鎖 `$HOME/.historyfirst-agent.lock`；本 repo 嘅代理唔受佢影響，照搶鎖就得。
 
 ---
 
