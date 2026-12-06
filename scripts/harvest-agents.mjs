@@ -566,6 +566,37 @@ function endpointAllowed(base) {
   return !/11434|ollama/i.test(s)
 }
 
+/** 模型鎖登記的型號短名（strata/qwen4-35b-a3b → qwen4-35b-a3b）；讀不到回 null */
+function modelIdFromLock(lock) {
+  const m = String((lock || {}).model || '')
+  if (!m) return null
+  const i = m.lastIndexOf('/')
+  return i >= 0 ? m.slice(i + 1) : m
+}
+
+/** 依序讀模型鎖，第一份讀到且含型號的即權威（root 安裝版優先，payload 來源做 fallback） */
+function readModelLock() {
+  const paths = [
+    '/Library/Application Support/historyfirst/model-lock.json',
+    join(homedir(), '.agent-runtime/v2/model-lock.json'),
+  ]
+  for (const p of paths) {
+    try {
+      const j = JSON.parse(readFileSync(p, 'utf8'))
+      if (modelIdFromLock(j)) return j
+    } catch {
+      /* 下一份 */
+    }
+  }
+  return null
+}
+
+/** 端點模型清單有没有含住鎖定的型號。純函式，--selftest 直接種失敗驗佢。 */
+function servesLockedModel(ids, want) {
+  if (!want) return false
+  return (Array.isArray(ids) ? ids : []).some((i) => String(i || '').includes(want))
+}
+
 /** 探測本機模型端點；回 ok=false 代表排程這段時間一定做不成事 */
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
@@ -586,7 +617,11 @@ async function probeModel() {
     if (!res.ok) return { ok: false, note: `${base} 回 HTTP ${res.status}` }
     const body = await res.json()
     const ids = (body.data || []).map((m) => m.id)
-    return { ok: ids.some((i) => String(i || '').includes('unsloth')), note: `${base} → ${JSON.stringify(ids)}` }
+    const want = modelIdFromLock(readModelLock())
+    if (!want) {
+      return { ok: null, note: `讀不到模型鎖型號，無法核對（${base} → ${JSON.stringify(ids)}）` }
+    }
+    return { ok: servesLockedModel(ids, want), note: `${base} → ${JSON.stringify(ids)}（鎖定模型 ${want}）` }
   } catch (e) {
     return { ok: false, note: `${base}：${String(e.message || e).slice(0, 60)}` }
   }
@@ -1156,6 +1191,26 @@ function selftest() {
       endpointAllowed('http://Ollama.local/v1') === false &&
       endpointAllowed('') === false,
     [endpointAllowed('http://127.0.0.1:8080/v1'), endpointAllowed('http://127.0.0.1:11434/v1')]
+  )
+  // 模型鎖型號核對：probeModel 由鎖讀型號（2026-12-06 前寫死 'unsloth'，換 qwen4 後補跑永久誤判）
+  ok(
+    '模型鎖型號：短名抽取',
+    modelIdFromLock({ model: 'strata/qwen4-35b-a3b' }) === 'qwen4-35b-a3b' &&
+      modelIdFromLock({ model: 'qwen4-35b-a3b' }) === 'qwen4-35b-a3b' &&
+      modelIdFromLock({}) === null &&
+      modelIdFromLock(null) === null,
+    [modelIdFromLock({ model: 'strata/qwen4-35b-a3b' }), modelIdFromLock(null)]
+  )
+  ok(
+    '模型鎖型號：端點清單核對（含退役模型反向牙）',
+    servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b') === true &&
+      servesLockedModel(['unsloth-ud-iq4_xs-v31'], 'qwen4-35b-a3b') === false &&
+      servesLockedModel([], 'qwen4-35b-a3b') === false &&
+      servesLockedModel(['x'], null) === false,
+    [
+      servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b'),
+      servesLockedModel(['unsloth-ud-iq4_xs-v31'], 'qwen4-35b-a3b'),
+    ]
   )
   const at = (iso) => new Date(iso).getTime()
   ok('cron 命中：正點觸發', cronAt(cs, at('2026-11-30T11:10:00+08:00')))
