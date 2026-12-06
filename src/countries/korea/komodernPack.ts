@@ -617,7 +617,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     }),
     [F.rokers]: profile({
       population: fact('總督府統計歷年有報，惟族群與境外韓人之數不齊。', '《朝鮮總督府統計年報》', true),
-      military: fact('駐軍與憲兵警察之額，戰時倍增；徴用工徴兵之令續出。', '《朝鮮總督府文書》', true),
+      military: fact('駐軍與憲兵警察之額，戰時倍增；徵用工徵兵之令續出。', '《朝鮮總督府文書》', true),
       grain: fact('米穀增產而輸日居半，麥薯代食之令行於戰時。', '《朝鮮總督府統計年報》'),
       politics: fact('武官總督專制，甲山密探與保安法網羅異見；文化統治僅行十餘年。', '《朝鮮總督府文書》'),
       economy: fact('土地調查定地券，工業配售偏軍需，京城釜山之工場漸成。', '《朝鮮總督府統計年報》'),
