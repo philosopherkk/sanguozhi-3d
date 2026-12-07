@@ -337,6 +337,7 @@ function gh(argv) {
 const DEFAULT_CRONS = {
   accuracy: '10 2,4,8,12,17,21 * * *',
   enrich: '10 0,3,6,9,11,13,16,19,22 * * *',
+  enrich2: '10 0,3,6,9,11,13,16,19,22 * * *',
   map: '10 7,15,23 * * *',
   march: '10 1,5,10,14,18,20 * * *',
 }
@@ -423,6 +424,35 @@ function parseRegistry(doc, keys) {
   }
   return out
 }
+
+/** 分支名映射（12-07）：登記表話 enrich2 嘅分支係 agent/enrich-imperial，唔係 agent/enrich2。
+ *  舊版收割喺四處硬編碼 agent/<key> → 盤點表報「本機與遠端皆無此分支」→
+ *  enrich2 成晚 179 commits／2197 行被靜默跳過。此處統一經登記表；搵不到先退回 agent/<key>。
+ *  純函式（parseBranches）＋模載時建表（BRANCH_MAP），--selftest 直接驗 branchOf 結果。 */
+function parseBranches(doc) {
+  const out = {}
+  const raw = (doc || {}).agents || doc || {}
+  const list = Array.isArray(raw) ? raw : Object.entries(raw).map(([k, v]) => ({ key: k, ...(v || {}) }))
+  for (const a of list) {
+    const k = a.key || String(a.name || '').split(/[-—]/)[0]
+    if (a.branch && !out[k]) out[k] = a.branch
+  }
+  return out
+}
+const BRANCH_MAP = (() => {
+  const map = {}
+  for (const file of REGISTRY_FILES) {
+    let got
+    try {
+      got = parseBranches(JSON.parse(readFileSync(file, 'utf8')))
+    } catch {
+      continue
+    }
+    for (const [k, v] of Object.entries(got)) if (!map[k]) map[k] = v
+  }
+  return map
+})()
+const branchOf = (k) => BRANCH_MAP[k] || `agent/${k}`
 
 /** 由排程登記表取各軌道 cron；讀不到（例如權限問題）就退回內建值，不讓哨兵本身變成故障點 */
 function loadCrons(keys) {
@@ -1496,6 +1526,13 @@ function selftest() {
   offs.length = 0
   r = syncWrite(fake([]), nine, 100)
   ok('同步寫：讀者一直唔讀 → 逾時放棄嗰行，唔好無限迴圈', !r.ok && r.err === 'EAGAIN' && r.waited >= 100, r)
+  // 12-07 enrich2 分支名：登記表 branch 欄必須生效；agent/<key> 樣板淨係准喺 branchOf fallback 出現一次。
+  ok('branchOf：enrich2 行登記表 branch 欄（agent/enrich-imperial）', branchOf('enrich2') === 'agent/enrich-imperial', branchOf('enrich2'))
+  ok('branchOf：冇 branch 欄嘅軌退回 agent/<key>', branchOf('accuracy') === 'agent/accuracy', branchOf('accuracy'))
+  const srcSelf = readFileSync(fileURLToPath(import.meta.url), 'utf8')
+  const tplCount = (srcSelf.match(/agent\/\$\{/g) || []).length
+  ok('源碼掃描：agent/<key> 樣板出現恰好一次（branchOf fallback）', tplCount === 1, { tplCount })
+  ok('DEFAULT_CRONS 有 enrich2 且可解析', Boolean(DEFAULT_CRONS.enrich2) && cronParse(DEFAULT_CRONS.enrich2) !== null, DEFAULT_CRONS.enrich2)
   console.log(bad ? `✗ selftest 失敗 ${bad} 項` : 'selftest 全過')
   return bad === 0
 }
@@ -1555,7 +1592,7 @@ console.log(`收割工作區 ${HARVEST}\n`)
 
 const rows = []
 for (const k of keys) {
-  const branch = `agent/${k}`
+  const branch = branchOf(k)
   const b = { key: k, branch }
   const localRef = `refs/heads/${branch}`
   const remoteRef = `refs/remotes/origin/${branch}`
@@ -1673,7 +1710,7 @@ function contentInMain(ref, { base = 'origin/main', cwd = MAIN } = {}) {
 }
 
 function rebuildOne(k, mainTree) {
-  const branch = `agent/${k}`
+  const branch = branchOf(k)
   const wt = wtOf(k)
   let ref = `refs/heads/${branch}`
   let tip
@@ -1735,7 +1772,7 @@ function rebuildOne(k, mainTree) {
   return {
     k,
     ok: true,
-    why: `agent/${k} → ${sh(['rev-parse', '--short', 'origin/main'])}｜${proof}${localProof ? '｜' + localProof : ''}${local ? '｜' + local : ''}`,
+    why: `${branchOf(k)} → ${sh(['rev-parse', '--short', 'origin/main'])}｜${proof}${localProof ? '｜' + localProof : ''}${local ? '｜' + local : ''}`,
   }
 }
 
@@ -1758,7 +1795,7 @@ function rebuildAll(list) {
   const wts = list.map(wtOf).filter(existsSync)
   if (wts.length) console.log(sh(['worktree', 'repair', ...wts]) || '工作區指針正常')
   for (const r of done) console.log(`  ✓ ${r.why}`)
-  for (const r of skipped) console.log(`  ⚠ agent/${r.k}：${r.why}`)
+  for (const r of skipped) console.log(`  ⚠ ${branchOf(r.k)}：${r.why}`)
   if (skipped.length) {
     console.log('提示：跳過的分支仍停在舊基線，下一輪 cron 會由舊基線 rebase；確認其成果已入 main 後補跑：')
     console.log(`  node scripts/harvest-agents.mjs --rebuild=${skipped.map((r) => r.k).join(',')}`)
