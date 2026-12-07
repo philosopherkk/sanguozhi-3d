@@ -1250,9 +1250,9 @@
     "at": "2026-11-12"
   },
   "src/zhou/data/timeline.ts#xiao": {
-    "stamp": "8bbe613b",
+    "stamp": "9fd5d133",
     "page": "春秋左氏傳/僖公",
-    "at": "2026-11-12"
+    "at": "2026-12-06"
   },
   "src/zhou/data/timeline.ts#boju": {
     "stamp": "cadb0250",
@@ -2268,5 +2268,25 @@
     "stamp": "9f42dafc",
     "page": "宋史/卷485",
     "at": "2026-12-05"
+  },
+  "src/japanEras/packs/modernJapanPack.ts#mj-1871-haihan": {
+    "stamp": "4c4e555c",
+    "page": "廢藩置縣ノ詔書",
+    "at": "2026-12-06"
+  },
+  "src/japanEras/packs/edoPack.ts#edo-1603-open": {
+    "stamp": "23e4c393",
+    "page": "東照宮御実紀/卷五",
+    "at": "2026-12-06"
+  },
+  "src/qinhan/data/timeline.ts#qh-dutian-39": {
+    "stamp": "6414601a",
+    "page": "資治通鑑/卷043",
+    "at": "2026-12-06"
+  },
+  "src/countries/vietnam/vnnguyenPack.ts#vn-1802": {
+    "stamp": "7113c5cd",
+    "page": "大南寔錄/大南寔錄正編第一紀/卷17",
+    "at": "2026-12-06"
   }
 }
