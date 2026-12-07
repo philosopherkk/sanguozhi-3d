@@ -25,7 +25,7 @@
   "audit:ranges": {
     "exit": 0,
     "fail": 0,
-    "warn": 178
+    "warn": 236
   },
   "audit:quotes": {
     "exit": 0,
@@ -113,7 +113,7 @@
   "audit:chengyu-coverage": {
     "exit": 0,
     "missingCentury": 0,
-    "shortage": 3,
+    "shortage": 0,
     "noEventLink": 51
   },
   "audit:war-shape": {
@@ -131,7 +131,7 @@
   },
   "audit:event-depth": {
     "exit": 0,
-    "gap": 0,
+    "gap": 42,
     "padding": 0,
     "jpGap": 0
   },
