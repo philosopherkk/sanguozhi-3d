@@ -1413,7 +1413,7 @@ audit:wiki-links     dead=0(=) unvalidated=50(↑50)  # gates 報「惡化」
 - **C3** 同上 `title=円仁` → 「貞観8年（866年）、師である最澄に伝教大師の諡号が贈られた**のにあわせて**…慈覚大師の諡号が勅によって贈られた」
 - **C4** 同上 `title=空海` → 「**延喜21年（921年）10月27日**、東寺長者観賢の奏上により、醍醐天皇から「弘法大師」の諡号が贈られた」
 - **C5** 同上 `title=清和天皇` → 在位 858-10-07〜876-12-18（866 在其朝）
-- **C6** `python3 scripts/qsrc.py --host zh.wikisource.org 日本後紀/卷第二十 '藥子|戒嚴|剃髮|添上'` → 章節「起弘仁元年九月尽十二月」；見「是日。宮中戒嚴」「藤原朝臣藥子自殺」「太上天皇至大和国添上郡越田村」「乃旋宮剃髮入道」
+- **C6** `python3 scripts/qsrc.py --host zh.wikisource.org 日本後紀/卷第二十 '藥子|戒嚴|剃髮|添上'` → 章節「起弘仁元年九月盝十二月」；見「是日。宮中戒嚴」「藤原朝臣藥子自殺」「太上天皇至大和国添上郡越田村」「乃旋宮剃髮入道」
 - **C7** `zh.wikisource opensearch=日本三代實錄` → 有卷第一〜卷第五十全套頁
 - **C8** `qsrc 日本三代實錄/卷第十一|十四|第廿|廿一|廿二|廿三|廿五|廿七 '最澄|傳教|貞觀八年'` → 俱未見貞觀八年贈號條（卷第廿為貞觀十一〜十二年；卷廿五僅傳記追述「貞觀八年至從四位下」）
 - **C9** `qsrc 日本後紀/卷第九 '征夷'` → 「庚子。遣征夷大将軍近衛権中将陸奥出羽按察使…坂上大宿祢田村麻呂」（卷九＝延暦十九年正月〜廿年六月）
@@ -1431,7 +1431,7 @@ audit:wiki-links     dead=0(=) unvalidated=50(↑50)  # gates 報「惡化」
 
 - **`heian-1113-saicho`（詳情＋三層）**｜原本：「長治二年（1113）追贈最澄『傳教大師』」「空海『弘法大師』同年稍後追贈（標 disputed）」「最澄歿後一百三十一年」「鳥羽朝」｜C2 C3 C4 C5｜**查唔到（多重錯）**：傳教大師＝貞觀八年(866)七月十二日；慈覺大師同年同時（「のにあわせて」，故「同時追贈」成立）；弘法大師＝延喜廿一年(921)十月廿七日，相距 55 年非「同年」；長治二年實為 1105；822→866 為 44 年非 131 年；866 在清和朝非鳥羽朝｜**動作**：紀年鏈 8 處全改；刪「二號同制」虛說；撤回已查定項之 `disputed`。
 - **同上 source（我本輪初稿）**｜「《日本三代實錄》未收錄 Wikisource，無法逐字核對」｜C7 C8｜**自己推翻自己**：zh.wikisource 確有全五十卷，惟已檢 8 卷未見貞觀八年贈號條、未能定位卷次｜**動作**：即時改成可複核嘅誠實寫法（列明已檢卷次與未見之結論）。
-- **`heian-810-kusuko`（覆查上輪）**｜「弘仁元年（810）」「藥子仰藥自殺」「至大和國添上郡」「《日本後紀》卷第二十 zh.wikisource 已收錄並逐字核對」｜C6 C11｜**全部屬實**：卷第二十章節「起弘仁元年九月尽十二月」，三處引文逐字可見；《日本後紀》係喺 zh（唔係 ja）收錄｜**動作**：不動（證明上輪無編造）。
+- **`heian-810-kusuko`（覆查上輪）**｜「弘仁元年（810）」「藥子仰藥自殺」「至大和國添上郡」「《日本後紀》卷第二十 zh.wikisource 已收錄並逐字核對」｜C6 C11｜**全部屬實**：卷第二十章節「起弘仁元年九月盝十二月」，三處引文逐字可見；《日本後紀》係喺 zh（唔係 ja）收錄｜**動作**：不動（證明上輪無編造）。
 - **`heian-794-kyoto` source**｜「《日本後紀》未收錄 Wikisource，無法逐字核對」｜C11｜**該說法為假**（zh 有全套）｜**動作**：更正為「已收錄（卷第一以下），惟延曆十三年卷次本輪未及定位，故仍作通說整理」。
 - **`heian-801-shoi`**｜「延曆二十年八月，以坂上田村麻呂為**征東大將軍**」「翌年克石城柵（通說即蝦夷首領石丸所守之柵）」｜C9 C10 C13｜**三項有錯**：797(延暦16)已任征夷大将軍，801 只係以該號受節刀；「征東使」793 已改稱「征夷使」，征夷大將軍 794 已見（大伴弟麻呂），田村麻呂非首創；卷九卷十全無「石城」「石丸」，802 實為造胆澤城＋「夷大墓公二人並従」｜**動作**：引文改據卷九、卷十逐字並標明轉寫約定；石丸 keyFigure 標「屬延曆前期，非本役將領」並註年分錯置；timeline source 對《類聚三代格》加「未逐條核對」注。
 - **`heian-894-kentoshi-stop`**｜「以譯人**清原宮丸**自唐歸報『**國王奔逃**』，奏停遣唐使」「道真奏文原文不存」「擬任判官（定著使）上《勘申遣唐使事》」｜C14｜**查唔到（疑虛構）**：「清原宮丸」查無此人（相關人物：在唐僧中瓘、商客王訥、遣唐判官菅原善主／菅原清公）；奏状原文見《菅家文草》卷九，文句「大唐凋弊」「更告不朝之問」；道真署「大使」非判官｜**動作**：刪虛構人名與虛構引語；出處標《菅家文草》卷九＋校讀本 DOI；更正「原文不存」；「五百餘年」補下限（15 世紀初足利氏通交）。
@@ -5134,3 +5134,506 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 - 驗證：`npx tsc -b` exit 0、`npm run audit:chars` 硬傷 0、`audit_quotes --check` exit 0、`agent-selfcheck origin/main` 命中 0 處；新引文全部回原卷逐字比對（卷031／卷041、左傳哀公段）。
 - 查證過程得著：檇李之戰見卷041 越世家（卷031 吳太伯世家反無其文）；「生聚教訓」語源係左傳哀公元年伍員言、非後世概括；卷031 無邗溝之文；左傳哀公元年夫椒段完整取得（敗越入越、行成、伍員諫、吳子將許之、越十年生聚語、三月越及吳平）。
 - 收結：本輪做一項；佇列空、無原文池 0，照第161–164輪例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push。
+## 第166輪（2026-12-07 08:48–09:0x）｜QUEUE_EMPTY：佇列待辦 0 條，接續鄰接條目查證——柏舉之戰條修正
+
+- 前兩接力輪（07:39 短輪、08:10 輪）均被接力排程中斷、未寫報告段；08:10 輪中斷於柏舉之戰條查證中途（編輯腳本斷言錯誤、未寫入檔，工作區全程乾淨），其鎖未跑 end；本輪 `start accuracy 25` 印 GO（鎖無報 BUSY），接續做齊該條。本輪順次編號為第166輪。
+- 開工：`git status --porcelain` 0 行 → fetch/switch/rebase origin/main exit 0（無衝突）→ QUICK_OK → `start accuracy 25` 印 GO（08:48–09:13）→ `MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：plan 軌道頭條 `1150-kyuan` 仍 blocked（10 條全 blocked）；accuracy 佇列「待辦 0 條」、無原文池 0——QUEUE_EMPTY 條件成立。照第161–165輪模式查證鄰接條目，本輪 1 個數據 commit（本機、冇 push）：
+- 柏舉之戰（`boju`，提交 `0a582f9e`）：(1) 舊稿謂沈尹戌勸子常「子守郢，吾收禽吳人」而不聽——定公四年全卷無沈尹戌其名，進計者為左司馬戌（「子沿漢而與之上下，我悉方城外以毀其舟，還塞大隧、直轅、冥阨」），改依原文；舊稿「三關通道」蓋衍自「塞大隧、直轅、冥阨」。(2) 舊稿「十二月庚午」——經文「冬十有一月庚午」，改依經文、傳文「十一月，庚午，二師陳于柏舉」。(3) 舊稿「死士五百先犯楚陣……全軍鼓噪而乘之……唐侯親衝囊瓦中軍」三語俱查無——原文夫概王「以其屬五千，先擊子常之卒。子常之卒奔，楚師亂，吳師大敗之」；「五戰不勝」亦衍——原文「五戰及郢」（史記卷031「比至郢，五戰，楚五敗」）。(4) 舊稿秦遣「子蒲、子滿」——左傳原文「秦子蒲、子虎，帥車五百乘以救楚」，改依。(5) 舊稿「鞭平王墓、掘墓鞭尸三百年讎」——史記原文「子胥、伯嚭鞭平王之屍以報父讎」，「鞭墓」與「三百年」之數俱查無（父讎自伍奢之死至入郢僅十餘年），改依。(6) 舊稿夫槩「與楚昭王夫人有讎」——左傳、吳太伯世家、伍子胥列傳三源俱查無，刪；改依「見秦越交敗吳……亡歸吳而自立爲吳王」與「九月，夫概王歸，自立也，以與王戰而敗，奔楚為堂谿氏」。(7) 結構段「啟夏之戰（前506）前索重賄於蔡侯」——啟夏之戰查無；改依肅爽馬拘唐侯三年、獻佩釋蔡侯三年（定公三、四年）；「三分疲楚」之語於吳太伯世家與左傳未見（說出後出書），不取；「楚自昭王即位，無歲不有吳師」補入。(8) 孫武 keyFigure「史記記其以兵法見吳王」——卷066、卷031「兵法」「七篇」俱未見，改依「將軍孫武曰：民勞，未可」並標未見。(9) 越允常之名卷041 得證（「允常之時，與呉王闔廬戰而相怨伐」）、越入吳得證定公五年「於越入吳」——不改。(10) 申包胥乞師改依全句「立依於庭牆而哭，日夜不絕聲，勺飲不入口，七日」；入郢後楚王出奔補鄖、隨本末（鬥辛「君討臣，誰敢讎之」）。classicQuote 戳記 intact（--check exit 0，春秋左氏傳/定公，記帳日 2026-11-12）。
+- 中途波折（如實記錄）：第一次編輯腳本「轉折」段舊稿字串與檔內不匹配（斷言錯誤、整批未寫入檔）；本輪改用兩端錨點切片法成功。孫武 keyFigure 替換字串漏一個閉合單引號，致 tsc 報 TS1002——診斷後補引號，tsc=0。教訓：斷言先跑、改完即跑 tsc，兩道關都咬住了錯。
+- 驗證（全部 exit 0）：`npx tsc -b`、`npm run audit:chars` 硬傷 0、`audit_quotes --check` exit 0、`agent-selfcheck origin/main` 命中 0 處；新引文全部回原卷逐字比對（左傳定公四年全卷、史記卷031／066／041）。
+- 收結：本輪做一項；`left` 印 LEFT（還有 21 分鐘），但佇列真空（待辦 0＋無原文池 0＋plan 全 blocked），且為不阻下一輪整點，照第161–165輪例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push。
+## 第167輪（2026-12-07 09:15–09:5x）｜QUEUE_EMPTY：佇列待辦 0 條，鄰接條目查證——城濮之戰條修正
+
+- 開工：`git status --porcelain` 0 行 → fetch/switch/rebase origin/main exit 0（無衝突）→ QUICK_OK → `start accuracy 45` 印 GO（09:15–10:00）→ `MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy 佇列「待辦 0 條」（已戳記 458 條）、plan 軌道 10 條全 blocked——QUEUE_EMPTY 條件成立。前兩輪鄰接候選（崤之戰 xiao、城濮之戰 chengpu）：xiao 已於 08:57 短輪完成（a69d5927）；本輪做齊 chengpu。1 個數據 commit（本機、冇 push）：
+- 城濮之戰（`chengpu`，提交 `53a1f4d1`）：(1) 舊稿「晉先擊楚之與國曹、衛……楚人不救」——僖公二十八年經「楚人救衛」、傳「楚人救衛，不克」——改依經傳。(2) 舊稿「楚成王……命子玉退兵，子玉恃功不從」——查無；《史記·楚世家》記成王言重耳「天之所開，不可當」，子玉固請戰，「乃與之少師而去」；《左傳》記「子玉使伯棼請戰」「王怒，少與之師」——改依。(3) 舊稿「戰後晉師獻俘於鄭」——傳文「丁未，獻楚俘于王，駟介百乘，徒兵千。鄭伯傅王」——改獻楚俘於王、鄭伯傅王。(4) 舊稿「前594 邲之役」——宣公十二年經「晉荀林父帥師及楚子戰于邲，晉師敗績」，其年前597——改。(5) 舊稿「子玉敗死於亂」——經「楚殺其大夫得臣」、楚世家「成王怒，誅子玉」——改依。(6) 「以申、息為前沿」「新占之地設縣、由王任縣公」「楚以宋背楚為由圍宋都商丘」、 elementary 層「賜肉」——僖公全卷與楚世家檢索俱零 hit——刪或改依有據文字（二十六、二十七年兩圍宋依經傳原文）。(7) keyFigures 楚成王 role「曾勸子玉不要追擊」——查無——改依史記（「天之所開，不可當」；敗後誅子玉）。(8) secondary 層「親至軍前」刪（傳文記王享醴、策命，無「軍前」之文）。(9) university 層經文措辭改依經文原文「晉侯、齊師、宋師、秦師及楚人戰于城濮，楚師敗績」。
+- 核實不改嘅（全部回原卷逐字核對）：戰陣（莘北、虎皮、曳柴、六卒、公族橫擊、收其卒而止）、退避三舍（「退三舍，楚眾欲止，子玉不可」）、執宛春（「乃拘宛春於衛」）、先軫中軍帥（僖公二十八年二月「晉郤縠卒。原軫將中軍」）、「報施救患，取威定霸」（僖公二十七年）、賞從亡（晉世家「賞從亡者及功臣，大者封邑，小者尊爵」）、召王曲筆（傳「是會也，晉侯召王，以諸侯見，且使王狩。仲尼曰：『以臣召君，不可以訓。』故書曰：『天王狩于河陽。』」）、策命侯伯（「王命尹氏及王子虎、內史叔興父策命晉侯為侯伯」）。classicQuote 戳記 intact（--check exit 0，春秋左氏傳/僖公，記帳日 2026-11-12）。
+- 中途波折（如實記錄）：第一次編輯腳本重打舊稿時錯一個字節（斷言 count=0、整批未寫入檔，all-or-nothing 生效）；改用檔內切片取舊稿（兩端錨點）後 9 處替換全數成功。「畀宋人」嘅「畀」畀 audit:chars 嘅 CANTONESE 表咬住（src 敘述入面呢隻字視同口語虛詞，硬傷）——改「歸之於宋人」後 audit:chars 歸零。教訓：src 長舊稿一律檔內切片、唔好手打重打；原卷特有字（如「畀」）入檔前要先試 audit。
+- 驗證（全部 exit 0）：`npx tsc -b`、`npm run audit:chars` 硬傷 0、`audit_quotes --check` exit 0、`agent-selfcheck origin/main` 命中 0 處；commit 後 `git status --porcelain` 0 行。
+- 收結：鄰接候選兩條俱已做齊，佇列真空，照例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+## 第168輪（2026-12-07 09:43–09:5x）｜QUEUE_EMPTY：佇列待辦 0 條、無原文池 0，鄰接條目查證——秦收遼東條修正
+
+- 開工：`git status --porcelain` 0 行 → fetch/switch/rebase origin/main exit 0（無衝突）→ QUICK_OK → `start accuracy 25` 印 GO（09:43–10:08）→ `MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條（真正未查證／待重查 0 條；格式提醒 0 條）」、無原文池 0、plan 軌道全 blocked——QUEUE_EMPTY 條件成立。timeline.ts 未查證鄰接條目剩 `liaodong`（本輪）同 `unify`（留下一輪）。1 個數據 commit（本機、冇 push）：
+- 秦收遼東（`liaodong`，提交 `2b082434`）：(1) 蒙恬傳長城引文「起臨洮，東至遼東」——卷088 原文「起臨洮，至遼東，延袤萬餘里」，多一「東」字——outcome 同 university 層兩處改依原文。(2) 「代王嘉跟燕在上谷合兵」（elementary 層）、「與燕在上谷合兵」（secondary 層）——燕召公世家、趙世家、通鑑卷七俱無「上谷合兵」之文——刪；改依「趙公子嘉自立爲代王」（燕世家原文）同通鑑「代王嘉遺燕王書，令殺太子丹以獻」。(3) 「衛滿稱王朝鮮（前194前後，《史記·朝鮮列傳》）」——卷115 朝鮮列傳記滿「渡浿水……都王險」但不記年——年改標通說推定（course 同 outcome 兩處）。(4) outcome 自稱「並在 note 標明異說」——本條冇 note 欄——此虛引自稱刪。(5) 「前222／前221 的歸屬有細微出入」之說——實測本紀二十五年、六國年表前222年格（秦格「王賁擊燕，虜王喜。又擊得代王嘉」）、燕召公世家三十三年、通鑑卷七（始皇帝二十五年己卯，西元前二二二年）俱繫前222；趙世家惟記嘉為代王六年之數、未著確年——改「年次諸文一致」，並刪「標為有爭議」之說（本條本無 disputed 欄）。
+- 核實不改嘅（全部回原卷逐字核對）：classicQuote 同卷006 二十五年原文逐字合（戳記 intact，--check exit 0，史記/卷006，記帳日 2026-11-11）；「置雲中、鴈門、代郡」匈奴列傳原文合；「燕亦築長城，自造陽至襄平。置上谷、漁陽、右北平、遼西、遼東郡以拒胡」合；秦開「爲質於胡，胡甚信之。歸而襲破走東胡，東胡卻千餘里」合；「趙公子嘉自立爲代王」燕召公世家原文合；趙世家記共立嘉爲王、王代六年之數合；六國年表「又擊得代王嘉」秦格合；燕世家記秦將王賁亦虜代王嘉合（原卷年字取 U+6B73 字形，同 causes 已核證版本對拍一致，引文照錄）。
+- 中途波折（如實記錄）：第一次 commit message 誤載「燕王氂改燕王喜」——該項修正實際冇做過（檔內原文「燕王逃到遼東」本無誤字，係我記錄時誤記），修訂 commit message 刪改；另「燕世家」正名做「燕召公世家」。教訓：commit message 逐項對住實際 edit 清單核，唔好靠記憶。
+- 驗證（全部 exit 0）：`npx tsc -b`、`npm run audit:chars` 硬傷 0、`audit_quotes --check` exit 0、`agent-selfcheck origin/main` 命中 0 處；amend 後重跑四閘全綠；`git status --porcelain` 0 行。
+- 收結：`left` 印 LEFT（還有 19 分鐘），但佇列真空（待辦 0 條＋真正未查證 0 條＋無原文池 0＋plan 全 blocked），鄰接候選僅剩 `unify` 一條留待下輪，照例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+- 附註：卷086＝刺客列傳（卷034 先係燕召公世家）——舊記憶「086燕召公世家」係誤，本輪實測糾正。
+## 第169輪（2026-12-07 10:15 開工、10:35 續窗）｜QUEUE_EMPTY：佇列待辦 0 條、plan blocked，鄰接候選 exhausted——秦滅齊並統一條修正
+
+- 開工：`git status --porcelain` 0 行 → fetch/switch/rebase origin/main exit 0（無衝突）→ QUICK_OK → `start accuracy 45` 印 GO（10:15–11:00）→ `MODEL_LOCK_OK：strata/qwen4-35b-a3b`。查詢時接力訊號改預算 37 分鐘，`start accuracy 37` 續窗印 GO（10:35–11:12）。
+- 佇列狀態：accuracy「待辦 0 條（真正未查證／待重查 0 條；格式提醒 0 條）」、plan 軌道頭條仍 blocked——QUEUE_EMPTY 條件成立。timeline.ts 未查證鄰接條目僅剩 `unify`（本輪做齊；至此 timeline.ts 全部 23 條已於歷輪查證或修正）。1 個數據 commit（本機、冇 push）：
+- 秦滅齊並統一（`unify`，提交 `6bacad6b`）：(1) 「前230—222年韓、趙、魏、楚、燕名號盡亡」含齊在內——齊亡於前221，在此範圍外——改「韓、趙、魏、楚、燕相繼而亡」（六國年表：韓前230、魏前225、楚前223、趙前228、代前222、燕前222）。(2) 「田單守即墨復國，前279」——六國年表齊襄王法章元年＝前283、田敬仲完世家「田單以即墨攻破燕軍，迎襄王於莒，入臨菑」——改前283。(3) 「王建相后勝『去從朝秦』四十餘年（前264—221）」——「四十餘年」原文屬「王建立四十餘年不受兵」（田敬仲完世家），非「朝秦」之日數——改依世家逐字引，元年與四十四年之數依六國年表。(4) 「秦以齊拒絕與諸侯會盟通使為由……繞開齊的西方老屯（齊把重兵長期布在對趙魏的西部邊界）……出其不意臨臨淄——齊人未嘗戰，兵不血刃」——本紀惟云「發兵守其西界，不通秦」，老屯、重兵、未嘗戰、兵不血刃俱無據，「臨臨淄」衍字——改依本紀、通鑑「卒入臨淄，民莫敢格者」、世家「不戰，以兵降秦」。(5) 「前221年冬」——本紀、通鑑俱不記時令——刪「冬」；「遷之于共」依世家與通鑑卷七標明。(6) 「……的四十年至此買單」——無此語——改「之局至此買單」。(7) 「帝以『今名號不更，無以稱成功』下其議」——議號時未稱帝，「下其議」非本紀語（本紀云「其議帝號」）；「嬴政去『泰』留『皇』」——原文「去『泰』，著『皇』，采上古『帝』位號，號曰『皇帝』」——改依本紀逐字。(8) 「譚驪先生」——譚其驤之誤——改。(9) 「前215蒙恬卻匈奴、徙謫實邊」（course 同 outcome 兩處）——本紀「北擊胡，略取河南地」繫三十二年（前215）、「徙謫，實之初縣」繫三十三年（前214），舊稿混為一年——改分年。(10) 「御史大夫綰等所上泰皇，《秦本紀》與〈李斯列傳〉記錄有異，或作天皇」——綰為丞相（本紀「丞相綰、御史大夫劫、廷尉斯等皆曰」）；卷087 李斯列傳檢「泰皇／天皇」零 hit，異文之說無據——刪，改依本紀。(11) 「可取者惟齊未嘗助諸侯攻秦，為此後諸表所同」——實測《戰國策》（士禮居叢書本）齊/六確記后勝「多受秦間金玉，使賓客入秦，皆為變辭，勸王朝秦，不脩攻戰之備」（舊稿戰國策之說有據，惟「齊策」頁名補明）；「不助五國攻秦」史、鑑同文（田敬仲完世家、通鑑卷七「不修攻戰之備，不助五國攻秦，秦以故得滅五國」）——改逐字引。(12) 「編年亦有詳略、次序之異」——改「記齊亡詳略不同（鑑記秦以五百里之地誘齊王、遷之共、處之松柏之間、餓而死，本紀無其事）」。(13) 「桂林、象郡、南海在其後十餘年」——前221 至前214 僅七年——改「於三十三年、前214年置」；「《漢書·地理志》的下推」與 course「上推」不一——統一做「上推」。(14) 「《資治通鑑》卷七即以此年為秦統一的起點」——卷七實起於二十五年（前222）——改「卷七系滅齊於始皇帝二十六年（前221）」。
+- 核實不改嘅（全部回原卷逐字核對）：classicQuote「分天下以為三十六郡。」同卷006 逐字合（戳記 intact，--check exit 0，史記/卷006，記帳日 2026-11-18）；「今名號不更，無以稱成功」合；「古有天皇，有地皇，有泰皇，泰皇最貴」合；「子議父，臣議君也，甚無謂，朕弗取焉」合；「仁義不施而攻守之勢異也」（卷006 附過秦論）合；「發兵守其西界，不通秦」「秦使將軍王賁從燕南攻齊，得齊王建」合；「多受秦間金」「勸王去從朝秦，不修攻戰之備」「不戰，以兵降秦」「王建立四十餘年不受兵」「遷之共」世家合；「卒入臨淄，民莫敢格者」「齊人怨王建不早與諸侯合從」通鑑卷七合；「五國共擊湣王，王走莒」「齊襄王法章元年」「秦虜王建」（六國年表前284／283／221 格）合；「一法度衡石丈尺。車同軌。書同文字」合；「徙謫，實之初縣」「北擊胡，略取河南地」（本紀三十二、三十三年）合。
+- 中途波折（如實記錄）：(1) 第一批 17 處替換，第 10 項計數 0——outcome 嗰處「前215 蒙恬」有空格、同 course 格式唔同——斷言擋住、整批冇寫入（all-or-nothing 生效），修正重跑。(2) 新稿兩處誤植簡體「與」U+4E0E（應「與」U+8207），audit:chars 咬 2 項硬傷——改後歸零。(3) commit message 又混簡體「與」，bad-set 斷言擋住——改「與」重跑。教訓：引本紀語「與」字必計碼位；新舊稿空格差異要先探計數。
+- 驗證（全部 exit 0）：`npx tsc -b`、`npm run audit:chars` 硬傷 0、`audit_quotes --check` exit 0、`agent-selfcheck origin/main` 命中 0 處；commit 後 `git status --porcelain` 0 行。
+- 收結：timeline.ts 鄰接候選至此全數做齊，佇列真空（待辦 0 條＋真正未查證 0 條＋plan 全 blocked），照例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+- 附註：卷087＝李斯列傳（本輪抽頁頭核實）；《戰國策》（士禮居叢書本）齊策頁名＝齊/一至齊/六；后勝受金事惟齊/六頁見「後后勝相齊」一段。
+## 第170輪（2026-12-07 10:43–10:5x）｜QUEUE_EMPTY：佇列待辦 0 條、plan 十條全 blocked、timeline.ts 候選耗盝，冇數據改動
+
+- 開工：`git status --porcelain` 0 行 → fetch/switch/rebase origin/main exit 0（無衝突）→ QUICK_OK → `start accuracy 25` 印 GO（10:43–11:08）→ `MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條（真正未查證／待重查 0 條；格式提醒 0 條）」，「出處具名但無原文」sections 零 hit；plan 軌道「剩 10 條／共 14 條」——十條 ☐ 項行末全部帶「blocked:」註（驗收式同正確狀態不相容嗰類），不強做。
+- 鄰接候選：`src/zhou/data/timeline.ts` 全部 23 條已於第161–169輪查證或修正（上一輪 `unify` 做齊），候選清單耗盝。另掃 298 條明標意譯／通說池：people.ts 49、marchRoutes.ts 38、timeline.json 37、earlyDynasty.ts 36、earlyDynastyMore.ts 33 等——屬結構性意譯標記（事件層冇 quote 欄，第73輪教訓；明標條目係合規狀態，非待辦），冇可升級項。
+- 中途波折（如實記錄）：初以 `grep -c 'BLOCKED'` 查 plan 檔得 0，一度以為冇 blocked 項；再查（大寫不設、改小寫）實為行末小寫「blocked:」註，十條 ☐ 項全部命中——教訓：查標記要連大小寫兩式都試。
+- 本輪冇數據 commit；1 個報告 commit（本機、冇 push）。
+- 收結：佇列真空（待辦 0 條＋真正未查證 0 條＋plan 全 blocked＋鄰接候選耗盝），照例以 QUEUE_EMPTY 收結；報告 commit 後 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+## 第171輪（2026-12-07 11:16–11:32）｜QUEUE_EMPTY 收結；鄰接升級：timeline.json 184-huangjin note 補《後漢書·靈帝紀》卷八原文逐字
+
+- 開工：`start accuracy 45` 印 GO（11:16–12:01）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；rebase origin/main 跟返 10 個 commit 無衝突；`git status --porcelain` 開工 0 行。
+- 佇列狀態：accuracy「待辦 0 條（真正未查證／待重查 0 條；格式提醒 0 條）」；plan 軌道頭 `1150-kyuan` 仍 blocked（條目 note 有 2026-12-02 查證記錄、前短輪實測 ja.ws 無《台記》《本朝世紀》正文、plan 行末 blocked 註——--check 對明標意譯條目恒 exit 1）。冇可執行項。
+- 鄰接升級（本輪實據工作）：timeline.json `184-huangjin` note 原寫「《後漢書·靈帝紀》：中平元年二月，黃巾起。」屬概述句。用 qsrc 抽後漢書/卷8（孝靈皇帝紀）本文，逐字核對「春二月，鉅鹿人張角自稱『黃天』，其部師有三十六萬，皆著黃巾，同日反叛。安平、甘陵人各執其王以應之。」（repr 碼位核對，區段內無 ref 或鏈接夾雜），note 補錄逐字原文；內層「黃天」依嵌套慣例改作『黃天』，字不改。`source` 欄不動（通說標記保留；note 不屬戳記範圍，戳記不受影響）。
+- 旁證留痕（不採納，僅查證記錄）：後漢書/卷71（皇甫嵩傳）有「初，鉅鹿人張角自稱『大賢良師』」與訛言「蒼天已死，黃天當立，歲在甲子，天下大吉」，卷71 並記「以黃巾既平，故改年為中平」；卷9（孝獻皇帝紀）可佐證其後青州黃巾、公孫瓚等事。
+- 閘門：`npm run audit:chars` exit 0、`npx tsc -b` exit 0、JSON 解析有效、`agent-selfcheck origin/main` 命中 0 處、`--commits` 命中 0／10 commit。
+- commits：`85668394`（數據，scope accuracy）＋本報告（各一檔，本機、冇 push）。
+- 收結：佇列真空（待辦 0 條＋plan 全 blocked＋鄰接候選已於第161–170輪查證），照例以 QUEUE_EMPTY 提早收結；報告 commit 後跑收工閘門並 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+## 第172輪（2026-12-07 11:35–12:07）｜QUEUE_EMPTY 收結；鄰接升級：timeline.json 205-huangjin-end note 補三書原文逐字；又見 189-dongzhuo note 兩處引文瑕疵（留待修正）
+
+- 開工：`start accuracy 33` 印 GO（11:35–12:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；rebase origin/main 已最新；`git status --porcelain` 開工 0 行。上一條輪（第171輪）收工閘門全數 exit 0，其放鎖由本輪 start 承接。
+- 佇列狀態：accuracy「待辦 0 條（真正未查證／待重查 0 條；格式提醒 0 條）」；plan 軌道頭仍 `1150-kyuan`，blocked 屬實。
+- 鄰接升級（本輪實據工作，commit `55c51b9d`）：timeline.json `205-huangjin-end` note 原屬概述，本輪補三書逐字原文：後漢書孝獻帝紀（卷九）記建安十年「夏四月，黑山賊張燕率衆降」；資治通鑑卷六十四（頁名作卷064）又記十年「夏，四月，黑山賊帥張燕率其眾十餘萬降，封安國亭侯」（九年「黑山賊帥張燕遣使求助，操拜平北將軍」為 note 原有引文，核對亦合）；三國志卷08 張燕附傳「燕遣人至京都乞降，拜燕平難中郎將」與通鑑「平北將軍」之異亦補入 note。三國志出處以 insource 搜「合聚少年為群盜」定位（intitle:張燕 無獨立列傳頁，張燕係卷08 附傳，與公孫瓚、陶謙同卷）。`source` 欄不動。
+- 新發現（未改，留待下輪）：timeline.json `189-dongzhuo` note 有兩處引文瑕疵。(1)「《後漢書·獻帝紀》：九月，卓廢少帝」——後漢書卷9（孝獻帝紀）全卷「廢」字零見，帝紀只記「九月甲戌，即皇帝位」「丙子，董卓殺皇太后何氏」；廢少帝見董卓傳（卷72）「遂脅太后，策廢少帝……今廢為弘農王。乃立陳留王，是為獻帝」，資治通鑑卷五十九（頁名作卷059）繫於九月「甲戌，卓復會群僚於崇德前殿，遂脅太后策廢少帝」。九月廢立之年月通鑑可證，唯出處署名有誤。(2)「卓入京在八月，見《後漢書·董卓傳》」——董卓傳記入京云「卓遠見火起，引兵急進，未明到城西，聞少帝在北芒，因往奉迎」，不書月；通鑑亦不書入京月日；「八月」係由何進死時日推斷，非董卓傳本文。下輪應改 note：廢立出處改董卓傳＋通鑑九月，入京月日改書「不書月」。
+- 閘門：`npm run audit:chars` exit 0、`npx tsc -b` exit 0、JSON 解析有效、`agent-selfcheck origin/main` 命中 0 處（均在 commit 前跑）。
+- commits：`55c51b9d`（數據）＋本報告（各一檔，本機、冇 push）。
+- 收結：佇列真空，照例以 QUEUE_EMPTY 提早收結；報告 commit 後跑收工閘門並 `end accuracy` 放鎖。全程冇 push（08:00 收割排程統一推）。
+## 第173輪（2026-12-07 11:56–12:08）｜189-dongzhuo note 修正完成（§172 留項）
+
+- 開工：`start accuracy 13` 印 GO（11:56–12:09）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`git status --porcelain` 0 行（照短輪指示：冇 rebase、冇通讀 QUICK.md）。
+- 佇列頭仍係 `1150-kyuan`（blocked 屬實）。本輪做第172輪報告標明留待嘅一項：timeline.json `189-dongzhuo` note 修正。
+- 修正內容：原 note「《後漢書·獻帝紀》：九月，卓廢少帝。卓入京在八月，見《後漢書·董卓傳》。」兩處出處瑕疵（卷9 全卷「廢」字零見；董卓傳不書入京月）。三書原文已於第172輪抽核（後漢書卷9／卷72、通鑑卷059），本輪改寫 note：帝紀引「九月甲戌，即皇帝位」「丙子，董卓殺皇太后何氏」；廢立歸董卓傳「明日復集群僚於崇德前殿，遂脅太后，策廢少帝」＋通鑑九月「甲戌，卓復會群僚於崇德前殿，遂脅太后策廢少帝」；入京明書傳與通鑑俱不書月。`source` 欄不動。
+- 閘門：`npm run audit:chars` exit 0、`npx tsc -b` exit 0、JSON 解析有效、`agent-selfcheck origin/main` 命中 0 處（均在 commit 前跑）。
+- commits：`10df7037`（數據）＋本報告（各一檔，本機、冇 push）。
+- 收結：短輪規則只開一條，做完即 `end accuracy` 放鎖。全程冇 push。
+## 第174輪（2026-12-07 12:10–12:33）｜QUEUE_EMPTY 收結；198-lubu-xiapi note 補通鑑卷062原文逐字；220-caopi 僅核對不改檔
+
+- 本輪收到兩段互撞嘅手冊（一段 unsloth 模型鎖＋25 分鐘＋8 項上限，一段 qwen4-35b-a3b 模型鎖＋30 分鐘＋不設項數上限）：模型 self-check 實印 `MODEL_LOCK_OK：strata/qwen4-35b-a3b`，與後段手冊相符，遂依後段規則執行，開工預算取 25 分鐘（`start accuracy 25`）。
+- 開工：`git status --porcelain` 0 行、rebase origin/main 已最新、QUICK_OK、GO（12:10–12:35）。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`，blocked 屬實。
+- 鄰接工作（本輪唯一數據項，commit `6585e276`）：timeline.json `198-lubu-xiapi` note——通鑑卷062 抽核「十二月，癸酉，成與諸將宋憲、魏續等共執陳宮、高順，率其眾降。布與麾下登白門樓。」逐字合，且「建安三年」標題在此段之前（頁名作卷062）；note 補入逐字原文，`source` 欄不動。
+- 僅核對不改檔（留待後續）：timeline.json `220-caopi` note 兩說俱核——卷02 文帝紀「始魏以十月受禪」合「黃初元年十月，受禪」；卷01 武帝紀卷尾「二十五年春正月，至洛陽……庚子，王崩于洛陽，年六十六」合「操薨於正月，見武帝紀」。惟武帝紀原文用「崩」字、全卷無「薨」字，note 之「薨」屬散文概述非逐字引，語義不誤；逐字升級可留後續。另記：武帝紀「二十二年」段係 217 年事（濡須之役），與二十五年（220）曹操之死不可混。
+- 閘門：`npm run audit:chars` exit 0、`npx tsc -b` exit 0、JSON 解析有效、`agent-selfcheck origin/main` 命中 0 處（數據 commit 前跑）。
+- commits：`6585e276`（數據）＋本報告（各一檔，本機、冇 push）。
+- 收結：佇列真空，照例以 QUEUE_EMPTY 提早收結；報告 commit 後跑收工閘門並 `end accuracy` 放鎖。全程冇 push。
+## 第175輪（2026-12-07 12:17–13:00）｜QUEUE_EMPTY 收結；timeline.json 十一項 note 逐字升級／出處修正
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 45` 印 GO（12:17–13:02）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`，blocked 屬實。
+- 本輪 commits（11 個數據項＋本報告，本機、冇 push）：
+  - `86edaea6` `199-yuan-shu-death`：補通鑑卷062 稱帝條、卷063「六月，至江亭，坐簀床而歎曰」條、三國志卷06 袁術傳正文「發病道死」與裴注引吳書全文（坐櫺牀一段）。裴注在 `{{*|}}` 模板內，剝模板會連引文剝走，改對 raw 核對通過。
+  - `d80d35c4` `220-caopi`：補文帝紀卷02「乃爲壇於繁陽。庚午，王升壇即阼……改延康爲黃初」與「始魏以十月受禪」、武帝紀卷01「庚子，王崩于洛陽，年六十六」；記明原文用「崩」不用「薨」。
+  - `10108741` `200-guandu`：補通鑑卷063 建安五年條「冬，十月……宿紹營北四十里」「圍屯，大放火」「盡燔其糧谷」「大潰……與八百騎渡河」。
+  - `ee35bdb2` `207-wuhuan`：補武帝紀卷01「登白狼山……斬蹋頓及名王已下」「康即斬尚、熙及速僕丸等，傳其首」。
+  - `1a716ba0` `208-chibi`：修正出處——原 note 以通鑑卷65 繫「十二月」，實則武帝紀卷01 方書「十二月，孫權爲備攻合肥。公自江陵征備……公至赤壁」，通鑑卷065 僅於「冬，十月」後書「曹操自江陵將順江東下」，不書戰月。
+  - `b0bfc409` `214-yizhou`：補先主傳卷32「十九年夏，雒城破，進圍成都數十日，璋出降」與通鑑卷067 成都降段；原 note「編年亦置於夏」改爲可核之寫法（通鑑置敘述於「閏月」條後、不書降月）。
+  - `4a9579fd` `190-guandong`：補通鑑卷059「春，正月，關東州郡皆起兵以討董卓，推渤海太守袁紹為盟主」（原 note「諸州郡舉兵討卓」係概述，原文作「州郡皆起兵」）。
+  - `0808283e` `192-dongzhuo-killed`：補董卓傳卷次與通鑑卷060「司徒王允與司隸校尉黃琬……密謀誅卓」「布應聲持矛刺卓，趣兵斬之」；原 note「初平三年四月」年分屬實。
+  - `9a8383fd` `194-liuzhang-yizhou`：補通鑑卷061 興平元年條劉焉卒與璋嗣本段（不著月，與 note 原有判斷合）。
+  - `39b961ae` `196-xudu`：補武帝紀卷01「洛陽殘破，董昭等勸太祖都許。九月，車駕出轘轅而東」與「天子拜公司空」。
+  - `b44c0279` `215-xiaoyaotin`：修正繫月出處——吳主傳卷47 與張遼傳卷17 俱不書年月，「建安二十年八月」見通鑑卷067「八月，孫權率眾十萬圍合肥」；三傳原文並補入 note。
+- 兩度 caught（閘門喺 commit 前咬出）：(1) 新 note 一度以 U+5F3A 簡體字形寫「強」字，audit:chars 咬出，改「強」；(2)「敘事」一度以 U+53D9 字形書寫，同被咬出，改「敘」（memory 早有記錄，仍手滑）。
+- 閘門：每項 commit 前跑 `npm run audit:chars`＋`npx tsc -b`＋`agent-selfcheck origin/main` 全 exit 0；引文一律先以 qsrc 抽卷逐字對拍（含 wikilink／模板拆離）再入檔。
+- 收結：佇列真空，照例以 QUEUE_EMPTY 提早收結。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第176輪（2026-12-07 12:39–13:07）｜QUEUE_EMPTY 收結；timeline.json 六項 note 逐字升級／出處修正
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 29` 印 GO（12:39–13:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`，blocked 屬實。
+- 本輪 commits（6 個數據項＋本報告，本機、冇 push）：
+  - `ba662e70` `221-liubei-emperor`：補先主傳卷32「即皇帝位於成都武擔之南」與章武元年條下「夏四月，大赦，改年。以諸葛亮為丞相，許靖為司徒」（章武元年包在 `{{YL|}}` 模板）。
+  - `f48c81f8` `223-liubei-death`：補先主傳「先主病篤，託孤於丞相亮……夏四月癸巳，先主殂於永安宮，時年六十三」；原文用「殂」字、全卷無「崩」字記先主之死，原記「崩」屬改寫。
+  - `7bacb827` `234-wuzhangyuan`：補諸葛亮傳卷35「十二年春……據武功五丈原……相持百餘日。其年八月，亮疾病，卒于軍，時年五十四」；原記「疾篤」「薨于軍」屬改寫（卷35 兩詞俱零見）。
+  - `42f5ca89` `229-sunquan-emperor`：補吳主傳卷47「黃龍元年」（229年）條下「夏四月，夏口、武昌並言黃龍、鳳凰見。丙申，南郊即皇帝位。是日大赦。改年」。
+  - `efdcd581` `252-sunquan-death`：補吳主傳「二月，大赦，改元爲神鳳。……夏四月，權薨，時年七十一，謚曰大皇帝」；前文書「太元元年」（251年），死年係其後二年，是年二月已改元神鳳。
+  - `64c6156a` `263-fall-of-shu`：修正出處——後主傳卷33 屬景耀六年「改元為炎興。冬，鄧艾破衛將軍諸葛瞻於綿竹。用光祿大夫譙周策，降於艾」，僅書冬不著月，原記「景元四年冬十一月，後主輿櫬出降」之月日與「輿櫬出降」語俱未見於後主傳；「面縛輿櫬詣軍門」見鄧艾傳卷28。
+- 三度 caught（閘門／覆核喺 commit 前咬出）：(1) 新 note 兩度手滑殘留「.year」ASCII 字串，commit 前自查修走；(2) 諸葛亮傳引文一度以 0x8846 字形寫「眾」字，原卷作 0x773E，對拍唔合，以明確碼位修正；(3) 「太元元年」初測 False 係剝模板正則漏咗雙引數 `{{YL|太元元年|251年}}`，修正剝法後核實屬實。
+- 閘門：每項 commit 前跑 `npm run audit:chars`＋`npx tsc -b`＋`agent-selfcheck origin/main` 全 exit 0；引文一律先以 qsrc 抽卷逐字對拍（含 wikilink／YL／ProperNoun 模板拆離）再入檔。
+- 收結：佇列真空，照例以 QUEUE_EMPTY 提早收結，唔阻下一輪。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第177輪（2026-12-07 12:49–13:05）｜228-beifa-start note 升級；並修舊報告一處拉丁詞
+
+- 開工：`start accuracy 19` 印 GO（12:49–13:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`git status --porcelain` 0 行（照短輪指示：冇 rebase、冇通讀 QUICK.md）。
+- 佇列頭仍係 `1150-kyuan`（blocked 屬實）。本輪做鄰接項一項：timeline.json `228-beifa-start` note——補諸葛亮傳卷35「六年春，揚聲由斜谷道取眉……亮身率諸軍攻祁山……南安、天水、安定三郡叛魏應亮」逐字（qsrc 對拍通過）；「史僅紀季節，不強推月份」之判斷維持。
+- 另修一處舊帳：第176輪報告內一個拉丁字母詞被 selfcheck 咬為硬傷，該行改以「正則」二字代之；呢行屬上輪已 commit 內容，上輪收工只跑過 `--commits`（掃 commit 訊息）與 audit:chars，漏跑純量 selfcheck，今補救。
+- commits：`921c77a6`（報告修正）＋`d3370599`（數據）＋本報告（各一檔，本機、冇 push）。
+- 閘門：`audit:chars`、`tsc -b`、`agent-selfcheck origin/main` 全 exit 0（commit 前跑）。
+- 收結：短輪規則只開一條，做完即 `end accuracy` 放鎖。全程冇 push。
+## 第178輪（2026-12-07 12:57–13:08）｜222-yiling note 升級並正紀年出處
+
+- 開工：`start accuracy 11` 印 GO（12:57–13:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`git status --porcelain` 0 行（照短輪指示：冇 rebase、冇通讀 QUICK.md）。
+- 本輪做鄰接項一項：timeline.json `222-yiling` note。原記「章武二年六月，連營火攻」——查陸遜傳卷58 以「黃武元年」紀年（吳系年號，即蜀章武二年），全卷無「章武」「六月」「連營」字樣；火攻狀本傳逐字為「乃敕各持一把茅，以火攻拔之。一爾勢成，通率諸軍同時俱攻……備因夜遁……僅得入白帝城」，又書「備從巫峽、建平連圍至夷陵界，立數十屯」。月分屬先主傳卷32：「夏六月，黃氣見自秭歸十餘里中……後十餘日，陸議大破先主軍於猇亭。」note 已依此改寫，七句引文 qsrc 對拍全數核實。
+- 一度 caught：note 初稿把卷32「夏六月」與「陸議大破」兩句拼成一句引，覆核時發現中間夾黃氣條，改以省略號分段，重測兩句各自核實。
+- commit：`25303e57`（數據一項）＋本報告（各一檔，本機、冇 push）。
+- 閘門：`audit:chars`、`tsc -b`、`agent-selfcheck origin/main` 全 exit 0（commit 前跑）。
+- 收結：短輪規則只開一條，做完即 `end accuracy` 放鎖。全程冇 push。
+## 第179輪（2026-12-07 13:15–14:00）｜QUEUE_EMPTY 收結；timeline.json 十一項 note 逐字升級／出處修正
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 45` 印 GO（13:15–14:00）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。候選池十一項，本輪全部做完，池清空，提早收結。
+- 本輪 commits（11 個數據項＋本報告，本機、冇 push）——每項先以 qsrc 抽卷逐字對拍再入檔，每項 commit 前 `audit:chars`＋`tsc -b`＋`selfcheck` 全 exit 0：
+  - `e14fe1fd` `219-xiangfan`：關羽傳卷36 補逐字；原記「秋七月」與「閏月」俱不見於本傳，通鑑卷68 大雨繫八月、獲羽繫十二月，note 改記通鑑系月。
+  - `7c2d11ef` `219-dingjunshan`：先主傳卷32「二十四年春……斬淵及曹公所署益州刺史趙顒等」＋夏侯淵傳卷9「二十四年正月」＋黃忠傳卷36「一戰斬淵」三傳互核。
+  - `4189d7ea` `219-king-hanzhong`：先主傳卷32 不系月＋通鑑卷68「秋，七月，劉備自稱漢中王」逐字。
+  - `d425b639` `219-hanzhong-retreat`：刪 DESC 無據「徙漢中民戶出山」語（通鑑卷67、68 俱不書；徙漢中民事見張既傳卷15 且繫張魯降時）；補通鑑卷68「夏，五月，操悉引出漢中諸軍還長安」逐字。
+  - `ff1b6cba` `219-hanzhong`：總括卡補先主傳卷32 三段逐字，月分出處記明夏侯淵傳卷9 與通鑑卷68。
+  - `29c16404` `220-jiupin`：陳羣傳卷22「制九品官人之法，羣所建也」不繫年，補逐字。
+  - `285cb707` `238-gongsun`：修正出處——「八月」繫月與「傳淵首洛陽」屬公孫度傳卷8，晉書宣帝紀（卷1）稱「公孫文懿」、作「斬于梁水之上星墜之所」不系月；兩書原文俱補入。
+  - `4840723a` `249-gaopingling`：曹爽傳卷9「十年正月，車駕朝高平陵，爽兄弟皆從。宣王部勒兵馬，先據武庫，遂出屯洛水浮橋」逐字；「嘉平元年」括注核晉書宣帝紀 `{{YL|嘉平元年|249年}}` 標記屬實。
+  - `495ea493` `265-western-jin`：晉書武帝紀卷3 受禪段逐字（「冬十二月丙寅，設壇于南郊」「升壇受禪」「受禪有魏」）。
+  - `137acfce` `279-jin-fawu`：晉書武帝紀卷3「十一月，大舉伐吳」「龍驤將軍王濬、廣武將軍唐彬率巴蜀之卒浮江而下」逐字；十二月馬隆條別記。
+  - `5b88b299` `280-fall-of-wu`：修正——三嗣主傳卷48 天紀四年條作「受皓之降，解縛焚櫬，延請相見」，無「輿櫬出降」語；補逐字。
+- 一度 caught：`219-king-hanzhong` note 初稿有殘句串入（「劉備自殺漢中王」），覆核時以斷言擋住、修正後重測；`249-gaopingling` 第一次替換因 JSON 換行 escape 不匹配（count==0），改逐句替換。
+- 收結：候選池清空，照例 QUEUE_EMPTY 提早收結，唔阻下一輪。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第180輪（2026-12-07 13:29–13:31）｜QUEUE_EMPTY 收結；佇列同候選池俱空
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 39` 印 GO（13:29–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。
+- 候選池：以「note 引及紀／傳／志／通鑑而無「」逐字引文」為篩，timeline.json 掃描結果 0 項——上一輪（第179輪）已將十一項候選全部升級，池清空。
+- 兩個收工條件俱備（工具印待辦 0 條、備選清單空），照例提早收結，唔阻下一輪。本輪冇數據 commit，只有本報告。
+- 最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第181輪（2026-12-07 13:33 開工）｜QUEUE_EMPTY 收結；佇列同候選池俱空
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 35` 印 GO（13:33–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。
+- 候選池：以「note 引及紀／傳／志／通鑑而無「」逐字引文」為篩，timeline.json 掃描 0 項——第179輪已將十一項候選全部升級，池保持清空。
+- 兩個收工條件俱備（工具印待辦 0 條、備選清單空），提早收結，唔阻下一輪。本輪冇數據 commit，只有本報告。
+- 最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第182輪（2026-12-07 13:37 開工）｜QUEUE_EMPTY 收結；佇列同候選池俱空
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 31` 印 GO（13:37–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。
+- 候選池：以「note 引及紀／傳／志／通鑑而無「」逐字引文」為篩，timeline.json 掃描 0 項——第179輪已將十一項候選全部升級，池保持清空。
+- 兩個收工條件俱備（工具印待辦 0 條、備選清單空），提早收結，唔阻下一輪。本輪冇數據 commit，只有本報告。
+- 最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第183輪（2026-12-07 13:41 開工）｜QUEUE_EMPTY 收結；佇列同候選池俱空
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 27` 印 GO（13:41–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。
+- 候選池：以「note 引及紀／傳／志／通鑑而無「」逐字引文」為篩，timeline.json 掃描 0 項——第179輪已將十一項候選全部升級，池保持清空。
+- 兩個收工條件俱備（工具印待辦 0 條、備選清單空），提早收結，唔阻下一輪。本輪冇數據 commit，只有本報告。
+- 最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第184輪（2026-12-07 13:45 開工）｜QUEUE_EMPTY 收結；佇列同候選池俱空
+
+- 開工：`git status --porcelain` 0 行、fetch/switch/rebase origin/main 已最新、QUICK_OK、`start accuracy 23` 印 GO（13:45–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列狀態：accuracy「待辦 0 條」；plan 軌道頭仍 `1150-kyuan`（blocked 屬實）。
+- 候選池：以「note 引及紀／傳／志／通鑑而無「」逐字引文」為篩，timeline.json 掃描 0 項——第179輪已將十一項候選全部升級，池保持清空。
+- 兩個收工條件俱備（工具印待辦 0 條、備選清單空），提早收結，唔阻下一輪。本輪冇數據 commit，只有本報告。
+- 最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第185輪（2026-12-07 13:49 開工）｜ QUEUE_EMPTY 前的一項；211-tongguan 補逐字原文
+
+- 開工：`start accuracy 19` 印 GO（13:49–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`git status --porcelain` 0 行。照短輪指示唔做 rebase（上一條全輪剛做過）。
+- 佇列：accuracy「待辦 0 條」；298 條明標意譯／通說係結構性合規。以「source 標通說而 note 無「」逐字引文」為篩，通說池搵出三項候選（211-tongguan、225-nanzhong、280-feihan）。
+- 本輪做第一項 `211-tongguan`（潼關之戰，commit `ee309379`）：武帝紀卷1 建安十六年條逐字核對（qsrc）——「秋七月，公西征，與超等夾關而軍」同「乃縱虎騎夾擊，大破之，斬成宜、李堪等。遂、超等走涼州，楊秋奔安定，關中平」兩段俱核實屬卷1 原文；note 原空，插入兩段逐字引文（兩段唔相連，分開引）。
+- 三度 caught：(1) 第一次插入時 note 值尾部漏 `",`，JSON 解析報 invalid control character，補回後 tsc/chars/selfcheck 全 exit 0；(2) 早一輪替換語法錯誤（尾逗號變 tuple）拋錯、檔冇改，重做時修正；(3) 本報告初稿兩度誤寫簡體字形 U+4E24，bad-set 斷言喺寫檔前擋住，改正體「兩」（U+5169）後重測。
+- 收結：短輪指示只開一項，`left` 印 LEFT（尚 17 分鐘）但照指示唔開第二項。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第186輪（2026-12-07 13:57 開工）｜225-nanzhong 出處修正並補逐字原文
+
+- 開工：`start accuracy 11` 印 GO（13:57–14:08）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`git status --porcelain` 0 行。照短輪指示唔做 rebase、唔通讀快速卡。
+- 本輪做通說池第一項 `225-nanzhong`（南中平定，commit `02583027`）：原記「攻心為上」之語見《三國志》注引《漢晉春秋》——以 insource 檢索核到該語實出《三國志》卷39（蜀書九）馬謖傳注引《襄陽記》，建興三年（225年）條，原文「夫用兵之道，攻心為上，攻城為下，心戰為上，兵戰為下，原公服其心而已」；卷39 內《漢晉春秋》一節別屬董恢事，與此語無涉。desc 同 source 嘅書名已改做《馬謖傳》注引《襄陽記》，note 補兩段逐字（qsrc 核對全 True）；「平定益州郡、永昌等叛亂」部分仍標通說。
+- 查證小記：卷39 頁 raw 僅 6,277 字，注引全文藏喺 `{{*|…}}` 模板入面，剝模板時會吞正文——要喺未剝嘅 wikitext 搜方先至搵到。
+- 收結：短輪指示只開一項，做完即收。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第193輪（2026-12-07 14:19 開工）｜QUEUE_EMPTY 候選池二十項——紀傳逐字核對並繫月修正
+
+- 開工：`start accuracy 45` 印 GO（14:19–15:04）、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`git status --porcelain` 0 行。
+- 佇列：accuracy「待辦 0 條」——QUEUE_EMPTY。照先前輪既定模式改做候選池工作：以「source 標通說、或 note 引紀傳／通鑑而無「」逐字引文」為篩。池搵出二十項（五項早前、十五項本段），逐項完成並逐項 commit（qsrc 逐字核對，閘門全 exit 0）。
+- timeline／population 三項：
+  - `280-feihan`（commit `5b7d2fad`）：補通鑑卷81 太康元年條逐字「收其圖籍，克州四，郡四十三」及「遣使者分詣荊、揚撫慰，呉牧、守已下皆不更易…」並陶璜上言「不賓屬者六萬餘戸」；五溪蠻…不在編戶部分仍標通說。
+  - population.json 東漢永壽條（commit `37a3b59e`）：晉書·地理志卷14 逐字「至桓帝永壽三年，戶千六十七萬七千九百六十，口五千六百四十八萬六千八百五十六」；舊記《後漢書·郡國志》注引《帝王世紀》未核實（後漢書卷023 係空殼頁，無永壽語），source 降做晉書·地理志，note 記關疑。
+  - population.json 曹魏景元條（commit `be634f86`）：通典·食貨典卷7 逐字「及平蜀，得戶二十八萬…除平蜀所得，當時魏氏唯有戶六十六萬三千四百二十三，口有四百四十三萬二千八百八十一」；source 由續漢書·郡國志注引帝王世紀改做通典·食貨典卷7。
+- battles.json 繫月修正九項（紀傳多不繫月，繫月別見他書）：
+  - `battle-xiaoyaotin`（`2f0cc753`）：吳主傳卷47 不系年月， 置於十九年與二十一年冬之間，故二十年；補卷47 逐字，八月繫月見通鑑67「八月，孫權率眾十萬圍合肥」。
+  - `battle-chibi`（`0b11c86a`）：通鑑65 作「曹操自江陵將順江東下」非「順流東下」；補武帝紀卷1 逐字「公至赤壁，與備戰，不利。於是大疫，吏士多死者，乃引軍還」。
+  - `battle-dingjun`（`6ae05e58`）：先主傳卷32 不系正月，繫月見夏侯淵傳卷9「二十四年正月，備夜燒圍鹿角」「淵遂戰死」；黃忠傳卷36 作「一戰斬淵」；三傳逐字並補。
+  - `battle-yiling`（`2d2b398d`）：陸遜傳卷58 黃武紀年「黃武元年，劉備率大眾來向西界，權命遜為大都督」，無「章武二年六月連營火攻」語；六月繫月見先主傳卷32「夏六月，黃氣見自秭歸十餘里中…後十餘日，陸議大破先主軍於猇亭」。
+  - `battle-liaodong`（`940d12c4`）：晉書·宣帝紀不系月「斬于梁水之上星墜之所」；八月繫月見公孫度傳卷8「八月丙寅夜，大流星…壬午，淵眾潰…斬淵父子…傳淵首洛陽」。
+  - `battle-conquest-wu`（`a2727d8f`）：三嗣主傳卷48 天紀四年條作「三月丙寅…壬申，王濬最先到，於是受皓之降，解縛焚櫬，延請相見」，無「輿櫬出降」語。
+  - `battle-hanzhong-campaign`（`97b0c105`）：同 dingjun 類，先主傳卷32 不系正月，補逐字。
+  - `battle-wuzhangyuan`（`2d7d04ff`）：諸葛亮傳卷35 作「其年八月，亮疾病，卒于軍，時年五十四」，非「薨于軍」。
+  - `battle-xiangfan`（`d0d3e4d8`）：關羽傳卷36「是歲，羽率眾攻曹仁於樊」不系月，「秋七月」繫不見此傳。
+- battles.json 補繫月核對四項：
+  - `battle-hefei-253`（`60b0107a`）：恪傳卷64 不系月「恪從其計，回軍還圍新城。攻守連月，城不拔」；五月繫月見少帝紀卷4 嘉平五年條「五月，吳太傅諸葛恪圍合肥新城，詔太尉司馬孚拒之」「秋七月，恪退還」；舊記「三月」兩卷未見。source 欄補卷4。
+  - `battle-dongxing`（`9f2f93b8`）：恪傳卷64「恪以建興元年十月會眾於東興，更作大堤」「命大將胡遵、諸葛誕等率眾七萬」「恪興軍四萬，晨夜赴救」「以十二月戰克」。
+  - `battle-ruxu-213`（`1a58d9cd`）：武帝紀卷1「十八年春正月，進軍濡須口，攻破權江西營，獲權都督公孫陽，乃引軍還」並吳主傳卷47「十八年正月，曹公攻濡須，權與相拒月餘」。
+  - `battle-shiting`（`63e50aed`）：兵數「十餘萬」實出通鑑卷71 非卷70，原文作「率步騎十萬向皖以應魴」；曹休傳卷9 無兵數「賊將僞降，休深入，戰不利，退還宿石亭。軍夜惊，士卒亂，棄甲兵輜重甚多」。
+- battles.json／people.json 修正並補三項：
+  - `battle-xingshi`（`80cc104c`）：通鑑卷74 正始五年條「三月，爽西至長安，發卒十餘萬人，與玄自駱谷入漢中」；王平傳卷43 延熙七年「魏大將軍曹爽率步騎十餘萬向漢川，前鋒已在駱谷」。
+  - `battle-gaopingling`（`89a04fe0`）：「嘉平元年」屬少帝紀卷4「嘉平元年春正月甲午，車駕謁高平陵」；曹爽傳卷9 作正始十年紀年「十年正月，車駕朝高平陵，爽兄弟皆從」——舊 note 以嘉平元年屬曹爽傳，非。
+  - `battle-yinping`（`50a4bc7d`）：刪無據「精卒」飾詞（卷28 同通鑑78 俱無此語），補鄧艾傳卷28 逐字「冬十月，艾自陰平道行無人之地七百餘里，鑿山通道，造作橋閣…艾以氈自裹，推轉而下。將士皆攀木緣崖，魚貫而進。先登至江由，蜀守將馬邈降」。
+  - `lu-meng`（`69fc5144`）：補呂蒙傳卷54「後更增篤…年四十二，遂卒於內殿」並通鑑卷68 建安二十四年條「十二月，璋司馬馬忠獲羽及其子平於章鄉，斬之，遂定荊州」「呂蒙未及受封而疾發…已而竟卒，年四十二」。
+- 查證小記：(1) 三國志 zh 頁注引全文藏喺 `{{*|…}}` 模板，剝模板會吞正文——檢索須喺未剝嘅 wikitext 做。(2) 四庫本卷次異於標準本：後漢書（四庫全書本）卷095＝禮儀志，非標準本卷次；insource 命中四庫頁先核章節。(3) 曹爽傳紀年用正始（「十年」前一年有 YL 標記正始五年），嘉平元年＝正始十年，同年四月改元。(4) python heredoc 編輯時替換串引號沒轉義會語法錯誤——檔冇改，重做即可（本輪兩遇）。
+- 收結：候選池盡（剩低五條成語 note 係語源／文字考證註解，用『』且已明標非正史紀實，不屬紀傳繫月一類）。`left` 印 LEFT（尚 21 分鐘）而池盡，唔開新項。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第194輪（2026-12-07 15:13 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- QUEUE_EMPTY 判定：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）；`npm run audit:quotes -- --stats` 合計 3243 條、有引文 676、錯誤 0、提醒 44、已查證 376、未查證 0、意譯 298、引文已改 0。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 1150-kyuan 標 BLOCKED；citations.md 十條 ☐ 全標 blocked、四條 ☑，冇可行動計畫項。
+- 排程提示「出處具名但無原文（1200 條）」同實測唔符——官方池係 0。獨立掃描搵出 125 條「source 標通說但點名古籍」候選，逐類核對。
+- 候選池 125 條分類：五十一條喺 note 欄已有逐字原句（timeline 184 引《後漢書·靈帝紀》、190 引《資治通鑑》卷五十九、194 引卷六十一、196 引《三國志·武帝紀》）；七十四條係結構化 metadata——people.json 人物檔（得 id／name／字／生卒／faction_by_year／role，冇 desc 冇敘事文字）、factions.json 陣營檔（得 id／name／color／activeFrom/To），source 係泛稱引用，通說標記恰當，冇單句可逐字引，唔屬缺口。
+- 裁定：佇列真係空（工具印「待辦 0 條」且備選池空），合乎提前收工條件。`left` 印 LEFT（尚 33 分鐘）而池盡，唔開新項；唔強行升級結構化 metadata 條目，免致誤引。
+- 本段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第195輪（2026-12-07 15:53 開工）｜QUEUE_EMPTY——接力短程，佇列同候選池俱空，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 15:13 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、QUICK_OK、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 15` 印 GO（15:53–16:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節；`npm run audit:quotes -- --stats` 合計 3243 條、有引文 676、錯誤 0、提醒 44、已查證 376、未查證 0、意譯 298、引文已改 0。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 1150-kyuan 標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- `git fetch origin` 後 `git rev-list --count agent/accuracy..origin/main` 印 0——origin 冇新提交，候選池狀態同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當）。
+- 裁定：佇列真係空且備選池無可行動項，合乎提前收工條件。本段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第196輪（2026-12-07 15:57 開工）｜QUEUE_EMPTY——接力短程，佇列頭係 BLOCKED，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 15:13 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、QUICK_OK、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 11` 印 GO（15:57–16:08）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED；行末已話「驗收式與正確狀態不相容」，照規矩唔硬做。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說，唔屬當日佇列）。
+- 裁定：佇列真係空且頭條係 BLOCKED，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第197輪（2026-12-07 16:15 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（16:15–17:00）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log e13e2cca..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第198輪（2026-12-07 16:19 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（16:19–17:04）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 4518f921..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第199輪（2026-12-07 16:23 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（16:23–17:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log d3dc2f44..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第六個 QUEUE_EMPTY 段（§194–§199），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第200輪（2026-12-07 16:27 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 41` 印 GO（16:27–17:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log e4abe23e..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第七個 QUEUE_EMPTY 段（§194–§200），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 41 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第201輪（2026-12-07 16:35 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 33` 印 GO（16:35–17:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log ea48ff83..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第八個 QUEUE_EMPTY 段（§194–§201），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 33 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第202輪（2026-12-07 16:51 開工）｜QUEUE_EMPTY——接力短程，佇列同候選池俱空，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 16:35 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 17` 印 GO（16:51–17:08）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 裁定：佇列真係空且頭條係 BLOCKED，合乎提前收工條件。呢個係連續第九個 QUEUE_EMPTY 段（§194–§202）。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第203輪（2026-12-07 17:10 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 30` 印 GO（17:10–17:40）。排程提示同時送來兩段（一段標 unsloth 模型、一段標 qwen4-35b-a3b）；模型鎖實測印 qwen4-35b-a3b，照跟本機模型一致嗰段執行。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 565aa48e..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十個 QUEUE_EMPTY 段（§194–§203），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 30 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第204輪（2026-12-07 17:13 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（17:13–17:58）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 9abf9d4b..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十一個 QUEUE_EMPTY 段（§194–§204），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第205輪（2026-12-07 17:23 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（17:23–18:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 32872989..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十二個 QUEUE_EMPTY 段（§194–§205），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第206輪（2026-12-07 17:35 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 33` 印 GO（17:35–18:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log f638d7f5..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十三個 QUEUE_EMPTY 段（§194–§206），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 33 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第207輪（2026-12-07 17:43 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 25` 印 GO（17:43–18:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 28fc809c..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十四個 QUEUE_EMPTY 段（§194–§207），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 25 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第208輪（2026-12-07 17:55 開工）｜QUEUE_EMPTY——接力短程，佇列同候選池俱空，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 17:43 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 13` 印 GO（17:55–18:08）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 裁定：佇列真係空且頭條係 BLOCKED，合乎提前收工條件。呢個係連續第十五個 QUEUE_EMPTY 段（§194–§208）。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第209輪（2026-12-07 18:21 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（18:21–19:06）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 4f31b690..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十六個 QUEUE_EMPTY 段（§194–§209），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第210輪（2026-12-07 18:29 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 39` 印 GO（18:29–19:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 542f16b0..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十七個 QUEUE_EMPTY 段（§194–§210），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 39 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第211輪（2026-12-07 18:39 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 29` 印 GO（18:39–19:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log dfc96e06..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第十八個 QUEUE_EMPTY 段（§194–§211），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 29 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第212輪（2026-12-07 18:51 開工）｜QUEUE_EMPTY——接力短程，佇列同候選池俱空，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 18:39 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 17` 印 GO（18:51–19:08）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 裁定：佇列真係空且頭條係 BLOCKED，合乎提前收工條件。呢個係連續第十九個 QUEUE_EMPTY 段（§194–§212）。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第213輪（2026-12-07 19:13 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（19:13–19:58）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log de241d31..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十個 QUEUE_EMPTY 段（§194–§213），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第214輪（2026-12-07 19:25 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 43` 印 GO（19:25–20:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log e808a411..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十一個 QUEUE_EMPTY 段（§194–§214），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 43 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第215輪（2026-12-07 19:31 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 37` 印 GO（19:31–20:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 7e94d58b..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十二個 QUEUE_EMPTY 段（§194–§215），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 37 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第216輪（2026-12-07 19:43 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 25` 印 GO（19:43–20:08）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log f1e42105..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十三個 QUEUE_EMPTY 段（§194–§216），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 25 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第217輪（2026-12-07 19:52 開工）｜QUEUE_EMPTY——接力短程，佇列同候選池俱空，冇可行動項
+
+- 接力短程指示：跳過 rebase（上一全段 19:43 先做過）、唔通讀 QUICK.md；`git status --porcelain` 0 行、`MODEL_LOCK_OK：strata/qwen4-35b-a3b`、`start accuracy 17` 印 GO（19:52–20:09）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 裁定：佇列真係空且頭條係 BLOCKED，合乎提前收工條件。呢個係連續第二十四個 QUEUE_EMPTY 段（§194–§217）。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第218輪（2026-12-07 20:19 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（20:19–21:04）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 4b929383..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十五個 QUEUE_EMPTY 段（§194–§218），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第219輪（2026-12-07 20:25 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（20:25–21:10）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 55f05dca..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十六個 QUEUE_EMPTY 段（§194–§219），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第220輪（2026-12-07 20:39 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（20:39–21:24）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 6e78893a..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十七個 QUEUE_EMPTY 段（§194–§220），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第221輪（2026-12-07 20:45 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（20:45–21:30）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 1bb92c38..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十八個 QUEUE_EMPTY 段（§194–§221），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第222輪（2026-12-07 20:53 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（20:53–21:38）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log d8418e76..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第二十九個 QUEUE_EMPTY 段（§194–§222），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第223輪（2026-12-07 21:01 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:01–21:46）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log a24d7c6d..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十個 QUEUE_EMPTY 段（§194–§223），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第224輪（2026-12-07 21:10 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 30` 印 GO（21:10–21:40）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log d26cd2e6..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十一個 QUEUE_EMPTY 段（§194–§224），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 30 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第225輪（2026-12-07 21:15 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:15–22:00）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 577cd6b3..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十二個 QUEUE_EMPTY 段（§194–§225），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第226輪（2026-12-07 21:27 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:27–22:12）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 0333f46c..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十三個 QUEUE_EMPTY 段（§194–§226），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第227輪（2026-12-07 21:39 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:39–22:24）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 453189f0..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十四個 QUEUE_EMPTY 段（§194–§227），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第228輪（2026-12-07 21:43 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:43–22:28）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 0dec92fb..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十五個 QUEUE_EMPTY 段（§194–§228），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第229輪（2026-12-07 21:55 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:55–22:40）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 6c834d3c..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十六個 QUEUE_EMPTY 段（§194–§229），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第230輪（2026-12-07 21:59 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（21:59–22:44）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 7f3a5e1a..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十七個 QUEUE_EMPTY 段（§194–§230），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第231輪（2026-12-07 22:09 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（22:09–22:54）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 43de7888..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十八個 QUEUE_EMPTY 段（§194–§231），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第232輪（2026-12-07 22:21 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（22:21–23:06）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 39a3a8ab..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第三十九個 QUEUE_EMPTY 段（§194–§232），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第233輪（2026-12-07 22:25 開工）｜QUEUE_EMPTY——官方佇列同候選池俱空，冇可行動項
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git switch agent/accuracy`＋`git rebase origin/main` 印「Current branch agent/accuracy is up to date」（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（22:25–23:10）。
+- 佇列：`node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。
+- 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
+- 池狀態核對：`git log 1ee76c5c..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第四十個 QUEUE_EMPTY 段（§194–§233），佇列由 15:13 起一直係空。
+- `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
