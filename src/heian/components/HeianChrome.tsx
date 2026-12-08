@@ -1,9 +1,16 @@
 import type { ReactNode } from 'react'
+import { useMemo } from 'react'
 import { EraAppHeader } from '../../components/EraAppHeader'
 import { EraBar } from '../../components/EraBar'
+import { ScrubberSparkline } from '../../components/ScrubberSparkline'
 import { layoutTicks } from '../../lib/tickCollisions'
+import {
+  buildControlSparkline,
+  countsFromControl,
+} from '../../lib/scrubberSparkline'
 import { useTrackWidth } from '../../lib/useTrackWidth'
-import { HEIAN_KEY_YEARS } from '../data/territory'
+import { HEIAN_KEY_YEARS, heianControlForYear } from '../data/territory'
+import { HEIAN_FACTIONS } from '../types'
 import { useHeianYear } from '../state/HeianYearContext'
 
 function nengo(year: number): string | null {
@@ -67,6 +74,22 @@ export function HeianYearScrubber() {
   const { year, month, setYear, setMonth, yearMin, yearMax, territoryYear } =
     useHeianYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  // 疆域佔比觸發圖：按控制鍵數計各勢力佔比。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: HEIAN_KEY_YEARS.map((y) => ({
+          year: y,
+          shares: countsFromControl(heianControlForYear(y)),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) =>
+          HEIAN_FACTIONS.find((f) => f.id === id)?.color ?? '#8a8478',
+        nameFor: (id) => HEIAN_FACTIONS.find((f) => f.id === id)?.name ?? id,
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(
     HEIAN_KEY_YEARS.map((y) => ({ year: y, label: TICK[y] })),
     yearMin,
@@ -76,6 +99,13 @@ export function HeianYearScrubber() {
   )
   return (
     <div className="year-scrubber year-scrubber--compact" role="group" aria-label="平安年份">
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"

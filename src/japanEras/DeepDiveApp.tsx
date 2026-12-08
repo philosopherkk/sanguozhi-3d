@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react'
+import { useMemo } from 'react'
 import { ChengyuPanel } from '../chengyu/components/ChengyuPanel'
 import { localesForJapanTrack } from '../chengyu/lib/filterByYear'
 import { AppSideRail } from '../components/AppSideRail'
 import { CollapsibleAppFooter } from '../components/CollapsibleAppFooter'
 import { EraAppHeader } from '../components/EraAppHeader'
 import { EraBar } from '../components/EraBar'
+import { ScrubberSparkline } from '../components/ScrubberSparkline'
+import { buildControlSparkline, countsFromControl } from '../lib/scrubberSparkline'
 import { layoutTicks } from '../lib/tickCollisions'
 import { useTrackWidth } from '../lib/useTrackWidth'
 import type { JapanDeepDivePack } from './deepDiveTypes'
@@ -43,11 +46,35 @@ function DeepDiveHeader({ pack }: { pack: JapanDeepDivePack }) {
 function DeepDiveYearScrubber({ pack }: { pack: JapanDeepDivePack }) {
   const { year, month, setYear, setMonth, yearMin, yearMax } = useDeepDiveYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  // 疆域佔比觸發圖：territoryByYear 的鍵是快照年，缺年交給
+  // buildControlSparkline 的向前承接補齊。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: pack.keyYears.map((y) => ({
+          year: y,
+          shares: countsFromControl(pack.territoryByYear[y]),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) =>
+          pack.factions.find((f) => f.id === id)?.color ?? '#78716C',
+        nameFor: (id) => pack.factions.find((f) => f.id === id)?.name ?? id,
+      }),
+    [pack, yearMin, yearMax],
+  )
   // 與其他時代一致：刻度以絕對定位分佈於整條滑桿上（之前係一般 <li> 列表，
   // 全部疊於左邊，令安土桃山、江戶的年代軸看落好短）。
   const laid = layoutTicks(pack.ticks, yearMin, yearMax, year, ticksWidth)
   return (
     <div className="year-scrubber year-scrubber--compact" role="group" aria-label={`${pack.title}年份`}>
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"

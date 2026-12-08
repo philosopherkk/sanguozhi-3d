@@ -1,9 +1,13 @@
+import { useMemo } from 'react'
 import { ChengyuPanel } from '../chengyu/components/ChengyuPanel'
 import { localesForChinaTrack } from '../chengyu/lib/filterByYear'
 import { AppSideRail } from '../components/AppSideRail'
 import { CollapsibleAppFooter } from '../components/CollapsibleAppFooter'
 import { EraAppHeader } from '../components/EraAppHeader'
 import { EraBar } from '../components/EraBar'
+import { ScrubberSparkline } from '../components/ScrubberSparkline'
+import { buildControlSparkline, countsFromControl } from '../lib/scrubberSparkline'
+import { imperialFactionColor, imperialFactionName } from './lib/factionColor'
 import { layoutTicks } from '../lib/tickCollisions'
 import { useTrackWidth } from '../lib/useTrackWidth'
 import { ImperialMapStage } from './components/ImperialMapStage'
@@ -16,6 +20,20 @@ import type { ImperialPack } from './types'
 function ImperialScrubber() {
   const { pack, year, month, setYear, setMonth, yearMin, yearMax } = useImperialYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: pack.snapshots.map((s) => ({
+          year: s.year,
+          shares: countsFromControl(s.control),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) => imperialFactionColor(pack, id),
+        nameFor: (id) => imperialFactionName(pack, id),
+      }),
+    [pack, yearMin, yearMax],
+  )
   const ticks = layoutTicks(
     pack.ticks.map((t) => ({ year: t.year, label: t.label })),
     yearMin,
@@ -33,6 +51,13 @@ function ImperialScrubber() {
         <span>年表 · {pack.title}</span>
         <span className="year-scrubber__hint">拖曳或點刻度跳年</span>
       </div>
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"
