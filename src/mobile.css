@@ -1323,3 +1323,64 @@
     min-height: var(--tap-min);
   }
 }
+
+/* 精選導覽列與圖卡匯出：窄屏補足 44px 按擊區（Apple HIG）。
+   導覽列停靠位置已跟 --bottombar-h（內含安全區），此處只補按擊區與邊距。 */
+@media (max-width: 700px) {
+  .story-tour-bar {
+    left: 0.5rem;
+    right: 0.5rem;
+    padding: 0.6rem 0.7rem calc(0.6rem + var(--safe-bottom));
+  }
+
+  .story-tour-bar__swap,
+  .story-tour-bar__end,
+  .story-tour-bar__detail,
+  .story-tour-bar__prev,
+  .story-tour-bar__next {
+    min-height: var(--tap-min);
+    padding: 0.3rem 0.85rem;
+  }
+
+  .story-tour-bar__dot {
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+    width: var(--tap-min);
+    height: var(--tap-min);
+    /* 按擊區撐滿 44px；視覺圓點改由 ::before 繪製，保持細小 */
+    border: none;
+    background: transparent;
+    padding: 0;
+    position: relative;
+  }
+
+  .story-tour-bar__dot.is-active {
+    background: transparent;
+  }
+
+  .story-tour-bar__dot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--accent-dim);
+    background: transparent;
+  }
+
+  .story-tour-bar__dot.is-active::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .atlas-export__actions button {
+    min-height: var(--tap-min);
+  }
+
+  .story-tours-modal__close,
+  .atlas-export__close {
+    min-height: var(--tap-min);
+  }
+}

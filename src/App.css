@@ -6010,3 +6010,399 @@ html[data-theme='light'] .sameyear__delta--same {
   font-size: 0.68rem;
   color: var(--ink-muted);
 }
+
+/* ── 精選跨國專題導覽：選擇視窗（z-index 80，同全站搜尋族）──
+   色票一律走 token（--bg／--bg-deep／--ink／--ink-muted／--accent／--line），
+   深淺主題自動跟隨；高度用 dvh，避開行動瀏覽器視口跳動。 */
+.story-tours-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.story-tours-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.story-tours-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(46rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+
+.story-tours-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.story-tours-modal__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.story-tours-modal__close {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.story-tours-modal__hint {
+  margin: 0.75rem 1.1rem 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.story-tours-modal__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1.1rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.story-tour-card {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.story-tour-card:hover {
+  border-color: var(--accent-dim);
+}
+
+.story-tour-card__tag {
+  justify-self: start;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}
+
+.story-tour-card__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.story-tour-card__subtitle {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.story-tour-card__meta {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ── 導覽列：停靠底欄之上（z-index 46，壓不超過史料詳情 50 與人物抽屜 90）── */
+.story-tour-bar {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(var(--bottombar-h) + 0.5rem);
+  z-index: 46;
+  max-width: 46rem;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.story-tour-bar__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.story-tour-bar__tour-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.story-tour-bar__step {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.story-tour-bar__spacer {
+  flex: 1;
+}
+
+.story-tour-bar__swap,
+.story-tour-bar__end,
+.story-tour-bar__detail,
+.story-tour-bar__prev,
+.story-tour-bar__next {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  min-height: 2.2rem;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.story-tour-bar__next {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.story-tour-bar__prev:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.story-tour-bar__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.story-tour-bar__year,
+.story-tour-bar__tag {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+}
+
+.story-tour-bar__year {
+  color: var(--accent);
+}
+
+.story-tour-bar__headline {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.story-tour-bar__narration {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  max-height: 8.2em;
+  overflow: auto;
+}
+
+.story-tour-bar__status {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.story-tour-bar__dots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.story-tour-bar__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  padding: 0;
+  border: 1px solid var(--accent-dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.story-tour-bar__dot.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.story-tour-bar__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ── 地圖圖卡匯出（z-index 80，同全站搜尋族）── */
+.atlas-export {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.atlas-export__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.atlas-export__panel {
+  position: relative;
+  z-index: 1;
+  width: min(52rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.55);
+  outline: none;
+}
+
+.atlas-export__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.atlas-export__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.atlas-export__close {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.atlas-export__meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.atlas-export__preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-deep);
+}
+
+.atlas-export__loading {
+  margin: 0;
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.atlas-export__notice,
+.atlas-export__status {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--accent);
+}
+
+.atlas-export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.atlas-export__actions button {
+  flex: 1 1 auto;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.atlas-export__actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.atlas-export__actions .atlas-export__download {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}

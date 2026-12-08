@@ -5,6 +5,8 @@ import { GlobalSearchModal } from './components/GlobalSearchModal'
 import { DocumentaryPlayer } from './components/DocumentaryPlayer'
 import { SameYearAsiaModal } from './components/SameYearAsiaModal'
 import { PersonDossierDrawer } from './components/PersonDossierDrawer'
+import { StoryTourPlayer } from './components/StoryTourPlayer'
+import { AtlasExportModal } from './components/AtlasExportModal'
 import {
   countryLabelForTopic,
   eraSlotsForTopic,
@@ -772,6 +774,8 @@ function App() {
       <DocumentaryPlayer />
       <SameYearAsiaModal />
       <PersonDossierDrawer />
+      <StoryTourPlayer />
+      <AtlasExportModal />
       <BottomBar />
     </TopicProvider>
   )

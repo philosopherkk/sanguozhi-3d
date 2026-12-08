@@ -39,6 +39,8 @@ const BLOCKING_SELECTORS = [
   '.portrait-gallery',
   '[data-top-modal="dossier"]',
   '.event-detail',
+  '.story-tours-modal',
+  '.atlas-export',
 ]
 
 function blockingModalOpen(): boolean {

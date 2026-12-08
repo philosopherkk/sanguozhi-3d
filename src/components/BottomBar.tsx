@@ -26,10 +26,12 @@ import {
   type AppTopic,
 } from '../state/TopicContext'
 import {
+  openAtlasExport,
   openDocumentary,
   openGlobalSearch,
   openPortraitGallery,
   openSameYearAsia,
+  openStoryTours,
 } from '../lib/uiEvents'
 import { DifficultyControl } from './DifficultyControl'
 
@@ -374,6 +376,24 @@ export function BottomBar() {
           onClick={openSameYearAsia}
         >
           同年
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟精選跨國專題導覽"
+          title="精選跨國專題導覽"
+          onClick={openStoryTours}
+        >
+          導覽
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="匯出目前地圖分享圖卡"
+          title="匯出目前地圖分享圖卡（PNG）"
+          onClick={openAtlasExport}
+        >
+          圖卡
         </button>
         <button
           type="button"
