@@ -42,6 +42,7 @@ const SITE_ORIGIN = 'https://historyfirst.vercel.app'
 const SAMPLE_MAX = 12
 
 interface IndexItem {
+  id?: string
   k: string
   t: string
   e: string
@@ -99,7 +100,11 @@ function pageShell(opts: {
   description: string
   canonical: string
   body: string
+  jsonLd?: Record<string, unknown>
 }): string {
+  const ldTag = opts.jsonLd
+    ? `\n<script type="application/ld+json">${JSON.stringify(opts.jsonLd).replace(/</g, '\\u003c')}</script>`
+    : ''
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -107,10 +112,10 @@ function pageShell(opts: {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escapeHtml(opts.title)}</title>
 <meta name="description" content="${escapeHtml(opts.description)}" />
-<link rel="canonical" href="${opts.canonical}" />
+<link rel="canonical" href="${escapeHtml(opts.canonical)}" />
 <meta property="og:title" content="${escapeHtml(opts.title)}" />
 <meta property="og:description" content="${escapeHtml(opts.description)}" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="website" />${ldTag}
 <style>
 :root { color-scheme: light dark; }
 body {
@@ -130,6 +135,11 @@ ul { padding-left: 1.2rem; }
 li { margin: 0.3rem 0; }
 .back { display: inline-block; margin-top: 2rem; }
 footer { margin-top: 3rem; font-size: 0.85rem; color: #6d6455; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e0d0; background: #141914; }
+  a { color: #c4a574; }
+  .range, footer { color: #a89f8c; }
+}
 </style>
 </head>
 <body>
@@ -147,17 +157,19 @@ function eraPageHtml(
   stats: EraStats | undefined,
 ): string {
   const canonical = `${SITE_ORIGIN}/era/${era.id}/`
-  const appUrl = `/?c=${encodeURIComponent(countryIdOf(era))}&e=${era.id}`
+  const cid = encodeURIComponent(countryIdOf(era))
+  const appUrl = escapeHtml(`/?c=${cid}&e=${era.id}`)
   const description = `${countryLabel}·${era.label}（${era.range}）的逐年大事年表：正史疆域、勢力與人物對照，共收 ${stats?.count ?? 0} 件大事。`
   const samples =
     stats && stats.samples.length > 0
       ? `<h2>範例大事</h2>
 <ul>
 ${stats.samples
-  .map(
-    (it) =>
-      `  <li><a href="/?c=${encodeURIComponent(countryIdOf(era))}&e=${era.id}&y=${it.y}">${yearLabel(it.y)}　${escapeHtml(it.n)}</a></li>`,
-  )
+  .map((it) => {
+    const evPart = it.id ? `&ev=${encodeURIComponent(it.id)}` : ''
+    const href = escapeHtml(`/?c=${cid}&e=${era.id}&y=${it.y}${evPart}`)
+    return `  <li><a href="${href}">${yearLabel(it.y)}　${escapeHtml(it.n)}</a></li>`
+  })
   .join('\n')}
 </ul>`
       : ''
@@ -174,6 +186,19 @@ ${samples}
     description,
     canonical,
     body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: `${countryLabel}·${era.label}（${era.range}）年表`,
+      description,
+      inLanguage: 'zh-Hant',
+      url: canonical,
+      isPartOf: {
+        '@type': 'WebSite',
+        name: '歷史回顧',
+        url: `${SITE_ORIGIN}/`,
+      },
+    },
   })
 }
 
@@ -205,11 +230,21 @@ ${items}
 <p>歷史回顧收錄中國、日本、韓國、泰國、越南、馬來西亞六軌、共 ${total} 個時代的逐年大事年表。選一個時代開始：</p>
 ${sections}
 </main>`
+  const description = `六軌共 ${total} 個時代的正史疆域與人物年表總覽。`
+  const canonical = `${SITE_ORIGIN}/era/`
   return pageShell({
     title: '全部時代年表——歷史回顧',
-    description: `六軌共 ${total} 個時代的正史疆域與人物年表總覽。`,
-    canonical: `${SITE_ORIGIN}/era/`,
+    description,
+    canonical,
     body,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '全部時代年表——歷史回顧',
+      description,
+      inLanguage: 'zh-Hant',
+      url: canonical,
+    },
   })
 }
 

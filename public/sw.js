@@ -67,8 +67,14 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         try {
           const fresh = await fetch(request)
-          const cache = await caches.open(CACHE_NAME)
-          cache.put('./', fresh.clone()).catch(() => {})
+          if (fresh && fresh.ok) {
+            const cache = await caches.open(CACHE_NAME)
+            cache.put(request, fresh.clone()).catch(() => {})
+            const rootPath = new URL('./', self.location.href).pathname
+            if (new URL(request.url).pathname === rootPath) {
+              cache.put('./', fresh.clone()).catch(() => {})
+            }
+          }
           return fresh
         } catch {
           const cache = await caches.open(CACHE_NAME)
@@ -101,7 +107,14 @@ self.addEventListener('fetch', (event) => {
           return response
         })
         .catch(() => null)
-      return cached ?? (await network)
+      return (
+        cached ??
+        (await network) ??
+        new Response('離線且無法取得資源', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        })
+      )
     })(),
   )
 })

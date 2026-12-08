@@ -15,7 +15,11 @@ import {
 } from '../lib/globalSearch'
 import { OPEN_DAILY_QUIZ_EVENT } from '../lib/uiEvents'
 import { announceEvent, writeEventToUrl } from '../lib/eventLink'
-import { useTimelineYear, useYearPush } from '../lib/timelineBridge'
+import {
+  useEraRange,
+  useTimelineYear,
+  useYearPush,
+} from '../lib/timelineBridge'
 import { writeTimelineToUrl } from '../lib/timelineUrl'
 import {
   eraSlotsForTopic,
@@ -55,7 +59,9 @@ type Phase =
 export function DailyQuizModal() {
   const { topic, activeEra, setEraForTopic, setTopic } = useTopic()
   const pushYear = useYearPush()
-  const currentYear = useTimelineYear()
+  const eraRange = useEraRange()
+  const timelineYear = useTimelineYear()
+  const currentYear = eraRange?.value ?? timelineYear
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState<SearchIndex | null>(null)
   const [phase, setPhase] = useState<Phase>({ name: 'loading' })
@@ -84,6 +90,7 @@ export function DailyQuizModal() {
       setToday(key)
       setStats(loaded)
       setEntryDone(loaded.lastCompletedDate === key)
+      setShareStatus(null)
       setOpen(true)
     }
     window.addEventListener(OPEN_DAILY_QUIZ_EVENT, onOpen)
@@ -129,6 +136,7 @@ export function DailyQuizModal() {
     setIsDaily(daily)
     setQIndex(0)
     setPicked(null)
+    setShareStatus(null)
     setPhase({
       name: 'playing',
       questions,
@@ -178,10 +186,12 @@ export function DailyQuizModal() {
       setPhase({ ...phase, answers: nextAnswers })
       return
     }
-    // 最後一題：記戰績並進入總結
+    // 最後一題：僅每日模式寫入戰績，隨機練習不覆寫今日成績與連續天數
     const results = nextAnswers.map((a) => a === true)
-    const next = recordDailyQuizResult(today, results)
-    setStats(next)
+    if (isDaily) {
+      const next = recordDailyQuizResult(today, results)
+      setStats(next)
+    }
     setPhase({ name: 'done', questions: phase.questions, results })
   }
 
@@ -221,14 +231,29 @@ export function DailyQuizModal() {
   }
 
   const shareText = () => {
-    if (phase.name !== 'done' || stats === null) return ''
-    return formatQuizShareText({
-      dateKey: today,
-      isDaily,
-      results: phase.results,
-      streak: stats.streak,
-      shareUrl: window.location.origin,
-    })
+    if (phase.name === 'done') {
+      return formatQuizShareText({
+        dateKey: today,
+        isDaily,
+        results: phase.results,
+        streak: stats?.streak ?? 0,
+        shareUrl: window.location.origin,
+      })
+    }
+    if (
+      phase.name === 'summary' &&
+      stats?.lastResults &&
+      stats.lastResults.length > 0
+    ) {
+      return formatQuizShareText({
+        dateKey: today,
+        isDaily: true,
+        results: stats.lastResults,
+        streak: stats.streak,
+        shareUrl: window.location.origin,
+      })
+    }
+    return ''
   }
 
   const copyShare = async () => {
@@ -306,10 +331,27 @@ export function DailyQuizModal() {
               上次成績：{stats.lastScore ?? 0}／
               {(stats.lastResults ?? []).length || '—'}
             </p>
+            {stats.lastResults && stats.lastResults.length > 0 ? (
+              <p
+                className="daily-quiz__summary-line"
+                aria-label={`作答結果：答對 ${stats.lastResults.filter(Boolean).length} 題，共 ${stats.lastResults.length} 題`}
+              >
+                {stats.lastResults.map((ok) => (ok ? '🟩' : '🟥')).join('')}
+              </p>
+            ) : null}
             <p className="daily-quiz__summary-line">
               連續挑戰 {stats.streak} 天（最佳 {stats.bestStreak} 天）
             </p>
             <div className="daily-quiz__actions">
+              {stats.lastResults && stats.lastResults.length > 0 ? (
+                <button
+                  type="button"
+                  className="daily-quiz__secondary"
+                  onClick={() => void copyShare()}
+                >
+                  複製成績
+                </button>
+              ) : null}
               <button
                 type="button"
                 className="daily-quiz__primary"
@@ -325,6 +367,11 @@ export function DailyQuizModal() {
                 重玩今日題目
               </button>
             </div>
+            {shareStatus ? (
+              <p className="daily-quiz__hint" role="status" aria-live="polite">
+                {shareStatus}
+              </p>
+            ) : null}
           </div>
         ) : null}
 
@@ -333,6 +380,12 @@ export function DailyQuizModal() {
             <p className="daily-quiz__summary-title">
               本輪 {phase.results.filter(Boolean).length}／
               {phase.results.length} 題正確
+            </p>
+            <p
+              className="daily-quiz__summary-line"
+              aria-label={`作答結果：答對 ${phase.results.filter(Boolean).length} 題，共 ${phase.results.length} 題`}
+            >
+              {phase.results.map((ok) => (ok ? '🟩' : '🟥')).join('')}
             </p>
             <ul className="daily-quiz__review">
               {phase.questions.map((q, i) => (
