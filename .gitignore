@@ -60,3 +60,8 @@ reports/quotes-audit.json
 # 俾使用者在主力工作區仍可自行選用其他模型。
 .opencode/
 
+
+# 全站搜尋索引：由 scripts/build_search_index.ts 於建置時生成（npm run build
+# 已先行跑 build:search），屬可重現產物，不入庫——檔內含簡繁對映表（s2t 鍵
+# 就是簡體字本身），入庫會被 agent-selfcheck 判硬傷。需要時跑 npm run build:search。
+public/search-index.json

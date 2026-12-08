@@ -1188,6 +1188,22 @@
     min-height: var(--tap-min);
   }
 
+  /* 全站搜尋視窗：窄屏收窄外距，可點控件補至 --tap-min。 */
+  .gsearch {
+    padding: 0.45rem;
+  }
+
+  .gsearch__close,
+  .gsearch__clear,
+  .gsearch__filter {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  .gsearch__row {
+    min-height: var(--tap-min);
+  }
+
   /* 底圖標題分兩行：地名一行、快照與操作提示一行。原本單行 + ellipsis
      在 390px 下最長要 564px（日本列島地勢），地名被攔腰截斷。 */
   .map-2d__basemap-title {

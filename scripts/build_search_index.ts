@@ -1,0 +1,654 @@
+/**
+ * 全站搜尋索引產物器（npm run build:search）。
+ *
+ * 把所有時代的事件、人物、成語攞埋一齊，寫出 public/search-index.json，
+ * 俾前端 ⌘K 全站搜尋用（src/lib/globalSearch.ts）。
+ * 產物屬可重現建置輸出，已列入 .gitignore（檔內 s2t 表嘅鍵就係簡體字本身，
+ * 入庫會被 agent-selfcheck 判硬傷）；npm run build 會先行跑本腳本。
+ *
+ * 資料來源分兩類：
+ * - JSON 檔（src/data、src/sengoku/data、src/chengyu/data）直接讀；
+ * - TypeScript 檔（各時代的 packs 同數據檔）用 rolldown 打包一個入門檔
+ *   再 import——repo 的數據檔 import 全部唔帶副檔名，Node 的型別剝離
+ *   解唔到呢啲路徑，所以借用倉庫已有的打包器。
+ *
+ * 輸出格式（v1）：
+ *   { v, counts: { total, ev, pe, cy, byTopic }, s2t, items: SearchItem[] }
+ *   item: { k: 'ev'|'pe'|'cy', t, e, y, n, s?, f?, c? }
+ * 繁簡映射 s2t 由 scripts/audit-chars.ts 的 HARD 表解析，保持單一來源；
+ * 本檔原始碼不含任何簡體字或日文新字（映射內容喺運行時先至入內）。
+ *
+ * 收錄口徑（索引嘅嘢以網站渲染得到為原則，戰國溢出事件見下條例外）：
+ * - 事件／人物掛喺「渲染佢嘅模組」所屬槽位：三國 JSON 行 sanguo、戰國 JSON 行
+ *   sengoku（1573 起除外，見下）、平安／幕末行佢自己嘅槽、各 pack 行 pack id
+ *   對應嘅槽。 Imperial 人物跟 ImperialPeople 嘅規則：DEPTH_PEOPLE 有該時代
+ *   就成組取代 pack people。
+ * - 戰國 JSON 有 18 條 1573–1615 嘅事件（SengokuYearContext 夾 1467–1572，
+ *   呢啲喺戰國槽渲染唔到，安土／江戶模組亦唔讀呢份 JSON）：1573 起照掛
+ *   安土桃山／江戶（max-from 規則）——搜尋應該搵到佢哋，而落地嘅時代
+ *   年份係啱嘅；同 azuchi／edo pack 撞名嘅（本能寺之變、山崎之戰、
+ *   小田原征伐、關原之戰 4 條）由 pack 版優先（dedup key k|t|e|n，
+ *   pack 先落），淨落 14 條。
+ * - 成語：zh 行中國軌、jp 行日本軌、shared 行中國軌（五條 shared 嘅年份全部
+ *   落喺中國槽窗口；日本軌只覆蓋到 589／604 兩條，取主軌道免得 doubles）。
+ *   井中之蛙（jp，前300）喺任何日本槽窗口之外，退返第一個槽（古墳）。
+ */
+import { build } from 'rolldown'
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+
+const REPO = resolve(import.meta.dirname, '..')
+const SRC = join(REPO, 'src')
+const OUT = join(REPO, 'public', 'search-index.json')
+const HARD_FILE = join(REPO, 'scripts', 'audit-chars.ts')
+
+/** 索引上限：事件／人物／成語的內文與附註裁剪長度（字元）。 */
+const SNIPPET_MAX = 55
+const META_MAX = 60
+const SIZE_LIMIT = 700 * 1024
+
+// ---------------------------------------------------------------------------
+// 時代槽位（照抄 src/state/TopicContext.tsx 的 COUNTRY_ERA_SLOTS 年界；
+// 搜尋結果的 e 必須是槽位 id，前端用佢搵 eraSlotsForTopic）。
+// 戰國槽用 SengokuYearContext 的真實窗口 1467–1572（1573 起屬安土桃山）。
+// ---------------------------------------------------------------------------
+
+interface Slot {
+  id: string
+  from: number
+  to: number
+}
+
+const CHINA_SLOTS: Slot[] = [
+  { id: 'xia', from: -2070, to: -1601 },
+  { id: 'shang', from: -1600, to: -1047 },
+  { id: 'xizhou', from: -1046, to: -771 },
+  { id: 'chunqiu', from: -770, to: -476 },
+  { id: 'zhanguo', from: -475, to: -221 },
+  { id: 'qin', from: -221, to: -207 },
+  { id: 'han', from: -206, to: 183 },
+  { id: 'sanguo', from: 184, to: 280 },
+  { id: 'jin', from: 280, to: 316 },
+  { id: 'nanbei', from: 304, to: 589 },
+  { id: 'sui', from: 581, to: 618 },
+  { id: 'tang', from: 618, to: 907 },
+  { id: 'wudai', from: 907, to: 960 },
+  { id: 'liaosong', from: 960, to: 1279 },
+  { id: 'yuanmingqing', from: 1271, to: 1911 },
+  { id: 'minguo', from: 1912, to: 1949 },
+  { id: 'civilwar', from: 1945, to: 1949 },
+  { id: 'prc', from: 1949, to: 2026 },
+]
+
+const JAPAN_SLOTS: Slot[] = [
+  { id: 'kofun', from: 250, to: 537 },
+  { id: 'asuka', from: 538, to: 710 },
+  { id: 'nara', from: 710, to: 794 },
+  { id: 'heian', from: 794, to: 1185 },
+  { id: 'kamakura', from: 1185, to: 1333 },
+  { id: 'muromachi', from: 1336, to: 1467 },
+  { id: 'sengoku', from: 1467, to: 1572 },
+  { id: 'azuchi', from: 1573, to: 1603 },
+  { id: 'edo', from: 1603, to: 1868 },
+  { id: 'bakumatsu', from: 1853, to: 1868 },
+  { id: 'modern', from: 1868, to: 2026 },
+]
+
+const KOREA_SLOTS: Slot[] = [
+  { id: 'koancient', from: -108, to: 668 },
+  { id: 'kogoryeo', from: 668, to: 1392 },
+  { id: 'kojoseon', from: 1392, to: 1897 },
+  { id: 'komodern', from: 1897, to: 2026 },
+]
+
+const THAILAND_SLOTS: Slot[] = [
+  { id: 'thsukhothai', from: 1238, to: 1351 },
+  { id: 'thayutthaya', from: 1438, to: 1767 },
+  { id: 'thchakri', from: 1782, to: 1909 },
+  { id: 'thmodern', from: 1932, to: 1997 },
+]
+
+const VIETNAM_SLOTS: Slot[] = [
+  { id: 'vnnorth', from: -111, to: 1009 },
+  { id: 'vndynasty', from: 1010, to: 1802 },
+  { id: 'vnnguyen', from: 1802, to: 1945 },
+  { id: 'vnmodern', from: 1945, to: 1990 },
+]
+
+const MALAYSIA_SLOTS: Slot[] = [
+  { id: 'mymalacca', from: 1400, to: 1511 },
+  { id: 'mycolonial', from: 1511, to: 1941 },
+  { id: 'mymerdeka', from: 1941, to: 1965 },
+  { id: 'mymodern', from: 1965, to: 2026 },
+]
+
+const ALL_SLOTS = new Map<string, Slot>()
+for (const slot of [
+  ...CHINA_SLOTS,
+  ...JAPAN_SLOTS,
+  ...KOREA_SLOTS,
+  ...THAILAND_SLOTS,
+  ...VIETNAM_SLOTS,
+  ...MALAYSIA_SLOTS,
+]) {
+  ALL_SLOTS.set(slot.id, slot)
+}
+
+/** 國家主題 → 槽位 id 集合（同 TopicContext 的 COUNTRY_ERA_SLOTS 一致）。 */
+const COUNTRY_SLOT_IDS: Record<string, string[]> = {
+  china: CHINA_SLOTS.map((s) => s.id),
+  japan: JAPAN_SLOTS.map((s) => s.id),
+  korea: KOREA_SLOTS.map((s) => s.id),
+  thailand: THAILAND_SLOTS.map((s) => s.id),
+  vietnam: VIETNAM_SLOTS.map((s) => s.id),
+  malaysia: MALAYSIA_SLOTS.map((s) => s.id),
+}
+
+/**
+ * 年份 → 時代槽位。規則同 App.tsx 的 TopicRoot 切換一致：所有包含呢年的
+ * 槽位入面，取開始年最大嗰個（例如 280 年屬晉、581 年屬隋、1945 年屬
+ * 國共內戰）。冇任何槽位包含就退返該國最邊一個槽（開頭前退首槽、
+ * 結尾後退尾槽）。
+ */
+function slotForYear(topic: string, year: number): Slot {
+  const ids = COUNTRY_SLOT_IDS[topic]
+  if (!ids) throw new Error(`unknown topic: ${topic}`)
+  let best: Slot | null = null
+  for (const id of ids) {
+    const slot = ALL_SLOTS.get(id) as Slot
+    if (year >= slot.from && year <= slot.to) {
+      if (!best || slot.from > best.from) best = slot
+    }
+  }
+  if (best) return best
+  const first = ALL_SLOTS.get(ids[0]) as Slot
+  const last = ALL_SLOTS.get(ids[ids.length - 1]) as Slot
+  return year < first.from ? first : last
+}
+
+/** 把年份夾進槽位窗口（人物落地年用，資料超界時收返入窗口）。 */
+function clampToSlot(slot: Slot, year: number): number {
+  return Math.min(Math.max(year, slot.from), slot.to)
+}
+
+// ---------------------------------------------------------------------------
+// 繁簡映射：解析 audit-chars.ts 的 HARD 表（鍵為簡體或日文新字、值為正體字）。
+// 唔改 audit-chars.ts，只讀佢做單一來源。 HARD 表把簡體字同日文新字
+// 都對映返正體，所以前端 normalizeQuery 攞佢做字形歸一。
+// ---------------------------------------------------------------------------
+
+function loadHardMap(): Record<string, string> {
+  const text = readFileSync(HARD_FILE, 'utf8')
+  const start = text.indexOf('const HARD')
+  if (start < 0) throw new Error('audit-chars.ts: 搵唔到 HARD 表')
+  const body = text.slice(start)
+  // 表喺第一個頂層 } 收結（其後係 HARD_WORDS 等其他常量）
+  const end = body.indexOf('\n}')
+  if (end < 0) throw new Error('audit-chars.ts: HARD 表冇收結')
+  const src = body.slice(0, end)
+  const map: Record<string, string> = {}
+  // 逐個配對抽：'key' 或裸 CJK 字元 key，後接 : 'value'；只收單字對
+  const pair = /(?:'([^']+)'|([㐀-鿿]))\s*:\s*'([^']+)'/g
+  let m: RegExpExecArray | null
+  while ((m = pair.exec(src))) {
+    const key = m[1] ?? m[2]
+    const value = m[3]
+    if (key && value && key.length === 1 && value.length === 1) {
+      map[key] = value
+    }
+  }
+  if (Object.keys(map).length < 100) {
+    throw new Error('HARD 表解析過少，regex 可能失效')
+  }
+  return map
+}
+
+// ---------------------------------------------------------------------------
+// 條目型別（同各數據檔的 interface 對得埋；呢度結構 typing 用最闊嘅欄位）
+// ---------------------------------------------------------------------------
+
+interface EvLike {
+  id: string
+  year: number
+  title: string
+  desc?: string
+  location?: string
+  critical?: boolean
+}
+
+interface PeLike {
+  id?: string
+  name: string
+  birth?: number
+  death?: number
+  activeFrom?: number
+  activeTo?: number
+  faction?: string
+  role?: string
+  summary?: string
+  /** 三國／戰國 JSON 人物先有：勢力任期 */
+  faction_by_year?: { faction?: string; from: number; to: number | null }[]
+}
+
+interface CyLike {
+  id: string
+  lemma: string
+  meaningZhHant?: string
+  eraLink?: { year?: number }
+  source?: { cite?: string }
+  locale?: string
+}
+
+interface SearchItem {
+  k: 'ev' | 'pe' | 'cy'
+  t: string
+  e: string
+  y: number
+  n: string
+  s?: string
+  f?: string
+  c?: number
+}
+
+function clip(text: string | undefined, max: number): string | undefined {
+  if (!text) return undefined
+  const trimmed = text.replace(/\s+/g, ' ').trim()
+  if (!trimmed) return undefined
+  return trimmed.length > max
+    ? `${trimmed.slice(0, max - 1)}…`
+    : trimmed
+}
+
+/** f 欄：事件用地點、人物用「勢力・身分」、成語用出處。 */
+function metaOf(item: SearchItem, raw: unknown): string | undefined {
+  if (item.k === 'pe') {
+    const pe = raw as PeLike
+    const faction =
+      pe.faction ?? pe.faction_by_year?.[0]?.faction ?? undefined
+    const parts = [faction, pe.role].filter(
+      (p): p is string => typeof p === 'string' && p.length > 0,
+    )
+    return clip(parts.join('・'), META_MAX)
+  }
+  if (item.k === 'cy') {
+    const cy = raw as CyLike
+    return clip(cy.source?.cite, META_MAX)
+  }
+  const ev = raw as EvLike
+  return clip(ev.location, META_MAX)
+}
+
+/**
+ * 人物落地年（只用嚟導航，唔係傳記年份）：出生年優先；冇 birth 就用
+ * activeFrom/activeTo 中點；再冇就用勢力任期最寬嗰段嘅中點；最後退槽位起點。
+ */
+function personYear(person: PeLike, slot: Slot): number {
+  if (typeof person.birth === 'number') return person.birth
+  if (
+    typeof person.activeFrom === 'number' &&
+    typeof person.activeTo === 'number' &&
+    person.activeTo >= person.activeFrom
+  ) {
+    return Math.round((person.activeFrom + person.activeTo) / 2)
+  }
+  const tenures = person.faction_by_year ?? []
+  if (tenures.length) {
+    let widest: { from: number; to: number } | null = null
+    for (const t of tenures) {
+      const to = typeof t.to === 'number' ? t.to : slot.to
+      if (to < t.from) continue
+      if (!widest || to - t.from > widest.to - widest.from) {
+        widest = { from: t.from, to }
+      }
+    }
+    if (widest) return Math.round((widest.from + widest.to) / 2)
+  }
+  return slot.from
+}
+
+// ---------------------------------------------------------------------------
+// 打包 TS 數據檔：寫一個入門檔（import 全部用檔案 URL），用 rolldown 打包
+// 再做 import。JSON 檔不入內——直接讀，省打包時間。
+// ---------------------------------------------------------------------------
+
+/** [匯出名, 相對 src 路徑]；pack id 對槽位 id 嘅翻譯喺 packToSlot。 */
+const TS_IMPORTS: [string, string][] = [
+  ['ZHOU_TIMELINE', 'zhou/data/timeline.ts'],
+  ['ZHOU_PEOPLE', 'zhou/data/people.ts'],
+  ['QINHAN_TIMELINE', 'qinhan/data/timeline.ts'],
+  ['QINHAN_PEOPLE', 'qinhan/data/people.ts'],
+  ['HEIAN_EVENTS', 'heian/data/history.ts'],
+  ['HEIAN_PEOPLE', 'heian/data/history.ts'],
+  ['BAKUMATSU_EVENTS', 'bakumatsu/data/history.ts'],
+  ['BAKUMATSU_PEOPLE', 'bakumatsu/data/history.ts'],
+  ['DEPTH_EVENTS', 'imperial/data/depth.ts'],
+  ['DEPTH_PEOPLE', 'imperial/data/depth.ts'],
+  ['KOFUN_PACK', 'japanEras/packs/kofunPack.ts'],
+  ['ASUKA_PACK', 'japanEras/packs/asukaPack.ts'],
+  ['NARA_PACK', 'japanEras/packs/naraPack.ts'],
+  ['KAMAKURA_PACK', 'japanEras/packs/kamakuraPack.ts'],
+  ['MUROMACHI_PACK', 'japanEras/packs/muromachiPack.ts'],
+  ['AZUCHI_PACK', 'japanEras/packs/azuchiPack.ts'],
+  ['EDO_PACK', 'japanEras/packs/edoPack.ts'],
+  ['MODERN_JAPAN_PACK', 'japanEras/packs/modernJapanPack.ts'],
+  ['JIN_PACK', 'imperial/data/jinPack.ts'],
+  ['NANBEI_PACK', 'imperial/data/nanbeiPack.ts'],
+  ['SUI_PACK', 'imperial/data/suiPack.ts'],
+  ['TANG_PACK', 'imperial/data/tangPack.ts'],
+  ['WUDAI_PACK', 'imperial/data/wudaiPack.ts'],
+  ['LIAOSONG_PACK', 'imperial/data/liaosongPack.ts'],
+  ['YUAN_MING_QING_PACK', 'imperial/data/yuanMingQingPack.ts'],
+  ['MINGUO_PACK', 'imperial/data/minguoPack.ts'],
+  ['CIVIL_WAR_PACK', 'imperial/data/civilWarPack.ts'],
+  ['PRC_PACK', 'imperial/data/prcPack.ts'],
+  ['KOANCIENT_PACK', 'countries/korea/koancientPack.ts'],
+  ['KOGORYEO_PACK', 'countries/korea/kogoryeoPack.ts'],
+  ['KOJOSEON_PACK', 'countries/korea/kojoseonPack.ts'],
+  ['KOMODERN_PACK', 'countries/korea/komodernPack.ts'],
+  ['THSUKHOTHAI_PACK', 'countries/thailand/thsukhothaiPack.ts'],
+  ['THAYUTTHAYA_PACK', 'countries/thailand/thayutthayaPack.ts'],
+  ['THCHAKRI_PACK', 'countries/thailand/thchakriPack.ts'],
+  ['THMODERN_PACK', 'countries/thailand/thmodernPack.ts'],
+  ['VNNORTH_PACK', 'countries/vietnam/vnnorthPack.ts'],
+  ['VNDYNASTY_PACK', 'countries/vietnam/vndynastyPack.ts'],
+  ['VNNGUYEN_PACK', 'countries/vietnam/vnnguyenPack.ts'],
+  ['VNMODERN_PACK', 'countries/vietnam/vnmodernPack.ts'],
+  ['MYMALACCA_PACK', 'countries/malaysia/mymalaccaPack.ts'],
+  ['MYCOLONIAL_PACK', 'countries/malaysia/mycolonialPack.ts'],
+  ['MYMERDEKA_PACK', 'countries/malaysia/mymerdekaPack.ts'],
+  ['MYMODERN_PACK', 'countries/malaysia/mymodernPack.ts'],
+]
+
+async function loadTsData(): Promise<Record<string, unknown>> {
+  const dir = mkdtempSync(join(tmpdir(), 'hf-search-index-'))
+  try {
+    // 確認所有來源檔存在，先於打包報錯（錯誤訊息指path）
+    for (const [, rel] of TS_IMPORTS) {
+      const abs = join(SRC, rel)
+      if (!existsSync(abs)) throw new Error(`數據檔唔存在: src/${rel}`)
+    }
+    const lines = TS_IMPORTS.map(
+      ([name, rel]) =>
+        `export { ${name} } from ${JSON.stringify(
+          pathToFileURL(join(SRC, rel)).href,
+        )}`,
+    )
+    const entry = join(dir, 'entry.ts')
+    writeFileSync(entry, `${lines.join('\n')}\n`)
+    const outDir = join(dir, 'dist')
+    await build({
+      input: entry,
+      cwd: REPO,
+      output: {
+        format: 'es',
+        dir: outDir,
+        entryFileNames: '[name].mjs',
+      },
+    })
+    const mod = (await import(
+      pathToFileURL(join(outDir, 'entry.mjs')).href
+    )) as Record<string, unknown>
+    return mod
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+function readJson<T>(rel: string): T {
+  return JSON.parse(readFileSync(join(REPO, rel), 'utf8')) as T
+}
+
+// ---------------------------------------------------------------------------
+// 主流程
+// ---------------------------------------------------------------------------
+
+interface PackLike {
+  id: string
+  events?: EvLike[]
+  people?: PeLike[]
+}
+
+function main(): void {
+  void (async () => {
+    const hard = loadHardMap()
+    const ts = await loadTsData()
+
+    const items: SearchItem[] = []
+    const seen = new Set<string>()
+
+    function add(item: SearchItem, raw: unknown): void {
+      const key = `${item.k}|${item.t}|${item.e}|${item.n}`
+      if (seen.has(key)) return
+      seen.add(key)
+      const snippet = clip(
+        item.k === 'cy'
+          ? (raw as CyLike).meaningZhHant
+          : item.k === 'pe'
+            ? (raw as PeLike).summary
+            : (raw as EvLike).desc,
+        SNIPPET_MAX,
+      )
+      if (snippet) item.s = snippet
+      const meta = metaOf(item, raw)
+      if (meta) item.f = meta
+      item.c = item.c === 1 ? 1 : undefined
+      items.push(item)
+    }
+
+    function addEvent(
+      ev: EvLike,
+      topic: string,
+      slotId: string,
+      year = ev.year,
+    ): void {
+      add(
+        {
+          k: 'ev',
+          t: topic,
+          e: slotId,
+          y: year,
+          n: ev.title,
+          c: ev.critical === true ? 1 : undefined,
+        },
+        ev,
+      )
+    }
+
+    function addPerson(person: PeLike, topic: string, slot: Slot): void {
+      add(
+        {
+          k: 'pe',
+          t: topic,
+          e: slot.id,
+          y: clampToSlot(slot, personYear(person, slot)),
+          n: person.name,
+        },
+        person,
+      )
+    }
+
+    // pack id → 槽位 id 對照（MODERN_JAPAN_PACK 的 pack id 係 'modern-japan'，
+    // 槽位 id 係 'modern'；其餘 pack id 同槽位 id 完全一致）。
+    const packToSlot: Record<string, string> = {
+      'modern-japan': 'modern',
+    }
+    // 槽位 id → 所屬主題（照 COUNTRY_SLOT_IDS 反查）
+    const slotTopic = new Map<string, string>()
+    for (const [topic, ids] of Object.entries(COUNTRY_SLOT_IDS)) {
+      for (const id of ids) slotTopic.set(id, topic)
+    }
+
+    // ---- 1. pack（日本八＋imperial 十＋四國十六）--------------------------
+    // pack 先落：同名的話 pack 版（網站真正渲染嗰版）喺 dedup 入面贏。
+    const depthEvents = ts.DEPTH_EVENTS as Record<string, EvLike[]>
+    const depthPeople = ts.DEPTH_PEOPLE as Record<string, PeLike[]>
+    for (const [name] of TS_IMPORTS) {
+      if (!name.endsWith('_PACK')) continue
+      const pack = ts[name] as PackLike
+      const slotId = packToSlot[pack.id] ?? pack.id
+      const slot = ALL_SLOTS.get(slotId)
+      const topic = slotTopic.get(slotId)
+      if (!slot || !topic) {
+        throw new Error(`pack ${name}: 對唔上槽位 ${pack.id}`)
+      }
+      for (const ev of pack.events ?? []) addEvent(ev, topic, slotId)
+      // ImperialPeople：DEPTH_PEOPLE 有呢個時代就成組取代 pack people
+      const people =
+        topic === 'china' && depthPeople[slotId]?.length
+          ? depthPeople[slotId]
+          : pack.people ?? []
+      for (const person of people) addPerson(person, topic, slot)
+    }
+
+    // ---- 2. imperial DEPTH_EVENTS（九個時代；civilwar 無 depth）-----------
+    for (const slotId of Object.keys(depthEvents)) {
+      if (!ALL_SLOTS.has(slotId)) {
+        throw new Error(`DEPTH_EVENTS 鍵唔係槽位 id: ${slotId}`)
+      }
+      for (const ev of depthEvents[slotId]) {
+        addEvent(ev, 'china', slotId)
+      }
+    }
+
+    // ---- 3. 事件：JSON 兩份（三國、戰國）----------------------------------
+    const src3k = readJson<EvLike[]>('src/data/timeline.json')
+    for (const ev of src3k) addEvent(ev, 'china', 'sanguo')
+
+    // 戰國 JSON：1572 以內行 sengoku；1573 起嘅先擱低，等 pack 落完先改掛。
+    const sengoku = readJson<EvLike[]>('src/sengoku/data/timeline.json')
+    const sengokuOverflow: EvLike[] = []
+    for (const ev of sengoku) {
+      if (ev.year > 1572) sengokuOverflow.push(ev)
+      else addEvent(ev, 'japan', 'sengoku')
+    }
+
+    // ---- 4. 事件：TS 數據檔（周、秦漢、平安、幕末）------------------------
+    // 周、秦漢嘅事件跨槽（春秋／戰國、秦／漢），按年slotForYear。
+    for (const ev of ts.ZHOU_TIMELINE as EvLike[]) {
+      addEvent(ev, 'china', slotForYear('china', ev.year).id)
+    }
+    for (const ev of ts.QINHAN_TIMELINE as EvLike[]) {
+      addEvent(ev, 'china', slotForYear('china', ev.year).id)
+    }
+    // 平安（794–1185）同幕末（1853–1868）各自一個槽；幕末有一條 1869
+    // （箱館·五稜郭）超界，照實保留年份，落地時 app 自己夾。
+    for (const ev of ts.HEIAN_EVENTS as EvLike[]) {
+      addEvent(ev, 'japan', 'heian')
+    }
+    for (const ev of ts.BAKUMATSU_EVENTS as EvLike[]) {
+      addEvent(ev, 'japan', 'bakumatsu')
+    }
+
+    // ---- 5. 戰國 JSON 溢出事件（1573–1615）--------------------------------
+    // slotForYear 會將 1573 起嘅年分派俾安土桃山／江戶；同 pack 撞名嘅
+    // （本能寺之變、山崎之戰、小田原征伐、關原之戰）已經喺第 1 步入咗
+    // seen，呢度自動跳過。
+    for (const ev of sengokuOverflow) {
+      addEvent(ev, 'japan', slotForYear('japan', ev.year).id)
+    }
+
+    // ---- 6. 人物：JSON 兩份（三國、戰國）----------------------------------
+    // 三國人物只有三國槽渲染、戰國人物只有戰國槽渲染：固定槽位，
+    // 落地年夾入窗口。
+    const sanguoSlot = ALL_SLOTS.get('sanguo') as Slot
+    for (const person of readJson<PeLike[]>('src/data/people.json')) {
+      addPerson(person, 'china', sanguoSlot)
+    }
+    const sengokuSlot = ALL_SLOTS.get('sengoku') as Slot
+    for (const person of readJson<PeLike[]>(
+      'src/sengoku/data/people.json',
+    )) {
+      addPerson(person, 'japan', sengokuSlot)
+    }
+
+    // ---- 7. 人物：TS 數據檔（周、秦漢、平安、幕末）------------------------
+    // 周、秦漢人物跨槽（用 activeFrom/activeTo 中點定時代）。
+    for (const person of ts.ZHOU_PEOPLE as PeLike[]) {
+      const probe = personYear(person, CHINA_SLOTS[0])
+      addPerson(person, 'china', slotForYear('china', probe))
+    }
+    for (const person of ts.QINHAN_PEOPLE as PeLike[]) {
+      const probe = personYear(person, CHINA_SLOTS[0])
+      addPerson(person, 'china', slotForYear('china', probe))
+    }
+    // 平安、幕末人物各自歸本槽（最澄 birth 767 都算平安人物，佢喺平安槽
+    // 794 年起就渲染到）。
+    const heianSlot = ALL_SLOTS.get('heian') as Slot
+    for (const person of ts.HEIAN_PEOPLE as PeLike[]) {
+      addPerson(person, 'japan', heianSlot)
+    }
+    const bakumatsuSlot = ALL_SLOTS.get('bakumatsu') as Slot
+    for (const person of ts.BAKUMATSU_PEOPLE as PeLike[]) {
+      addPerson(person, 'japan', bakumatsuSlot)
+    }
+
+    // ---- 8. 成語 ----------------------------------------------------------------
+    const idioms = readJson<CyLike[]>('src/chengyu/data/idioms.json')
+    for (const cy of idioms) {
+      const year = cy.eraLink?.year
+      if (typeof year !== 'number') continue
+      // locale：zh 行中國軌、jp 行日本軌（filterByYear 嘅 localesForChinaTrack
+      // ／localesForJapanTrack）；shared 兩軌都渲染，但五條 shared 嘅年份全部
+      // 喺中國槽窗口入面，統一歸中國軌（詳見檔頭註解）。
+      const topic = cy.locale === 'jp' ? 'japan' : 'china'
+      const slot = slotForYear(topic, year)
+      add(
+        {
+          k: 'cy',
+          t: topic,
+          e: slot.id,
+          y: year,
+          n: cy.lemma,
+        },
+        cy,
+      )
+    }
+
+    // ---- 排序與輸出 ---------------------------------------------------------
+    items.sort((a, b) =>
+      a.k === b.k
+        ? a.n === b.n
+          ? a.y - b.y
+          : a.n.localeCompare(b.n, 'zh-Hant')
+        : a.k < b.k
+          ? -1
+          : 1,
+    )
+    const byTopic: Record<string, number> = {}
+    for (const topic of Object.keys(COUNTRY_SLOT_IDS)) {
+      byTopic[topic] = items.filter((i) => i.t === topic).length
+    }
+    const counts = {
+      total: items.length,
+      ev: items.filter((i) => i.k === 'ev').length,
+      pe: items.filter((i) => i.k === 'pe').length,
+      cy: items.filter((i) => i.k === 'cy').length,
+      byTopic,
+    }
+    const payload = { v: 1, counts, s2t: hard, items }
+    const json = JSON.stringify(payload)
+    const bytes = Buffer.byteLength(json, 'utf8')
+    if (bytes > SIZE_LIMIT) {
+      throw new Error(
+        `search-index.json 超過 700 KB（而家 ${(bytes / 1024).toFixed(1)} KB）`,
+      )
+    }
+    writeFileSync(OUT, json, 'utf8')
+    console.log(
+      `search-index.json：${items.length} 條（ev ${counts.ev} / pe ${counts.pe} / cy ${counts.cy}），${(bytes / 1024).toFixed(1)} KB`,
+    )
+  })().catch((err) => {
+    console.error(err instanceof Error ? err.message : err)
+    process.exitCode = 1
+  })
+}
+
+main()

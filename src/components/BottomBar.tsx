@@ -25,7 +25,7 @@ import {
   useTopic,
   type AppTopic,
 } from '../state/TopicContext'
-import { openPortraitGallery } from '../lib/uiEvents'
+import { openGlobalSearch, openPortraitGallery } from '../lib/uiEvents'
 import { DifficultyControl } from './DifficultyControl'
 
 type Panel = 'search' | 'bookmarks' | null
@@ -360,6 +360,14 @@ export function BottomBar() {
           onClick={openPortraitGallery}
         >
           圖鑑
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟全站搜尋"
+          onClick={openGlobalSearch}
+        >
+          全站搜尋
         </button>
         <button
           type="button"
