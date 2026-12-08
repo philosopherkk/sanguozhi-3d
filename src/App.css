@@ -5074,3 +5074,276 @@ html[data-theme='light'] .gsearch__filter.is-active {
   font-size: 0.85rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
+
+/* ── 同年亞洲對照（快捷鍵 T 或底欄「同年」開啟） ──
+   與全站搜尋共用 search-index.json 的同一份快取，零額外下載。
+   版式跟 .gsearch 同族：深色半透明背景＋置中面板；
+   z-index 80 要壓過底欄（60）與國家總覽（70）。 */
+.sameyear {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.sameyear__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.sameyear__panel {
+  position: relative;
+  z-index: 1;
+  width: min(42rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.sameyear__panel:focus {
+  outline: none;
+}
+
+.sameyear__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.sameyear__head-text {
+  min-width: 0;
+}
+
+.sameyear__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.sameyear__sub {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.sameyear__close {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.sameyear__windows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem 0.2rem;
+}
+
+.sameyear__window {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sameyear__window.is-active {
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.22);
+  color: var(--accent);
+}
+
+html[data-theme='light'] .sameyear__window.is-active {
+  background: #efe0bd;
+  color: #1c1914;
+  border-color: #6d4c2a;
+}
+
+.sameyear__summary {
+  margin: 0;
+  padding: 0.35rem 1.1rem 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.sameyear__body {
+  padding: 0 0.55rem 0.55rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sameyear__group {
+  margin: 0 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.sameyear__group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.sameyear__group-count {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.sameyear__list {
+  margin: 0;
+  padding: 0.3rem;
+  list-style: none;
+}
+
+.sameyear__row {
+  display: block;
+  width: 100%;
+  font-family: var(--font-ui);
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sameyear__row:hover {
+  background: var(--bg-deep);
+}
+
+.sameyear__row-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+}
+
+.sameyear__era {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-muted);
+}
+
+.sameyear__year {
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.sameyear__delta {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-muted);
+}
+
+/* 恰好同年的徽章加重：這是本對照的核心資訊。 */
+.sameyear__delta--same {
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.3);
+  color: var(--ink);
+}
+
+html[data-theme='light'] .sameyear__delta--same {
+  background: #efe0bd;
+  border-color: #6d4c2a;
+}
+
+.sameyear__critical {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: rgba(196, 165, 116, 0.3);
+  color: var(--ink);
+}
+
+.sameyear__title {
+  font-weight: 600;
+}
+
+.sameyear__snippet {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.sameyear__empty {
+  margin: 0 0.55rem 0.6rem;
+  padding: 0.6rem;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.sameyear__empty p {
+  margin: 0 0 0.4rem;
+}
+
+.sameyear__empty-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sameyear__toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottombar-h, 3rem) + 0.6rem);
+  transform: translateX(-50%);
+  z-index: 81;
+  max-width: min(90vw, 30rem);
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
