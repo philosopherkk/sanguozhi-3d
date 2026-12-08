@@ -41,6 +41,7 @@ const BLOCKING_SELECTORS = [
   '.event-detail',
   '.story-tours-modal',
   '.atlas-export',
+  '.daily-quiz',
 ]
 
 function blockingModalOpen(): boolean {

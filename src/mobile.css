@@ -1384,3 +1384,33 @@
     min-height: var(--tap-min);
   }
 }
+
+/* ── 每日歷史挑戰（窄屏）──
+   面板貼滿可用高度（dvh，並預留底欄與主頁指示條的安全區）；
+   所有按鈕補到 --tap-min 按擊區。 */
+@media (max-width: 760px) {
+  .daily-quiz {
+    padding: 0.5rem;
+    padding-bottom: calc(0.5rem + var(--safe-bottom));
+  }
+
+  .daily-quiz__panel {
+    max-height: calc(100dvh - 1rem - var(--safe-bottom));
+  }
+
+  .daily-quiz__close,
+  .daily-quiz__choice,
+  .daily-quiz__primary,
+  .daily-quiz__secondary,
+  .daily-quiz__link {
+    min-height: var(--tap-min);
+  }
+
+  .daily-quiz__review-item {
+    flex-wrap: wrap;
+  }
+
+  .daily-quiz__link {
+    align-self: flex-start;
+  }
+}

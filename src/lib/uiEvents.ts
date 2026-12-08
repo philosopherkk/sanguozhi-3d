@@ -46,3 +46,10 @@ export function openStoryTours() {
 export function openAtlasExport() {
   window.dispatchEvent(new Event(OPEN_ATLAS_EXPORT_EVENT))
 }
+
+export const OPEN_DAILY_QUIZ_EVENT = 'open-daily-quiz'
+
+/** 開啟每日歷史挑戰（底欄「挑戰」按鈕）。 */
+export function openDailyQuiz() {
+  window.dispatchEvent(new Event(OPEN_DAILY_QUIZ_EVENT))
+}

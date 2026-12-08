@@ -27,6 +27,7 @@ import {
 } from '../state/TopicContext'
 import {
   openAtlasExport,
+  openDailyQuiz,
   openDocumentary,
   openGlobalSearch,
   openPortraitGallery,
@@ -394,6 +395,15 @@ export function BottomBar() {
           onClick={openAtlasExport}
         >
           圖卡
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟每日歷史挑戰"
+          title="每日歷史挑戰"
+          onClick={openDailyQuiz}
+        >
+          挑戰
         </button>
         <button
           type="button"

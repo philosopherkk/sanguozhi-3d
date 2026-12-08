@@ -7,6 +7,7 @@ import { SameYearAsiaModal } from './components/SameYearAsiaModal'
 import { PersonDossierDrawer } from './components/PersonDossierDrawer'
 import { StoryTourPlayer } from './components/StoryTourPlayer'
 import { AtlasExportModal } from './components/AtlasExportModal'
+import { DailyQuizModal } from './components/DailyQuizModal'
 import {
   countryLabelForTopic,
   eraSlotsForTopic,
@@ -776,6 +777,7 @@ function App() {
       <PersonDossierDrawer />
       <StoryTourPlayer />
       <AtlasExportModal />
+      <DailyQuizModal />
       <BottomBar />
     </TopicProvider>
   )
