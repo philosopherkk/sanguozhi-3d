@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   loadSearchIndex,
   type SearchIndex,
 } from '../lib/globalSearch'
 import { OPEN_ATLAS_EXPORT_EVENT } from '../lib/uiEvents'
-import { useTimelineYear } from '../lib/timelineBridge'
+import { useEraRange, useTimelineYear } from '../lib/timelineBridge'
+import { useReadingPrefs, yearLabel } from '../lib/readingPrefs'
 import {
   countryLabelForTopic,
   eraSlotsForTopic,
@@ -16,7 +17,6 @@ import {
   exportCardFilename,
   renderAtlasCardPng,
   type AtlasCardRender,
-  type CardTheme,
 } from '../lib/exportAtlasCard'
 
 /**
@@ -38,14 +38,6 @@ const HIGHER_MODAL_SELECTORS = [
   '.story-tours-modal',
 ].join(',')
 
-/** 文件層級主題 → 圖卡配色主題。 */
-function currentTheme(): CardTheme {
-  if (typeof document === 'undefined') return 'dark'
-  return document.documentElement.dataset.theme === 'light'
-    ? 'light'
-    : 'dark'
-}
-
 /** 現行網址，確保帶齊 ?c=&e=&y=（其餘參數保留；年份未知時不寫 y）。 */
 function buildShareUrl(
   topic: string,
@@ -65,7 +57,10 @@ function buildShareUrl(
 
 export function AtlasExportModal() {
   const { topic, activeEra } = useTopic()
-  const currentYear = useTimelineYear()
+  const eraRange = useEraRange()
+  const urlYear = useTimelineYear()
+  const currentYear = eraRange?.value ?? urlYear
+  const { theme } = useReadingPrefs()
 
   const [open, setOpen] = useState(false)
   const [index, setIndex] = useState<SearchIndex | null>(null)
@@ -121,14 +116,19 @@ export function AtlasExportModal() {
       eraLabel,
       index,
       shareUrl: buildShareUrl(topic, activeEra, currentYear),
-      theme: currentTheme(),
+      theme,
     }).then((result) => {
       if (alive) setRender(result)
     })
     return () => {
       alive = false
     }
-  }, [open, topic, activeEra, currentYear, eraLabel, index])
+  }, [open, topic, activeEra, currentYear, eraLabel, index, theme])
+
+  const previewUrl = useMemo(
+    () => (render ? canvasToPngDataUrl(render.canvas) : null),
+    [render],
+  )
 
   // Esc：較高層視窗開著時不介入
   useEffect(() => {
@@ -221,15 +221,15 @@ export function AtlasExportModal() {
         </header>
         <p className="atlas-export__meta">
           {countryLabelForTopic(topic)}・{eraLabel}・
-          {currentYear === null ? '年代不限' : `${currentYear}年`}
+          {currentYear === null ? '年代不限' : yearLabel(currentYear)}
           <span className="atlas-export__file">{filename}</span>
         </p>
         <div className="atlas-export__preview">
-          {render ? (
+          {previewUrl ? (
             <img
-              src={canvasToPngDataUrl(render.canvas)}
+              src={previewUrl}
               alt={`${countryLabelForTopic(topic)}${eraLabel}${
-                currentYear === null ? '' : `${currentYear}年`
+                currentYear === null ? '' : yearLabel(currentYear)
               }地圖圖卡預覽`}
               width={1200}
               height={675}

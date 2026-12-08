@@ -8,7 +8,8 @@ import type { SearchIndex, SearchItem } from './globalSearch'
  *
  * 圖面擷取的順序與誠實原則：
  * 1. 底圖 <img>（.map-2d__basemap）以 contain 畫入地圖框；
- * 2. 最小的可見 <svg> 覆層（>=120px 寬）克隆後序列化點陣化，疊在同一框位；
+ * 2. 依 DOM 順序擷取可見 <svg> 覆層（>=120px 寬，涵蓋向量底圖與疊層）
+ *    克隆後序列化點陣化，疊在同一框位；
  * 3. 兩者皆無時退回可見的 <canvas>（3D 模式）；
  * 4. 全部失敗如實標記 hasMapCapture=false，並在圖面寫下替代說明，
  *    不偽造「已擷取圖面」。
@@ -265,18 +266,16 @@ function findMapRoot(): HTMLElement | null {
   return document.querySelector<HTMLElement>('.map-2d')
 }
 
-/** 揀選最寬的可見 <svg>（>=120px 寬才有意義）。 */
-function findLargestSvg(root: HTMLElement): SVGSVGElement | null {
-  let best: SVGSVGElement | null = null
-  let bestW = 0
+/** 依 DOM 順序列出所有可見且寬度 >= 120px 的 <svg>（涵蓋向量底圖與疊層）。 */
+function findMapSvgs(root: HTMLElement): SVGSVGElement[] {
+  const out: SVGSVGElement[] = []
   for (const svg of Array.from(root.querySelectorAll('svg'))) {
     const rect = svg.getBoundingClientRect()
-    if (rect.width >= 120 && rect.width > bestW) {
-      best = svg as SVGSVGElement
-      bestW = rect.width
+    if (rect.width >= 120 && rect.height > 0) {
+      out.push(svg as SVGSVGElement)
     }
   }
-  return best
+  return out
 }
 
 /** 可見的 <canvas>（3D 模式的地圖畫布）。 */
@@ -343,11 +342,18 @@ async function drawMapArea(
     const basemap = root.querySelector('img.map-2d__basemap')
     const basemapImg =
       basemap && isVisible(basemap) ? await waitForImage(basemap as HTMLImageElement) : null
-    // 2) 覆層 <svg>
-    const svg = findLargestSvg(root)
-    const svgImg = svg ? await svgMarkupToImage(cloneSvgMarkup(svg) ?? '') : null
+    // 2) 所有可見 <svg>（向量底圖＋勢力與路線疊層，依 DOM 順序）
+    const svgs = findMapSvgs(root)
+    const svgImgs: HTMLImageElement[] = []
+    for (const svg of svgs) {
+      const markup = cloneSvgMarkup(svg)
+      if (!markup) continue
+      const img = await svgMarkupToImage(markup)
+      if (img) svgImgs.push(img)
+    }
     // 3) 3D 模式的 <canvas>
-    const canvasEl = svg || basemapImg ? null : findVisibleCanvas(root)
+    const canvasEl =
+      svgImgs.length > 0 || basemapImg ? null : findVisibleCanvas(root)
 
     if (basemapImg) {
       const rect = containFit(
@@ -358,16 +364,19 @@ async function drawMapArea(
       try {
         ctx.drawImage(basemapImg, rect.x, rect.y, rect.w, rect.h)
         hasMapCapture = true
-        if (svgImg) {
+        for (const svgImg of svgImgs) {
           ctx.drawImage(svgImg, rect.x, rect.y, rect.w, rect.h)
         }
       } catch {
         hasMapCapture = false
       }
-    } else if (svgImg) {
-      const rect = containFit(svgImg.width, svgImg.height, MAP_BOX)
+    } else if (svgImgs.length > 0) {
+      const primary = svgImgs[0]
+      const rect = containFit(primary.width, primary.height, MAP_BOX)
       try {
-        ctx.drawImage(svgImg, rect.x, rect.y, rect.w, rect.h)
+        for (const svgImg of svgImgs) {
+          ctx.drawImage(svgImg, rect.x, rect.y, rect.w, rect.h)
+        }
         hasMapCapture = true
       } catch {
         hasMapCapture = false

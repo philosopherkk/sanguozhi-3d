@@ -91,8 +91,9 @@ export function StoryTourPlayer() {
     setEraForTopic(next.topic, next.era)
     setTopic(next.topic)
     writeTimelineToUrl({ year: next.year, month: null })
-    // 導覽不自動開詳情卡：清掉既有的 ?ev=，新時代掛載時就不會讀到舊事件。
-    writeEventToUrl(null)
+    // 導覽不自動開詳情卡：同時代通知關卡並清參數，跨時代則於掛載前清除 ?ev=。
+    if (sameEra) announceEvent(null)
+    else writeEventToUrl(null)
     pushYear(next.year, slot, sameEra, say)
     if (sameEra && currentYear === next.year) {
       say(`已在 ${slot.label} ${yearLabel(next.year)}。`)
@@ -199,7 +200,7 @@ export function StoryTourPlayer() {
                       {item.subtitle}
                     </span>
                     <span className="story-tour-card__meta">
-                      {item.stops.length} 站・約 {item.durationLabel}
+                      {item.durationLabel}
                     </span>
                   </button>
                 </li>
