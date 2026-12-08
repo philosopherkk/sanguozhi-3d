@@ -97,6 +97,7 @@ export function ScrubberSparklineChart({
           {data.series.map((s) => (
             <Area
               key={s.key}
+              name={s.name}
               type="stepAfter"
               dataKey={s.key}
               stackId="power"
