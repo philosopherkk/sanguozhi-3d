@@ -8,8 +8,8 @@ import { readTimelineFromUrl, writeTimelineToUrl } from './timelineUrl'
  * 規則：
  * - 分享連結帶 `?ev=` 時，現行時代的時間軸掛載後按 id 尋找事件；
  *   找到就開啟詳情，並把年份游標移到該年；找不到就移除該參數。
- * - `?ev=` 只在必要時寫入或移除（replaceState，保留其餘查詢參數）；
- *   點擊事件卡本身不寫入 URL，維持網址整潔。
+ * - 點擊事件卡開啟或關閉詳情時同步寫入／清除 `?ev=`（replaceState，
+ *   保留其餘查詢參數），並透過「複製連結」產生完整分享網址。
  * - 卸載時不清除 `?ev=`：切換時代後，新時代的時間軸會自行讀取此參數
  *   並開啟對應事件；若在卸載時清除，會把為下一個時代寫好的參數洗掉。
  * - `popstate` 時只重讀 `?ev=` 決定開或關，不改寫網址（時代切換由
@@ -32,8 +32,10 @@ export function readEventFromUrl(): string | null {
 export function writeEventToUrl(eventId: string | null): void {
   if (typeof window === 'undefined') return
   const q = new URLSearchParams(window.location.search)
-  if (eventId) q.set('ev', eventId)
+  const clean = eventId?.trim() ?? ''
+  if (clean) q.set('ev', clean)
   else q.delete('ev')
+  q.delete('event')
   const qs = q.toString()
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}`
   if (next !== `${window.location.pathname}${window.location.search}`) {
@@ -41,11 +43,13 @@ export function writeEventToUrl(eventId: string | null): void {
   }
 }
 
-/** 同文件內通知「請開啟此事件」（搜尋結果與同年亞洲視窗使用）。 */
-export function announceEvent(eventId: string): void {
-  if (typeof window === 'undefined' || !eventId) return
+/** 同文件內通知「請開啟或關閉事件詳情」（搜尋結果與同年亞洲視窗使用）。 */
+export function announceEvent(eventId: string | null): void {
+  if (typeof window === 'undefined') return
+  const clean = eventId?.trim() || null
+  writeEventToUrl(clean)
   window.dispatchEvent(
-    new CustomEvent(EVENT_LINK_EVENT, { detail: { id: eventId } }),
+    new CustomEvent(EVENT_LINK_EVENT, { detail: { id: clean } }),
   )
 }
 
@@ -79,6 +83,7 @@ export function writeLevelToUrl(level: ReadingLevel): void {
   if (typeof window === 'undefined') return
   const q = new URLSearchParams(window.location.search)
   q.set('lv', levelToCode(level))
+  q.delete('level')
   const qs = q.toString()
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}`
   if (next !== `${window.location.pathname}${window.location.search}`) {
@@ -100,8 +105,14 @@ export function buildEventShareUrl(params: {
   if (params.year !== undefined && Number.isFinite(params.year)) {
     q.set('y', String(Math.trunc(params.year)))
   }
-  if (params.eventId) q.set('ev', params.eventId)
-  if (params.level) q.set('lv', levelToCode(params.level))
+  if (params.eventId) {
+    q.set('ev', params.eventId)
+    q.delete('event')
+  }
+  if (params.level) {
+    q.set('lv', levelToCode(params.level))
+    q.delete('level')
+  }
   const qs = q.toString()
   return `${window.location.origin}${window.location.pathname}${qs ? `?${qs}` : ''}`
 }
@@ -120,10 +131,7 @@ export interface UseEventDeepLinkResult<T extends { id: string; year: number }> 
   openId: string | null
   /** 依 id 在 items 中尋找事件；找不到或不可開啟回傳 undefined。 */
   openEventById: (id: string | null) => T | undefined
-  /**
-   * 點擊事件卡開啟詳情：只開卡，不寫 URL、不移年份游標，
-   * 維持點擊卡片與從網址開啟兩種路徑各自的原有行為。
-   */
+  /** 點擊事件卡開啟詳情，並將事件 id 寫入網址 `?ev=`。 */
   open: (id: string) => void
   /** 關閉詳情，並移除網址上的 `?ev=`。 */
   closeEvent: () => void
@@ -161,11 +169,14 @@ export function useEventDeepLink<T extends { id: string; year: number }>(
     [findEvent],
   )
 
-  /** 開啟事件時把年份游標移到該年（保留原有月份）。 */
+  /** 開啟事件時把年份游標移到該年（同年時保留原有月份，否則清除月份）。 */
   const syncYear = useCallback((event: { year: number }) => {
     onJumpYearRef.current?.(event.year)
-    const { month } = readTimelineFromUrl()
-    writeTimelineToUrl({ year: event.year, month })
+    const cur = readTimelineFromUrl()
+    writeTimelineToUrl({
+      year: event.year,
+      month: cur.year === event.year ? cur.month : null,
+    })
   }, [])
 
   // 掛載時處理 ?ev=：命中就開啟並移年份；查無此事件就移除殘留參數。
@@ -186,9 +197,17 @@ export function useEventDeepLink<T extends { id: string; year: number }>(
   useEffect(() => {
     if (typeof window === 'undefined') return
     const onEventLink = (ev: Event) => {
-      const detail = (ev as CustomEvent<{ id?: string }>).detail
-      const event = findEvent(detail?.id ?? null)
-      if (!event) return
+      const detail = (ev as CustomEvent<{ id?: string | null }>).detail
+      if (!detail?.id) {
+        setOpenId(null)
+        return
+      }
+      const event = findEvent(detail.id)
+      if (!event) {
+        setOpenId(null)
+        writeEventToUrl(null)
+        return
+      }
       setOpenId(event.id)
       syncYear(event)
     }
@@ -209,10 +228,16 @@ export function useEventDeepLink<T extends { id: string; year: number }>(
     }
   }, [findEvent, syncYear])
 
-  const open = useCallback((id: string) => {
-    const event = findEvent(id)
-    if (event) setOpenId(event.id)
-  }, [findEvent])
+  const open = useCallback(
+    (id: string) => {
+      const event = findEvent(id)
+      if (event) {
+        setOpenId(event.id)
+        writeEventToUrl(event.id)
+      }
+    },
+    [findEvent],
+  )
 
   const closeEvent = useCallback(() => {
     setOpenId(null)

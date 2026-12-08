@@ -26,25 +26,30 @@ export function imperialSearchQuery(title: string): string {
   return title.replace(/^[^：]{1,12}：/, '')
 }
 
-/** 從出處欄抽出《書名》，連到中文維基文庫檢索（去重、依出現順序）。 */
+/** 從出處欄抽出《書名》，連到中文維基文庫檢索（去重、依出現順序，至多三筆）。 */
 export function imperialFurtherReading(
   source: string,
-): { label: string; url: string }[] {
+): { label: string; url: string }[] | undefined {
   const titles = new Set<string>()
   for (const m of source.matchAll(/《([^《》]{1,30})》/g)) {
     const t = m[1]?.trim()
-    if (t) titles.add(t)
+    if (t && t.length >= 2) titles.add(t)
   }
-  return [...titles].map((t) => ({
+  const list = [...titles].slice(0, 3).map((t) => ({
     label: `維基文庫檢索：《${t}》`,
     url: `https://zh.wikisource.org/w/index.php?search=${encodeURIComponent(t)}`,
-  }))}
+  }))
+  return list.length > 0 ? list : undefined
+}
 
 function toDetail(event: ImperialEvent): ClassicDetailContent {
   const elementary = event.desc
   const secondary = event.secondary || event.desc
   const university = event.university || event.secondary || event.desc
   const searchTitle = imperialSearchQuery(event.title)
+  const hasRealQuote = Boolean(event.classicQuote && event.classicQuote.trim())
+  const isParaphrase =
+    !hasRealQuote || Boolean(event.classicSource?.trim().startsWith('意譯'))
   return {
     id: event.id,
     year: event.year,
@@ -56,9 +61,9 @@ function toDetail(event: ImperialEvent): ClassicDetailContent {
       event.factions.map((name) => ({ name, role: '相關勢力' })),
     outcome: event.outcome ?? university,
     outcomeSource: event.outcomeSource,
-    classicQuote: event.classicQuote ?? elementary,
+    classicQuote: hasRealQuote ? event.classicQuote : elementary,
     classicSource: event.classicSource ?? `意譯，據${event.source}`,
-    quoteHeading: event.quoteHeading ?? '意譯',
+    quoteHeading: event.quoteHeading ?? (isParaphrase ? '意譯' : '典籍原文'),
     layers: {
       elementary,
       secondary,
