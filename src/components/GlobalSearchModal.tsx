@@ -89,7 +89,10 @@ export function GlobalSearchModal() {
 
   // 開啟事件（底欄按鈕與快捷鍵共用）
   useEffect(() => {
-    const onOpen = () => setOpen(true)
+    const onOpen = () => {
+      setLoadFailed(false)
+      setOpen(true)
+    }
     window.addEventListener(OPEN_GLOBAL_SEARCH_EVENT, onOpen)
     return () => window.removeEventListener(OPEN_GLOBAL_SEARCH_EVENT, onOpen)
   }, [])
@@ -186,6 +189,7 @@ export function GlobalSearchModal() {
       if (ev.key === 'k' || ev.key === 'K') {
         if (ev.metaKey || ev.ctrlKey) {
           ev.preventDefault()
+          setLoadFailed(false)
           setOpen(true)
         }
         return
@@ -202,6 +206,7 @@ export function GlobalSearchModal() {
         return
       }
       ev.preventDefault()
+      setLoadFailed(false)
       setOpen(true)
     }
     window.addEventListener('keydown', onKey)
@@ -289,7 +294,7 @@ export function GlobalSearchModal() {
             </p>
             <ul className="gsearch__list" ref={listRef}>
               {results.map((item, i) => (
-                <li key={`${item.k}|${item.t}|${item.e}|${item.n}`}>
+                <li key={`${item.k}|${item.t}|${item.e}|${item.y}|${item.n}|${i}`}>
                   <button
                     type="button"
                     data-gsearch-idx={i}
