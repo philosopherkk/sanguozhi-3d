@@ -118,7 +118,7 @@ check(practiceLines[1] === '🟥🟥 0/2', '練習模式成績列')
 check(!practice.includes('連續挑戰'), '練習模式不帶連續天數')
 check(!practice.includes('\n\n'), '無空白列')
 
-/* ── 4. 連續天數規則（以内存 localStorage 模擬） ── */
+/* ── 4. 連續天數規則（以記憶體 localStorage 模擬） ── */
 process.stdout.write('4) 連續天數規則\n')
 const store = new Map()
 globalThis.localStorage = {
@@ -156,6 +156,8 @@ const sample = firstEra
   : ''
 check(sample.includes('<html lang="zh-Hant">'), '時代頁語系為 zh-Hant')
 check(sample.includes('rel="canonical"'), '時代頁帶 canonical')
+check(sample.includes('application/ld+json'), '時代頁帶 JSON-LD 結構化資料')
+check(sample.includes('prefers-color-scheme: dark'), '時代頁支援深色配色')
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
 const urlCount = (sitemap.match(/<url>/g) ?? []).length
 check(urlCount === 92, `站點地圖 92 條 <url>（實得 ${urlCount}）`)
@@ -171,6 +173,7 @@ const manifest = JSON.parse(
 )
 check(typeof manifest.name === 'string' && manifest.name.length > 0, 'manifest 有 name')
 check(manifest.display === 'standalone', 'manifest display 為 standalone')
+check(manifest.orientation === undefined, 'manifest 不鎖定直向')
 check(Array.isArray(manifest.icons) && manifest.icons.length > 0, 'manifest 有圖示')
 check(existsSync(join(REPO, 'public', 'sw.js')), 'public/sw.js 存在')
 try {
