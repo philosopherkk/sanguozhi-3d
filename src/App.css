@@ -4848,3 +4848,229 @@ html[data-theme='light'] .atlas-nav__era.is-active {
   border-color: var(--accent);
   font-weight: 600;
 }
+
+/* ── 全站搜尋視窗（⌘K／Ctrl+K／「/」或底欄「全站搜尋」開啟） ──
+   資料來自建置時產出的 search-index.json。版式跟 .atlas-nav 同族：
+   深色半透明背景＋置中面板；z-index 80 要壓過底欄（60）與國家總覽（70）。 */
+.gsearch {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.gsearch__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.gsearch__panel {
+  position: relative;
+  z-index: 1;
+  width: min(42rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 22px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.gsearch__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.gsearch__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.gsearch__close,
+.gsearch__clear {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.gsearch__search-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem 0.35rem;
+}
+
+.gsearch__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+}
+
+.gsearch__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.35rem 1.1rem 0.5rem;
+}
+
+.gsearch__filter {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gsearch__filter.is-active {
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.22);
+  color: var(--accent);
+}
+
+html[data-theme='light'] .gsearch__filter.is-active {
+  background: #efe0bd;
+  color: #1c1914;
+  border-color: #6d4c2a;
+}
+
+.gsearch__hint {
+  margin: 0;
+  padding: 0 1.1rem 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.gsearch__list {
+  margin: 0;
+  padding: 0 0.55rem 0.55rem;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.gsearch__row {
+  display: block;
+  width: 100%;
+  font-family: var(--font-ui);
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.gsearch__row:hover {
+  background: var(--bg-deep);
+}
+
+.gsearch__row.is-current {
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.16);
+}
+
+.gsearch__row-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+}
+
+.gsearch__kind {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-muted);
+}
+
+.gsearch__title {
+  font-weight: 600;
+}
+
+.gsearch__critical {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 3px;
+  background: rgba(196, 165, 116, 0.3);
+  color: var(--ink);
+}
+
+.gsearch__where {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.gsearch__year {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.gsearch__snippet {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.gsearch__meta {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.gsearch__toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottombar-h, 3rem) + 0.6rem);
+  transform: translateX(-50%);
+  z-index: 81;
+  max-width: min(90vw, 30rem);
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
