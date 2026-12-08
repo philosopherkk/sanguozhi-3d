@@ -147,8 +147,8 @@ export function SameYearAsiaModal() {
     setTopic(itemTopic)
     writeTimelineToUrl({ year: item.y, month: null })
     if (sameEra) {
-      if (eventId) announceEvent(eventId)
-    } else if (eventId) {
+      announceEvent(eventId)
+    } else {
       writeEventToUrl(eventId)
     }
     pushYear(item.y, slot, sameEra, say)
