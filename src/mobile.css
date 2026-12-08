@@ -1298,7 +1298,10 @@
     padding-bottom: calc(1.4rem + var(--safe-bottom));
   }
 
+  .person-dossier__back,
+  .person-dossier__era-btn,
   .person-dossier__event,
+  .person-dossier__idiom,
   .person-dossier__cofigure,
   .person-detail__dossier,
   .person-card__dossier,

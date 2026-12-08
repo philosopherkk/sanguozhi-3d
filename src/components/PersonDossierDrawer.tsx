@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { buildPersonDossier, type PersonDossier } from '../lib/personDossier'
 import { loadSearchIndex, type SearchItem } from '../lib/globalSearch'
 import {
@@ -20,21 +20,31 @@ import { PersonPortrait } from './PersonPortrait'
 
 /**
  * 人物檔案抽屜：各入口（大事卡關鍵人物、頭像館、人物面板、全站搜尋）
- * 以姓名開啟，顯示該人物的傳記欄位、掛名關鍵事變與關聯人物網。
- * 資料來自全站搜尋索引（src/lib/personDossier.ts）；點事件跳到對應的
- * 國家、時代與年份，寫法與全站搜尋的 goItem 一致。
+ * 以姓名開啟，顯示該人物的傳記欄位、掛名關鍵事變、關聯人物網與相關成語，
+ * 並保留抽屜內瀏覽歷程以便返回上一位人物。資料來自全站搜尋索引
+ * （src/lib/personDossier.ts）；點條目跳到對應的國家、時代與年份。
  */
 export function PersonDossierDrawer() {
   const { topic, activeEra, setEraForTopic, setTopic } = useTopic()
   const pushYear = useYearPush()
   const [open, setOpen] = useState(false)
-  const [name, setName] = useState('')
+  const [stack, setStack] = useState<string[]>([])
   const [dossier, setDossier] = useState<PersonDossier | null>(null)
   const [loadFailed, setLoadFailed] = useState(false)
   const [status, setStatus] = useState<string | null>(null)
   const panelRef = useRef<HTMLElement | null>(null)
+  const bodyRef = useRef<HTMLDivElement | null>(null)
   const closeRef = useRef<HTMLButtonElement | null>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+  const openRef = useRef(open)
   const statusTimer = useRef<number | undefined>(undefined)
+
+  useEffect(() => {
+    openRef.current = open
+  }, [open])
+
+  const name = stack[stack.length - 1] ?? ''
+  const prevName = stack.length > 1 ? stack[stack.length - 2] : null
 
   const say = (message: string) => {
     setStatus(message)
@@ -44,22 +54,46 @@ export function PersonDossierDrawer() {
 
   useEffect(() => () => window.clearTimeout(statusTimer.current), [])
 
-  // 開啟事件（各入口共用）：記低姓名並重新組檔
+  const closeDrawer = useCallback((restoreFocus = true) => {
+    const opener = openerRef.current
+    openerRef.current = null
+    setOpen(false)
+    setStack([])
+    if (restoreFocus && opener && document.contains(opener)) {
+      opener.focus({ preventScroll: true })
+    }
+  }, [])
+
+  const goBack = () => {
+    setStack((cur) => (cur.length > 1 ? cur.slice(0, -1) : cur))
+  }
+
+  // 開啟事件（各入口共用）：記下姓名；已開啟時推入瀏覽歷程。
   useEffect(() => {
     const onOpen = (ev: Event) => {
       const detail = (ev as CustomEvent<{ name: string }>).detail
-      if (!detail || !detail.name) return
-      setName(detail.name)
-      setOpen(true)
+      const clean = detail?.name?.trim()
+      if (!clean) return
+      if (!openRef.current) {
+        openerRef.current =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null
+        setStack([clean])
+        setOpen(true)
+        return
+      }
+      setStack((cur) => (cur[cur.length - 1] === clean ? cur : [...cur, clean]))
     }
     window.addEventListener(OPEN_PERSON_DOSSIER_EVENT, onOpen)
     return () =>
       window.removeEventListener(OPEN_PERSON_DOSSIER_EVENT, onOpen)
   }, [])
 
-  // 開啟或換人時由索引組檔（索引只載一次，失敗顯示提示）
+  // 開啟或換人時由索引組檔（索引只載一次，失敗顯示提示），並捲回抽屜頂部。
   useEffect(() => {
     if (!open || !name) return
+    if (bodyRef.current) bodyRef.current.scrollTop = 0
     let alive = true
     setDossier(null)
     setLoadFailed(false)
@@ -85,13 +119,13 @@ export function PersonDossierDrawer() {
     return () => window.clearTimeout(timer)
   }, [open])
 
-  // Esc 關閉；Tab 在抽屜內循環
+  // 捕獲階段處理 Esc 關閉與 Tab 焦點環圈，避免洩漏到下層視窗。
   useEffect(() => {
     if (!open) return
     const onKey = (ev: KeyboardEvent) => {
       if (ev.key === 'Escape') {
         ev.stopPropagation()
-        setOpen(false)
+        closeDrawer()
         return
       }
       if (ev.key !== 'Tab') return
@@ -114,14 +148,12 @@ export function PersonDossierDrawer() {
         first.focus()
       }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [open, closeDrawer])
 
-  /** 跳到事件對應的時代與年份（寫法與全站搜尋的 goItem 一致）。 */
-  const goEvent = (item: SearchItem) => {
-    // 索引內容由建置腳本保證有效，但仍實測槽位是否存在，
-    // 避免手改過的索引令跳轉崩潰。
+  /** 共用導航：跳到對應時代與年份；事件項目若帶 id 則同步開啟事件卡，否則清除 ?ev=。 */
+  const navigateToItem = (item: SearchItem, openEventModal: boolean) => {
     const itemTopic = topicForEra(item.e)
     if (!itemTopic || itemTopic !== item.t) {
       say(`「${item.n}」不屬於任何已知時代，無法跳轉。`)
@@ -133,9 +165,8 @@ export function PersonDossierDrawer() {
       return
     }
     const sameEra = topic === itemTopic && activeEra === item.e
-    // 事件帶 id 時一併開啟詳情卡；溢出事件沒有 id，只跳年份。
-    const eventId = item.id ?? null
-    setOpen(false)
+    const eventId = openEventModal ? (item.id ?? null) : null
+    closeDrawer(false)
     setPendingYear(item.y)
     setEraForTopic(itemTopic, item.e)
     setTopic(itemTopic)
@@ -153,7 +184,8 @@ export function PersonDossierDrawer() {
   const empty =
     dossier !== null &&
     dossier.profiles.length === 0 &&
-    dossier.events.length === 0
+    dossier.events.length === 0 &&
+    dossier.idioms.length === 0
 
   return (
     <div
@@ -161,22 +193,33 @@ export function PersonDossierDrawer() {
       data-top-modal="dossier"
       role="dialog"
       aria-modal="true"
-      aria-label={`人物檔案：${name}`}
+      aria-label={`人物檔案：${dossier?.displayName || name}`}
     >
       <button
         type="button"
         className="person-dossier__backdrop"
         aria-label="關閉人物檔案"
-        onClick={() => setOpen(false)}
+        onClick={() => closeDrawer()}
       />
       <section className="person-dossier__panel" ref={panelRef}>
         <header className="person-dossier__head">
-          <h2>人物檔案</h2>
+          <div className="person-dossier__head-left">
+            {prevName ? (
+              <button
+                type="button"
+                className="person-dossier__back"
+                onClick={goBack}
+              >
+                ← 返回 {prevName}
+              </button>
+            ) : null}
+            <h2>人物檔案</h2>
+          </div>
           <button
             type="button"
             className="person-dossier__close"
             ref={closeRef}
-            onClick={() => setOpen(false)}
+            onClick={() => closeDrawer()}
           >
             關閉
           </button>
@@ -186,8 +229,8 @@ export function PersonDossierDrawer() {
             {status}
           </p>
         ) : null}
-        <div className="person-dossier__body">
-          <h3 className="person-dossier__name">{name}</h3>
+        <div className="person-dossier__body" ref={bodyRef}>
+          <h3 className="person-dossier__name">{dossier?.displayName || name}</h3>
           {loadFailed ? (
             <p className="person-dossier__empty">
               搜尋索引載入失敗，請重新整理頁面再試。
@@ -240,10 +283,21 @@ export function PersonDossierDrawer() {
                         <p className="person-dossier__where">
                           {contextLabel(profile)}
                         </p>
+                        <button
+                          type="button"
+                          className="person-dossier__era-btn"
+                          onClick={() => navigateToItem(profile, false)}
+                        >
+                          前往此時代地圖
+                        </button>
                       </div>
                     </article>
                   ))}
                 </section>
+              ) : dossier.events.length > 0 ? (
+                <p className="person-dossier__notice">
+                  此人物未單獨收錄專傳，以下自動整理其在全站大事中的登場紀錄。
+                </p>
               ) : null}
               {dossier.events.length > 0 ? (
                 <section
@@ -257,7 +311,7 @@ export function PersonDossierDrawer() {
                         <button
                           type="button"
                           className="person-dossier__event"
-                          onClick={() => goEvent(item)}
+                          onClick={() => navigateToItem(item, true)}
                         >
                           <span className="person-dossier__event-year">
                             {yearLabel(item.y)}
@@ -293,7 +347,41 @@ export function PersonDossierDrawer() {
                           className="person-dossier__cofigure"
                           onClick={() => openPersonDossier(co.name)}
                         >
-                          {co.name}
+                          <span>{co.name}</span>
+                          <span className="person-dossier__cofigure-count">
+                            共 {co.count} 事
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+              {dossier.idioms.length > 0 ? (
+                <section
+                  className="person-dossier__section"
+                  aria-label="相關成語"
+                >
+                  <h4>相關成語（{dossier.idioms.length}）</h4>
+                  <ul className="person-dossier__idioms">
+                    {dossier.idioms.map((item, i) => (
+                      <li key={`${item.e}|${item.y}|${item.n}|${i}`}>
+                        <button
+                          type="button"
+                          className="person-dossier__idiom"
+                          onClick={() => navigateToItem(item, false)}
+                        >
+                          <span className="person-dossier__event-year">
+                            {yearLabel(item.y)}
+                          </span>
+                          <span className="person-dossier__event-title">
+                            {item.n}
+                          </span>
+                          {item.s ? (
+                            <span className="person-dossier__idiom-snippet">
+                              {item.s}
+                            </span>
+                          ) : null}
                         </button>
                       </li>
                     ))}
@@ -302,6 +390,14 @@ export function PersonDossierDrawer() {
               ) : null}
             </>
           )}
+          {dossier !== null && dossier.zhwikiUrl ? (
+            <p className="person-dossier__footer">
+              延伸閱讀：
+              <a href={dossier.zhwikiUrl} target="_blank" rel="noreferrer">
+                中文維基百科（檢索）
+              </a>
+            </p>
+          ) : null}
         </div>
       </section>
     </div>
