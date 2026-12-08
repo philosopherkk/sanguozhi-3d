@@ -3656,6 +3656,36 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   cursor: pointer;
 }
 
+/* 詳情窗右上角的按鈕群：複製連結＋關閉。 */
+.event-detail__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* 複製連結按鈕：尺寸與「關閉」一致，已複製時以邊框與文字色提示。 */
+.event-detail__copy {
+  flex-shrink: 0;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.event-detail__copy:hover {
+  border-color: var(--accent);
+}
+
+.event-detail__copy.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .event-detail__body section {
   margin-bottom: 0.85rem;
 }

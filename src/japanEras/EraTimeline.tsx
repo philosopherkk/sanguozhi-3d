@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ClassicDetailModal } from '../components/ClassicDetailModal'
 import { TimelineMonthBar } from '../components/TimelineMonthBar'
 import { TimelineNavBar } from '../components/TimelineNavBar'
+import { useEventDeepLink } from '../lib/eventLink'
 import { pickCardReading } from '../lib/readingLevels'
 import { useReadingPrefs } from '../lib/readingPrefs'
 import {
@@ -41,7 +42,10 @@ export function EraTimeline({
 
   const [showAll, setShowAll] = useState(false)
   const [onlyCritical, setOnlyCritical] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const { openId, openEventById, open, closeEvent } = useEventDeepLink({
+    items: events,
+    onJumpYear: setYear,
+  })
 
   const visibleEvents = useMemo(
     () => (onlyCritical ? events.filter((e) => e.critical) : events),
@@ -65,7 +69,7 @@ export function EraTimeline({
 
   const detail = openId ? detailFor(openId) : undefined
   const reading = openId ? readingFor(openId) : undefined
-  const openEvent = openId ? events.find((e) => e.id === openId) : undefined
+  const openEvent = openEventById(openId)
 
   return (
     <section className="panel timeline-panel panel--dock" aria-labelledby={headingId}>
@@ -107,7 +111,7 @@ export function EraTimeline({
                   reading={readingFor(e.id)}
                   active
                   colorFor={colorFor}
-                  onOpen={() => setOpenId(e.id)}
+                  onOpen={() => open(e.id)}
                 />
               ))}
             </ol>
@@ -124,7 +128,7 @@ export function EraTimeline({
                     reading={readingFor(e.id)}
                     active
                     colorFor={colorFor}
-                    onOpen={() => setOpenId(e.id)}
+                    onOpen={() => open(e.id)}
                   />
                 ))}
               </ol>
@@ -147,7 +151,7 @@ export function EraTimeline({
             reading={readingFor(e.id)}
             colorFor={colorFor}
             onJump={() => setYear(e.year)}
-            onOpen={() => setOpenId(e.id)}
+            onOpen={() => open(e.id)}
           />
         ))}
       </ol>
@@ -162,6 +166,7 @@ export function EraTimeline({
       {openEvent && detail ? (
         <ClassicDetailModal
           detail={{
+            id: openEvent.id,
             year: openEvent.year,
             title: openEvent.title,
             causes: detail.causes,
@@ -176,8 +181,11 @@ export function EraTimeline({
               university: detail.brief,
             },
             zhwikiUrl: detail.zhwikiUrl,
+            entrySource: openEvent.source,
+            disputed: openEvent.disputed,
+            note: openEvent.note,
           }}
-          onClose={() => setOpenId(null)}
+          onClose={closeEvent}
         />
       ) : null}
     </section>

@@ -6,6 +6,7 @@ import { timelineDetailFor } from '../data/timelineDetails'
 import { ClassicDetailModal } from './ClassicDetailModal'
 import { TimelineMonthBar } from './TimelineMonthBar'
 import { TimelineNavBar } from './TimelineNavBar'
+import { useEventDeepLink } from '../lib/eventLink'
 import { factionColor } from '../lib/factionColors'
 import { pickCardReading } from '../lib/readingLevels'
 import { useReadingPrefs } from '../lib/readingPrefs'
@@ -31,7 +32,10 @@ export function TimelinePanel({
   const { level } = useReadingPrefs()
   const [showAll, setShowAll] = useState(false)
   const [onlyCritical, setOnlyCritical] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const { openId, openEventById, open, closeEvent } = useEventDeepLink({
+    items: events,
+    onJumpYear: setYear,
+  })
 
   const visibleEvents = useMemo(
     () => (onlyCritical ? events.filter((e) => e.critical) : events),
@@ -84,7 +88,7 @@ export function TimelinePanel({
   }, [nearby])
 
   const detail = openId ? timelineDetailFor(openId) : undefined
-  const openEvent = openId ? events.find((e) => e.id === openId) : undefined
+  const openEvent = openEventById(openId)
 
   const className = [
     'panel',
@@ -157,7 +161,7 @@ export function TimelinePanel({
               e={e}
               level={level}
               active
-              onOpen={() => setOpenId(e.id)}
+              onOpen={() => open(e.id)}
             />
           ))}
         </ol>
@@ -173,7 +177,7 @@ export function TimelinePanel({
                 e={e}
                 level={level}
                 active
-                onOpen={() => setOpenId(e.id)}
+                onOpen={() => open(e.id)}
               />
             ))}
           </ol>
@@ -215,7 +219,7 @@ export function TimelinePanel({
             e={e}
             level={level}
             onJump={() => setYear(e.year)}
-            onOpen={() => setOpenId(e.id)}
+            onOpen={() => open(e.id)}
           />
         ))}
       </ol>
@@ -230,12 +234,14 @@ export function TimelinePanel({
       {openEvent && detail ? (
         <ClassicDetailModal
           detail={{
+            id: openEvent.id,
             year: openEvent.year,
             title: openEvent.title,
             causes: detail.causes,
             course: detail.course,
             keyFigures: detail.keyFigures,
             outcome: detail.outcome,
+            outcomeSource: detail.outcomeSource,
             classicQuote:
               READING_LAYERS[openEvent.id]?.quote ?? detail.classicQuote,
             classicSource: detail.classicSource,
@@ -250,7 +256,7 @@ export function TimelinePanel({
             disputed: detail.disputed,
             note: detail.note,
           }}
-          onClose={() => setOpenId(null)}
+          onClose={closeEvent}
         />
       ) : null}
     </section>

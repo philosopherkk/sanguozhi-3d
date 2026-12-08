@@ -5,11 +5,15 @@ import {
   topicForEra,
   type AppTopic,
 } from '../state/TopicContext'
+import { readLevelFromUrl, writeLevelToUrl } from './eventLink'
 
 /**
  * 全站共用的閱讀偏好：字級、深／淺底、閱讀程度（小／中／大學生）與書籤。
  * 以 localStorage 持久化，並用自訂事件廣播，讓底部工具列與各面板同步，
  * 不必把 context 穿過每一個時代元件。
+ *
+ * 閱讀程度另受網址 `?lv=` 覆蓋（分享連結帶程度時，收件者看到同一層）；
+ * 使用者手動切換程度後，覆蓋即失效，改以 localStorage 為準。
  */
 
 export type ReadingLevel = 'elementary' | 'secondary' | 'university'
@@ -97,7 +101,15 @@ function readTheme(): Theme {
   }
 }
 
+/**
+ * 網址 ?lv= 的覆蓋值：初次載入時讀一次，其後只在 popstate 時重讀。
+ * setLevel 會把它解除，改以存盤值為準。
+ */
+let urlLevelOverride: ReadingLevel | null = readLevelFromUrl()
+
 function readLevel(): ReadingLevel {
+  // 分享連結的 ?lv= 優先於存盤值；使用者手動切換程度後覆蓋即解除。
+  if (urlLevelOverride !== null) return urlLevelOverride
   try {
     const raw = localStorage.getItem(LEVEL_KEY)
     if (raw === 'elementary' || raw === 'secondary' || raw === 'university') return raw
@@ -156,11 +168,14 @@ export function setTheme(theme: Theme) {
 }
 
 export function setLevel(level: ReadingLevel) {
+  // 手動切換即脫離 ?lv= 覆蓋：存盤、寫回網址、廣播。
+  urlLevelOverride = null
   try {
     localStorage.setItem(LEVEL_KEY, level)
   } catch {
     /* 寫入失敗仍更新畫面 */
   }
+  writeLevelToUrl(level)
   emit()
 }
 
@@ -217,11 +232,18 @@ function getSnapshot(): ReadingPrefs {
 }
 
 function subscribe(cb: () => void): () => void {
+  // 前／後退可能帶進或帶走 ?lv=，重新讀取覆蓋值再通知訂閱者。
+  const onPop = () => {
+    urlLevelOverride = readLevelFromUrl()
+    cb()
+  }
   window.addEventListener(EVENT, cb)
   window.addEventListener('storage', cb)
+  window.addEventListener('popstate', onPop)
   return () => {
     window.removeEventListener(EVENT, cb)
     window.removeEventListener('storage', cb)
+    window.removeEventListener('popstate', onPop)
   }
 }
 

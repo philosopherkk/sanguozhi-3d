@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ClassicDetailModal } from '../../components/ClassicDetailModal'
 import { TimelineMonthBar } from '../../components/TimelineMonthBar'
 import { TimelineNavBar } from '../../components/TimelineNavBar'
+import { useEventDeepLink } from '../../lib/eventLink'
 import { pickCardReading } from '../../lib/readingLevels'
 import { useReadingPrefs } from '../../lib/readingPrefs'
 import timelineData from '../data/timeline.json'
@@ -23,7 +24,10 @@ export function SengokuTimeline() {
   const { level } = useReadingPrefs()
   const [showAll, setShowAll] = useState(false)
   const [onlyCritical, setOnlyCritical] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
+  const { openId, openEventById, open, closeEvent } = useEventDeepLink({
+    items: events,
+    onJumpYear: setYear,
+  })
 
   const visibleEvents = useMemo(
     () => (onlyCritical ? events.filter((e) => e.critical) : events),
@@ -46,7 +50,7 @@ export function SengokuTimeline() {
   }, [visibleEvents, year, showAll])
 
   const detail = openId ? sengokuTimelineDetailFor(openId) : undefined
-  const openEvent = openId ? events.find((e) => e.id === openId) : undefined
+  const openEvent = openEventById(openId)
 
   return (
     <section className="panel timeline-panel panel--dock" aria-labelledby="sg-timeline-heading">
@@ -86,7 +90,7 @@ export function SengokuTimeline() {
                   e={e}
                   level={level}
                   active
-                  onOpen={() => setOpenId(e.id)}
+                  onOpen={() => open(e.id)}
                 />
               ))}
             </ol>
@@ -101,7 +105,7 @@ export function SengokuTimeline() {
                     e={e}
                     level={level}
                     active
-                    onOpen={() => setOpenId(e.id)}
+                    onOpen={() => open(e.id)}
                   />
                 ))}
               </ol>
@@ -124,7 +128,7 @@ export function SengokuTimeline() {
             e={e}
             level={level}
             onJump={() => setYear(e.year)}
-            onOpen={() => setOpenId(e.id)}
+            onOpen={() => open(e.id)}
           />
         ))}
       </ol>
@@ -139,12 +143,14 @@ export function SengokuTimeline() {
       {openEvent && detail ? (
         <ClassicDetailModal
           detail={{
+            id: openEvent.id,
             year: openEvent.year,
             title: openEvent.title,
             causes: detail.causes,
             course: detail.course,
             keyFigures: detail.keyFigures,
             outcome: detail.outcome,
+            outcomeSource: detail.outcomeSource,
             classicQuote:
               SENGOKU_READING[openEvent.id]?.quote ?? detail.brief,
             classicSource:
@@ -157,8 +163,11 @@ export function SengokuTimeline() {
             },
             zhwikiUrl: detail.zhwikiUrl,
             furtherReading: detail.furtherReading,
+            entrySource: openEvent.source,
+            disputed: openEvent.disputed,
+            note: openEvent.note,
           }}
-          onClose={() => setOpenId(null)}
+          onClose={closeEvent}
         />
       ) : null}
     </section>
