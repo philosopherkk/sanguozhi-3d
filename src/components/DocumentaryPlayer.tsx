@@ -275,8 +275,28 @@ export function DocumentaryPlayer() {
 
   const togglePlay = () => {
     if (chapters.length === 0) return
+    if (playing) {
+      setPlaying(false)
+      return
+    }
+    if (mode === 'events') {
+      const targetIdx =
+        hasStarted && chapterIdx >= chapters.length - 1 ? 0 : chapterIdx
+      const target = chapters[targetIdx]
+      if (!target) return
+      setChapterIdx(targetIdx)
+      setCursorYear(target.year)
+      writeEraYear(target.year)
+    } else {
+      const r = rangeRef.current
+      const cur = cursorYear ?? r?.value ?? null
+      if (r && (cur === null || cur >= r.max)) {
+        setCursorYear(r.min)
+        writeEraYear(r.min)
+      }
+    }
     setHasStarted(true)
-    setPlaying((p) => !p)
+    setPlaying(true)
   }
 
   const cycleSpeed = () => {

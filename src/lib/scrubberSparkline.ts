@@ -71,8 +71,9 @@ function round1(value: number): number {
 /**
  * 把快照序列換算成堆疊面積圖資料：
  * 1. 同年快照以最後一份為準；只保留 [yearMin, yearMax] 範圍內的年份。
- * 2. 範圍起點之前最近的一份快照補在 yearMin 當錨點（左緣不憑空開始）；
- *    範圍內最後一年不足 yearMax 時，用最後一份的佔比補收尾錨點。
+ * 2. 範圍起點之前最近的一份快照夾進 yearMin 當錨點（左緣不憑空開始，
+ *    亦不超出 [yearMin, yearMax] 座標）；範圍內最後一年不足 yearMax 時，
+ *    用最後一份的佔比補收尾錨點。
  * 3. 有意義（至少一個勢力佔比為正）的快照少於兩份、或完全沒有正佔比
  *    時回傳空資料，讓掛載端直接不畫。
  * 4. 依累計佔比排名，保留前 maxFactions 條勢力序列，其餘折成
@@ -91,35 +92,46 @@ export function buildControlSparkline(
   if (years.length === 0) return { points: [], series: [] }
 
   const inRange = years.filter((y) => y >= yearMin && y <= yearMax)
-  // 左緣錨點：範圍內第一份快照之前、最接近 yearMin 的一份。
-  const carryYear = inRange.length > 0
-    ? years.filter((y) => y < yearMin).pop()
-    : undefined
+  // 左緣錨點：範圍內第一份快照晚於 yearMin 時，把範圍之前最近的一份夾至
+  // yearMin 當起點，確保座標嚴格留在 [yearMin, yearMax] 之內。
+  const carrySourceYear =
+    inRange.length > 0 && inRange[0] > yearMin
+      ? years.filter((y) => y < yearMin).pop()
+      : undefined
   // 收尾錨點：範圍內最後一年不足 yearMax 時補上。
   const lastYear = inRange[inRange.length - 1]
   const closingYear =
     inRange.length > 0 && lastYear < yearMax ? yearMax : undefined
 
-  const plotYears: number[] = []
-  if (carryYear != null) plotYears.push(carryYear)
-  plotYears.push(...inRange)
-  if (closingYear != null) plotYears.push(closingYear)
-
-  const sharesOf = (year: number): Record<string, number> =>
-    year === carryYear
-      ? byYear.get(carryYear)?.shares ?? {}
-      : year === closingYear
-        ? byYear.get(lastYear)?.shares ?? {}
-        : byYear.get(year)?.shares ?? {}
+  const plotEntries: { year: number; shares: Record<string, number> }[] = []
+  if (carrySourceYear != null) {
+    plotEntries.push({
+      year: yearMin,
+      shares: byYear.get(carrySourceYear)?.shares ?? {},
+    })
+  }
+  for (const y of inRange) {
+    plotEntries.push({ year: y, shares: byYear.get(y)?.shares ?? {} })
+  }
+  if (closingYear != null) {
+    plotEntries.push({
+      year: closingYear,
+      shares: byYear.get(lastYear)?.shares ?? {},
+    })
+  }
 
   // 有意義的快照（至少一個勢力佔比為正）少於兩份就不畫。
-  const meaningful = plotYears.filter((y) => hasPositiveShare(sharesOf(y)))
+  const meaningful = plotEntries.filter((entry) =>
+    hasPositiveShare(entry.shares),
+  )
   if (meaningful.length < 2) return { points: [], series: [] }
 
-  // 累計佔比排名：用範圍內快照的百分比累加，決定誰進圖例、誰折起來。
+  // 累計佔比排名：含左緣夾點（略去重複的收尾錨點），決定誰進圖例、誰折起來。
+  const rankEntries =
+    closingYear != null ? plotEntries.slice(0, -1) : plotEntries
   const cumulative = new Map<string, number>()
-  for (const year of inRange) {
-    const shares = sharesOf(year)
+  for (const entry of rankEntries) {
+    const shares = entry.shares
     const total = Object.values(shares).reduce((sum, v) => sum + v, 0)
     if (total <= 0) continue
     for (const [faction, value] of Object.entries(shares)) {
@@ -146,8 +158,9 @@ export function buildControlSparkline(
     })
   }
 
-  const points = plotYears.map((year) => {
-    const shares = sharesOf(year)
+  const points = plotEntries.map((entry) => {
+    const year = entry.year
+    const shares = entry.shares
     const total = Object.values(shares).reduce((sum, v) => sum + v, 0)
     const point: Record<string, number> = { year }
     let keptSum = 0
