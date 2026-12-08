@@ -1,7 +1,20 @@
+import { useMemo } from 'react'
 import { useSengokuYear } from '../state/SengokuYearContext'
-import { SENGOKU_KEY_YEARS } from '../data/territoryControl'
+import {
+  SENGOKU_KEY_YEARS,
+  sengokuControlForYear,
+} from '../data/territoryControl'
+import {
+  sengokuFactionColor,
+  sengokuFactionName,
+} from '../lib/factionColors'
 import timelineData from '../data/timeline.json'
 import { TimelineMonthBar } from '../../components/TimelineMonthBar'
+import { ScrubberSparkline } from '../../components/ScrubberSparkline'
+import {
+  buildControlSparkline,
+  countsFromControl,
+} from '../../lib/scrubberSparkline'
 import { yearHasMonthDensity } from '../../lib/timelineDate'
 import { layoutTicks } from '../../lib/tickCollisions'
 import { useTrackWidth } from '../../lib/useTrackWidth'
@@ -23,6 +36,21 @@ export function SengokuYearScrubber() {
     useSengokuYear()
   const monthDense = yearHasMonthDensity(timelineEvents, year)
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  // 疆域佔比觸發圖：按控制鍵數計各勢力佔比。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: SCRUB_YEARS.map((y) => ({
+          year: y,
+          shares: countsFromControl(sengokuControlForYear(y)),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) => sengokuFactionColor(id),
+        nameFor: (id) => sengokuFactionName(id),
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(
     SCRUB_YEARS.map((y) => ({ year: y, label: ERA[y] })),
     yearMin,
@@ -33,6 +61,13 @@ export function SengokuYearScrubber() {
 
   return (
     <div className="year-scrubber year-scrubber--compact" role="group" aria-label="戰國年份">
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"

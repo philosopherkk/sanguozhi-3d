@@ -1,6 +1,16 @@
-import { TERRITORY_KEY_YEARS, TERRITORY_NOTE } from '../data/territoryControl'
+import { useMemo } from 'react'
+import {
+  TERRITORY_KEY_YEARS,
+  TERRITORY_NOTE,
+  controlForYear,
+} from '../data/territoryControl'
 import timelineData from '../data/timeline.json'
 import { TimelineMonthBar } from './TimelineMonthBar'
+import { ScrubberSparkline } from './ScrubberSparkline'
+import { buildControlSparkline } from '../lib/scrubberSparkline'
+import { territoryStatsForControl } from '../lib/territoryStats'
+import { factionColor, factionName } from '../lib/factionColors'
+import type { FactionId } from '../types/data'
 import { usePersistedOpen } from '../lib/usePersistedOpen'
 import { yearHasMonthDensity } from '../lib/timelineDate'
 import { layoutTicks } from '../lib/tickCollisions'
@@ -32,6 +42,26 @@ export function YearScrubber() {
   const snapLabel = SNAP_LABELS[territoryYear]
   const monthDense = yearHasMonthDensity(timelineEvents, year)
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  // 疆域佔比觸發圖：按面積加權（territoryStatsForControl），不是區數。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: TERRITORY_KEY_YEARS.map((y) => ({
+          year: y,
+          shares: Object.fromEntries(
+            territoryStatsForControl(controlForYear(y)).map((s) => [
+              s.faction,
+              s.percent,
+            ]),
+          ),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) => factionColor(id as FactionId),
+        nameFor: (id) => factionName(id as FactionId),
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(
     TERRITORY_KEY_YEARS.map((y) => ({ year: y, label: SNAP_LABELS[y] })),
     yearMin,
@@ -61,6 +91,13 @@ export function YearScrubber() {
         </div>
       </div>
 
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"

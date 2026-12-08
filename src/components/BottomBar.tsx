@@ -26,6 +26,7 @@ import {
   type AppTopic,
 } from '../state/TopicContext'
 import {
+  openDocumentary,
   openGlobalSearch,
   openPortraitGallery,
   openSameYearAsia,
@@ -373,6 +374,15 @@ export function BottomBar() {
           onClick={openSameYearAsia}
         >
           同年
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟智慧紀錄片播放"
+          title="智慧紀錄片播放（快捷鍵 P）"
+          onClick={openDocumentary}
+        >
+          紀錄片
         </button>
         <button
           type="button"

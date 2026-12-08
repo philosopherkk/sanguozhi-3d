@@ -1,3 +1,6 @@
+import { useMemo } from 'react'
+import { ScrubberSparkline } from '../../components/ScrubberSparkline'
+import { buildControlSparkline } from '../../lib/scrubberSparkline'
 import { layoutTicks } from '../../lib/tickCollisions'
 import { usePersistedOpen } from '../../lib/usePersistedOpen'
 import { useTrackWidth } from '../../lib/useTrackWidth'
@@ -7,7 +10,9 @@ import {
   LATE_STAGES,
   lateStageIndex,
 } from '../data/lateStages'
+import { ZHOU_SNAPSHOTS, zhouTerritoryStats } from '../data/territoryControl'
 import { formatZhouYear } from '../lib/formatYear'
+import { zhouFactionColor, zhouFactionName } from '../lib/factionColors'
 import { useZhouYear } from '../state/ZhouYearContext'
 
 const TICKS: { year: number; label: string }[] = [
@@ -38,6 +43,24 @@ export function ZhouYearScrubber() {
     lateStage != null && lateStage.year === year && lateStage.month === month
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
   const [noteOpen, setNoteOpen] = usePersistedOpen('zhou-territory-note', false)
+  // 疆域佔比觸發圖：快照的 control 欄是空的，色塊幾何在 ranges，
+  // 故用面積加權統計（zhouTerritoryStats）換算佔比。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: ZHOU_SNAPSHOTS.map((s) => ({
+          year: s.year,
+          shares: Object.fromEntries(
+            zhouTerritoryStats(s.ranges).map((r) => [r.faction, r.percent]),
+          ),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) => zhouFactionColor(id),
+        nameFor: (id) => zhouFactionName(id),
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(TICKS, yearMin, yearMax, year, ticksWidth)
 
   return (
@@ -58,6 +81,15 @@ export function ZhouYearScrubber() {
           </button>
         </div>
       </div>
+
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        formatYear={formatZhouYear}
+        onSelectYear={setYear}
+      />
 
       <input
         type="range"

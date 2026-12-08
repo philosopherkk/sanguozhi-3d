@@ -5765,3 +5765,248 @@ html[data-theme='light'] .sameyear__delta--same {
 .person-card__dossier:hover {
   border-color: var(--accent);
 }
+
+/* ── 智慧紀錄片播放：停靠底欄上方的播放條，沿時間軸逐站講事件 ── */
+.doc-player {
+  position: fixed;
+  inset: auto 0 var(--bottombar-h) 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem 0.6rem;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--bg-deep) 90%, transparent);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(6px);
+}
+
+.doc-player__caption {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.doc-player__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.doc-player__place {
+  letter-spacing: 0.02em;
+}
+
+.doc-player__year {
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-player__critical {
+  padding: 0 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.doc-player__progress {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.doc-player__lead-title {
+  margin-top: 0.25rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.doc-player__extra {
+  margin-left: 0.4rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.doc-player__lead-snippet {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.doc-player__detail {
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  min-height: 2.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.doc-player__detail:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.doc-player__fastforward,
+.doc-player__state {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.doc-player__state p {
+  margin: 0 0 0.4rem;
+}
+
+.doc-player__state button {
+  font: inherit;
+  font-size: 0.82rem;
+  min-height: 2.3rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* 進度條：貼著字幕卡下緣的細線，隨播放位置填滿。 */
+.doc-player__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.doc-player__bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.doc-player__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.doc-player__controls button {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 0.82rem;
+  min-height: 2.3rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.doc-player__controls button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg-deep);
+}
+
+.doc-player__controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.doc-player__play {
+  min-width: 4.6rem;
+}
+
+/* ── 時間軸勢力趨勢圖：lazy 載入的 recharts 堆疊面積圖（38px 高） ── */
+.scrubber-sparkline {
+  margin: 0.1rem 0 0.15rem;
+}
+
+.scrubber-sparkline__chart,
+.scrubber-sparkline__skeleton {
+  height: 38px;
+}
+
+.scrubber-sparkline__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  margin-top: 0.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.scrubber-sparkline__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.scrubber-sparkline__dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+}
+
+.scrubber-sparkline__tooltip {
+  padding: 0.35rem 0.55rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg-deep);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.scrubber-sparkline__tooltip-year {
+  margin-bottom: 0.15rem;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.scrubber-sparkline__tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scrubber-sparkline__tooltip-name {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.scrubber-sparkline__tooltip-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrubber-sparkline__tooltip-note {
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}

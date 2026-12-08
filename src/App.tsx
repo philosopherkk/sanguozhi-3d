@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, type ComponentType } from 'react'
 import { PortraitGallery } from './components/PortraitGallery'
 import { AtlasNavigator } from './components/AtlasNavigator'
 import { GlobalSearchModal } from './components/GlobalSearchModal'
+import { DocumentaryPlayer } from './components/DocumentaryPlayer'
 import { SameYearAsiaModal } from './components/SameYearAsiaModal'
 import { PersonDossierDrawer } from './components/PersonDossierDrawer'
 import {
@@ -768,6 +769,7 @@ function App() {
       <AtlasNavigator />
       <PortraitGallery />
       <GlobalSearchModal />
+      <DocumentaryPlayer />
       <SameYearAsiaModal />
       <PersonDossierDrawer />
       <BottomBar />

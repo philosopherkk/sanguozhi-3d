@@ -1,9 +1,19 @@
 import type { ReactNode } from 'react'
+import { useMemo } from 'react'
 import { EraAppHeader } from '../../components/EraAppHeader'
 import { layoutTicks } from '../../lib/tickCollisions'
+import {
+  buildControlSparkline,
+  countsFromControl,
+} from '../../lib/scrubberSparkline'
 import { useTrackWidth } from '../../lib/useTrackWidth'
 import { EraBar } from '../../components/EraBar'
-import { BAKUMATSU_KEY_YEARS } from '../data/territory'
+import { ScrubberSparkline } from '../../components/ScrubberSparkline'
+import {
+  BAKUMATSU_KEY_YEARS,
+  bakumatsuControlForYear,
+} from '../data/territory'
+import { BAKUMATSU_FACTIONS } from '../types'
 import { useBakumatsuYear } from '../state/BakumatsuYearContext'
 
 function nengo(year: number): string | null {
@@ -57,6 +67,22 @@ export function BakumatsuYearScrubber() {
   const { year, month, setYear, setMonth, yearMin, yearMax, territoryYear } =
     useBakumatsuYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
+  // 疆域佔比觸發圖：按控制鍵數計各勢力佔比。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: BAKUMATSU_KEY_YEARS.map((y) => ({
+          year: y,
+          shares: countsFromControl(bakumatsuControlForYear(y)),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) =>
+          BAKUMATSU_FACTIONS.find((f) => f.id === id)?.color ?? '#8a8478',
+        nameFor: (id) => BAKUMATSU_FACTIONS.find((f) => f.id === id)?.name ?? id,
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(
     BAKUMATSU_KEY_YEARS.filter((y) => y >= yearMin && y <= yearMax).map((y) => ({
       year: y,
@@ -69,6 +95,13 @@ export function BakumatsuYearScrubber() {
   )
   return (
     <div className="year-scrubber year-scrubber--compact" role="group" aria-label="幕末年份">
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        onSelectYear={setYear}
+      />
       <input
         type="range"
         className="year-scrubber__range"

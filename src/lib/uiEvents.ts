@@ -3,6 +3,7 @@ export const OPEN_PORTRAIT_GALLERY_EVENT = 'open-portrait-gallery'
 export const OPEN_GLOBAL_SEARCH_EVENT = 'open-global-search'
 export const OPEN_SAME_YEAR_ASIA_EVENT = 'open-same-year-asia'
 export const OPEN_PERSON_DOSSIER_EVENT = 'open-person-dossier'
+export const OPEN_DOCUMENTARY_EVENT = 'open-documentary'
 
 export function openAtlasNavigator() {
   window.dispatchEvent(new Event(OPEN_ATLAS_EVENT))
@@ -27,4 +28,9 @@ export function openPersonDossier(name: string) {
       detail: { name },
     }),
   )
+}
+
+/** 開啟智慧紀錄片播放（底欄「紀錄片」按鈕與快捷鍵 P 共用）。 */
+export function openDocumentary() {
+  window.dispatchEvent(new Event(OPEN_DOCUMENTARY_EVENT))
 }

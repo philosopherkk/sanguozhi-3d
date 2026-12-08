@@ -1,7 +1,18 @@
+import { useMemo } from 'react'
+import { ScrubberSparkline } from '../../components/ScrubberSparkline'
+import { buildControlSparkline } from '../../lib/scrubberSparkline'
 import { layoutTicks } from '../../lib/tickCollisions'
 import { usePersistedOpen } from '../../lib/usePersistedOpen'
 import { useTrackWidth } from '../../lib/useTrackWidth'
+import {
+  QINHAN_SNAPSHOTS,
+  qinHanTerritoryStats,
+} from '../data/territoryControl'
 import { formatQinHanYear } from '../lib/formatYear'
+import {
+  qinHanFactionColor,
+  qinHanFactionName,
+} from '../lib/factionColors'
 import { useQinHanYear } from '../state/QinHanYearContext'
 
 const TICKS: { year: number; label: string }[] = [
@@ -18,6 +29,24 @@ export function QinHanYearScrubber() {
     useQinHanYear()
   const { ref: ticksRef, width: ticksWidth } = useTrackWidth<HTMLDivElement>()
   const [noteOpen, setNoteOpen] = usePersistedOpen('qinhan-territory-note', false)
+  // 疆域佔比觸發圖：快照的 control 欄是空的，色塊幾何在 ranges，
+  // 故用面積加權統計（qinHanTerritoryStats）換算佔比。
+  const sparkData = useMemo(
+    () =>
+      buildControlSparkline({
+        snapshots: QINHAN_SNAPSHOTS.map((s) => ({
+          year: s.year,
+          shares: Object.fromEntries(
+            qinHanTerritoryStats(s.ranges).map((r) => [r.faction, r.percent]),
+          ),
+        })),
+        yearMin,
+        yearMax,
+        colorFor: (id) => qinHanFactionColor(id),
+        nameFor: (id) => qinHanFactionName(id),
+      }),
+    [yearMin, yearMax],
+  )
   const laid = layoutTicks(TICKS, yearMin, yearMax, year, ticksWidth)
 
   return (
@@ -38,6 +67,15 @@ export function QinHanYearScrubber() {
           </button>
         </div>
       </div>
+
+      <ScrubberSparkline
+        data={sparkData}
+        yearMin={yearMin}
+        yearMax={yearMax}
+        year={year}
+        formatYear={formatQinHanYear}
+        onSelectYear={setYear}
+      />
 
       <input
         type="range"
