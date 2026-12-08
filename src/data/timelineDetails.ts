@@ -24,6 +24,8 @@ export interface TimelineDetail {
   keyFigures: TimelineFigure[]
   /** 結果與影響 */
   outcome: string
+  /** 「結果與影響」之依據：點名原典出處，或註明屬通說整理、非逐字引文。 */
+  outcomeSource?: string
   classicQuote: string
   classicSource: string
   /** 本卡敘事之正史出典（AGENTS.md） */
@@ -549,6 +551,8 @@ export const TIMELINE_DETAILS: Record<string, TimelineDetail> = {
     classicSource:
       '《通典·選典十四》歷代制臣下（魏九品之制，漢文原文已逐字核對）；《晉書·劉毅傳》上表論九品八損（泰始年間追論，非220年之文）',
     source: '《三國志·魏書·陳羣傳》；《三國志·魏書·夏侯玄傳》；《晉書·劉毅傳》',
+    outcomeSource:
+      '《通典·選典十四》（九品官人之法繫年於延康元年）；《晉書·劉毅傳》（泰始年間追論九品八損）；《三國志·魏書·陳羣傳》（本傳不繫年）',
     modernParaphrase:
       '吏部尚書陳群奏請在州郡設置中正官，評定本地士人的品級，朝廷授官必須依此品級。',
     zhwikiUrl: 'https://zh.wikipedia.org/wiki/九品中正制',

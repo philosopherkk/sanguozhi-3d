@@ -5637,3 +5637,48 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 - 計畫軌道：`node scripts/agent-queue.mjs plan --track=citations --todo=1` 頭條 `src/heian/data/history.ts#1150-kyuan` 明標 BLOCKED（驗收式同明標意譯狀態不相容），照規矩唔硬做。
 - 池狀態核對：`git log 1ee76c5c..HEAD -- src/` 0 行（上份報告之後冇數據改動）；`git rev-list --count HEAD..origin/main` 印 0。候選池同先前掃描結論一致（125 條候選：51 條 note 已有逐字原句、74 條結構化 metadata 通說恰當），冇新可行動項。呢個係連續第四十個 QUEUE_EMPTY 段（§194–§233），佇列由 15:13 起一直係空。
 - `left accuracy` 印 LEFT（尚 45 分鐘）而池盡，合乎提前收工條件。呢段冇數據改動，只補呢節報告。最後指令 `end accuracy` 放鎖。全程冇 push。
+## 第246輪（2026-12-07 23:51 開工）｜plan 軌道 outcomeSource 六十條派工——八條點名查證、十一條記 blocked
+
+- 開工：`git status --porcelain` 0 行；`git fetch origin`＋`git rebase origin/main` 印 up to date（exit 0，冇衝突）；QUICK_OK；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；`start accuracy 45` 印 GO（23:51–00:36）。
+- 佇列：accuracy 佇列 `node scripts/agent-queue.mjs accuracy --todo=2` 印「待辦 0 條」（已戳記 458 條；另 298 條明標意譯／通說唔准攪）；`npm run audit:quotes -- --todo` 冇「出處具名但無原文」節（池 0）。plan 軌道 citations 有 60 條新「outcomeSource 點名出處」項（G42 generic＋M-clean 18），舊 10 條已封印做 ⊘。
+- 做咗 8 條，每條先用 `python3 scripts/qsrc.py` 查證先點名，驗收 `node --experimental-strip-types scripts/audit_outcome_sources.ts --require='<檔>#<id>'` 全部 exit 0：
+  - `src/imperial/data/minguoPack.ts#mg-1936` 西安事變：點名《中華蘇維埃中央政府及中共中央對西安事變通電》——頁內有「安內攘外」政策不能再續、非抗日非團結無以圖存救國嘅轉折措辭，同停止大規模內戰、走向抗日嘅結果相合（該頁文字屬簡體，本報告不逐字引，只轉述）。
+  - `src/imperial/data/minguoPack.ts#mg-1941` 對日英美正式宣戰：點名《國民政府對日本宣戰布告》《國民政府對德意志義大利宣戰佈告》——皆中華民國三十年十二月九日（1941-12-9）林森主席署名，布告載正式對日宣戰、所有一切條約協定一律廢止（布告頁屬正體，措辭可核）。
+  - `src/imperial/data/minguoPack.ts#mg-1948-huaihai` 淮海戰役：點名《敦促杜聿明等投降書》——中原人民解放軍司令部・華東人民解放軍司令部1948年12月17日署名，書內載黃維兵團覆沒、何基灃張克俠起義及殲敵之數（其一側口徑）。
+  - `src/imperial/data/civilWarPack.ts#cw-1948-09` 濟南戰役與遼沈戰役開始：點名軍事科學院《中國人民解放軍戰史》——註記欄原已登記呢本書做殲敵47.2萬統計出處，隔籬 cw-1948-11 嘅 source 欄更加已點名呢卷；屬已登記出處嘅正當延伸，非編造。
+  - `src/imperial/data/civilWarPack.ts#cw-1948-11b` 平津戰役開始：同上點名軍事科學院《中國人民解放軍戰史》——註記欄「52.1萬乃軍事科學院統計」係延伸之據。
+  - `src/imperial/data/civilWarPack.ts#cw-1949-12` 西南戰役結束：點名《盧漢起義通電》——zh.wikisource 頁載斷絕關係、全境自動解放與組織雲南人民臨時軍政委員會之結果。
+  - `src/imperial/data/civilWarPack.ts#cw-c-km-194912` 昆明易手：同上點名《盧漢起義通電》。
+  - `src/imperial/data/civilWarPack.ts#cw-r-f-yunnan` 雲南和平（盧漢起義）：同上點名《盧漢起義通電》。
+- 記咗 11 條 blocked（留 ☐、喺行尾補 blocked 原因；qsrc 搜後俱無載該結果嘅可核一手史料）：mg-1934 長征（1934年7月《北上抗日宣言》早過出發）、mg-1949-pingjin 平津（1947年10月《解放軍宣言》早過本役）、mg-1948-liaoshen 遼沈、cw-c-zjkg-194508 張家口（朱德1945年8月命令無頁）、cw-c-sy-194603 瀋陽、cw-c-jz-194603 錦州、cw-c-heb-194604 哈爾濱、cw-c-cc-194605 長春、cw-c-yanan-194703 延安（胡宗南部戰報係泛稱）、cw-c-jn-194809 濟南、cw-c-dh-194909 迪化（陶峙岳、包爾漢通電無頁）。
+- 閘門：每 commit 前跑 `npm run audit:chars`（硬傷 0）同 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）；呢輪 17 個 commit（7 個數據＋plan、10 個 blocked plan 註記），加呢節報告 commit。
+- `left accuracy` 最後印 LEFT（尚 13 分鐘）。全程冇 push。最後指令 `end accuracy` 放鎖。
+## 第247輪（2026-12-08 00:53 開工）｜接力派工——十六條點名查證、二十五條記 blocked
+
+- 開工：接力派工 `start accuracy 45` 印 GO（00:53–01:38，預算 45 分鐘）；`git status --porcelain` 0 行；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`。
+- 佇列：accuracy 佇列 0；plan 軌道 citations 接力。本輪完成十六條點名查證、二十五條 blocked 註記；citations 尚餘 36 條已全數附 blocked 註。
+- 做咗 16 條，每條先用 `python3 scripts/qsrc.py` 查證先點名，驗收 `node --experimental-strip-types scripts/audit_outcome_sources.ts --require='<檔>#<id>'` 全部 exit 0：
+  - `src/data/timelineDetails.ts#220-jiupin` 九品狀：點名《通典·選典十四》《晉書·劉毅傳》（卷045「上品無寒門，下品無勢族」核實）《三國志·陳羣傳》。
+  - `src/zhou/data/earlyDynasty.ts#shang-fuhao` 婦好：點名殷墟甲骨卜辭與《安陽婦好墓》發掘報告（考古證據類，本條不截單版釋文）。
+  - `src/zhou/data/earlyDynasty.ts#zhou-zhao` 昭王南征：點名《史記·周本紀》古本《竹書紀年》輯文（喪六師于漢）《左傳·僖公四年》。
+  - `src/zhou/data/earlyDynasty.ts#zhou-you` 周幽王烽火：點名《史記·周本紀》《史記·秦本紀》（賜之岐以西之地）。
+  - `src/zhou/data/earlyDynastyMore.ts#xia-zhongkang` 仲康：點名《史記·夏本紀》古本《竹書紀年》輯文（羿居斟鄩等）傳世《尚書·胤征》。
+  - `src/zhou/data/earlyDynastyMore.ts#xia-hanzhuo` 寒浞代夏：點名《左傳·襄公四年》《左傳·哀公元年》《史記·夏本紀》。
+  - `src/zhou/data/earlyDynastyMore.ts#shang-taijia` 大甲：點名《史記·殷本紀》古本《竹書紀年》輯文大甲條（輯校用「大甲」字形）殷墟卜辭。
+  - `src/zhou/data/earlyDynastyMore.ts#shang-taiwu` 太戊：點名《史記·殷本紀》《尚書·無逸》。
+  - `src/zhou/data/earlyDynastyMore.ts#shang-wuyi` 武乙：點名《史記·殷本紀》（原卷「閒」U+9592、「卬」照錄）。
+  - `src/zhou/data/earlyDynastyMore.ts#shang-di-yi` 封微子啓：點名《史記·宋微子世家》卷038（封武庚祿父、命微子開代殷後兩段核實）《史記·殷本紀》《論語·微子》。
+  - `src/zhou/data/earlyDynastyMore.ts#zhou-boqin` 伯禽：點名《史記·魯周公世家》卷033《尚書·費誓》《論語·雍也》。
+  - `src/zhou/data/earlyDynastyMore.ts#zhou-shenhou` 申伯：點名《史記·周本紀》《詩經·大雅·崧高》＋毛詩序（同頁錄「尹吉甫美宣王也…褒賞申伯焉」）。
+  - `src/zhou/data/timeline.ts#mie-yan` 滅燕：點名《史記·秦始皇本紀》卷006（二十一年王賁攻薊、二十五年得燕王喜）《刺客列傳》卷086（拔薊城、斬太子丹）《戰國策（士禮居叢書本）·燕三》。
+  - `src/zhou/data/timelineMore.ts#yique` 伊闕之戰：點名《史記·白起王翦列傳》卷073（斬首二十四萬虜公孫喜拔五城）《史記·魏世家》卷044《史記·韓世家》卷045；六國年表卷015 表格正文無法抽取，「十五萬」異文核不了，如實註明。
+  - `src/qinhan/data/timeline.ts#shaqiu` 始皇崩於沙丘：點名《史記·秦始皇本紀》《李斯列傳》《蒙恬列傳》賈誼《過秦論》；本紀太史公曰同句作「墮」、過秦論頁作「隳」，字形兩本各別，已註明。
+  - `src/sengoku/data/timelineDetails.ts#1540-takeda` 武田氏家督易主：點名《佐久間軍記·武田勝賴滅亡》（軍記出後世追述，非同時代實錄）；逐父一事軍記互異，屬通說整理。
+- 記咗 25 條 blocked（留 ☐、行尾補 blocked 原因；俱經 qsrc.py 搜證）：
+  - `1493-meio` 明應之變：ja.wikisource 候選頁（足利季世記、細川大心院記、北條五代記等）俱無可抽取正文，無可核日本一手史料。
+  - `1550-threehouses`：本條係三家色塊起年嘅分期標記；候選頁（信長公記、謙信記、上杉三代日記、甲陽軍鑑等）俱無正文。
+  - 城市易手八條：cw-c-cc-194810 長春、cw-c-jz-194810 錦州、cw-c-kf-194810 開封、cw-c-zjkg-194812 張家口、cw-c-xz-194901 徐州、cw-c-tj-194901 天津、cw-c-bp-194901 北平、cw-c-ty-194904 太原——搜證俱無載易手結果嘅一手史料（《太原保衛戰之前後》頁存在但屬戰前檢討，不載易手）。
+  - 城市易手十三條加戰役兩條：杭州、武漢、西安、蘭州、福州、西寧、銀川、廣州、廈門、貴陽、重慶、南寧、成都易手，同平津戰役、衡寶戰役——搜證俱僅命中現代判決或無關頁；《敦促杜聿明等投降書》屬淮海戰役非平津。
+- 過程註記：`--done=35` 曾誤標 1493-meio（blocked 條）做 ☑，即時還原做 ☐ 再用正確序號標 1540-takeda；blocked 條一律唔准標 ☑。
+- 閘門：每 commit 前跑 `npm run audit:chars`（硬傷 0）同 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）；呢輪 20 個 commit（16 個數據＋plan、4 個 blocked 註記），加呢節報告 commit。全程冇 push。
+- `left accuracy` 最後印 LEFT（尚 15 分鐘）。最後指令 `end accuracy` 放鎖。
