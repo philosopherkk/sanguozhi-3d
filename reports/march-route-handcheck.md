@@ -1663,3 +1663,11 @@ QUEUE_EMPTY
 與第 82—93 輪清單逐一相同、新增 0（上游改 source 字面未咬任何註文引文）。
 計畫 14/14、主佇列無斷言 0 條；備選關鍵年缺口 0（未標 37 照舊）。python3 漂移照記法以 3.13 直路避開，全指令 exit 0。
 模型鎖 strata/qwen4-35b-a3b，agent-model-check 印 MODEL_LOCK_OK。兩佇列俱空，提前收工。
+
+## 第 95 輪（2026-12-08 09:17—09:3x HKT 補跑輪）QUEUE_EMPTY
+
+上游零新 commit（rebase up to date，本軌與 origin/main 同步；第 94 輪報告隨收割推送）。
+覆核照跑：斷言 398 條失敗 0（在冊 266）；引文探針照 r53 口徑 274 段查無 16 段，
+與第 82—94 輪清單逐一相同、新增 0；計畫 14/14、主佇列無斷言 0 條；
+備選關鍵年缺口 0（未標 37 照舊）。python3 漂移照記法以 3.13 直路避開，全指令 exit 0。
+模型鎖 strata/qwen4-35b-a3b，agent-model-check 印 MODEL_LOCK_OK。兩佇列俱空，提前收工。
