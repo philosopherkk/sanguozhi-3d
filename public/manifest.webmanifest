@@ -1,0 +1,21 @@
+{
+  "name": "歷史回顧",
+  "short_name": "歷史回顧",
+  "description": "以正史為本的東亞時代年表：中國、日本、韓國、泰國、越南、馬來西亞的正史疆域、勢力與人物互動年表。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c100c",
+  "theme_color": "#0c100c",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

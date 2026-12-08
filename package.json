@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "npm run build:search && vite",
-    "build": "npm run build:search && tsc -b && vite build",
+    "build": "npm run build:search && tsc -b && vite build && npm run build:seo",
     "build:search": "node --experimental-strip-types scripts/build_search_index.ts",
+    "build:seo": "node --experimental-strip-types scripts/build_seo_pages.ts",
     "lint": "oxlint",
     "audit:data": "node --experimental-strip-types scripts/audit-data.ts",
     "audit:data:teeth": "node --experimental-strip-types scripts/audit-data.ts --teeth",

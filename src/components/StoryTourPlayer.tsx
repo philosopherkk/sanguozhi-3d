@@ -37,6 +37,7 @@ const HIGHER_MODAL_SELECTORS = [
   '.gsearch',
   '.sameyear',
   '.portrait-gallery',
+  '.daily-quiz',
 ].join(',')
 
 export function StoryTourPlayer() {

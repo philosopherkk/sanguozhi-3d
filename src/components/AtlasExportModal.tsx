@@ -36,6 +36,7 @@ const HIGHER_MODAL_SELECTORS = [
   '.sameyear',
   '.portrait-gallery',
   '.story-tours-modal',
+  '.daily-quiz',
 ].join(',')
 
 /** 現行網址，確保帶齊 ?c=&e=&y=（其餘參數保留；年份未知時不寫 y）。 */
