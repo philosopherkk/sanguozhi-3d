@@ -7,6 +7,7 @@ import { TimelineMonthBar } from '../../components/TimelineMonthBar'
 import { TimelineNavBar } from '../../components/TimelineNavBar'
 import { DEPTH_EVENTS } from '../data/depth'
 import { imperialFactionColor } from '../lib/factionColor'
+import { useEventDeepLink } from '../../lib/eventLink'
 import { pickCardReading } from '../../lib/readingLevels'
 import { useReadingPrefs } from '../../lib/readingPrefs'
 import {
@@ -17,11 +18,35 @@ import {
 import { useImperialYear } from '../state/ImperialYearContext'
 import type { ImperialEvent } from '../types'
 
+/**
+ * 去掉標題前面的時代紀年前綴（例：「武德九年：」），
+ * 剩下的事件名拿去中文維基百科檢索。
+ */
+export function imperialSearchQuery(title: string): string {
+  return title.replace(/^[^：]{1,12}：/, '')
+}
+
+/** 從出處欄抽出《書名》，連到中文維基文庫檢索（去重、依出現順序）。 */
+export function imperialFurtherReading(
+  source: string,
+): { label: string; url: string }[] {
+  const titles = new Set<string>()
+  for (const m of source.matchAll(/《([^《》]{1,30})》/g)) {
+    const t = m[1]?.trim()
+    if (t) titles.add(t)
+  }
+  return [...titles].map((t) => ({
+    label: `維基文庫檢索：《${t}》`,
+    url: `https://zh.wikisource.org/w/index.php?search=${encodeURIComponent(t)}`,
+  }))}
+
 function toDetail(event: ImperialEvent): ClassicDetailContent {
   const elementary = event.desc
   const secondary = event.secondary || event.desc
   const university = event.university || event.secondary || event.desc
+  const searchTitle = imperialSearchQuery(event.title)
   return {
+    id: event.id,
     year: event.year,
     title: event.title,
     causes: event.causes ?? secondary,
@@ -30,15 +55,21 @@ function toDetail(event: ImperialEvent): ClassicDetailContent {
       event.keyFigures ??
       event.factions.map((name) => ({ name, role: '相關勢力' })),
     outcome: event.outcome ?? university,
+    outcomeSource: event.outcomeSource,
     classicQuote: event.classicQuote ?? elementary,
     classicSource: event.classicSource ?? `意譯，據${event.source}`,
-    quoteHeading: '意譯',
+    quoteHeading: event.quoteHeading ?? '意譯',
     layers: {
       elementary,
       secondary,
       university,
     },
-    zhwikiUrl: 'https://zh.wikipedia.org/wiki/中國歷史',
+    zhwikiUrl: `https://zh.wikipedia.org/w/index.php?search=${encodeURIComponent(searchTitle)}`,
+    zhwikiLabel: '中文維基百科（檢索）',
+    furtherReading: imperialFurtherReading(event.source),
+    entrySource: event.source,
+    disputed: event.disputed,
+    note: event.note,
   }
 }
 
@@ -48,13 +79,16 @@ export function ImperialTimeline() {
   const [monthFilter, setMonthFilter] = useState<number | null>(null)
   const [showAll, setShowAll] = useState(false)
   const [onlyCritical, setOnlyCritical] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
   const events = useMemo(() => {
     const seen = new Set<string>()
     return [...pack.events, ...(DEPTH_EVENTS[pack.id] ?? [])].filter(
       (event) => !seen.has(event.id) && seen.add(event.id),
     )
   }, [pack.events, pack.id])
+  const { openId, openEventById, open, closeEvent } = useEventDeepLink({
+    items: events,
+    onJumpYear: setYear,
+  })
 
   const visibleEvents = useMemo(
     () => (onlyCritical ? events.filter((e) => e.critical) : events),
@@ -79,7 +113,7 @@ export function ImperialTimeline() {
       .sort((a, b) => a.dist - b.dist || a.e.year - b.e.year)
       .slice(0, showAll ? visibleEvents.length : 6)
   }, [visibleEvents, year, showAll])
-  const openEvent = openId ? events.find((e) => e.id === openId) : undefined
+  const openEvent = openEventById(openId)
 
   return (
     <section className="panel timeline-panel panel--dock" aria-label="大事">
@@ -125,7 +159,7 @@ export function ImperialTimeline() {
                   e={e}
                   level={level}
                   colorFor={(id) => imperialFactionColor(pack, id)}
-                  onOpen={() => setOpenId(e.id)}
+                  onOpen={() => open(e.id)}
                 />
               ))}
             </ol>
@@ -140,7 +174,7 @@ export function ImperialTimeline() {
                     e={e}
                     level={level}
                     colorFor={(id) => imperialFactionColor(pack, id)}
-                    onOpen={() => setOpenId(e.id)}
+                    onOpen={() => open(e.id)}
                   />
                 ))}
               </ol>
@@ -157,7 +191,7 @@ export function ImperialTimeline() {
             level={level}
             colorFor={(id) => imperialFactionColor(pack, id)}
             onJump={() => setYear(e.year)}
-            onOpen={() => setOpenId(e.id)}
+            onOpen={() => open(e.id)}
           />
         ))}
       </ol>
@@ -171,7 +205,7 @@ export function ImperialTimeline() {
       {openEvent ? (
         <ClassicDetailModal
           detail={toDetail(openEvent)}
-          onClose={() => setOpenId(null)}
+          onClose={closeEvent}
         />
       ) : null}
     </section>

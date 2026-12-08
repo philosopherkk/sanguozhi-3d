@@ -449,6 +449,7 @@
   .app-header__step,
   .app-header__play,
   .event-detail__close,
+  .event-detail__copy,
   .article-panel__close,
   .article-panel__collapse,
   .faction-inspect__head button,
@@ -653,6 +654,7 @@
      低於 44px 底線。這些是開窗之後幾乎必點的出口控件，誤按代價
      最高，優先補足。（桌面 24px 下限已由 1025px 一節另行把關。） */
   .event-detail__close,
+  .event-detail__copy,
   .article-panel__close,
   .article-panel__collapse,
   .faction-inspect__head button,
@@ -713,6 +715,7 @@
   .article-panel__close,
   .article-panel__collapse,
   .event-detail__close,
+  .event-detail__copy,
   .event-detail__quote cite,
   .faction-inspect cite,
   .faction-inspect__badge,

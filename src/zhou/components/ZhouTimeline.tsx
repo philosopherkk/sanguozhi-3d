@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ClassicDetailModal } from '../../components/ClassicDetailModal'
 import { TimelineNavBar } from '../../components/TimelineNavBar'
+import { useEventDeepLink } from '../../lib/eventLink'
 import { pickCardReading } from '../../lib/readingLevels'
 import { useReadingPrefs } from '../../lib/readingPrefs'
 import { zhouFactionColor } from '../lib/factionColors'
@@ -14,7 +15,6 @@ export function ZhouTimeline() {
   const { level } = useReadingPrefs()
   const [showAll, setShowAll] = useState(false)
   const [onlyCritical, setOnlyCritical] = useState(false)
-  const [openId, setOpenId] = useState<string | null>(null)
 
   const eraEvents = useMemo(
     () =>
@@ -31,6 +31,10 @@ export function ZhouTimeline() {
     () => ZHOU_TIMELINE.filter((e) => e.year >= yearMin && e.year <= yearMax),
     [yearMin, yearMax],
   )
+  const { openId, openEventById, open, closeEvent } = useEventDeepLink({
+    items: allInRange,
+    onJumpYear: setYear,
+  })
 
   const yearEvents = useMemo(
     () => eraEvents.filter((e) => e.year === year),
@@ -45,9 +49,7 @@ export function ZhouTimeline() {
       .slice(0, showAll ? eraEvents.length : 6)
   }, [eraEvents, year, showAll])
 
-  const openEvent = openId
-    ? ZHOU_TIMELINE.find((e) => e.id === openId)
-    : undefined
+  const openEvent = openEventById(openId)
 
   return (
     <section
@@ -86,7 +88,7 @@ export function ZhouTimeline() {
               e={e}
               level={level}
               active
-              onOpen={() => setOpenId(e.id)}
+              onOpen={() => open(e.id)}
             />
           ))}
         </ol>
@@ -100,7 +102,7 @@ export function ZhouTimeline() {
             e={e}
             level={level}
             onJump={() => setYear(e.year)}
-            onOpen={() => setOpenId(e.id)}
+            onOpen={() => open(e.id)}
           />
         ))}
       </ol>
@@ -115,6 +117,7 @@ export function ZhouTimeline() {
       {openEvent ? (
         <ClassicDetailModal
           detail={{
+            id: openEvent.id,
             year: openEvent.year,
             yearLabel: formatZhouYear(openEvent.year),
             title: openEvent.title,
@@ -122,13 +125,17 @@ export function ZhouTimeline() {
             course: openEvent.course,
             keyFigures: openEvent.keyFigures,
             outcome: openEvent.outcome,
+            outcomeSource: openEvent.outcomeSource,
             classicQuote: openEvent.classicQuote,
             classicSource: openEvent.classicSource,
             quoteHeading: openEvent.paraphrase ? '意譯' : '典籍原文',
             layers: openEvent.layers,
             zhwikiUrl: openEvent.zhwikiUrl,
+            entrySource: openEvent.source,
+            disputed: openEvent.disputed,
+            note: openEvent.note,
           }}
-          onClose={() => setOpenId(null)}
+          onClose={closeEvent}
         />
       ) : null}
     </section>

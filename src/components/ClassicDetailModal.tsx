@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { buildEventShareUrl } from '../lib/eventLink'
 import { useReadingPrefs } from '../lib/readingPrefs'
 import { DifficultyControl } from './DifficultyControl'
 
@@ -11,6 +12,8 @@ export interface ReadingLayers {
 }
 
 export interface ClassicDetailContent {
+  /** 事件 id；有值時顯示「複製連結」按鈕（深層連結 ?ev=）。 */
+  id?: string
   year: number
   /** 預設顯示 year 數字。負數紀年可改傳「前632」。 */
   yearLabel?: string
@@ -35,6 +38,8 @@ export interface ClassicDetailContent {
   quoteHeading?: string
   layers: ReadingLayers
   zhwikiUrl: string
+  /** 預設「中文維基百科」；檢索式連結可改傳「中文維基百科（檢索）」。 */
+  zhwikiLabel?: string
   furtherReading?: { label: string; url: string }[]
   /** Card-level primary citation (AGENTS.md) */
   entrySource?: string
@@ -80,6 +85,64 @@ export function ClassicDetailModal({
   useEffect(() => {
     onCloseRef.current = onClose
   })
+
+  // 複製分享連結：只在 detail.id 存在時顯示按鈕；反饋字樣 2.5 秒後還原。
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const copyTimerRef = useRef<number | null>(null)
+  useEffect(() => {
+    setCopyState('idle')
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+        copyTimerRef.current = null
+      }
+    }
+  }, [detail.id])
+
+  const copyShareLink = async () => {
+    if (!detail.id) return
+    const url = buildEventShareUrl({
+      eventId: detail.id,
+      year: detail.year,
+      level,
+    })
+    if (!url) return
+    let ok = false
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url)
+        ok = true
+      } catch {
+        ok = false
+      }
+    }
+    if (!ok) {
+      // 舊瀏覽器或無剪貼簿權限時的備援：暫時性 textarea 再執行複製指令。
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = url
+        ta.setAttribute('readonly', '')
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        ok = document.execCommand('copy')
+        document.body.removeChild(ta)
+      } catch {
+        ok = false
+      }
+    }
+    setCopyState(ok ? 'copied' : 'failed')
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = window.setTimeout(() => setCopyState('idle'), 2500)
+  }
+
+  const copyLabel =
+    copyState === 'copied'
+      ? '已複製連結'
+      : copyState === 'failed'
+        ? '複製失敗'
+        : '複製連結'
 
   // 鍵盤無障礙：對焦入窗、Esc 關閉、Tab 環圈不外洩、關閉後還原觸發點焦點。
   useEffect(() => {
@@ -179,9 +242,25 @@ export function ClassicDetailModal({
             </span>
             <h3 id="event-detail-title">{detail.title}</h3>
           </div>
-          <button type="button" className="event-detail__close" onClick={onClose}>
-            關閉
-          </button>
+          <div className="event-detail__actions">
+            {detail.id ? (
+              <button
+                type="button"
+                className={
+                  copyState === 'copied'
+                    ? 'event-detail__copy is-copied'
+                    : 'event-detail__copy'
+                }
+                aria-live="polite"
+                onClick={copyShareLink}
+              >
+                {copyLabel}
+              </button>
+            ) : null}
+            <button type="button" className="event-detail__close" onClick={onClose}>
+              關閉
+            </button>
+          </div>
         </header>
 
         <div className="event-detail__level-bar">
@@ -233,7 +312,7 @@ export function ClassicDetailModal({
           <p className="person-source">
             延伸閱讀：
             <a href={detail.zhwikiUrl} target="_blank" rel="noreferrer">
-              中文維基百科
+              {detail.zhwikiLabel ?? '中文維基百科'}
             </a>
             {detail.furtherReading?.map((r) => (
               <span key={r.url}>

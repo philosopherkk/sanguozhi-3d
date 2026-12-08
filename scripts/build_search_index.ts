@@ -14,7 +14,9 @@
  *
  * 輸出格式（v1）：
  *   { v, counts: { total, ev, pe, cy, byTopic }, s2t, items: SearchItem[] }
- *   item: { k: 'ev'|'pe'|'cy', t, e, y, n, s?, f?, c? }
+ *   item: { k: 'ev'|'pe'|'cy', t, e, y, n, id?, s?, f?, c? }
+ *   id 只有事件有（深層連結用；戰國溢出事件唔掛，見第 5 節）；
+ *   人物與成語沒有。
  * 繁簡映射 s2t 由 scripts/audit-chars.ts 的 HARD 表解析，保持單一來源；
  * 本檔原始碼不含任何簡體字或日文新字（映射內容喺運行時先至入內）。
  *
@@ -253,6 +255,8 @@ interface SearchItem {
   e: string
   y: number
   n: string
+  /** 事件 id（只事件有；深層連結用）。戰國溢出事件唔掛 id。 */
+  id?: string
   s?: string
   f?: string
   c?: number
@@ -448,18 +452,20 @@ function main(): void {
       topic: string,
       slotId: string,
       year = ev.year,
+      includeId = true,
     ): void {
-      add(
-        {
-          k: 'ev',
-          t: topic,
-          e: slotId,
-          y: year,
-          n: ev.title,
-          c: ev.critical === true ? 1 : undefined,
-        },
-        ev,
-      )
+      const item: SearchItem = {
+        k: 'ev',
+        t: topic,
+        e: slotId,
+        y: year,
+        n: ev.title,
+        c: ev.critical === true ? 1 : undefined,
+      }
+      // id 係深層連結嘅鑰匙：目標槽位嘅時間軸要搵得到先至開到卡。
+      // 渲染唔到嘅事件（戰國溢出）掛 id 只會造成死連結，所以唔掛。
+      if (includeId) item.id = ev.id
+      add(item, ev)
     }
 
     function addPerson(person: PeLike, topic: string, slot: Slot): void {
@@ -550,9 +556,10 @@ function main(): void {
     // ---- 5. 戰國 JSON 溢出事件（1573–1615）--------------------------------
     // slotForYear 會將 1573 起嘅年分派俾安土桃山／江戶；同 pack 撞名嘅
     // （本能寺之變、山崎之戰、小田原征伐、關原之戰）已經喺第 1 步入咗
-    // seen，呢度自動跳過。
+    // seen，呢度自動跳過。溢出事件喺任何槽都渲染唔到（安土／江戶模組讀
+    // 自己嘅 pack，唔讀呢份 JSON），掛 id 只會造成死連結，所以唔掛。
     for (const ev of sengokuOverflow) {
-      addEvent(ev, 'japan', slotForYear('japan', ev.year).id)
+      addEvent(ev, 'japan', slotForYear('japan', ev.year).id, ev.year, false)
     }
 
     // ---- 6. 人物：JSON 兩份（三國、戰國）----------------------------------

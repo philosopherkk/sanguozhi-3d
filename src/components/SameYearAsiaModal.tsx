@@ -6,6 +6,7 @@ import {
 } from '../lib/sameYearAsia'
 import { loadSearchIndex, type SearchIndex } from '../lib/globalSearch'
 import { OPEN_SAME_YEAR_ASIA_EVENT } from '../lib/uiEvents'
+import { announceEvent, writeEventToUrl } from '../lib/eventLink'
 import {
   useEraRange,
   useTimelineYear,
@@ -136,13 +137,23 @@ export function SameYearAsiaModal() {
       return
     }
     const sameEra = topic === itemTopic && activeEra === item.e
+    // 事件條目帶 id 時一併開啟詳情卡：同一時代直接通知已掛載的
+    // 時間軸；跨時代則把 id 寫入 ?ev=，新時代的時間軸掛載時
+    // 自行讀取並開啟。溢出事件沒有 id，維持原有行為。
+    const eventId = item.k === 'ev' && item.id ? item.id : null
     setOpen(false)
     setPendingYear(item.y)
     setEraForTopic(itemTopic, item.e)
     setTopic(itemTopic)
     writeTimelineToUrl({ year: item.y, month: null })
+    if (sameEra) {
+      if (eventId) announceEvent(eventId)
+    } else if (eventId) {
+      writeEventToUrl(eventId)
+    }
     pushYear(item.y, slot, sameEra, say)
-    if (sameEra && urlYear === item.y) {
+    // 詳情卡已開啟時不再顯示「已在…」提示，詳情卡本身就是回應。
+    if (sameEra && urlYear === item.y && !eventId) {
       say(`已在 ${slot.label} ${yearLabel(item.y)}。`)
     }
   }
