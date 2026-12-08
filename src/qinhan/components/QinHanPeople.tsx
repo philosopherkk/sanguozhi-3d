@@ -4,6 +4,7 @@ import { PersonWiki } from '../../components/PersonWiki'
 import { QINHAN_PEOPLE } from '../data/people'
 import { qinHanFactionColor, qinHanFactionName } from '../lib/factionColors'
 import { formatQinHanYear } from '../lib/formatYear'
+import { openPersonDossier } from '../../lib/uiEvents'
 import { useQinHanSelection } from '../state/QinHanSelectionContext'
 import { useQinHanYear } from '../state/QinHanYearContext'
 
@@ -123,6 +124,13 @@ export function QinHanPeople() {
             <p className="person-note">生卒或細節未詳，已標為有爭議。</p>
           ) : null}
           <PersonWiki name={selectedPerson.name} localNote={selectedPerson.summary} />
+          <button
+            type="button"
+            className="person-detail__dossier"
+            onClick={() => openPersonDossier(selectedPerson.name)}
+          >
+            查看人物檔案
+          </button>
         </article>
       ) : null}
     </section>

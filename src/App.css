@@ -4019,11 +4019,6 @@ html:not([data-theme='light']) .topic-switch button.is-active {
   font-size: 0.8rem;
 }
 
-.portrait-gallery__item > span:last-child {
-  color: var(--ink-muted);
-  font-size: 0.7rem;
-}
-
 .portrait-gallery__empty {
   padding: 2rem;
   color: var(--ink-muted);
@@ -5376,4 +5371,286 @@ html[data-theme='light'] .sameyear__delta--same {
   font-family: var(--font-ui);
   font-size: 0.85rem;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── 人物檔案抽屜 ──
+   全站人物檔案：由事件卡關鍵人物、人物圖鑑、人物面板與全站搜尋以姓名
+   開啟，顯示傳記欄位、掛名關鍵事變與關聯人物網。
+   z-index 90 要壓過全站搜尋（80）、人物圖鑑（60）與事件文字窗（50）。 */
+.person-dossier {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.person-dossier__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+}
+
+.person-dossier__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: min(28rem, 100%);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: -22px 0 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.person-dossier__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+}
+
+.person-dossier__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.person-dossier__close {
+  flex: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.person-dossier__status {
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-deep);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
+.person-dossier__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.9rem 1.1rem 1.4rem;
+}
+
+.person-dossier__name {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+}
+
+.person-dossier__empty {
+  margin: 0.5rem 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.person-dossier__section {
+  margin-top: 1.1rem;
+}
+
+.person-dossier__section h4 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+}
+
+/* 傳記：頭像靠左、文字靠右；多筆條目（同名跨時代）逐筆疊下。 */
+.person-dossier__profile {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.person-dossier__profile:last-child {
+  border-bottom: none;
+}
+
+.person-dossier__profile-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-dossier__profile-body p {
+  margin: 0.25rem 0;
+  font-size: 0.85rem;
+}
+
+.person-dossier__span,
+.person-dossier__aka {
+  color: var(--accent);
+}
+
+.person-dossier__faction {
+  color: var(--accent-dim);
+}
+
+.person-dossier__src,
+.person-dossier__where {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+/* 大事記：每條一個按鈕，點一下跳到對應的時代與年份。 */
+.person-dossier__events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.person-dossier__event {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.person-dossier__event:hover {
+  border-color: var(--accent);
+}
+
+.person-dossier__event-year {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.person-dossier__event-title {
+  flex: 1 1 auto;
+}
+
+.person-dossier__event-critical {
+  padding: 0 0.3rem;
+  border: 1px solid var(--accent-dim);
+  border-radius: 3px;
+  color: var(--accent-dim);
+  font-size: 0.7rem;
+}
+
+.person-dossier__event-where {
+  flex-basis: 100%;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+
+/* 關聯人物：同批事件的其他關鍵人物，點一下換看那個人的檔案。 */
+.person-dossier__cofigures {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.person-dossier__cofigure {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.person-dossier__cofigure:hover {
+  border-color: var(--accent);
+}
+
+/* 事件卡關鍵人物：改成按鈕（點開人物檔案抽屜），外觀照原本的文字列。 */
+.event-detail__figure {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin: -0.15rem -0.3rem;
+  padding: 0.15rem 0.3rem;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.event-detail__figure:hover {
+  background: var(--bg-deep);
+}
+
+/* 人物圖鑑品：整格包進按鈕（點開人物檔案抽屜），外觀照原本置中排列。 */
+.portrait-gallery__open {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.portrait-gallery__open > span:last-child {
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+}
+
+/* 人物面板：人物檔案抽屜的入口按鈕。 */
+.person-detail__dossier,
+.person-card__dossier {
+  margin-top: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.person-detail__dossier:hover,
+.person-card__dossier:hover {
+  border-color: var(--accent);
 }

@@ -3,6 +3,7 @@ import { PersonPortrait } from '../../components/PersonPortrait'
 import { PersonWiki } from '../../components/PersonWiki'
 import { ZHOU_PEOPLE } from '../data/people'
 import { zhouFactionColor, zhouFactionName } from '../lib/factionColors'
+import { openPersonDossier } from '../../lib/uiEvents'
 import { formatZhouYear } from '../lib/formatYear'
 import { useZhouSelection } from '../state/ZhouSelectionContext'
 import { useZhouYear } from '../state/ZhouYearContext'
@@ -123,6 +124,13 @@ export function ZhouPeople() {
             <p className="person-note">生卒或細節未詳，已標為有爭議。</p>
           ) : null}
           <PersonWiki name={selectedPerson.name} localNote={selectedPerson.summary} />
+          <button
+            type="button"
+            className="person-detail__dossier"
+            onClick={() => openPersonDossier(selectedPerson.name)}
+          >
+            查看人物檔案
+          </button>
         </article>
       ) : null}
     </section>

@@ -3,6 +3,7 @@ import { PortraitGallery } from './components/PortraitGallery'
 import { AtlasNavigator } from './components/AtlasNavigator'
 import { GlobalSearchModal } from './components/GlobalSearchModal'
 import { SameYearAsiaModal } from './components/SameYearAsiaModal'
+import { PersonDossierDrawer } from './components/PersonDossierDrawer'
 import {
   countryLabelForTopic,
   eraSlotsForTopic,
@@ -768,6 +769,7 @@ function App() {
       <PortraitGallery />
       <GlobalSearchModal />
       <SameYearAsiaModal />
+      <PersonDossierDrawer />
       <BottomBar />
     </TopicProvider>
   )

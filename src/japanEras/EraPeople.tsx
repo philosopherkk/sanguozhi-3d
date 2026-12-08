@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { PersonPortrait } from '../components/PersonPortrait'
 import { PersonWiki } from '../components/PersonWiki'
+import { openPersonDossier } from '../lib/uiEvents'
 import type { EraPerson } from './types'
 
 export function EraPeople({
@@ -120,6 +121,13 @@ export function EraPeople({
           <p className="person-source">{selected.source}</p>
           {selected.note ? <p className="person-note">{selected.note}</p> : null}
           <PersonWiki name={selected.name} localNote={selected.summary} />
+          <button
+            type="button"
+            className="person-detail__dossier"
+            onClick={() => openPersonDossier(selected.name)}
+          >
+            查看人物檔案
+          </button>
         </article>
       ) : null}
     </section>

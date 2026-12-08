@@ -34,6 +34,22 @@ export interface SearchItem {
   f?: string
   /** 1 表示關鍵事變 */
   c?: number
+  /**
+   * 事件條目：關鍵人物姓名（取自各時代詳情層的關鍵人物欄）。
+   * 人物檔案（src/lib/personDossier.ts）以它把事件串到人物身上；
+   * 詳情層沒有關鍵人物的事件不掛這個欄位。
+   */
+  kf?: string[]
+  /** 人物條目：想像圖路徑（根絕對路徑，渲染時經 withBase 解析） */
+  p?: string
+  /** 人物條目：想像圖的考據依據 */
+  pn?: string
+  /** 人物條目：生卒年（如「181–234」；一端不詳以「？」表示） */
+  span?: string
+  /** 人物條目：別名、字或日文讀音 */
+  aka?: string
+  /** 人物條目：史料依據 */
+  src?: string
 }
 
 export interface SearchIndex {

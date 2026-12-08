@@ -6,6 +6,7 @@ import {
   factionOfPersonInYear,
   peopleForDisplay,
 } from '../lib/peopleAtYear'
+import { openPersonDossier } from '../lib/uiEvents'
 import { useSelection } from '../state/SelectionContext'
 import { useYear } from '../state/YearContext'
 import type { FactionId, Person, PersonRole } from '../types/data'
@@ -221,6 +222,13 @@ export function PeoplePanel({ compact = false }: { compact?: boolean }) {
                     .join(' → ')}
                 </p>
                 <p className="person-card__cta">點擊載入更詳百科</p>
+              </button>
+              <button
+                type="button"
+                className="person-card__dossier"
+                onClick={() => openPersonDossier(p.name)}
+              >
+                查看人物檔案
               </button>
               {p.quote ? <p className="person-quote">「{p.quote}」</p> : null}
               <p className="person-source">{p.source}</p>

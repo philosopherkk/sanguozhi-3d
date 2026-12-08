@@ -7,7 +7,7 @@ import {
   type SearchIndex,
   type SearchItem,
 } from '../lib/globalSearch'
-import { OPEN_GLOBAL_SEARCH_EVENT } from '../lib/uiEvents'
+import { OPEN_GLOBAL_SEARCH_EVENT, openPersonDossier } from '../lib/uiEvents'
 import { announceEvent, writeEventToUrl } from '../lib/eventLink'
 import { useTimelineYear, useYearPush } from '../lib/timelineBridge'
 import { writeTimelineToUrl } from '../lib/timelineUrl'
@@ -132,6 +132,12 @@ export function GlobalSearchModal() {
   }, [open])
 
   const goItem = (item: SearchItem) => {
+    // 人物條目不跳轉時代：改開人物檔案抽屜（抽屜自帶跨時代事件與關聯人物）。
+    if (item.k === 'pe') {
+      setOpen(false)
+      openPersonDossier(item.n)
+      return
+    }
     // 索引內容由建置腳本保證有效，但仍實測槽位是否存在，
     // 避免手改過的索引令跳轉崩潰。
     const itemTopic = topicForEra(item.e)
