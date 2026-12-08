@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { OPEN_PORTRAIT_GALLERY_EVENT } from '../lib/uiEvents'
+import {
+  OPEN_PORTRAIT_GALLERY_EVENT,
+  openPersonDossier,
+} from '../lib/uiEvents'
 import { PersonPortrait, withBase } from './PersonPortrait'
 
 type PortraitRow = {
@@ -97,6 +100,8 @@ export function PortraitGallery() {
   useEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
+      // 人物檔案抽屜在上層時不回應 Esc，按鍵交給抽屜本身。
+      if (document.querySelector('[data-top-modal="dossier"]')) return
       if (event.key === 'Escape') setOpen(false)
     }
     document.addEventListener('keydown', onKey)
@@ -171,14 +176,20 @@ export function PortraitGallery() {
               <ul className="portrait-gallery__grid">
                 {shown.map((row) => (
                   <li key={`${row.era}:${row.id}`} className="portrait-gallery__item">
-                    <PersonPortrait
-                      src={`/portraits/${row.file}`}
-                      name={row.name}
-                      note={row.basis}
-                      size="md"
-                    />
-                    <strong>{row.name}</strong>
-                    <span>{ERA_LABELS[row.era] ?? row.era}</span>
+                    <button
+                      type="button"
+                      className="portrait-gallery__open"
+                      onClick={() => openPersonDossier(row.name)}
+                    >
+                      <PersonPortrait
+                        src={`/portraits/${row.file}`}
+                        name={row.name}
+                        note={row.basis}
+                        size="md"
+                      />
+                      <strong>{row.name}</strong>
+                      <span>{ERA_LABELS[row.era] ?? row.era}</span>
+                    </button>
                   </li>
                 ))}
               </ul>

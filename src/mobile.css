@@ -1279,3 +1279,34 @@
     padding-inline: 0.4rem;
   }
 }
+
+/* ── 人物檔案抽屜（窄屏）──
+   抽屜吃滿全寬；關閉鍵、大事記列與關聯人物標籤補至 --tap-min，
+   內文底部留安全區（主頁指示條）。 */
+@media (max-width: 700px) {
+  .person-dossier__panel {
+    width: 100%;
+    border-left: none;
+  }
+
+  .person-dossier__close {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  .person-dossier__body {
+    padding-bottom: calc(1.4rem + var(--safe-bottom));
+  }
+
+  .person-dossier__event,
+  .person-dossier__cofigure,
+  .person-detail__dossier,
+  .person-card__dossier,
+  .event-detail__figure {
+    min-height: var(--tap-min);
+  }
+
+  .portrait-gallery__open {
+    min-height: var(--tap-min);
+  }
+}

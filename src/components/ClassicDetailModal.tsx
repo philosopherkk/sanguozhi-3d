@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { buildEventShareUrl } from '../lib/eventLink'
+import { openPersonDossier } from '../lib/uiEvents'
 import { useReadingPrefs } from '../lib/readingPrefs'
 import { DifficultyControl } from './DifficultyControl'
 
@@ -153,6 +154,8 @@ export function ClassicDetailModal({
     const FOCUSABLE =
       'a[href], button:not([disabled]), input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'
     const onKey = (e: KeyboardEvent) => {
+      // 人物檔案抽屜在上層時不處理 Esc／Tab，按鍵交給抽屜本身。
+      if (document.querySelector('[data-top-modal="dossier"]')) return
       if (e.key === 'Escape') {
         e.stopPropagation()
         onCloseRef.current()
@@ -285,8 +288,14 @@ export function ClassicDetailModal({
             <ul className="event-detail__figures">
               {detail.keyFigures.map((f) => (
                 <li key={f.name}>
-                  <strong>{f.name}</strong>
-                  <span>{f.role}</span>
+                  <button
+                    type="button"
+                    className="event-detail__figure"
+                    onClick={() => openPersonDossier(f.name)}
+                  >
+                    <strong>{f.name}</strong>
+                    <span>{f.role}</span>
+                  </button>
                 </li>
               ))}
             </ul>

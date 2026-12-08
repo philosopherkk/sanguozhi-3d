@@ -11,6 +11,7 @@ import {
   filterSengokuPeople,
   sengokuFactionAtYear,
 } from '../lib/peopleAtYear'
+import { openPersonDossier } from '../../lib/uiEvents'
 import { useSengokuSelection } from '../state/SengokuSelectionContext'
 import { useSengokuYear } from '../state/SengokuYearContext'
 import type { SengokuPerson } from '../types'
@@ -134,6 +135,13 @@ export function SengokuPeople() {
             name={selectedPerson.name}
             localNote={sengokuPersonSummary(selectedPerson.id)}
           />
+          <button
+            type="button"
+            className="person-detail__dossier"
+            onClick={() => openPersonDossier(selectedPerson.name)}
+          >
+            查看人物檔案
+          </button>
         </article>
       ) : null}
     </section>

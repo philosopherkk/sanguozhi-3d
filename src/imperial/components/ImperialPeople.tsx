@@ -3,6 +3,7 @@ import { PersonPortrait } from '../../components/PersonPortrait'
 import { PersonWiki } from '../../components/PersonWiki'
 import { DEPTH_PEOPLE } from '../data/depth'
 import { imperialFactionColor, imperialFactionName } from '../lib/factionColor'
+import { openPersonDossier } from '../../lib/uiEvents'
 import { useImperialSelection } from '../state/ImperialSelectionContext'
 import { useImperialYear } from '../state/ImperialYearContext'
 
@@ -104,6 +105,13 @@ export function ImperialPeople() {
           <p className="person-source">{open.source}</p>
           {open.note ? <p className="person-note">{open.note}</p> : null}
           <PersonWiki name={open.name} localNote={open.summary} />
+          <button
+            type="button"
+            className="person-detail__dossier"
+            onClick={() => openPersonDossier(open.name)}
+          >
+            查看人物檔案
+          </button>
         </article>
       ) : null}
     </section>

@@ -14,9 +14,11 @@
  *
  * 輸出格式（v1）：
  *   { v, counts: { total, ev, pe, cy, byTopic }, s2t, items: SearchItem[] }
- *   item: { k: 'ev'|'pe'|'cy', t, e, y, n, id?, s?, f?, c? }
+ *   item: { k: 'ev'|'pe'|'cy', t, e, y, n, id?, s?, f?, c?,
+ *           kf?, p?, pn?, span?, aka?, src? }
  *   id 只有事件有（深層連結用；戰國溢出事件唔掛，見第 5 節）；
- *   人物與成語沒有。
+ *   人物與成語沒有。kf（關鍵人物姓名）只有事件有；p／pn／span／aka／src
+ *   只有人物有——俾人物檔案抽屜（src/lib/personDossier.ts）用。
  * 繁簡映射 s2t 由 scripts/audit-chars.ts 的 HARD 表解析，保持單一來源；
  * 本檔原始碼不含任何簡體字或日文新字（映射內容喺運行時先至入內）。
  *
@@ -224,6 +226,8 @@ interface EvLike {
   desc?: string
   location?: string
   critical?: boolean
+  /** 部分數據檔直接把關鍵人物掛在事件上；冇就查詳情層（見各節） */
+  keyFigures?: { name: string; role: string }[]
 }
 
 interface PeLike {
@@ -238,6 +242,15 @@ interface PeLike {
   summary?: string
   /** 三國／戰國 JSON 人物先有：勢力任期 */
   faction_by_year?: { faction?: string; from: number; to: number | null }[]
+  /** 三國 JSON 人物：字 */
+  字?: string
+  /** 周、秦漢人物：表字 */
+  courtesy?: string
+  /** 戰國、日本時代深潛人物：別名或讀音 */
+  aka?: string
+  portrait?: string
+  portrait_note?: string
+  source?: string
 }
 
 interface CyLike {
@@ -260,6 +273,18 @@ interface SearchItem {
   s?: string
   f?: string
   c?: number
+  /** 事件：關鍵人物姓名（人物檔案用；詳情層冇關鍵人物就唔掛） */
+  kf?: string[]
+  /** 人物：想像圖路徑（根絕對路徑） */
+  p?: string
+  /** 人物：想像圖考據依據 */
+  pn?: string
+  /** 人物：生卒（如「181–234」；一端不詳用「？」） */
+  span?: string
+  /** 人物：別名、字或日文讀音 */
+  aka?: string
+  /** 人物：史料依據 */
+  src?: string
 }
 
 function clip(text: string | undefined, max: number): string | undefined {
@@ -288,6 +313,25 @@ function metaOf(item: SearchItem, raw: unknown): string | undefined {
   }
   const ev = raw as EvLike
   return clip(ev.location, META_MAX)
+}
+
+/** kf 欄：由關鍵人物列表抽姓名，去空白、去重；冇有效姓名回 undefined。 */
+function kfNames(
+  kf: { name: string; role: string }[] | undefined,
+): string[] | undefined {
+  if (!kf) return undefined
+  const names: string[] = []
+  for (const figure of kf) {
+    const name = figure.name.replace(/\s+/g, '').trim()
+    if (name && !names.includes(name)) names.push(name)
+  }
+  return names.length ? names : undefined
+}
+
+/** span 欄：生卒年；兩端都不詳就唔掛（例如周、秦漢人物只有活動年）。 */
+function spanOf(person: PeLike): string | undefined {
+  if (person.birth == null && person.death == null) return undefined
+  return `${person.birth ?? '？'}–${person.death ?? '？'}`
 }
 
 /**
@@ -331,8 +375,16 @@ const TS_IMPORTS: [string, string][] = [
   ['QINHAN_PEOPLE', 'qinhan/data/people.ts'],
   ['HEIAN_EVENTS', 'heian/data/history.ts'],
   ['HEIAN_PEOPLE', 'heian/data/history.ts'],
+  ['HEIAN_DETAILS', 'heian/data/history.ts'],
   ['BAKUMATSU_EVENTS', 'bakumatsu/data/history.ts'],
   ['BAKUMATSU_PEOPLE', 'bakumatsu/data/history.ts'],
+  ['BAKUMATSU_DETAILS', 'bakumatsu/data/history.ts'],
+  // 人物檔案（kf 與人物摘要）用的詳情層與人物檔案檔：
+  // 三國／戰國 JSON 事件的關鍵人物在詳情檔、摘要在人物檔案檔。
+  ['TIMELINE_DETAILS', 'data/timelineDetails.ts'],
+  ['SENGOKU_TIMELINE_DETAILS', 'sengoku/data/timelineDetails.ts'],
+  ['PERSON_PROFILES', 'data/personProfiles.ts'],
+  ['SENGOKU_PERSON_PROFILES', 'sengoku/data/personProfiles.ts'],
   ['DEPTH_EVENTS', 'imperial/data/depth.ts'],
   ['DEPTH_PEOPLE', 'imperial/data/depth.ts'],
   ['KOFUN_PACK', 'japanEras/packs/kofunPack.ts'],
@@ -418,6 +470,13 @@ interface PackLike {
   id: string
   events?: EvLike[]
   people?: PeLike[]
+  /**
+   * 關鍵人物冇直接掛在事件上的 pack（例如平安以前的日本深潛 pack）：
+   * 用事件 id 查詳情層。查唔到回 undefined，該事件就唔掛 kf。
+   */
+  detailFor?: (
+    id: string,
+  ) => { keyFigures?: { name: string; role: string }[] } | undefined
 }
 
 function main(): void {
@@ -453,6 +512,7 @@ function main(): void {
       slotId: string,
       year = ev.year,
       includeId = true,
+      kf?: { name: string; role: string }[],
     ): void {
       const item: SearchItem = {
         k: 'ev',
@@ -462,23 +522,50 @@ function main(): void {
         n: ev.title,
         c: ev.critical === true ? 1 : undefined,
       }
+      const names = kfNames(kf)
+      if (names) item.kf = names
       // id 係深層連結嘅鑰匙：目標槽位嘅時間軸要搵得到先至開到卡。
       // 渲染唔到嘅事件（戰國溢出）掛 id 只會造成死連結，所以唔掛。
       if (includeId) item.id = ev.id
       add(item, ev)
     }
 
+    // 人物檔案備援：三國／戰國 JSON 人物的摘要唔喺 JSON 自身，
+    // 喺人物檔案檔（按人物 id 對映）。缺摘要時由檔案補上。
+    const sanguoProfiles = ts.PERSON_PROFILES as Record<
+      string,
+      { summary?: string } | undefined
+    >
+    const sengokuProfiles = ts.SENGOKU_PERSON_PROFILES as Record<
+      string,
+      string | undefined
+    >
+    function profileSummaryOf(person: PeLike, slot: Slot): string | undefined {
+      if (!person.id) return undefined
+      if (slot.id === 'sanguo') return sanguoProfiles[person.id]?.summary
+      if (slot.id === 'sengoku') return sengokuProfiles[person.id]
+      return undefined
+    }
+
     function addPerson(person: PeLike, topic: string, slot: Slot): void {
-      add(
-        {
-          k: 'pe',
-          t: topic,
-          e: slot.id,
-          y: clampToSlot(slot, personYear(person, slot)),
-          n: person.name,
-        },
-        person,
-      )
+      const item: SearchItem = {
+        k: 'pe',
+        t: topic,
+        e: slot.id,
+        y: clampToSlot(slot, personYear(person, slot)),
+        n: person.name,
+      }
+      const summary = person.summary ?? profileSummaryOf(person, slot)
+      const snippet = clip(summary, SNIPPET_MAX)
+      if (snippet) item.s = snippet
+      if (person.portrait) item.p = person.portrait
+      if (person.portrait_note) item.pn = person.portrait_note
+      const span = spanOf(person)
+      if (span) item.span = span
+      const aka = person.aka ?? person.courtesy ?? person.字
+      if (aka) item.aka = aka
+      if (person.source) item.src = person.source
+      add(item, person)
     }
 
     // pack id → 槽位 id 對照（MODERN_JAPAN_PACK 的 pack id 係 'modern-japan'，
@@ -505,7 +592,16 @@ function main(): void {
       if (!slot || !topic) {
         throw new Error(`pack ${name}: 對唔上槽位 ${pack.id}`)
       }
-      for (const ev of pack.events ?? []) addEvent(ev, topic, slotId)
+      for (const ev of pack.events ?? []) {
+        addEvent(
+          ev,
+          topic,
+          slotId,
+          undefined,
+          true,
+          ev.keyFigures ?? pack.detailFor?.(ev.id)?.keyFigures,
+        )
+      }
       // ImperialPeople：DEPTH_PEOPLE 有呢個時代就成組取代 pack people
       const people =
         topic === 'china' && depthPeople[slotId]?.length
@@ -520,37 +616,101 @@ function main(): void {
         throw new Error(`DEPTH_EVENTS 鍵唔係槽位 id: ${slotId}`)
       }
       for (const ev of depthEvents[slotId]) {
-        addEvent(ev, 'china', slotId)
+        addEvent(ev, 'china', slotId, undefined, true, ev.keyFigures)
       }
     }
 
     // ---- 3. 事件：JSON 兩份（三國、戰國）----------------------------------
+    // JSON 事件自身冇關鍵人物欄：查各自的詳情檔（按事件 id）。
+    const sanguoDetails = ts.TIMELINE_DETAILS as Record<
+      string,
+      { keyFigures?: { name: string; role: string }[] } | undefined
+    >
     const src3k = readJson<EvLike[]>('src/data/timeline.json')
-    for (const ev of src3k) addEvent(ev, 'china', 'sanguo')
+    for (const ev of src3k) {
+      addEvent(
+        ev,
+        'china',
+        'sanguo',
+        undefined,
+        true,
+        sanguoDetails[ev.id]?.keyFigures,
+      )
+    }
 
     // 戰國 JSON：1572 以內行 sengoku；1573 起嘅先擱低，等 pack 落完先改掛。
+    const sengokuDetails = ts.SENGOKU_TIMELINE_DETAILS as Record<
+      string,
+      { keyFigures?: { name: string; role: string }[] } | undefined
+    >
     const sengoku = readJson<EvLike[]>('src/sengoku/data/timeline.json')
     const sengokuOverflow: EvLike[] = []
     for (const ev of sengoku) {
       if (ev.year > 1572) sengokuOverflow.push(ev)
-      else addEvent(ev, 'japan', 'sengoku')
+      else {
+        addEvent(
+          ev,
+          'japan',
+          'sengoku',
+          undefined,
+          true,
+          sengokuDetails[ev.id]?.keyFigures,
+        )
+      }
     }
 
     // ---- 4. 事件：TS 數據檔（周、秦漢、平安、幕末）------------------------
     // 周、秦漢嘅事件跨槽（春秋／戰國、秦／漢），按年slotForYear。
+    // 周、秦漢事件自帶關鍵人物欄；平安、幕末查各自的詳情檔。
     for (const ev of ts.ZHOU_TIMELINE as EvLike[]) {
-      addEvent(ev, 'china', slotForYear('china', ev.year).id)
+      addEvent(
+        ev,
+        'china',
+        slotForYear('china', ev.year).id,
+        undefined,
+        true,
+        ev.keyFigures,
+      )
     }
     for (const ev of ts.QINHAN_TIMELINE as EvLike[]) {
-      addEvent(ev, 'china', slotForYear('china', ev.year).id)
+      addEvent(
+        ev,
+        'china',
+        slotForYear('china', ev.year).id,
+        undefined,
+        true,
+        ev.keyFigures,
+      )
     }
+    const heianDetails = ts.HEIAN_DETAILS as Record<
+      string,
+      { keyFigures?: { name: string; role: string }[] } | undefined
+    >
+    const bakumatsuDetails = ts.BAKUMATSU_DETAILS as Record<
+      string,
+      { keyFigures?: { name: string; role: string }[] } | undefined
+    >
     // 平安（794–1185）同幕末（1853–1868）各自一個槽；幕末有一條 1869
     // （箱館·五稜郭）超界，照實保留年份，落地時 app 自己夾。
     for (const ev of ts.HEIAN_EVENTS as EvLike[]) {
-      addEvent(ev, 'japan', 'heian')
+      addEvent(
+        ev,
+        'japan',
+        'heian',
+        undefined,
+        true,
+        heianDetails[ev.id]?.keyFigures,
+      )
     }
     for (const ev of ts.BAKUMATSU_EVENTS as EvLike[]) {
-      addEvent(ev, 'japan', 'bakumatsu')
+      addEvent(
+        ev,
+        'japan',
+        'bakumatsu',
+        undefined,
+        true,
+        bakumatsuDetails[ev.id]?.keyFigures,
+      )
     }
 
     // ---- 5. 戰國 JSON 溢出事件（1573–1615）--------------------------------
@@ -559,7 +719,14 @@ function main(): void {
     // seen，呢度自動跳過。溢出事件喺任何槽都渲染唔到（安土／江戶模組讀
     // 自己嘅 pack，唔讀呢份 JSON），掛 id 只會造成死連結，所以唔掛。
     for (const ev of sengokuOverflow) {
-      addEvent(ev, 'japan', slotForYear('japan', ev.year).id, ev.year, false)
+      addEvent(
+        ev,
+        'japan',
+        slotForYear('japan', ev.year).id,
+        ev.year,
+        false,
+        sengokuDetails[ev.id]?.keyFigures,
+      )
     }
 
     // ---- 6. 人物：JSON 兩份（三國、戰國）----------------------------------
