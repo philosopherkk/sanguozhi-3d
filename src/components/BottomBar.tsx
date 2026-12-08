@@ -25,7 +25,11 @@ import {
   useTopic,
   type AppTopic,
 } from '../state/TopicContext'
-import { openGlobalSearch, openPortraitGallery } from '../lib/uiEvents'
+import {
+  openGlobalSearch,
+  openPortraitGallery,
+  openSameYearAsia,
+} from '../lib/uiEvents'
 import { DifficultyControl } from './DifficultyControl'
 
 type Panel = 'search' | 'bookmarks' | null
@@ -360,6 +364,15 @@ export function BottomBar() {
           onClick={openPortraitGallery}
         >
           圖鑑
+        </button>
+        <button
+          type="button"
+          className="bottom-bar__solo"
+          aria-label="開啟同年亞洲對照"
+          title="對照他國同年史事（快捷鍵 T）"
+          onClick={openSameYearAsia}
+        >
+          同年
         </button>
         <button
           type="button"

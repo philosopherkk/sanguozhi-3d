@@ -1204,6 +1204,21 @@
     min-height: var(--tap-min);
   }
 
+  /* 同年亞洲對照視窗：窄屏收窄外距，可點控件補至 --tap-min。 */
+  .sameyear {
+    padding: 0.45rem;
+  }
+
+  .sameyear__close,
+  .sameyear__window {
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+  }
+
+  .sameyear__row {
+    min-height: var(--tap-min);
+  }
+
   /* 底圖標題分兩行：地名一行、快照與操作提示一行。原本單行 + ellipsis
      在 390px 下最長要 564px（日本列島地勢），地名被攔腰截斷。 */
   .map-2d__basemap-title {
