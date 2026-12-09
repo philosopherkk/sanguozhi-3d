@@ -78,6 +78,29 @@ export function loadLandMultiPolygon(srcPath) {
   return multi
 }
 
+/**
+ * 讀入 Natural Earth countries 單一國家嘅 MultiPolygon（數碼 id，例如 '360'＝印尼、'608'＝菲律賓、
+ * '356'＝印度）。供 gen_asia_country_domains.mjs 嘅逐國剪裁：envelope 先同該國自己嘅多邊形求
+ * 交集，鄰國陸地（例如印尼 envelope 入面嘅馬來西亞婆羅洲）就不會入色。
+ */
+export function loadCountryMultiPolygon(srcPath, numericId) {
+  const topo = JSON.parse(fs.readFileSync(srcPath, 'utf8'))
+  const geoms = topo.objects.countries?.geometries ?? []
+  const multi = []
+  for (const g of geoms) {
+    if (!g || String(g.id).padStart(3, '0') !== String(numericId).padStart(3, '0')) continue
+    const polygons = g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []
+    for (const rings of polygons) {
+      const ringsOut = rings
+        .map((arcIdxs) => unwrapRing(ringOf(topo, arcIdxs)))
+        .filter((r) => r.length >= 3)
+      if (ringsOut.length) multi.push(ringsOut)
+    }
+  }
+  if (!multi.length) throw new Error(`Natural Earth countries 搵唔到 id ${numericId} 嘅多邊形`)
+  return multi
+}
+
 /** 讀入 Natural Earth 陸地，供 even-odd 命中測試用（環陣列） */
 export function loadLandRings(srcPath) {
   const topo = JSON.parse(fs.readFileSync(srcPath, 'utf8'))

@@ -640,7 +640,7 @@ for (const [label, file] of [
   ['明治大正昭和', 'modernJapanPack.ts'],
 ]) packSlot(label, 'japanEras/packs', file)
 
-/* 四國深究包（韓國、泰國、越南、馬來西亞）：同日本深究包同一個 `JapanDeepDivePack`
+/* 七國深究包（韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度）：同日本深究包同一個 `JapanDeepDivePack`
  * shape，`packSlot` 靠 `yearMin`／`yearMax`／`ticks`／`keyYears`／`territoryByYear`／`events`
  * 就食到，唔使另寫一條路。標籤一律「國家·時期」，報告先分得出邊個國家。 */
 for (const [label, dir, file] of [
@@ -660,6 +660,18 @@ for (const [label, dir, file] of [
   ['馬來西亞·列強英屬', 'countries/malaysia', 'mycolonialPack.ts'],
   ['馬來西亞·獨立建國', 'countries/malaysia', 'mymerdekaPack.ts'],
   ['馬來西亞·現代', 'countries/malaysia', 'mymodernPack.ts'],
+  ['菲律賓·西班牙治下', 'countries/philippines', 'phspanishPack.ts'],
+  ['菲律賓·革命與自治', 'countries/philippines', 'phrevolutionPack.ts'],
+  ['菲律賓·抵抗與復島', 'countries/philippines', 'phwarPack.ts'],
+  ['菲律賓·共和國與戒嚴', 'countries/philippines', 'phmodernPack.ts'],
+  ['印尼·王國時代', 'countries/indonesia', 'idkingdomsPack.ts'],
+  ['印尼·荷屬時代', 'countries/indonesia', 'iddutchPack.ts'],
+  ['印尼·獨立時代', 'countries/indonesia', 'idindependencePack.ts'],
+  ['印尼·現代時代', 'countries/indonesia', 'idmodernPack.ts'],
+  ['印度·古代帝國', 'countries/india', 'inancientPack.ts'],
+  ['印度·德里蘇丹國與蒙兀兒', 'countries/india', 'inmughalPack.ts'],
+  ['印度·英屬印度', 'countries/india', 'inbritishPack.ts'],
+  ['印度·獨立與當代', 'countries/india', 'inmodernPack.ts'],
 ]) packSlot(label, dir, file)
 
 /** 獨立槽（冇 pack 物件）：周、秦漢、三國、平安、幕末、戰國 */

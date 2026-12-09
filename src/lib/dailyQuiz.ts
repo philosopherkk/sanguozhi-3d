@@ -42,7 +42,7 @@ export interface DailyQuizStats {
   totalPlayed: number
 }
 
-/* ── 六國時代目錄（鏡像 src/state/TopicContext.tsx 的槽位表） ── */
+/* ── 九國時代目錄（鏡像 src/state/TopicContext.tsx 的槽位表） ── */
 
 export interface CatalogEra {
   id: string
@@ -136,6 +136,36 @@ export const ERA_CATALOG: CatalogCountry[] = [
       { id: 'mycolonial', label: '列強與英屬時期', range: '1511–1941' },
       { id: 'mymerdeka', label: '日佔、獨立與聯邦', range: '1941–1965' },
       { id: 'mymodern', label: '聯邦至當代', range: '1965–2026' },
+    ],
+  },
+  {
+    id: 'philippines',
+    label: '菲律賓',
+    eras: [
+      { id: 'phspanish', label: '西班牙殖民', range: '1565–1898' },
+      { id: 'phrevolution', label: '革命與美屬', range: '1896–1946' },
+      { id: 'phwar', label: '日佔與復國', range: '1941–1946' },
+      { id: 'phmodern', label: '共和國至當代', range: '1946–2026' },
+    ],
+  },
+  {
+    id: 'indonesia',
+    label: '印尼',
+    eras: [
+      { id: 'idkingdoms', label: '群島王國', range: '650–1500' },
+      { id: 'iddutch', label: '荷屬東印度', range: '1602–1942' },
+      { id: 'idindependence', label: '日佔與獨立', range: '1942–1950' },
+      { id: 'idmodern', label: '共和國至當代', range: '1950–2026' },
+    ],
+  },
+  {
+    id: 'india',
+    label: '印度',
+    eras: [
+      { id: 'inancient', label: '古代帝國', range: '前321–550' },
+      { id: 'inmughal', label: '德里蘇丹國與蒙兀兒', range: '1206–1757' },
+      { id: 'inbritish', label: '英屬印度', range: '1757–1947' },
+      { id: 'inmodern', label: '獨立與當代', range: '1947–2026' },
     ],
   },
 ]

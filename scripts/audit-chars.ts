@@ -412,6 +412,7 @@ const HARD_WORD_KEEP: Array<{ word: string; reason: string }> = [
   { word: '干部', reason: '「若干部隊與員數」若干＋部隊，詞界噪聲，非「幹部」' },
   { word: '干家', reason: '「若干家」＝若干＋家，詞界相連，「若干」係正體本字' },
   { word: '征占', reason: '「南征占城／親征占城」＝征＋占城，詞界相連，「征」係征伐本字' },
+  { word: '干巴', reason: '印度尼西亞廖內省省治「北干巴魯」（Pekanbaru）之城名音譯，見 scripts/check_country_ring_landmarks.py；「干」係音譯用字，非乾／幹之簡' },
 ]
 
 // 兩用／視語境：古典引文常合法使用（作藩于外、秦并天下），列 info 不自動改

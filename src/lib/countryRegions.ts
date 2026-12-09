@@ -29,6 +29,9 @@ const COUNTRY_REGION_MAP: Record<string, CountryRegion> = {
   thailand: '東南亞',
   vietnam: '東南亞',
   malaysia: '東南亞',
+  philippines: '東南亞',
+  indonesia: '東南亞',
+  india: '南亞',
 }
 
 export function regionForCountry(topicId: AppTopic | string): CountryRegion {
