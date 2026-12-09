@@ -19,7 +19,7 @@
  *   需要署名的授權（BY 系列）要有 `attribution`（作者＋來源網址），
  *   而且必須出現在 `public/portraits/credits.json`（站上看得見的署名清單）。
  *   既有的 352 張內部生成條目沒有 `license`，屬既有成果，不追溯；
- *   但四國新增條目一律要有 `license`，新圖不能再用「查無授權」混過去。
+ *   但七國新增條目一律要有 `license`，新圖不能再用「查無授權」混過去。
  *
  * 輸出尾行：
  *   `audit:portraits — fail N, linked M, files K`
@@ -55,7 +55,8 @@ const ERA_FILES = {
   'japan-edo': ['src/japanEras/packs/edoPack.ts'],
   'japan-modern': ['src/japanEras/packs/modernJapanPack.ts'],
   'japan-imjin': ['src/japanEras/packs/imjinWarEvents.ts'],
-  // 2026-11-28：韓國、泰國、越南、馬來西亞 16 槽。現在四國還沒有任何 portrait 條目，
+  // 2026-11-28：韓國、泰國、越南、馬來西亞 16 槽；2026-12-09：菲律賓、印尼、印度 12 槽。
+  // 現在七國還沒有任何 portrait 條目，
   // 鍵先登記好，代理補第一張圖時閘門才認得該 era——否則會以 unknown-era 判紅，
   // 而代理為求過閘只能亂塞一個既有的日本 era（實測發生過別處的同類走樣）。
   koancient: ['src/countries/korea/koancientPack.ts'],
@@ -74,6 +75,19 @@ const ERA_FILES = {
   mycolonial: ['src/countries/malaysia/mycolonialPack.ts'],
   mymerdeka: ['src/countries/malaysia/mymerdekaPack.ts'],
   mymodern: ['src/countries/malaysia/mymodernPack.ts'],
+  // 2026-12-09：菲律賓、印尼、印度 12 槽，同樣先登記鍵。
+  phspanish: ['src/countries/philippines/phspanishPack.ts'],
+  phrevolution: ['src/countries/philippines/phrevolutionPack.ts'],
+  phwar: ['src/countries/philippines/phwarPack.ts'],
+  phmodern: ['src/countries/philippines/phmodernPack.ts'],
+  idkingdoms: ['src/countries/indonesia/idkingdomsPack.ts'],
+  iddutch: ['src/countries/indonesia/iddutchPack.ts'],
+  idindependence: ['src/countries/indonesia/idindependencePack.ts'],
+  idmodern: ['src/countries/indonesia/idmodernPack.ts'],
+  inancient: ['src/countries/india/inancientPack.ts'],
+  inmughal: ['src/countries/india/inmughalPack.ts'],
+  inbritish: ['src/countries/india/inbritishPack.ts'],
+  inmodern: ['src/countries/india/inmodernPack.ts'],
 }
 const DEPTH = 'src/imperial/data/depth.ts'
 const DEPTH_SECTION = {
@@ -88,8 +102,8 @@ const DEPTH_SECTION = {
   'imperial-prc': 'prc',
 }
 
-/** 四國 16 槽：新增條目一律要寫 license（既有的中國／日本條目不追溯）。 */
-const FOUR_COUNTRY_ERAS = new Set([
+/** 七國 28 槽：新增條目一律要寫 license（既有的中國／日本條目不追溯）。 */
+const SEVEN_COUNTRY_ERAS = new Set([
   'koancient',
   'kogoryeo',
   'kojoseon',
@@ -106,6 +120,18 @@ const FOUR_COUNTRY_ERAS = new Set([
   'mycolonial',
   'mymerdeka',
   'mymodern',
+  'phspanish',
+  'phrevolution',
+  'phwar',
+  'phmodern',
+  'idkingdoms',
+  'iddutch',
+  'idindependence',
+  'idmodern',
+  'inancient',
+  'inmughal',
+  'inbritish',
+  'inmodern',
 ])
 
 /** 授權與署名的判定口徑在 portrait_license.mjs（閘門與產生器共用一份）。 */
@@ -264,11 +290,11 @@ function check(rows, opts = {}) {
   for (const row of rows) {
     const where = `${row.era}:${row.id}`
     if (!String(row.license ?? '').trim()) {
-      if (FOUR_COUNTRY_ERAS.has(row.era)) {
+      if (SEVEN_COUNTRY_ERAS.has(row.era)) {
         fail(
           'license-missing',
           where,
-          '四國新增條目要寫 license（Public domain／CC0／CC BY／CC BY-SA）',
+          '七國新增條目要寫 license（Public domain／CC0／CC BY／CC BY-SA）',
         )
       }
       continue

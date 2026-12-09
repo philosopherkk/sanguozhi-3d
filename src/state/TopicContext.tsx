@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { announceTimeline, readTimelineFromUrl } from '../lib/timelineUrl'
 
-/** 頂欄六國。中國＝三國志深潛；日本＝戰國深潛；韓國、泰國、越南、馬來西亞＝時代深潛。 */
+/** 頂欄九國。中國＝三國志深潛；日本＝戰國深潛；韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度＝時代深潛。 */
 export type AppTopic =
   | 'china'
   | 'japan'
@@ -17,6 +17,9 @@ export type AppTopic =
   | 'thailand'
   | 'vietnam'
   | 'malaysia'
+  | 'philippines'
+  | 'indonesia'
+  | 'india'
 
 export interface TopicMeta {
   id: AppTopic
@@ -31,6 +34,9 @@ export const TOPIC_META: TopicMeta[] = [
   { id: 'thailand', label: '泰國', range: '1238–當代' },
   { id: 'vietnam', label: '越南', range: '前111–當代' },
   { id: 'malaysia', label: '馬來西亞', range: '1400–當代' },
+  { id: 'philippines', label: '菲律賓', range: '1565–當代' },
+  { id: 'indonesia', label: '印尼', range: '650–當代' },
+  { id: 'india', label: '印度', range: '前321–當代' },
 ]
 
 export type ChinaEraSlot =
@@ -80,6 +86,21 @@ export type MalaysiaEraSlot =
   | 'mycolonial'
   | 'mymerdeka'
   | 'mymodern'
+export type PhilippinesEraSlot =
+  | 'phspanish'
+  | 'phrevolution'
+  | 'phwar'
+  | 'phmodern'
+export type IndonesiaEraSlot =
+  | 'idkingdoms'
+  | 'iddutch'
+  | 'idindependence'
+  | 'idmodern'
+export type IndiaEraSlot =
+  | 'inancient'
+  | 'inmughal'
+  | 'inbritish'
+  | 'inmodern'
 
 export interface EraSlotMeta<T extends string> {
   id: T
@@ -154,7 +175,31 @@ export const MALAYSIA_ERA_SLOTS: EraSlotMeta<MalaysiaEraSlot>[] = [
   { id: 'mymodern', label: '聯邦至當代', range: '1965–2026' },
 ]
 
-/** 六國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
+/** 菲律賓四期：年界與 src/countries/philippines/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const PHILIPPINES_ERA_SLOTS: EraSlotMeta<PhilippinesEraSlot>[] = [
+  { id: 'phspanish', label: '西班牙殖民', range: '1565–1898' },
+  { id: 'phrevolution', label: '革命與美屬', range: '1896–1946' },
+  { id: 'phwar', label: '日佔與復國', range: '1941–1946' },
+  { id: 'phmodern', label: '共和國至當代', range: '1946–2026' },
+]
+
+/** 印尼四期：年界與 src/countries/indonesia/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const INDONESIA_ERA_SLOTS: EraSlotMeta<IndonesiaEraSlot>[] = [
+  { id: 'idkingdoms', label: '群島王國', range: '650–1500' },
+  { id: 'iddutch', label: '荷屬東印度', range: '1602–1942' },
+  { id: 'idindependence', label: '日佔與獨立', range: '1942–1950' },
+  { id: 'idmodern', label: '共和國至當代', range: '1950–2026' },
+]
+
+/** 印度四期：年界與 src/countries/india/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const INDIA_ERA_SLOTS: EraSlotMeta<IndiaEraSlot>[] = [
+  { id: 'inancient', label: '古代帝國', range: '前321–550' },
+  { id: 'inmughal', label: '德里蘇丹國與蒙兀兒', range: '1206–1757' },
+  { id: 'inbritish', label: '英屬印度', range: '1757–1947' },
+  { id: 'inmodern', label: '獨立與當代', range: '1947–2026' },
+]
+
+/** 九國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
 export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   china: CHINA_ERA_SLOTS,
   japan: JAPAN_ERA_SLOTS,
@@ -162,6 +207,9 @@ export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   thailand: THAILAND_ERA_SLOTS,
   vietnam: VIETNAM_ERA_SLOTS,
   malaysia: MALAYSIA_ERA_SLOTS,
+  philippines: PHILIPPINES_ERA_SLOTS,
+  indonesia: INDONESIA_ERA_SLOTS,
+  india: INDIA_ERA_SLOTS,
 }
 
 export function eraSlotsForTopic(topic: AppTopic): EraSlotMeta<string>[] {
@@ -172,7 +220,7 @@ export function countryLabelForTopic(topic: AppTopic): string {
   return TOPIC_META.find((t) => t.id === topic)?.label ?? topic
 }
 
-/** 由時代 id 反查所屬國家；六國槽位互不重疊，查不到即不認識的鍵。 */
+/** 由時代 id 反查所屬國家；九國槽位互不重疊，查不到即不認識的鍵。 */
 export function topicForEra(eraId: string): AppTopic | null {
   for (const topic of Object.keys(COUNTRY_ERA_SLOTS) as AppTopic[]) {
     if (COUNTRY_ERA_SLOTS[topic].some((s) => s.id === eraId)) return topic
@@ -188,6 +236,9 @@ const DEFAULT_ERA: Record<AppTopic, string> = {
   thailand: 'thayutthaya',
   vietnam: 'vndynasty',
   malaysia: 'mymalacca',
+  philippines: 'phspanish',
+  indonesia: 'idkingdoms',
+  india: 'inancient',
 }
 
 interface TopicContextValue {
@@ -197,7 +248,7 @@ interface TopicContextValue {
   setChinaEra: (e: ChinaEraSlot) => void
   japanEra: JapanEraSlot
   setJapanEra: (e: JapanEraSlot) => void
-  /** 目前國家的目前時代（六國通用）。 */
+  /** 目前國家的目前時代（九國通用）。 */
   activeEra: string
   /** 換某個國家的時代；時代 id 不屬該國時不生效，避免畫面整頁空白。 */
   setEraForTopic: (topic: AppTopic, era: string) => void

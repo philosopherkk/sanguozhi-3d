@@ -347,6 +347,9 @@ for (const f of files) {
     thailand: 'THAILAND_ERA_SLOTS',
     vietnam: 'VIETNAM_ERA_SLOTS',
     malaysia: 'MALAYSIA_ERA_SLOTS',
+    philippines: 'PHILIPPINES_ERA_SLOTS',
+    indonesia: 'INDONESIA_ERA_SLOTS',
+    india: 'INDIA_ERA_SLOTS',
   }
   const slotsByTopic: Record<string, { id: string; from: number | null; to: number | null }[]> = {}
   for (const [topic, name] of Object.entries(SLOT_SETS)) {
@@ -358,7 +361,7 @@ for (const f of files) {
     const src = readFileSync(f, 'utf8')
     // .ts 用單引號、.json 用雙引號，兩種都要掃（日本近現代的年表在 JSON 裡）
     for (const m of src.matchAll(
-      /"?topic"?\s*:\s*["'](china|japan|korea|thailand|vietnam|malaysia)["']\s*,\s*"?era"?\s*:\s*["']([a-z]+)["']\s*,\s*"?year"?\s*:\s*(-?\d+)/g,
+      /"?topic"?\s*:\s*["'](china|japan|korea|thailand|vietnam|malaysia|philippines|indonesia|india)["']\s*,\s*"?era"?\s*:\s*["']([a-z]+)["']\s*,\s*"?year"?\s*:\s*(-?\d+)/g,
     )) {
       const [, topic, era, yearRaw] = m
       const year = Number(yearRaw)

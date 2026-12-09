@@ -13,8 +13,11 @@ import {
   eraSlotsForTopic,
   TopicProvider,
   useTopic,
+  type IndonesiaEraSlot,
+  type IndiaEraSlot,
   type KoreaEraSlot,
   type MalaysiaEraSlot,
+  type PhilippinesEraSlot,
   type ThailandEraSlot,
   type VietnamEraSlot,
 } from './state/TopicContext'
@@ -189,18 +192,27 @@ const PrcApp = lazyPack(() =>
 )
 
 /**
- * 韓國、泰國、越南、馬來西亞四國十六包的共同補充欄。
+ * 韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度七國二十八包的共同補充欄。
  * pack 檔本身不動：維基總覽連結、成語語域與領土口徑都在這裡補上，
  * 免得把「亞洲—太平洋戰區」的戰區口徑誤掛到馬六甲或素可泰的地圖上。
  */
 const COUNTRY_WIKI_URL: Record<
-  'korea' | 'thailand' | 'vietnam' | 'malaysia',
+  | 'korea'
+  | 'thailand'
+  | 'vietnam'
+  | 'malaysia'
+  | 'philippines'
+  | 'indonesia'
+  | 'india',
   string
 > = {
   korea: 'https://zh.wikipedia.org/wiki/韓國歷史',
   thailand: 'https://zh.wikipedia.org/wiki/泰國歷史',
   vietnam: 'https://zh.wikipedia.org/wiki/越南歷史',
   malaysia: 'https://zh.wikipedia.org/wiki/馬來西亞歷史',
+  philippines: 'https://zh.wikipedia.org/wiki/菲律賓歷史',
+  indonesia: 'https://zh.wikipedia.org/wiki/印尼歷史',
+  india: 'https://zh.wikipedia.org/wiki/印度歷史',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
@@ -406,6 +418,126 @@ const MyModernApp = lazyPack(() =>
   ]).then(([app, data]) => ({
     default: function MyModernEra() {
       return <app.DeepDiveApp pack={countryPack(data.MYMODERN_PACK, 'malaysia')} />
+    },
+  })),
+)
+const PhSpanishApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/philippines/phspanishPack'),
+  ]).then(([app, data]) => ({
+    default: function PhSpanishEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PHSPANISH_PACK, 'philippines')} />
+    },
+  })),
+)
+const PhRevolutionApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/philippines/phrevolutionPack'),
+  ]).then(([app, data]) => ({
+    default: function PhRevolutionEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PHREVOLUTION_PACK, 'philippines')} />
+    },
+  })),
+)
+const PhWarApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/philippines/phwarPack'),
+  ]).then(([app, data]) => ({
+    default: function PhWarEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PHWAR_PACK, 'philippines')} />
+    },
+  })),
+)
+const PhModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/philippines/phmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function PhModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PHMODERN_PACK, 'philippines')} />
+    },
+  })),
+)
+const IdKingdomsApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/indonesia/idkingdomsPack'),
+  ]).then(([app, data]) => ({
+    default: function IdKingdomsEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IDKINGDOMS_PACK, 'indonesia')} />
+    },
+  })),
+)
+const IdDutchApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/indonesia/iddutchPack'),
+  ]).then(([app, data]) => ({
+    default: function IdDutchEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IDDUTCH_PACK, 'indonesia')} />
+    },
+  })),
+)
+const IdIndependenceApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/indonesia/idindependencePack'),
+  ]).then(([app, data]) => ({
+    default: function IdIndependenceEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IDINDEPENDENCE_PACK, 'indonesia')} />
+    },
+  })),
+)
+const IdModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/indonesia/idmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function IdModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IDMODERN_PACK, 'indonesia')} />
+    },
+  })),
+)
+const InAncientApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/india/inancientPack'),
+  ]).then(([app, data]) => ({
+    default: function InAncientEra() {
+      return <app.DeepDiveApp pack={countryPack(data.INANCIENT_PACK, 'india')} />
+    },
+  })),
+)
+const InMughalApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/india/inmughalPack'),
+  ]).then(([app, data]) => ({
+    default: function InMughalEra() {
+      return <app.DeepDiveApp pack={countryPack(data.INMUGHAL_PACK, 'india')} />
+    },
+  })),
+)
+const InBritishApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/india/inbritishPack'),
+  ]).then(([app, data]) => ({
+    default: function InBritishEra() {
+      return <app.DeepDiveApp pack={countryPack(data.INBRITISH_PACK, 'india')} />
+    },
+  })),
+)
+const InModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/india/inmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function InModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.INMODERN_PACK, 'india')} />
     },
   })),
 )
@@ -670,6 +802,72 @@ function TopicRoot() {
         }
         break
       }
+      case 'philippines': {
+        const era = activeEra as PhilippinesEraSlot
+        switch (era) {
+          case 'phspanish':
+            screen = <PhSpanishApp />
+            break
+          case 'phrevolution':
+            screen = <PhRevolutionApp />
+            break
+          case 'phwar':
+            screen = <PhWarApp />
+            break
+          case 'phmodern':
+            screen = <PhModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'indonesia': {
+        const era = activeEra as IndonesiaEraSlot
+        switch (era) {
+          case 'idkingdoms':
+            screen = <IdKingdomsApp />
+            break
+          case 'iddutch':
+            screen = <IdDutchApp />
+            break
+          case 'idindependence':
+            screen = <IdIndependenceApp />
+            break
+          case 'idmodern':
+            screen = <IdModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'india': {
+        const era = activeEra as IndiaEraSlot
+        switch (era) {
+          case 'inancient':
+            screen = <InAncientApp />
+            break
+          case 'inmughal':
+            screen = <InMughalApp />
+            break
+          case 'inbritish':
+            screen = <InBritishApp />
+            break
+          case 'inmodern':
+            screen = <InModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
       default: {
         const _exhaustive: never = topic
         screen = _exhaustive
@@ -743,7 +941,7 @@ function UrlBridge() {
   useEffect(() => {
     const slot = eraSlotsForTopic(topic).find((s) => s.id === eraId)
     const country = countryLabelForTopic(topic)
-    // 六國共用一個書名：規模已超出中日，站名統一做「歷史回顧」。
+    // 九國共用一個書名：規模已超出中日，站名統一做「歷史回顧」。
     const brand = '歷史回顧'
     const title = slot ? `${country}·${slot.label}（${slot.range}）｜${brand}` : brand
     document.title = title
@@ -755,7 +953,7 @@ function UrlBridge() {
     setMeta('meta[name="twitter:title"]', title)
     const desc = slot
       ? `${country}${slot.label}（${slot.range}）——正史疆域、勢力與人物、行軍路徑逐年對照`
-      : '歷史回顧——中國（夏—當代）、日本（有史以來—當代）、韓國（前108—當代）、泰國（1238—當代）、越南（前111—當代）、馬來西亞（1400—當代）的正史疆域、勢力與人物互動年表'
+      : '歷史回顧——中國（夏—當代）、日本（有史以來—當代）、韓國（前108—當代）、泰國（1238—當代）、越南（前111—當代）、馬來西亞（1400—當代）、菲律賓（1565—當代）、印尼（650—當代）、印度（前321—當代）的正史疆域、勢力與人物互動年表'
     setMeta('meta[property="og:description"]', desc)
     setMeta('meta[name="description"]', desc)
     setMeta('meta[name="twitter:description"]', desc)
