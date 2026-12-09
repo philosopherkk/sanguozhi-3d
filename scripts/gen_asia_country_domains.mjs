@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /**
- * gen_asia_country_domains.mjs — 四國領域環（韓／泰／越／馬）生成器
+ * gen_asia_country_domains.mjs — 七國領域環（韓／泰／越／馬／菲／印尼／印度）生成器
  *
  * 方法：每個領域的通說內陸多邊形（含分治線：韓 38 線 ko_central_n/s、越 17 度線 vn_central_n/s）
  *       與 Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json）求交集（polygon-clipping），
  *       使沿岸線貼合今測海岸線，並保留內陸分區與邊界斷言。
+ *
+ * 群組另有 clipTo 模式（菲 608、印尼 360、印度 356）：先載入該國自己的 MultiPolygon，
+ *       逐項以剩餘國土依序做差（remaining = difference(remaining, env)），最後一項 env 為 null，
+ *       承接該國所有未分配島嶼——零重疊、零漏島由構造保證，不必逐島手探。
  *
  * 輸出：src/geo/asiaCountryDomains.ts（以 poly(...)／polys(...) 寫回經緯度頂點，
  *       供 scripts/check_country_ring_landmarks.py 直接解析驗收）。
@@ -13,12 +17,21 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import polygonClipping from 'polygon-clipping'
-import { loadLandMultiPolygon, simplifyRing, area, bboxOf } from './geo_lib.mjs'
+import {
+  loadCountryMultiPolygon,
+  loadLandMultiPolygon,
+  simplifyRing,
+  area,
+  bboxOf,
+} from './geo_lib.mjs'
 
 const SRC = process.argv[2] || 'scripts/.cache/countries-10m.json'
 const OUT = path.resolve(import.meta.dirname, '../src/geo/asiaCountryDomains.ts')
 const TOL = Number(process.env.TOL || 0.02)
 const NOISE_DEG = Number(process.env.NOISE_DEG || 0.08)
+
+/** 經緯度矩形包絡（西、南、東、北）→ 開環頂點序列 */
+const rect = (w, s, e, n) => [[w, s], [e, s], [e, n], [w, n]]
 
 function segInt(a, b, c, d) {
   const d1 = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
@@ -192,6 +205,102 @@ const GROUPS = [
       },
     ],
   },
+  {
+    exportName: 'PHILIPPINES_DOMAINS',
+    doc: '菲律賓：呂宋、米沙鄢、棉蘭老與巴拉望四區',
+    clipTo: '608',
+    items: [
+      {
+        id: 'ph_palawan',
+        name: '巴拉望',
+        env: rect(116.5, 7.5, 119.8, 12.4),
+      },
+      {
+        id: 'ph_luzon',
+        name: '呂宋與北方群島',
+        env: rect(119.5, 12.5, 125.0, 21.6),
+      },
+      {
+        id: 'ph_mindanao',
+        name: '棉蘭老與蘇祿群島',
+        env: rect(119.0, 4.4, 127.0, 9.85),
+      },
+      {
+        id: 'ph_visayas',
+        name: '米沙鄢群島',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'INDONESIA_DOMAINS',
+    doc: '印尼：蘇門答臘、爪哇、加里曼丹、蘇拉威西、小巽他、馬魯古與巴布亞七區',
+    clipTo: '360',
+    items: [
+      {
+        id: 'id_sumatra',
+        name: '蘇門答臘與邦加',
+        env: [[94.5, 6.2], [108.5, 6.2], [108.5, -5.2], [105.6, -5.95], [94.5, -6.0]],
+      },
+      {
+        id: 'id_java',
+        name: '爪哇・馬都拉・峇里',
+        env: rect(105.0, -9.0, 115.77, -5.5),
+      },
+      {
+        id: 'id_kalimantan',
+        name: '加里曼丹（婆羅洲印尼部）',
+        env: rect(108.5, -4.5, 118.7, 4.6),
+      },
+      {
+        id: 'id_sulawesi',
+        name: '蘇拉威西',
+        env: rect(118.6, -5.8, 125.5, 2.5),
+      },
+      {
+        id: 'id_nusa_tenggara',
+        name: '小巽他群島（龍目至西帝汶）',
+        env: rect(115.75, -11.2, 125.3, -7.8),
+      },
+      {
+        id: 'id_papua',
+        name: '巴布亞（西新幾內亞）',
+        env: rect(130.95, -9.2, 141.2, 0.5),
+      },
+      {
+        id: 'id_maluku',
+        name: '馬魯古群島',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'INDIA_DOMAINS',
+    doc: '印度：北印恆河平原、東印東北、西印與南印德干四區',
+    clipTo: '356',
+    items: [
+      {
+        id: 'in_north',
+        name: '北印（恆河平原・旁遮普・德里）',
+        env: rect(68.0, 24.0, 88.2, 36.0),
+      },
+      {
+        id: 'in_east',
+        name: '東印與東北（孟加拉・阿薩姆）',
+        env: rect(88.2, 21.4, 97.6, 29.6),
+      },
+      {
+        id: 'in_west',
+        name: '西印（古吉拉特・馬哈拉施特拉）',
+        env: rect(68.0, 15.6, 77.5, 24.0),
+      },
+      {
+        id: 'in_south',
+        name: '南印與德干（泰米爾・喀拉拉・安達曼）',
+        env: null,
+      },
+    ],
+  },
 ]
 
 if (!fs.existsSync(SRC)) {
@@ -201,15 +310,8 @@ if (!fs.existsSync(SRC)) {
 
 const land = loadLandMultiPolygon(SRC)
 
-function clipDomain(id, env) {
-  const closed = env.map(([lo, la]) => [lo, la])
-  closed.push(closed[0])
-  let clipped
-  try {
-    clipped = polygonClipping.intersection(land, [[closed]])
-  } catch (e) {
-    throw new Error(`${id} 剪裁失敗：${e.message}`)
-  }
+/** 剪裁結果 → 淨化 rings（去噪、簡化、解自交、按面積排序；legacy 與 clipTo 共用同一條清洗管線） */
+function extractRings(id, clipped) {
   const rings = []
   for (const poly of clipped || []) {
     for (const raw of poly) {
@@ -235,6 +337,18 @@ function clipDomain(id, env) {
   return rings.map((r) => r.pts)
 }
 
+function clipDomain(id, env) {
+  const closed = env.map(([lo, la]) => [lo, la])
+  closed.push(closed[0])
+  let clipped
+  try {
+    clipped = polygonClipping.intersection(land, [[closed]])
+  } catch (e) {
+    throw new Error(`${id} 剪裁失敗：${e.message}`)
+  }
+  return extractRings(id, clipped)
+}
+
 function fmtRing(pts, indent) {
   const chunks = []
   for (let i = 0; i < pts.length; i += 5) {
@@ -246,8 +360,29 @@ function fmtRing(pts, indent) {
 const blocks = []
 for (const g of GROUPS) {
   const lines = [`/** ${g.doc} */`, `export const ${g.exportName}: DeepDiveDomain[] = [`]
+  let remaining = g.clipTo ? loadCountryMultiPolygon(SRC, g.clipTo) : null
   for (const item of g.items) {
-    const rings = clipDomain(item.id, item.env)
+    let rings
+    if (remaining) {
+      if (item.env === null) {
+        // 承接該國所有未分配島嶼／領土的最後一區
+        rings = extractRings(item.id, remaining)
+        remaining = []
+      } else {
+        const closed = item.env.map(([lo, la]) => [lo, la])
+        closed.push(closed[0])
+        let clipped
+        try {
+          clipped = polygonClipping.intersection(remaining, [[closed]])
+        } catch (e) {
+          throw new Error(`${item.id} 剪裁失敗：${e.message}`)
+        }
+        remaining = polygonClipping.difference(remaining, [[closed]]) || []
+        rings = extractRings(item.id, clipped)
+      }
+    } else {
+      rings = clipDomain(item.id, item.env)
+    }
     const totalPts = rings.reduce((s, r) => s + r.length, 0)
     console.log(`  ${item.id.padEnd(16)} rings=${rings.length} pts=${totalPts}`)
     lines.push('  {')
@@ -267,10 +402,12 @@ for (const g of GROUPS) {
 }
 
 const outText = `/**
- * 朝鮮半島・中南半島・馬來群島之領域名海岸剪裁多邊形與矢量底圖
+ * 朝鮮半島・中南半島・馬來群島・菲律賓・印尼・印度之領域名海岸剪裁多邊形與矢量底圖
  *
  * 生成：node scripts/gen_asia_country_domains.mjs scripts/.cache/countries-10m.json
- * 資料：Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json，公有領域）
+ * 資料：Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json，公有領域）；
+ *       菲、印尼、印度三國另以 countries-10m 之各國多邊形（數碼 id 608／360／356）
+ *       逐項依序差集剪裁，鄰國陸地不入色，剩餘島嶼由該國最後一區承接。
  * 投影：\`asiaPx(lon, lat)\`（等圓柱，經 60–190°、緯 -14–62°，畫布 1710×1000），
  *       與 \`asiaWarBase.ts\` 同一套座標；頂點一律以經緯度撰寫，不手填畫布像素。
  * 注意：海岸線已剪裁至 1:10m 真實岸線，惟內陸分區與國界線仍為通說範圍示意，
@@ -280,7 +417,7 @@ const outText = `/**
 
 import type { DeepDiveDomain, DeepDiveVectorBasemap } from '../japanEras/deepDiveTypes'
 // 幾何出處聲明統一放在 provenance 註冊表（與戰區範圍、CODH 環同處），本檔只轉出，
-// 免得 App 為一行文字把整個四國色塊檔拖進主 chunk。
+// 免得 App 為一行文字把整個七國色塊檔拖進主 chunk。
 export { ASIA_COUNTRY_GEOMETRY_PROVENANCE } from '../data/territory/provenance'
 import { ASIA_GRATICULE, ASIA_LAND, asiaPx } from './asiaWarBase'
 
@@ -300,9 +437,9 @@ export function polys(rings: [number, number][][]): string {
   return rings.map(poly).join(' ')
 }
 
-/** 四國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
+/** 七國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
 export const COUNTRY_BASEMAPS: Record<
-  'korea' | 'thailand' | 'vietnam' | 'malaysia',
+  'korea' | 'thailand' | 'vietnam' | 'malaysia' | 'philippines' | 'indonesia' | 'india',
   DeepDiveVectorBasemap
 > = {
   korea: {
@@ -340,6 +477,33 @@ export const COUNTRY_BASEMAPS: Record<
     credit: 'Natural Earth 1:50m 陸地（公有領域）',
     title: '馬來半島與婆羅洲示意（今測海岸線）',
     view: { x: 486.7, y: 664.5, w: 315.7, h: 184.2 },
+  },
+  philippines: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '菲律賓群島歷史示意（今測海岸線）',
+    view: { x: 723.5, y: 519.7, w: 184.2, h: 256.6 },
+  },
+  indonesia: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '印尼群島歷史示意（今測海岸線）',
+    view: { x: 440.7, y: 717.1, w: 651.1, h: 263.2 },
+  },
+  india: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '印度次大陸歷史示意（今測海岸線）',
+    view: { x: 78.9, y: 322.4, w: 440.7, h: 427.6 },
   },
 }
 
