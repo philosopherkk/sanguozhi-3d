@@ -47,6 +47,18 @@
   <url><loc>https://historyfirst.vercel.app/era/mycolonial/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/mymerdeka/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/mymodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/phspanish/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/phrevolution/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/phwar/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/phmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/idkingdoms/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/iddutch/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/idindependence/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/idmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/inancient/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/inmughal/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/inbritish/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/inmodern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -92,4 +104,16 @@
   <url><loc>https://historyfirst.vercel.app/?c=malaysia&amp;e=mycolonial</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=malaysia&amp;e=mymerdeka</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=malaysia&amp;e=mymodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=philippines&amp;e=phspanish</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=philippines&amp;e=phrevolution</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=philippines&amp;e=phwar</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=philippines&amp;e=phmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=indonesia&amp;e=idkingdoms</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=indonesia&amp;e=iddutch</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=indonesia&amp;e=idindependence</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=indonesia&amp;e=idmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inancient</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inmughal</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inbritish</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inmodern</loc></url>
 </urlset>
