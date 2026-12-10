@@ -35,9 +35,9 @@ export function polys(rings: [number, number][][]): string {
   return rings.map(poly).join(' ')
 }
 
-/** 七國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
+/** 八國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
 export const COUNTRY_BASEMAPS: Record<
-  'korea' | 'thailand' | 'vietnam' | 'malaysia' | 'philippines' | 'indonesia' | 'india',
+  'korea' | 'thailand' | 'vietnam' | 'malaysia' | 'philippines' | 'indonesia' | 'india' | 'myanmar',
   DeepDiveVectorBasemap
 > = {
   korea: {
@@ -102,6 +102,15 @@ export const COUNTRY_BASEMAPS: Record<
     credit: 'Natural Earth 1:50m 陸地（公有領域）',
     title: '印度次大陸歷史示意（今測海岸線）',
     view: { x: 78.9, y: 322.4, w: 440.7, h: 427.6 },
+  },
+  myanmar: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '緬甸歷史示意（今測海岸線）',
+    view: { x: 420.9, y: 439.5, w: 118.4, h: 247.3 },
   },
 }
 
