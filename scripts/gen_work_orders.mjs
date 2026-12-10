@@ -1,0 +1,530 @@
+#!/usr/bin/env node
+/**
+ * gen_work_orders.mjs — 產生 docs/plans/<日期>/ 五軌工作單。
+ *
+ * 目的：以前工作單靠人手從舊檔搬行、逐條數缺口，數字常與實際不符。
+ * 本腳本在產生當下的實況來計算各軌道待辦，並為每一條產生可紅→綠重跑的
+ * 驗收指令（符合 plan_verify.mjs 的靜態覆核規則：不含寫檔旗標、不遞迴呼叫閘門）。
+ *
+ * 五軌：
+ *   enrichment.md  小學生層缺口（imperial pack 逐檔）＋關鍵事變缺口／未標
+ *                  （audit_critical --todo）＋國家包深化（事件／人物下限）
+ *                  ＋故事導覽四支（verify_tours --require）
+ *   map.md         示意框色塊逐 key 一單（audit_war_shape --json 去重）
+ *   march.md       行軍線不足五條的國家包（country_check --min-routes）
+ *   citations.md   自最新舊計畫目錄原樣承襲未完成 ☐ 行（含 blocked 標記）
+ *   portraits.md   同上
+ *
+ * 用法：
+ *   node scripts/gen_work_orders.mjs                     預覽（dry-run，不寫檔）
+ *   node scripts/gen_work_orders.mjs --date=2026-12-11   指定日期（預設今日，Asia/Hong_Kong）
+ *   node scripts/gen_work_orders.mjs --write             寫入 docs/plans/<日期>/
+ *   node scripts/gen_work_orders.mjs --verify-red        逐條跑驗收，證明現在是紅
+ *                                                         （新單見綠即 exit 1＝斷言失效）
+ *
+ * 注意：--write 會覆寫同日期的同名檔案；承襲行採逐字節原樣複製，
+ * 即使內文含粵語口語亦不改寫（改寫會破壞 blocked 標記與歷史脈絡）。
+ */
+import { spawnSync } from 'node:child_process'
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+const ROOT = join(import.meta.dirname, '..')
+const PLANS = join(ROOT, 'docs', 'plans')
+
+// --- 參數 -------------------------------------------------------------------
+const args = process.argv.slice(2)
+const WRITE = args.includes('--write')
+const VERIFY_RED = args.includes('--verify-red')
+const dateArg = args.find((a) => a.startsWith('--date='))
+
+function todayHK() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong' }).format(new Date())
+}
+const DATE = dateArg ? dateArg.slice('--date='.length) : todayHK()
+if (!/^\d{4}-\d{2}-\d{2}$/.test(DATE)) {
+  console.log(`gen_work_orders  --date= 需要 YYYY-MM-DD 格式，收到「${DATE}」`)
+  process.exit(2)
+}
+
+// --- 通用工具 -------------------------------------------------------------------
+function nodeScript(rel, scriptArgs) {
+  return spawnSync(process.execPath, [join(ROOT, rel), ...scriptArgs], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    timeout: 300_000,
+  })
+}
+function bash(cmd) {
+  return spawnSync('bash', ['-c', cmd], { cwd: ROOT, encoding: 'utf8', timeout: 300_000 })
+}
+
+/** 引用／註解感知的頂層物件計數（與 country_check.mjs 同一口徑）。 */
+function countTopObjects(slice) {
+  let depth = 0
+  let n = 0
+  let i = 0
+  while (i < slice.length) {
+    const c = slice[i]
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c
+      i++
+      while (i < slice.length) {
+        if (slice[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (slice[i] === q) {
+          i++
+          break
+        }
+        if (q === '`' && slice[i] === '$' && slice[i + 1] === '{') {
+          let d2 = 1
+          i += 2
+          while (i < slice.length && d2 > 0) {
+            if (slice[i] === '{') d2++
+            else if (slice[i] === '}') d2--
+            i++
+          }
+          continue
+        }
+        i++
+      }
+      continue
+    }
+    if (c === '/' && (slice[i + 1] === '/' || slice[i + 1] === '*')) {
+      if (slice[i + 1] === '/') {
+        while (i < slice.length && slice[i] !== '\n') i++
+      } else {
+        const e = slice.indexOf('*/', i + 2)
+        i = e < 0 ? slice.length : e + 2
+      }
+      continue
+    }
+    if (c === '{') {
+      depth++
+      if (depth === 1) n++
+    } else if (c === '}') depth--
+    i++
+  }
+  return n
+}
+/** 數 pack 檔內 `key:` 陣列的頂層物件；引用常數（`routes: ROUTES`）會追到定義處。 */
+function countField(src, key) {
+  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
+  if (!m) return null
+  let p = m.index + m[0].length
+  while (p < src.length && /\s/.test(src[p])) p++
+  if (src[p] === '[') {
+    const end = matchBracket(src, p)
+    return end < 0 ? null : countTopObjects(src.slice(p, end + 1))
+  }
+  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+  if (!idm) return null
+  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
+  if (!cm) return null
+  const cp = cm.index + cm[0].length - 1
+  const end = matchBracket(src, cp)
+  return end < 0 ? null : countTopObjects(src.slice(cp, end + 1))
+}
+function matchBracket(src, from) {
+  const open = src[from]
+  const close = open === '[' ? ']' : '}'
+  let depth = 0
+  let i = from
+  while (i < src.length) {
+    const c = src[i]
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c
+      i++
+      while (i < src.length) {
+        if (src[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (src[i] === q) {
+          i++
+          break
+        }
+        i++
+      }
+      continue
+    }
+    if (c === '/' && (src[i + 1] === '/' || src[i + 1] === '*')) {
+      if (src[i + 1] === '/') {
+        while (i < src.length && src[i] !== '\n') i++
+      } else {
+        const e = src.indexOf('*/', i + 2)
+        i = e < 0 ? src.length : e + 2
+      }
+      continue
+    }
+    if (c === open) depth++
+    else if (c === close) {
+      depth--
+      if (depth === 0) return i
+    }
+    i++
+  }
+  return -1
+}
+function countElemOccurrences(src) {
+  return (src.match(/(?:^|[\s{,])elementary\s*:/g) || []).length
+}
+function countUniOccurrences(src) {
+  return (src.match(/(?:^|[\s{,])university\s*:/g) || []).length
+}
+
+// --- 國家包清單（深化與行軍兩軌共用） --------------------------------------------
+const COUNTRIES = ['thailand', 'korea', 'philippines', 'indonesia', 'india']
+function countryPacks() {
+  const out = []
+  for (const c of COUNTRIES) {
+    const dir = join(ROOT, 'src', 'countries', c)
+    if (!existsSync(dir)) continue
+    for (const f of readdirSync(dir).sort()) {
+      if (f.endsWith('Pack.ts')) out.push(`src/countries/${c}/${f}`)
+    }
+  }
+  return out
+}
+
+// --- enrichment.md -------------------------------------------------------------
+const TOURS = [
+  {
+    id: 'archipelago-spice-trade',
+    title: '群島香料貿易之路',
+    hint: '從摩鹿加群島的丁香與肉豆蔻出發，追蹤香料經海上絲路轉運至馬六甲與歐洲的路線，以及荷蘭東印度公司如何以暴力獨占貿易。',
+  },
+  {
+    id: 'indian-ocean-monsoon',
+    title: '印度洋季風航路',
+    hint: '以西南季風與東北季風的漲落為軸，說明古代航商如何掌握風信往返東非、阿拉伯與印度，並帶出港口城市的興衰。',
+  },
+  {
+    id: 'colonial-awakening-asia',
+    title: '殖民時代的亞洲覺醒',
+    hint: '從十九世紀中葉的條約口岸到二次大戰後的獨立浪潮，呈現亞洲各地民族運動與殖民體制的碰撞。',
+  },
+  {
+    id: 'buddhist-maritime-roads',
+    title: '佛教海上之路',
+    hint: '跟隨求法僧與商船的軌跡，說明南傳佛教如何由印度經南海傳入東南亞群島，並留下寺塔與銘文。',
+  },
+]
+
+function buildEnrichment() {
+  const lines = []
+  const counts = { elem: 0, critical: 0, country: 0, tour: 0 }
+
+  // A. 小學生層缺口：imperial pack 依 +10 步進拆批（每批約 10–15 分鐘可完成並提交），
+  //    避免單張大檔一次補 40 餘張而在 TIMEUP 前未能達標。
+  const imperialDir = join(ROOT, 'src', 'imperial', 'data')
+  if (existsSync(imperialDir)) {
+    for (const f of readdirSync(imperialDir).sort()) {
+      if (!f.endsWith('Pack.ts')) continue
+      const rel = `src/imperial/data/${f}`
+      const src = readFileSync(join(ROOT, rel), 'utf8')
+      const elem = countElemOccurrences(src)
+      const uni = countUniOccurrences(src)
+      if (uni === 0 || elem >= uni) continue
+      const STEP = 10
+      for (let target = Math.min(uni, elem + STEP); ; target = Math.min(uni, target + STEP)) {
+        lines.push(
+          `☐ ${rel}｜補齊小學生層（進度目標 ${target}/${uni}）：本檔原有 university 層 ${uni} 個、elementary 層 ${elem} 個；` +
+            `為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜` +
+            `驗收=node scripts/audit_reading_layers.mjs --require-elem-count=${rel}:${target}`,
+        )
+        counts.elem++
+        if (target >= uni) break
+      }
+    }
+  }
+
+  // B. 關鍵事變缺口／未標：audit_critical --todo 的編號項（界線年已由該腳本豁免）。
+  const crit = nodeScript('scripts/audit_critical.mjs', ['--todo', '60'])
+  if (crit.status === 0 || (crit.stdout || '').includes('→')) {
+    for (const raw of (crit.stdout || '').split('\n')) {
+      const m = /^(\d+)\.\s*(缺口|未標)｜([^｜]+)｜(-?\d+)｜([\s\S]*)$/.exec(raw.trim())
+      if (!m) continue
+      const [, , kind, era, year, rest] = m
+      const arrow = rest.lastIndexOf(' → ')
+      if (arrow < 0) continue
+      const detail = rest.slice(0, arrow).trim()
+      const file = rest.slice(arrow + 3).trim()
+      const instruction =
+        kind === '缺口'
+          ? `該關鍵年完全沒有事件卡（${detail}）：新增事件卡並設 critical: true（出處引原典，深度需過 audit:event-depth）`
+          : `${detail}：判斷是否關鍵事變；若是，於既有卡加 critical: true。驗收只認 critical: true——若判斷非關鍵，於 note 寫明理由並回報調整驗收方式，勿逕行勾 ☑`
+      lines.push(
+        `☐ ${file}｜${era} ${year} 年｜${instruction}｜驗收=node scripts/audit_critical.mjs --era ${era} --year ${year}`,
+      )
+      counts.critical++
+    }
+  }
+
+  // C. 國家包深化：分兩階推進至每包 ≥15 事、≥8 人物（每國四時代合計約 60 事、32 人物）。
+  //    每單增幅控制在 +4 事／+3 人物，適合本機模型單輪穩定交付且每單皆為可重跑之紅→綠斷言。
+  for (const rel of countryPacks()) {
+    const src = readFileSync(join(ROOT, rel), 'utf8')
+    const events = countField(src, 'events')
+    const people = countField(src, 'people')
+    if (events === null || people === null) continue
+    if (events >= 15 && people >= 8) continue
+    let curE = events
+    let curP = people
+    let tier = 1
+    while (curE < 15 || curP < 8) {
+      const nextE = curE < 15 ? Math.min(15, curE + 4) : curE
+      const nextP = curP < 8 ? Math.min(8, curP + 3) : curP
+      lines.push(
+        `☐ ${rel}｜國家包深化第 ${tier} 階：事件由 ${curE} 張補至 ≥${nextE}、人物由 ${curP} 位補至 ≥${nextP}` +
+          `（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜` +
+          `驗收=node scripts/country_check.mjs ${rel} --no-wiki --min-events=${nextE} --min-people=${nextP}`,
+      )
+      counts.country++
+      curE = nextE
+      curP = nextP
+      tier++
+      if (tier > 3) break
+    }
+  }
+
+  // D. 故事導覽：四支新導覽（STORY_TOURS 目前尚無這些 id）。
+  for (const t of TOURS) {
+    lines.push(
+      `☐ src/lib/storyTours.ts｜新增故事導覽 ${t.id}（${t.title}）：${t.hint}` +
+        `至少 5 站，每站（topic, era, year, eventId）四元組必須存在於 public/search-index.json（先跑 npm run build:search 核對）｜` +
+        `驗收=node scripts/verify_tours.mjs --require=${t.id}`,
+    )
+    counts.tour++
+  }
+
+  const header = [
+    `# 執行計畫（${DATE}）— 內容加厚與關鍵事變`,
+    '',
+    '本檔由 `scripts/gen_work_orders.mjs` 於產生當日實況計算，供本機排程代理 `enrich`',
+    '（`node scripts/agent-queue.mjs plan --track=enrichment`）依序領單執行。',
+    '',
+    '工作規則：',
+    '1. 每條行首的「驗收=」指令在開工時應為紅（exit 非 0）；做完後重跑，exit 0 才把行首 `☐` 改 `☑` 並提交。',
+    '2. 數字只沿用條目既有欄位已登記之數；不准編造引文，不確定處加「說者謂」。',
+    '3. 全站文字一律正體中文書面語；引文與史料題名照原形保留。',
+    '',
+  ]
+  return { track: 'enrichment', header, lines, counts }
+}
+
+// --- map.md ---------------------------------------------------------------------
+function buildMap() {
+  const r = nodeScript('scripts/audit_war_shape.mjs', ['--json'])
+  const lines = []
+  let keys = []
+  try {
+    const j = JSON.parse(r.stdout)
+    const byKey = new Map()
+    for (const g of j.schematicAll || []) {
+      if (!byKey.has(g.key)) byKey.set(g.key, [])
+      byKey.get(g.key).push(g)
+    }
+    keys = [...byKey.keys()].sort()
+    for (const key of keys) {
+      const rings = byKey.get(key)
+      const srcs = [...new Set(rings.map((g) => g.src))]
+      const pts = rings.reduce((s, g) => s + g.pts, 0)
+      lines.push(
+        `☐ ${srcs[0]}｜色塊 ${key} 幾何改善：共 ${rings.length} 個環（計 ${pts} 點）被判定為示意框` +
+          `（最長共線段佔環周長過高或點數不足）；改繪為貼合史實疆域的曲折邊界，僅用既有領域鍵，` +
+          `不准憑空造政權；若環分布於其他源檔（${srcs.slice(1).join('、')||'無'}）一併修正｜` +
+          `驗收=node scripts/audit_war_shape.mjs --require=${key} && npm run audit:map`,
+      )
+    }
+  } catch {
+    console.log('gen_work_orders  audit_war_shape --json 解析失敗，map.md 留空')
+  }
+  const header = [
+    `# 執行計畫（${DATE}）— 地圖色塊幾何（示意框環逐 key 改善）`,
+    '',
+    `本檔由 \`scripts/gen_work_orders.mjs\` 產生，按 \`audit_war_shape.mjs --json\` 的去重 key 清單` +
+      `（共 ${keys.length} 個）逐 key 一單，供排程代理 \`map\` 領單執行。`,
+    '',
+    '工作規則：',
+    '1. 幾何改善只准改環的座標序列，不准改領域鍵、不准新增政權。',
+    '2. 每條的驗收同時斷言該 key 已無示意框環，且全庫 `audit:map` 維持綠。',
+    '3. 做完即跑該行驗收，exit 0 後把行首 `☐` 改 `☑` 並提交。',
+    '',
+  ]
+  return { track: 'map', header, lines, counts: { schematic: keys.length } }
+}
+
+// --- march.md ---------------------------------------------------------------------
+function buildMarch() {
+  const lines = []
+  let n = 0
+  for (const rel of countryPacks()) {
+    const src = readFileSync(join(ROOT, rel), 'utf8')
+    const routes = countField(src, 'routes')
+    if (routes === null || routes >= 5) continue
+    const R = routes + 2
+    lines.push(
+      `☐ ${rel}｜行軍線不足：現有 ${routes} 條，補至 ≥${R} 條代表路線` +
+        `（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜` +
+        `驗收=node scripts/country_check.mjs ${rel} --no-wiki --min-routes=${R} && python3 scripts/check_route_landmarks.py`,
+    )
+    n++
+  }
+  const header = [
+    `# 執行計畫（${DATE}）— 行軍線（行軍線少於五條的國家包）`,
+    '',
+    '本檔由 `scripts/gen_work_orders.mjs` 產生，供排程代理 `march` 領單執行。',
+    '',
+    '工作規則：',
+    '1. 路線 year 必須是該包既有事件的年份（country_check 的 wiring 檢查會核對）。',
+    '2. 陸路不得入海、海路須加註海線口徑；出處不具名者不收。',
+    '3. 做完即跑該行驗收（含 check_route_landmarks.py），exit 0 後把 `☐` 改 `☑` 並提交。',
+    '',
+  ]
+  return { track: 'march', header, lines, counts: { routes: n } }
+}
+
+// --- citations.md／portraits.md：原樣承襲 ----------------------------------------------
+function planDirs() {
+  if (!existsSync(PLANS)) return []
+  return readdirSync(PLANS, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(d.name))
+    .map((d) => d.name)
+    .sort()
+}
+function carryForward(track, note) {
+  const dirs = planDirs().filter((d) => d !== DATE)
+  const srcDir = dirs[dirs.length - 1]
+  const lines = []
+  let sourceNote = '（無舊計畫目錄可承襲）'
+  if (srcDir) {
+    const p = join(PLANS, srcDir, `${track}.md`)
+    if (existsSync(p)) {
+      lines.push(
+        ...readFileSync(p, 'utf8')
+          .split('\n')
+          .filter((l) => /^\s*☐/.test(l)),
+      )
+      sourceNote = `docs/plans/${srcDir}/${track}.md`
+    }
+  }
+  const header = [
+    `# 執行計畫（${DATE}）— ${track === 'citations' ? '內容正確性查證' : '頭像'}`,
+    '',
+    note,
+    '',
+    `本檔承襲 ${sourceNote} 之未完成 ☐ 行（原樣複製，含 blocked 標記；agent-queue 的待辦計數會排除 blocked 行）。`,
+    '',
+  ]
+  return { track, header, lines, counts: { carried: lines.length }, carried: true }
+}
+
+// --- 驗收紅→綠檢查（--verify-red） ----------------------------------------------------------
+const MUTATING = [/--mark\b/, /--apply\b/, /--fix\b/, /\bsed\s+-i\b/, /--write\b/]
+const RECURSIVE = [/plan_verify/, /gate-ci/, /npm\s+run\s+(gates|build|dev|lint)\b/]
+function acceptanceOf(line) {
+  const i = line.indexOf('驗收=')
+  if (i < 0) return null
+  return line
+    .slice(i + '驗收='.length)
+    .replace(/\s*｜\s*blocked:.*$/u, '')
+    .replace(/`/g, '')
+    .trim()
+    .replace(/(?:（[^）]*）|[。．，、；])+$/gu, '')
+    .trim()
+}
+function verifyRed(files) {
+  let unexpected = 0
+  let warned = 0
+  let red = 0
+  let skipped = 0
+  for (const { track, lines, carried } of files) {
+    let fileRed = 0
+    let fileGreen = 0
+    for (const [i, line] of lines.entries()) {
+      const cmd = acceptanceOf(line)
+      if (!cmd) continue
+      if (MUTATING.some((re) => re.test(cmd)) || RECURSIVE.some((re) => re.test(cmd))) {
+        skipped++
+        continue
+      }
+      const r = bash(cmd)
+      if (r.status === 0) {
+        fileGreen++
+        const tag = `${track}.md 第 ${i + 1} 行`
+        if (carried) {
+          warned++
+          console.log(`  ⚠ ${tag} 驗收已是綠（承襲行，可能上游已完成）：${cmd.slice(0, 70)}`)
+        } else {
+          unexpected++
+          console.log(`  ✗ ${tag} 驗收未紅＝斷言失效：${cmd.slice(0, 70)}`)
+        }
+      } else {
+        fileRed++
+        red++
+      }
+    }
+    console.log(`  ${track}.md — 紅 ${fileRed}／綠 ${fileGreen}`)
+  }
+  console.log(`verify-red — 紅 ${red}／新單見綠 ${unexpected}／承襲行見綠 ${warned}／跳過 ${skipped}`)
+  return unexpected
+}
+
+// --- 主流程 -------------------------------------------------------------------------------
+const files = [buildEnrichment(), buildMap(), buildMarch()]
+files.push(
+  carryForward(
+    'citations',
+    '本軌道工作為 outcomeSource 點名出處之查證：只改 outcomeSource 欄，一字不虛；blocked 行屬等待上游裁決，不准硬做。',
+  ),
+)
+files.push(
+  carryForward(
+    'portraits',
+    '本軌道工作為頭像補件與授權核對：授權口徑以 scripts/portrait_license.mjs 為準，NC／ND 不准。',
+  ),
+)
+
+console.log(`gen_work_orders — 日期 ${DATE}（${WRITE ? 'write' : 'dry-run'}）`)
+let total = 0
+for (const f of files) {
+  total += f.lines.length
+  if (f.track === 'enrichment') {
+    console.log(
+      `  enrichment.md  ☐ ${f.lines.length} 條（小學生層 ${f.counts.elem}＋關鍵事變 ${f.counts.critical}` +
+        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}）`,
+    )
+  } else if (f.track === 'map') {
+    console.log(`  map.md         ☐ ${f.lines.length} 條（示意框色塊 ${f.counts.schematic} key）`)
+  } else if (f.track === 'march') {
+    console.log(`  march.md       ☐ ${f.lines.length} 條（行軍線不足）`)
+  } else {
+    console.log(`  ${f.track}.md       ☐ ${f.lines.length} 條（承襲）`)
+  }
+}
+console.log(`  合計 ☐ ${total} 條`)
+
+if (VERIFY_RED) {
+  console.log('verify-red — 逐條重跑驗收（新單應為紅；見綠即斷言失效）：')
+  const bad = verifyRed(files)
+  if (bad) {
+    console.log(`✗ ${bad} 條新單驗收未紅——斷言失效，先修產生器再寫檔`)
+    process.exit(1)
+  }
+}
+
+if (WRITE) {
+  const dir = join(PLANS, DATE)
+  mkdirSync(dir, { recursive: true })
+  for (const f of files) {
+    const body = [...f.header, ...f.lines, ''].join('\n')
+    const p = join(dir, `${f.track}.md`)
+    writeFileSync(p, body)
+    console.log(`  寫入 ${p.slice(ROOT.length + 1)}（${f.lines.length} 條）`)
+  }
+} else {
+  console.log('（dry-run：未寫檔。加 --write 寫入，加 --verify-red 先證紅。）')
+}

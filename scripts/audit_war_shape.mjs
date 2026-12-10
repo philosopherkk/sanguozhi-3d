@@ -12,7 +12,9 @@
  *   selfInt    自我相交（會產生破圖/空洞）的環
  * 只對 ≤400 點的環做自我相交檢測（O(n²) 成本可控）。
  *
- * 用法：node scripts/audit_war_shape.mjs [--json] [--selftest]
+ * 用法：node scripts/audit_war_shape.mjs [--json] [--selftest] [--require=<key>]
+ *   --require 可重複：斷言該 key 在受測環中「0 示意框＋0 自我相交」，
+ *   供工作單驗收（修好一個色塊就斷言一個，不准靠全局數字下降蒙混）。
  */
 
 import { readFileSync } from 'node:fs'
@@ -95,6 +97,34 @@ function evaluate(all) {
 const all = collect()
 const { schematic, selfInt, total } = evaluate(all)
 
+/**
+ * --require 斷言：key 必須存在，且該 key 名下所有環 0 示意框、0 自我相交。
+ * 一個 key 可以掛多個環（例如多個時代的同一疆域），任何一個環壞都判失敗——
+ * 只看「最壞那個有沒有改善」會漏掉其他環，此處逐 key 全數檢查。
+ */
+function requireCheck(keys) {
+  const allKeys = new Set(all.map((g) => g.key))
+  const schKeys = new Set(schematic.map((g) => g.key))
+  const selfKeys = new Set(selfInt.map((g) => g.key))
+  const lines = []
+  let bad = 0
+  for (const k of keys) {
+    if (!allKeys.has(k)) {
+      lines.push(`  ✗ ${k}：受測環中無此 key`)
+      bad++
+    } else if (selfKeys.has(k)) {
+      lines.push(`  ✗ ${k}：有自我相交環`)
+      bad++
+    } else if (schKeys.has(k)) {
+      lines.push(`  ✗ ${k}：有示意框環`)
+      bad++
+    } else {
+      lines.push(`  ✓ ${k}：0 示意框＋0 自我相交`)
+    }
+  }
+  return { lines, bad }
+}
+
 if (process.argv.includes('--selftest')) {
   const box = [[0, 0], [100, 0], [100, 50], [0, 50], [0, 0]]
   const bowtie = [[0, 0], [100, 0], [0, 100], [100, 100], [0, 0]]
@@ -105,8 +135,31 @@ if (process.argv.includes('--selftest')) {
   const wavy = []
   for (let i = 0; i < 200; i++) wavy.push([i, Math.sin(i / 3) * 20])
   chk('真實曲折邊界不應誤報', collinearRatio(wavy) <= STRAIGHT_LIMIT)
+  // --require 有牙：示意框 key 要拒絕、乾淨 key 要通過、不存在的 key 也要拒絕
+  const schKey = schematic.length ? schematic[0].key : null
+  const cleanKey = [...new Set(all.map((g) => g.key))].find(
+    (k) => !schematic.some((g) => g.key === k) && !selfInt.some((g) => g.key === k),
+  )
+  if (schKey && cleanKey) {
+    const rBad = requireCheck([schKey])
+    chk(`--require 拒絕示意框 key（${schKey}）`, rBad.bad === 1 && /示意框/.test(rBad.lines[0]))
+    const rGood = requireCheck([cleanKey])
+    chk(`--require 通過乾淨 key（${cleanKey}）`, rGood.bad === 0 && rGood.lines[0].startsWith('  ✓'))
+    const rMiss = requireCheck(['no-such-key-xyz'])
+    chk('--require 拒絕不存在的 key', rMiss.bad === 1 && /無此 key/.test(rMiss.lines[0]))
+  } else {
+    chk('--require selftest：至少要有一個示意框 key 與一個乾淨 key', false)
+  }
   console.log(bad ? `✗ selftest ${bad} 項失敗` : '✓ 幾何偵測有牙')
   process.exit(bad ? 1 : 0)
+}
+
+const requireKeys = process.argv.filter((a) => a.startsWith('--require=')).map((a) => a.slice('--require='.length))
+if (requireKeys.length) {
+  const r = requireCheck(requireKeys)
+  for (const l of r.lines) console.log(l)
+  console.log(`audit:war-shape --require — ${requireKeys.length} 個 key／失敗 ${r.bad}`)
+  process.exit(r.bad ? 1 : 0)
 }
 
 const bySrc = {}
@@ -114,7 +167,12 @@ for (const g of schematic) bySrc[g.src] = (bySrc[g.src] || 0) + 1
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ total, schematic: schematic.length, selfInt: selfInt.length,
-    bySource: bySrc, worst: schematic.slice(0, 30).map((g) => ({ key: g.key, pts: g.ring.length, src: g.src })),
+    bySource: bySrc,
+    schematicKeys: [...new Set(schematic.map((g) => g.key))].sort(),
+    selfIntKeys: [...new Set(selfInt.map((g) => g.key))].sort(),
+    // 全量清單（worst 截斷於 30 條）：工作單產生器靠此欄取每個 key 的源檔。
+    schematicAll: schematic.map((g) => ({ key: g.key, src: g.src, pts: g.ring.length })),
+    worst: schematic.slice(0, 30).map((g) => ({ key: g.key, pts: g.ring.length, src: g.src })),
     selfIntList: selfInt.slice(0, 60).map((g) => ({ key: g.key, pts: g.ring.length, src: g.src })) }, null, 2))
 } else {
   console.log('=== 疆域幾何品質（真實邊界不應是矩形／長直段）===')

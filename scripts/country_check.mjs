@@ -1,16 +1,147 @@
 #!/usr/bin/env node
-// Fast single-pack checker for country era packs (korea/thailand/vietnam/malaysia).
-// Node built-ins only. Runs in well under a second and prints <= 15 lines.
-// usage: node scripts/country_check.mjs <path-to-pack.ts>
-import { readFileSync, existsSync } from 'node:fs'
+// Fast single-pack checker for country era packs (korea/thailand/vietnam/malaysia/…).
+// Node built-ins only. Prints <= 20 lines; exits 1 on any failure, 2 on usage error.
+//
+// usage:
+//   node scripts/country_check.mjs <path-to-pack.ts> [--no-wiki]
+//     [--min-events=N] [--min-people=N] [--min-routes=N]
+//   node scripts/country_check.mjs --selftest   # 離線證明各偵測有牙
+//
+// 2026-12-10 升級（效率計畫 Batch 1）：
+//  - 三層絕對下限（elem≥60、sec≥120、uni≥300）：相對比例擋不住「三層全部過短」。
+//  - 移植 audit_event_depth 的三種灌水偵測（dup-in-event／boilerplate／desc-echo）。
+//  - 維基死鏈檢查：重用 audit_wiki_links 的 collectLinks／findDead；--no-wiki 跳過，
+//    離線或限速時保守記錄為未驗證（offline-skip），不判失敗。
+//  - --min-events／--min-people／--min-routes 計數斷言（工作單驗收用）。
+import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { tmpdir } from 'node:os'
+import { collectLinks, findDead } from './audit_wiki_links.mjs'
 
 const here = fileURLToPath(new URL('.', import.meta.url))
-const target = process.argv[2]
+const args = process.argv.slice(2)
+
+// --- flags ---------------------------------------------------------------------
+const optNum = (name) => {
+  const hit = args.find((a) => a.startsWith(name + '='))
+  if (!hit) return null
+  const n = Number(hit.slice(name.length + 1))
+  if (!Number.isInteger(n) || n < 0) {
+    console.log(`country_check  ${name}= 需要非負整數`)
+    process.exit(2)
+  }
+  return n
+}
+const minEvents = optNum('--min-events')
+const minPeople = optNum('--min-people')
+const minRoutes = optNum('--min-routes')
+const noWiki = args.includes('--no-wiki')
+const target = args.find((a) => !a.startsWith('--'))
+
+// --- selftest --------------------------------------------------------------------
+// 全部使用暫時目錄的合成樣本＋一支現有 pack，離線執行（--no-wiki），證明每類偵測有牙。
+if (args.includes('--selftest')) {
+  const self = join(here, 'country_check.mjs')
+  const dir = mkdtempSync(join(tmpdir(), 'country-check-'))
+  let bad = 0
+  const chk = (name, cond) => {
+    console.log(`  ${cond ? '✓' : '✗'} ${name}`)
+    if (!cond) bad++
+  }
+  const run = (file, extra = []) =>
+    spawnSync(process.execPath, [self, join(dir, file), '--no-wiki', ...extra], { encoding: 'utf8' })
+  const write = (file, text) => writeFileSync(join(dir, file), text)
+
+  write(
+    'concat.ts',
+    `export const padConcat = {
+  causes: '河水暴漲城牆崩壞' + '守軍因此慌亂',
+}
+`,
+  )
+  write(
+    'floor.ts',
+    `export const padFloor = {
+  k1: {
+    elementary: '一二三四五六七八九十',
+    secondary: '一二三四五六七八九十甲乙丙丁戊己庚辛壬癸',
+    university: '${'甲'.repeat(32)}',
+  },
+}
+`,
+  )
+  write(
+    'pad-dup.ts',
+    `export const padDup = {
+  events: [
+    { id: 'e1', causes: '夏日時雨而降河水暴漲城牆受創。守軍因此慌亂', course: '夏日時雨而降河水暴漲城牆受創。大將乃引兵出援' },
+  ],
+}
+`,
+  )
+  write(
+    'pad-boiler.ts',
+    `export const padBoiler = {
+  events: [
+    { id: 'e1', causes: '王命迅速傳到沿海各處衛所。第一衛奉命' },
+    { id: 'e2', causes: '王命迅速傳到沿海各處衛所。第二衛抗拒' },
+    { id: 'e3', causes: '王命迅速傳到沿海各處衛所。第三衛沉默' },
+  ],
+}
+`,
+  )
+  write(
+    'pad-echo.ts',
+    `export const padEcho = {
+  events: [
+    {
+      id: 'e1',
+      desc: '朝廷於是命大軍東征進攻敵城',
+      course: '朝廷於是命大軍東征進攻敵城，敵城旋即陷落',
+    },
+  ],
+}
+`,
+  )
+  write(
+    'counts.ts',
+    `export const countsPack = {
+  id: 'counts',
+  events: [
+    { id: 'e1' },
+    { id: 'e2' },
+  ],
+}
+`,
+  )
+
+  const rConcat = run('concat.ts')
+  chk('concat 失敗偵測', rConcat.status === 1 && rConcat.stdout.includes('concat'))
+  const rFloor = run('floor.ts')
+  chk('floors 下限失敗偵測', rFloor.status === 1 && rFloor.stdout.includes('floors'))
+  const rDup = run('pad-dup.ts')
+  chk('dup-in-event 偵測', rDup.status === 1 && rDup.stdout.includes('dup-in-event'))
+  const rBoiler = run('pad-boiler.ts')
+  chk('boilerplate 偵測', rBoiler.status === 1 && rBoiler.stdout.includes('boilerplate'))
+  const rEcho = run('pad-echo.ts')
+  chk('desc-echo 偵測', rEcho.status === 1 && rEcho.stdout.includes('desc-echo'))
+  const rCountBad = run('counts.ts', ['--min-events=99'])
+  chk('計數斷言不足時失敗', rCountBad.status === 1 && rCountBad.stdout.includes('counts'))
+  const rCountOk = run('counts.ts', ['--min-events=2'])
+  chk('計數斷言足夠時通過', rCountOk.status === 0)
+  const realPack = join(here, '..', 'src', 'countries', 'philippines', 'phspanishPack.ts')
+  const rReal = spawnSync(process.execPath, [self, realPack, '--no-wiki'], { encoding: 'utf8' })
+  chk('現有 pack 以 --no-wiki 通過', rReal.status === 0 && rReal.stdout.includes('PASS'))
+
+  rmSync(dir, { recursive: true, force: true })
+  console.log(bad ? `✗ selftest ${bad} 項失敗` : '✓ selftest 全部通過（8 項）')
+  process.exit(bad ? 1 : 0)
+}
+
 if (!target) {
-  console.log('usage: node scripts/country_check.mjs <pack.ts>')
+  console.log('usage: node scripts/country_check.mjs <pack.ts> [--no-wiki] [--min-events=N] [--min-people=N] [--min-routes=N] | --selftest')
   process.exit(2)
 }
 const abs = resolve(target)
@@ -288,6 +419,214 @@ for (let i = 0; i < triples; i++) {
 if (readFails.length === 0) ok.push(`readings  ${elem.length} triple(s)`)
 else problems.push({ cat: 'readings', detail: readFails, n: readFails.length })
 
+// --- 4b) 三層絕對下限 -----------------------------------------------------------
+// 相對比例（sec≥1.5×elem、uni≥3×elem）擋不住「三層全部過短」：三層都寫二十字，
+// 比例完全合格、內容卻近乎無物。絕對下限保證每層有最低資訊量。
+const FLOOR = { elementary: 60, secondary: 120, university: 300 }
+const floorFails = []
+for (const [key, list] of [['elementary', elem], ['secondary', sec], ['university', uni]])
+  for (const f of list)
+    if (f.len < FLOOR[key]) floorFails.push(`${key}@L${f.line}=${f.len}<${FLOOR[key]}`)
+if (floorFails.length === 0) ok.push('floors  elem>=60 sec>=120 uni>=300')
+else problems.push({ cat: 'floors', detail: floorFails, n: floorFails.length })
+
+// --- 4c) 灌水偵測（移植自 audit_event_depth.mjs）-------------------------------
+// 只量字數時「把 desc 換句話說」「同一句貼三次」都能過閘；移植三種實際形態：
+//  1. dup-in-event：同一事件內出現完全相同的句子（跨欄重複，≥12 字）
+//  2. boilerplate：同一檔內 ≥3 個不同事件共用同一句子（樣板灌水）
+//  3. desc-echo：causes／course 與該事件 desc 字二元組 Jaccard ≥ 0.35（換句話說充數）
+const SENT_MIN = 12
+const DESC_ECHO = 0.35
+/** 去除空白與標點，只留可比較的實字，如此才能比出「同一句」。 */
+function normSentence(s) {
+  return s
+    .replace(/[\s「」『』《》〈〉（）()[\]【】‘’“”'",、，。；：！？…—－·．-]/g, '')
+    .trim()
+}
+function sentences(text) {
+  return text
+    .split(/[。！？；\n]/)
+    .map(normSentence)
+    .filter((s) => s.length >= SENT_MIN)
+}
+/** 字二元組 Jaccard：中文無詞邊界，二元組對「改寫」最敏感。 */
+function bigrams(s) {
+  const g = new Set()
+  for (let i = 0; i + 1 < s.length; i += 1) g.add(s.slice(i, i + 2))
+  return g
+}
+function jaccard(a, b) {
+  if (!a.size || !b.size) return 0
+  let inter = 0
+  for (const x of a) if (b.has(x)) inter += 1
+  return inter / (a.size + b.size - inter)
+}
+/** 回溯找最近一個 id 欄位，讓報告指出是哪個事件（同 audit_event_depth）。 */
+function nearestIdAt(index) {
+  const back = src.slice(Math.max(0, index - 2000), index)
+  const matches = [...back.matchAll(/\bid\s*:\s*(['"`])([^'"`\n]{1,80})\1/g)]
+  return matches.length ? matches[matches.length - 1][2] : '(未識別 id)'
+}
+const padRows = []
+for (const key of ['causes', 'course', 'outcome']) {
+  const re = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*', 'g')
+  for (const m of src.matchAll(re)) {
+    const v = readValue(m.index + m[0].length)
+    if (!v.hasLiteral) continue
+    padRows.push({ key, id: nearestIdAt(m.index), text: v.text, line: lineAt(m.index) })
+  }
+}
+const descById = new Map()
+for (const m of src.matchAll(/(?:^|[{,\s])desc\s*:\s*/g)) {
+  const v = readValue(m.index + m[0].length)
+  if (!v.hasLiteral) continue
+  const id = nearestIdAt(m.index)
+  if (!descById.has(id)) descById.set(id, normSentence(v.text))
+}
+const padFails = []
+{
+  const byEvent = new Map()
+  for (const r of padRows) {
+    if (!byEvent.has(r.id)) byEvent.set(r.id, [])
+    byEvent.get(r.id).push(r)
+  }
+  for (const [id, list] of byEvent) {
+    if (list.length < 2) continue
+    const seen = new Map()
+    for (const r of list)
+      for (const s of sentences(r.text)) seen.set(s, (seen.get(s) || 0) + 1)
+    for (const [s, n] of seen)
+      if (n >= 2) padFails.push(`dup-in-event ${id}@L${list[0].line}: ${s.slice(0, 20)}`)
+  }
+}
+{
+  const bySent = new Map()
+  for (const r of padRows)
+    for (const s of sentences(r.text)) {
+      if (!bySent.has(s)) bySent.set(s, new Set())
+      bySent.get(s).add(r.id)
+    }
+  for (const [s, owners] of bySent)
+    if (owners.size >= 3) padFails.push(`boilerplate ${owners.size} events share: ${s.slice(0, 20)}`)
+}
+for (const r of padRows) {
+  if (r.key === 'outcome') continue
+  const d = descById.get(r.id)
+  if (!d || d.length < SENT_MIN) continue
+  const score = jaccard(bigrams(normSentence(r.text)), bigrams(d))
+  if (score >= DESC_ECHO)
+    padFails.push(`desc-echo ${r.key}@L${r.line} id=${r.id} j=${score.toFixed(2)}`)
+}
+if (padFails.length === 0) ok.push('padding  0 (dup/boiler/echo)')
+else problems.push({ cat: 'padding', detail: padFails, n: padFails.length })
+
+// --- 4d) 計數斷言（--min-events／--min-people／--min-routes）---------------------
+// 計算 `events:`／`people:`／`routes:` 陣列中的頂層物件個數；若是引用（`routes: ROUTES`）
+// 就追到 `const ROUTES = [...]`。供工作單驗收「事件／人物／行軍線不少於 N」。
+function countTopObjects(slice) {
+  let depth = 0
+  let n = 0
+  let i = 0
+  while (i < slice.length) {
+    const c = slice[i]
+    if (c === "'" || c === '"' || c === '`') {
+      const q = c
+      i++
+      while (i < slice.length) {
+        if (slice[i] === '\\') {
+          i += 2
+          continue
+        }
+        if (slice[i] === q) {
+          i++
+          break
+        }
+        if (q === '`' && slice[i] === '$' && slice[i + 1] === '{') {
+          let d2 = 1
+          i += 2
+          while (i < slice.length && d2 > 0) {
+            if (slice[i] === '{') d2++
+            else if (slice[i] === '}') d2--
+            i++
+          }
+          continue
+        }
+        i++
+      }
+      continue
+    }
+    if (c === '/' && (slice[i + 1] === '/' || slice[i + 1] === '*')) {
+      if (slice[i + 1] === '/') {
+        while (i < slice.length && slice[i] !== '\n') i++
+      } else {
+        const e = slice.indexOf('*/', i + 2)
+        i = e < 0 ? slice.length : e + 2
+      }
+      continue
+    }
+    if (c === '{') {
+      depth++
+      if (depth === 1) n++
+    } else if (c === '}') depth--
+    i++
+  }
+  return n
+}
+function countField(key) {
+  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
+  if (!m) return null
+  const p = skipWs(m.index + m[0].length)
+  if (src[p] === '[') {
+    const end = matchBracket(p)
+    return end < 0 ? null : countTopObjects(src.slice(p, end + 1))
+  }
+  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+  if (!idm) return null
+  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
+  if (!cm) return null
+  const cp = cm.index + cm[0].length - 1
+  const end = matchBracket(cp)
+  return end < 0 ? null : countTopObjects(src.slice(cp, end + 1))
+}
+const countFails = []
+const countNote = []
+for (const [key, min] of [['events', minEvents], ['people', minPeople], ['routes', minRoutes]]) {
+  if (min === null) continue
+  const n = countField(key)
+  if (n === null) countFails.push(`${key}: 找不到陣列`)
+  else if (n < min) countFails.push(`${key}=${n}<${min}`)
+  else countNote.push(`${key}=${n}>=${min}`)
+}
+if (minEvents !== null || minPeople !== null || minRoutes !== null) {
+  if (countFails.length === 0) ok.push(`counts  ${countNote.join(' ')}`)
+  else problems.push({ cat: 'counts', detail: countFails, n: countFails.length })
+}
+
+// --- 4e) 維基死鏈（重用 audit_wiki_links；--no-wiki 跳過）--------------------------
+// 只有 API 明確回 missing 才判死；離線／限速時 findDead 保守計為未驗證，記
+// offline-skip 並放行——寧可漏報，不可因網路問題把整支 pack 判紅。
+if (noWiki) ok.push('wiki  skipped (--no-wiki)')
+else {
+  try {
+    const links = collectLinks([abs])
+    if (links.length === 0) ok.push('wiki  0 links')
+    else {
+      const { dead, unvalidated } = findDead(links)
+      if (dead.length > 0)
+        problems.push({
+          cat: 'wiki',
+          detail: dead.slice(0, 4).map((d) => d.title),
+          n: dead.length,
+        })
+      else if (unvalidated > 0)
+        ok.push(`wiki  offline-skip (${unvalidated}/${links.length} unvalidated)`)
+      else ok.push(`wiki  ${links.length} links OK`)
+    }
+  } catch (e) {
+    ok.push(`wiki  offline-skip (${String((e && e.message) || e).slice(0, 40)})`)
+  }
+}
+
 // --- 5) wiring: route years vs event years; territory ids vs domain ids ------
 const wireFails = []
 const routeYears = new Set([
@@ -326,7 +665,7 @@ if (eraId === null) ok.push('era-id  n/a')
 else if (/^[a-z]+$/.test(eraId)) ok.push(`era-id  ${eraId}`)
 else problems.push({ cat: 'era-id', detail: [`"${eraId}" not [a-z]+`], n: 1 })
 
-// --- print (<= 15 lines) -----------------------------------------------------
+// --- print (<= 20 lines) -----------------------------------------------------
 console.log(`country_check  ${name}`)
 for (const o of ok) console.log(`\u2713 ${o}`)
 for (const p of problems)
