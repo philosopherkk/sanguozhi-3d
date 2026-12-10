@@ -197,14 +197,25 @@ for (const [id, name, rects, note] of EXTENTS) {
       // su_karafuto 同病（2026-12-10 工作單實測：東經153.9–154.0度／北緯48.9度環，16 點源環、
       // 1.5×0.7px，全精度共線比 0.133、圓整後 0.267 超閾值被判示意框——與 chishima 環同型；
       // 還原精度後點數不變、共線比落回閾內）。
+      // sumatra 同病（2026-12-10 工作單實測：8 個示意環經精度還原＋點數補償後剩 2 個、
+      // 全域示意框 38→32：14 點源環（1.5×0.6px）圓整後共線比 0.308 超 0.25 閾值，還原
+      // 0.01px 精度後過閾；20 點源環（1.1×1.0px）圓整後自我相交、修復鏈退化為 6 點，
+      // 還原後完整保留 20 點。殘餘 6 點環之 28 點源環（3.4×5.2px）因 0.1px 自我相交經
+      // 修復鏈退化，高度 5.2px 超出本規則 <5px 門檻；殘餘 8 點環之 8 點源環減容差無點
+      // 可增（東經106.21–106.38度、框南緣剪裁）——均見計畫單 blocked 註記）。
+      // thailand 同病（2026-12-10 工作單實測：7 個示意環經精度還原＋點數補償後剩 1 個：
+      // 61 點源環（2.5×3.6px）圓整後自我相交退化為 6 點、42 點源環（2.5×2.5px）退化為
+      // 4 點、29 點源環補償逐級減半亦失敗，還原 0.01px 精度後皆過閾；殘餘 10 點源環
+      // （0.6×1.4px、東經98.47–98.52度／北緯12.41–12.51度）點數不足 MIN_POINTS=12——
+      // 見計畫單 blocked 註記）。
       // 源環的真實形狀並非示意，只是輸出精度令真實曲折退化。曾試全局改用 0.01px
       // 精度（2026-12-10），不採用：timor 古邦探針點（123.59,-10.17）離真實海岸線
       // 不足 0.1px，全局改動會翻轉該探針（實測 BAD）並擾動所有 key 的邊界探針，
-      // 故限 borneo、chishima、french_ic、hongkong 與 su_karafuto 小環；大環同其他 key 維持 0.1px，其他 key 的小環同病，
+      // 故限 borneo、chishima、french_ic、hongkong、su_karafuto、sumatra 與 thailand 小環；大環同其他 key 維持 0.1px，其他 key 的小環同病，
       // 留待各自工作單處理。
       const coarse = ring.map(([lo, la]) => pxRaw(lo, la))
       const [cbx0, cbx1, cby0, cby1] = bboxOf(coarse)
-      const projected = (id === 'borneo' || id === 'chishima' || id === 'french_ic' || id === 'hongkong' || id === 'su_karafuto') && cbx1 - cbx0 < 5 && cby1 - cby0 < 5
+      const projected = (id === 'borneo' || id === 'chishima' || id === 'french_ic' || id === 'hongkong' || id === 'su_karafuto' || id === 'sumatra' || id === 'thailand') && cbx1 - cbx0 < 5 && cby1 - cby0 < 5
         ? ring.map(([lo, la]) => px2(lo, la))
         : coarse
       // 容差註記：曾試過小環自適應降低容差（bbox 短邊 <18px 時 tol 減至 span/30），
@@ -223,7 +234,7 @@ for (const [id, name, rects, note] of EXTENTS) {
       // 此規則只在「簡後不足 12 點而源環有 12 點以上」時觸發，逐級減半容差重簡，
       // 取第一個不少於 12 點且過面積守門、無自我相交的結果——頂點全部來自底圖源環，
       // 不憑空造點；源環本就粗（不足 12 點）者減容差亦無點可增，維持原結果。
-      // 只限 andaman、attu_kiska、borneo、chishima、kanto、malaya、qingdao、solomons_n 與 su_karafuto（2026-12-10 實測）：全局套用會連環改動 14 個 key 的環形；
+      // 只限 andaman、attu_kiska、borneo、chishima、kanto、malaya、qingdao、solomons_n、su_karafuto、sumatra 與 thailand（2026-12-10 實測）：全局套用會連環改動 14 個 key 的環形；
       // kanto 主環補償後（11→41 點、共線比 0.000），旅順探針原點（121.26,38.80）正係源環頂點 22、
       // 處於補償環外 0.1px，故微調至 38.805（距陸 0.1px、仍在環內，見 CHECKS 註解）；
       // malaya 柔佛環補償後 4→13 點（32 點源環、TOL/8、共線比 0.000）；
@@ -235,8 +246,13 @@ for (const [id, name, rects, note] of EXTENTS) {
       // 不足 12 點、TOL/8 得 20 點面積差 0.2%）；
       // qingdao 單環（2026-12-10 工作單實測：96 點源環被 TOL=0.9 簡至 10 點，
       // 共線比 0.111 本在閾內、純點數不足；TOL/2 得 17 點、面積差 0.1%）；
+      // sumatra（2026-12-10 工作單實測：122 點源環被 TOL=0.9 簡至 5 點（TOL/4 得 35 點）、
+      // 59 點源環簡至 4 點（TOL/8 得 22 點）、32 點源環簡至 4 點（TOL/8 得 13 點），
+      // 皆過面積守門與自我相交偵測；其餘各環見 px2 註記）；
+      // thailand（2026-12-10 工作單實測：示意環多係圓整自我相交經修復鏈退化所致，
+      // 精度還原後多數過閾；補償逐級減半對 0.1px 自我相交之環無效，見 px2 註記）。
       // 其他 key 各有工作單，逐項處理，不在本單擴大範圍。
-      if ((id === 'andaman' || id === 'attu_kiska' || id === 'borneo' || id === 'chishima' || id === 'kanto' || id === 'malaya' || id === 'qingdao' || id === 'solomons_n' || id === 'su_karafuto') && use.length < 12 && projected.length >= 12) {
+      if ((id === 'andaman' || id === 'attu_kiska' || id === 'borneo' || id === 'chishima' || id === 'kanto' || id === 'malaya' || id === 'qingdao' || id === 'solomons_n' || id === 'su_karafuto' || id === 'sumatra' || id === 'thailand') && use.length < 12 && projected.length >= 12) {
         for (const t of [TOL / 2, TOL / 4, TOL / 8]) {
           const s = simplifyRing(projected, t)
           if (s.length >= 12 && areaOk(s) && !selfInters(s)) { use = s; break }
