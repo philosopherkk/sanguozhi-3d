@@ -63,6 +63,8 @@ export interface ImperialEvent extends TimelineDateFields {
   year: number
   title: string
   desc: string
+  /** 小學生層：淺白書面語之一層意譯；尚未具備之卡可缺，UI 暫以 desc 代。 */
+  elementary?: string
   factions: string[]
   source: string
   secondary: string
