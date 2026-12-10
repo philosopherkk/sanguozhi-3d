@@ -22,6 +22,9 @@
  *   node scripts/audit_reading_layers.mjs --selftest   # 驗證閘門有牙
  *   node scripts/audit_reading_layers.mjs --require=src/countries/korea/koancientPack.ts:READINGS#ko-668:university:305
  *     # 唯讀逐條斷言（工作單驗收用）：該 key 條目嘅 university 欄要 ≥305 字，唔夠即 exit 1
+ *   node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/tangPack.ts:19
+ *     # 計數斷言（工作單驗收用）：該檔要有 ≥19 個 elementary 層，不足即 exit 1。
+ *     # 陣列形態的 pack（事件欄直接掛三層、沒有 key 區塊）使用這個，逐條 --require 不適用。
  */
 
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs'
@@ -158,6 +161,42 @@ if (requireSpecs.length) {
   process.exit(bad ? 1 : 0)
 }
 
+/**
+ * 計數斷言（唯讀）：`--require-elem-count=<檔>:<最少個數>`。
+ * 計算檔案中 `elementary:` 出現的次數（即已寫有多少條小學生層），少於門檻即 exit 1。
+ * 為何另立一組：imperial pack 是陣列形態，事件沒有 key 區塊，`--require` 的
+ * `#key` 錨點找不到塊；「補齊全部小學生層」的工作單要用總覆蓋數驗收。
+ * 抽成純函數 `countElem`，讓 selftest 離線證明有牙。
+ */
+function countElem(src) {
+  return (src.match(/(?:^|[\s{,])elementary\s*:/g) || []).length
+}
+
+function assertElemCount(spec) {
+  const colon = spec.lastIndexOf(':')
+  if (colon <= 0) return { ok: false, msg: `規格錯：${spec}（要 <檔>:<最少個數>）` }
+  const file = spec.slice(0, colon)
+  const min = Number(spec.slice(colon + 1))
+  if (!Number.isInteger(min) || min <= 0) return { ok: false, msg: `最少個數不合法：${min}` }
+  const abs = join(ROOT, file)
+  if (!existsSync(abs)) return { ok: false, msg: `${file} 不存在` }
+  const count = countElem(readFileSync(abs, 'utf8'))
+  if (count >= min) return { ok: true, msg: `${file} elementary ${count} 個 ≥ ${min}` }
+  return { ok: false, msg: `${file} elementary 得 ${count} 個，不足 ${min}（缺 ${min - count}）` }
+}
+
+const elemCountSpecs = process.argv.filter((a) => a.startsWith('--require-elem-count='))
+if (elemCountSpecs.length) {
+  let bad = 0
+  for (const a of elemCountSpecs) {
+    const r = assertElemCount(a.slice('--require-elem-count='.length))
+    console.log(`  ${r.ok ? '✓' : '✗'} ${r.msg}`)
+    if (!r.ok) bad++
+  }
+  console.log(`audit:reading-layers --require-elem-count — 斷言 ${elemCountSpecs.length} 條／失敗 ${bad}`)
+  process.exit(bad ? 1 : 0)
+}
+
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
     if (f === 'node_modules' || f === 'dist' || f === '.git') continue
@@ -255,6 +294,14 @@ if (process.argv.includes('--selftest')) {
   jl('字數夠用不應誤報', 8, 8, true)
   jl('少一字都要報', 7, 8, false)
   jl('無呢一層要報', null, 8, false)
+  const ec = (name, src, min, want) => {
+    const ok = countElem(src) >= min
+    console.log(`  ${ok === want ? '✓' : '✗'} 計數斷言 ${name} → ${ok ? '通過' : '失敗'}（期望${want ? '通過' : '失敗'}）`)
+    if (ok !== want) bad++
+  }
+  ec('多筆計數要準', "a: { elementary: 'x' },\n b: { elementary: 'y' },", 2, true)
+  ec('少一個都要報', "a: { elementary: 'x' },", 2, false)
+  ec('零計數要報', 'const x = 1', 1, false)
   const fb = (name, src, key, objectName, want) => {
     const b = findBlock(src, key, objectName)
     const got = b.error ? '錯' : `${b.from}-${b.to}`
@@ -280,7 +327,7 @@ if (process.argv.includes('--selftest')) {
   fb('加物件名可以消歧', two, 'a-1', 'DETAILS', '8-9')
   fb('物件名唔存在要報', two, 'a-1', 'NOPE', '錯')
   fb('key 唔存在要報', two, 'a-9', 'READINGS', '錯')
-  console.log(bad ? `✗ 咬合力測試 ${bad} 項失敗` : '✓ 退化情況全部有牙（分層 5 項＋字數斷言 3 項＋key 錨點 5 項）')
+  console.log(bad ? `✗ 咬合力測試 ${bad} 項失敗` : '✓ 退化情況全部有牙（分層 5 項＋字數斷言 3 項＋計數斷言 3 項＋key 錨點 5 項）')
   process.exit(bad ? 1 : 0)
 }
 

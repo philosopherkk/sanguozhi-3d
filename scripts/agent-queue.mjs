@@ -8,6 +8,8 @@
  * 2026-11-27 新增 critical：關鍵事變的缺口與未標卡（見 reports/critical-incidents.md）。
  * 2026-11-28 新增 country：四國包（韓國／泰國／越南／馬來西亞）的 country_check 與下游佇列；
  * 2026-12-09 擴至七國（＋菲律賓／印尼／印度）。
+ * 2026-12-10：countryRuns 加 --no-wiki（佇列行屬離線快閘，死鏈由 audit:wiki-links 負責）；
+ * plan 的待辦計數與 --done 索引排除 blocked 行（與 unified-relay 同一口徑）。
  *
  * 用法：
  *   node scripts/agent-queue.mjs          印各支的剩餘量（適合人看）
@@ -56,10 +58,11 @@ const countryPacks = () => {
   return out
 }
 
-/** 逐包跑 country_check（一包一跑、秒級），只留問題行；PASS 由末行判定。 */
+/** 逐包跑 country_check（一包一跑、秒級），只留問題行；PASS 由末行判定。
+ *  --no-wiki：佇列是離線快閘，維基死鏈由 audit:wiki-links 全庫負責，不在這裡等待網路。 */
 const countryRuns = () =>
   countryPacks().map((file) => {
-    const out = run(`node scripts/country_check.mjs ${file}`)
+    const out = run(`node scripts/country_check.mjs ${file} --no-wiki`)
     const problems = out.split('\n').filter((l) => l.startsWith('\u2717'))
     const crashed = !/^(PASS|FAIL)$/m.test(out)
     return { file, pass: !crashed && !problems.length, problems, crashed, tail: last(out, /^(PASS|FAIL)$/) }
@@ -83,7 +86,8 @@ const summary = {
     return files
       .map((p) => {
         const c = planCount(p.path)
-        return `${p.track} 剩 ${c.todo}／${c.todo + c.done}`
+        const blockedNote = c.blocked > 0 ? `（已封鎖 ${c.blocked} 條）` : ''
+        return `${p.track} 剩 ${c.todo}／${c.todo + c.done + c.blocked}${blockedNote}`
       })
       .join('、')
   },
@@ -144,7 +148,8 @@ const detail = {
         '',
         ...files.map((p) => {
           const c = planCount(p.path)
-          return `  ${p.track.padEnd(11)} 剩 ${String(c.todo).padStart(3)} 條（已做 ${c.done}）` +
+          const blockedNote = c.blocked > 0 ? `（已封鎖 ${c.blocked} 條）` : ''
+          return `  ${p.track.padEnd(11)} 剩 ${String(c.todo).padStart(3)} 條（已做 ${c.done}）${blockedNote}` +
             ` 取單：node scripts/agent-queue.mjs plan --track=${p.track}`
         }),
       ].join('\n')
@@ -154,10 +159,13 @@ const detail = {
       return `無此軌道：${PLAN_TRACK}（可用：${files.map((p) => p.track).join('、')}）`
     }
     const rows = planRows(hit.path)
-    const open = rows.filter((r) => /^\s*☐/.test(r.text))
+    const open = rows.filter((r) => isOpenPlanRow(r.text))
+    const blocked = rows.filter((r) => /^\s*☐/.test(r.text) && isBlockedPlanRow(r.text)).length
     const n = Number(PLAN_TODO) || 4
     const lines = [
-      `軌道 ${hit.track}：剩 ${open.length} 條／共 ${rows.length} 條（檔 ${hit.path.replace(ROOT + '/', '')}）`,
+      `軌道 ${hit.track}：剩 ${open.length} 條／共 ${rows.length} 條` +
+        (blocked > 0 ? `（已封鎖 ${blocked} 條）` : '') +
+        `（檔 ${hit.path.replace(ROOT + '/', '')}）`,
       '',
     ]
     if (!open.length) return lines.join('\n') + `\n本軌道見底，改跑 plan 看其他軌道或回主佇列。`
@@ -278,9 +286,20 @@ const planRows = (path) =>
     .split('\n')
     .map((text, i) => ({ no: i + 1, text }))
     .filter((r) => /^\s*[☐☑]/.test(r.text))
+/**
+ * 封鎖行：驗收後面掛 `｜ blocked: <原因>` 的 ☐ 行。封鎖行不計入待辦數字、
+ * 不計入 --done 索引（與 unified-relay 的 countOpenPlanLines 同一口徑）——代理
+ * 領到封鎖行會硬做（實錄：BLOCKED 項做了也紅），計數必須排除這些行。
+ */
+const isBlockedPlanRow = (text) => /\bblocked\s*:/i.test(text)
+const isOpenPlanRow = (text) => /^\s*☐/.test(text) && !isBlockedPlanRow(text)
 const planCount = (path) => {
   const rows = planRows(path)
-  return { todo: rows.filter((r) => /^\s*☐/.test(r.text)).length, done: rows.filter((r) => /^\s*☑/.test(r.text)).length }
+  return {
+    todo: rows.filter((r) => isOpenPlanRow(r.text)).length,
+    done: rows.filter((r) => /^\s*☑/.test(r.text)).length,
+    blocked: rows.filter((r) => /^\s*☐/.test(r.text) && isBlockedPlanRow(r.text)).length,
+  }
 }
 
 if (key === 'plan' && PLAN_DONE) {
@@ -290,7 +309,7 @@ if (key === 'plan' && PLAN_DONE) {
     process.exit(2)
   }
   const idx = Number(PLAN_DONE)
-  const open = planRows(hit.path).filter((r) => /^\s*☐/.test(r.text))
+  const open = planRows(hit.path).filter((r) => isOpenPlanRow(r.text))
   const target = open[idx - 1]
   if (!Number.isInteger(idx) || !target) {
     console.error(`第 ${PLAN_DONE} 條唔存在（本軌道未做 ${open.length} 條）`)
