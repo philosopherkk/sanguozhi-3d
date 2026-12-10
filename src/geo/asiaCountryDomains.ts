@@ -35,7 +35,7 @@ export function polys(rings: [number, number][][]): string {
   return rings.map(poly).join(' ')
 }
 
-/** 九國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
+/** 十國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
 export const COUNTRY_BASEMAPS: Record<
   | 'korea'
   | 'thailand'
@@ -45,7 +45,8 @@ export const COUNTRY_BASEMAPS: Record<
   | 'indonesia'
   | 'india'
   | 'myanmar'
-  | 'cambodia',
+  | 'cambodia'
+  | 'singapore',
   DeepDiveVectorBasemap
 > = {
   korea: {
@@ -128,6 +129,16 @@ export const COUNTRY_BASEMAPS: Record<
     credit: 'Natural Earth 1:50m 陸地（公有領域）',
     title: '柬埔寨歷史示意（今測海岸線）',
     view: { x: 549.8, y: 617.1, w: 81.6, h: 68.4 },
+  },
+  singapore: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '新加坡歷史示意（今測海岸線）',
+    // 框新加坡島＋柔佛海峽＋新加坡海峽：103.35–104.35°E、1.05–1.65°N，島佔視野之半
+    view: { x: 570.2, y: 794.1, w: 13.2, h: 7.9 },
   },
 }
 
