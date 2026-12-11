@@ -70,7 +70,7 @@ const BREAKPOINT_DEFAULT_ERAS = [
   'mymalacca',
 ]
 /** 地圖圖層開關（`useMapLayers`）會隨狹屏重排的時代：走 `EraMapView` 的深究包都算。
- *  七國 pack 經 `DeepDiveApp` → `DeepDiveMapStage` → `EraMapView`，同一條路徑。 */
+ *  十一國 pack 經 `DeepDiveApp` → `DeepDiveMapStage` → `EraMapView`，同一條路徑。 */
 const RESPONSIVE_LAYER_ERAS = new Set([
   'sanguo',
   'kofun',
@@ -118,6 +118,26 @@ const RESPONSIVE_LAYER_ERAS = new Set([
   'inmughal',
   'inbritish',
   'inmodern',
+  // 緬甸
+  'mmpagan',
+  'mmtoungoo',
+  'mmkonbaung',
+  'mmmodern',
+  // 柬埔寨
+  'khfunan',
+  'khangkor',
+  'khpostangkor',
+  'khmodern',
+  // 新加坡
+  'sgtemasek',
+  'sgstraits',
+  'sgwwii',
+  'sgrepublic',
+  // 蒙古
+  'mnsteppe',
+  'mnempire',
+  'mnnorthern',
+  'mnmodern',
 ])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -142,7 +162,7 @@ function eraList() {
   return [
     ...grab('CHINA_ERA_SLOTS').map((e) => [e, 'china']),
     ...grab('JAPAN_ERA_SLOTS').map((e) => [e, 'japan']),
-    // 七國：槽位來源同中日一樣在 TopicContext，漏咗就等於探針從來冇去過七國殼層
+    // 十一國：槽位來源同中日一樣在 TopicContext，漏咗就等於探針從來冇去過十一國殼層
     ...grab('KOREA_ERA_SLOTS').map((e) => [e, 'korea']),
     ...grab('THAILAND_ERA_SLOTS').map((e) => [e, 'thailand']),
     ...grab('VIETNAM_ERA_SLOTS').map((e) => [e, 'vietnam']),
@@ -150,6 +170,10 @@ function eraList() {
     ...grab('PHILIPPINES_ERA_SLOTS').map((e) => [e, 'philippines']),
     ...grab('INDONESIA_ERA_SLOTS').map((e) => [e, 'indonesia']),
     ...grab('INDIA_ERA_SLOTS').map((e) => [e, 'india']),
+    ...grab('MYANMAR_ERA_SLOTS').map((e) => [e, 'myanmar']),
+    ...grab('CAMBODIA_ERA_SLOTS').map((e) => [e, 'cambodia']),
+    ...grab('SINGAPORE_ERA_SLOTS').map((e) => [e, 'singapore']),
+    ...grab('MONGOLIA_ERA_SLOTS').map((e) => [e, 'mongolia']),
   ]
 }
 

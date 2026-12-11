@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { announceTimeline, readTimelineFromUrl } from '../lib/timelineUrl'
 
-/** 頂欄九國。中國＝三國志深潛；日本＝戰國深潛；韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度＝時代深潛。 */
+/** 頂欄十三國。中國＝三國志深潛；日本＝戰國深潛；韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度、緬甸、柬埔寨、新加坡、蒙古＝時代深潛。 */
 export type AppTopic =
   | 'china'
   | 'japan'
@@ -20,6 +20,10 @@ export type AppTopic =
   | 'philippines'
   | 'indonesia'
   | 'india'
+  | 'myanmar'
+  | 'cambodia'
+  | 'singapore'
+  | 'mongolia'
 
 export interface TopicMeta {
   id: AppTopic
@@ -37,6 +41,10 @@ export const TOPIC_META: TopicMeta[] = [
   { id: 'philippines', label: '菲律賓', range: '1565–當代' },
   { id: 'indonesia', label: '印尼', range: '650–當代' },
   { id: 'india', label: '印度', range: '前321–當代' },
+  { id: 'myanmar', label: '緬甸', range: '1044–2021' },
+  { id: 'cambodia', label: '柬埔寨', range: '100–2000' },
+  { id: 'singapore', label: '新加坡', range: '1299–2000' },
+  { id: 'mongolia', label: '蒙古', range: '前209–1992' },
 ]
 
 export type ChinaEraSlot =
@@ -101,6 +109,26 @@ export type IndiaEraSlot =
   | 'inmughal'
   | 'inbritish'
   | 'inmodern'
+export type MyanmarEraSlot =
+  | 'mmpagan'
+  | 'mmtoungoo'
+  | 'mmkonbaung'
+  | 'mmmodern'
+export type CambodiaEraSlot =
+  | 'khfunan'
+  | 'khangkor'
+  | 'khpostangkor'
+  | 'khmodern'
+export type SingaporeEraSlot =
+  | 'sgtemasek'
+  | 'sgstraits'
+  | 'sgwwii'
+  | 'sgrepublic'
+export type MongoliaEraSlot =
+  | 'mnsteppe'
+  | 'mnempire'
+  | 'mnnorthern'
+  | 'mnmodern'
 
 export interface EraSlotMeta<T extends string> {
   id: T
@@ -199,7 +227,39 @@ export const INDIA_ERA_SLOTS: EraSlotMeta<IndiaEraSlot>[] = [
   { id: 'inmodern', label: '獨立與當代', range: '1947–2026' },
 ]
 
-/** 九國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
+/** 緬甸四期：年界與 src/countries/myanmar/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const MYANMAR_ERA_SLOTS: EraSlotMeta<MyanmarEraSlot>[] = [
+  { id: 'mmpagan', label: '蒲甘王朝', range: '1044–1287' },
+  { id: 'mmtoungoo', label: '東吁王朝', range: '1531–1753' },
+  { id: 'mmkonbaung', label: '貢榜王朝', range: '1752–1885' },
+  { id: 'mmmodern', label: '現代', range: '1942–2021' },
+]
+
+/** 柬埔寨四期：年界與 src/countries/cambodia/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const CAMBODIA_ERA_SLOTS: EraSlotMeta<CambodiaEraSlot>[] = [
+  { id: 'khfunan', label: '扶南與真臘', range: '100–802' },
+  { id: 'khangkor', label: '吳哥極盛', range: '1113–1431' },
+  { id: 'khpostangkor', label: '洛韋與保護國', range: '1431–1863' },
+  { id: 'khmodern', label: '現代', range: '1953–2000' },
+]
+
+/** 新加坡四期：年界與 src/countries/singapore/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const SINGAPORE_ERA_SLOTS: EraSlotMeta<SingaporeEraSlot>[] = [
+  { id: 'sgtemasek', label: '淡馬錫與柔佛', range: '1299–1818' },
+  { id: 'sgstraits', label: '開埠與海峽殖民地', range: '1819–1941' },
+  { id: 'sgwwii', label: '昭南淪陷與自治', range: '1942–1964' },
+  { id: 'sgrepublic', label: '獨立與現代化', range: '1965–2000' },
+]
+
+/** 蒙古四期：年界與 src/countries/mongolia/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const MONGOLIA_ERA_SLOTS: EraSlotMeta<MongoliaEraSlot>[] = [
+  { id: 'mnsteppe', label: '匈奴突厥與草原諸部', range: '前209–1205' },
+  { id: 'mnempire', label: '大蒙古國', range: '1206–1368' },
+  { id: 'mnnorthern', label: '北元與喀爾喀', range: '1368–1910' },
+  { id: 'mnmodern', label: '獨立與民主轉型', range: '1911–1992' },
+]
+
+/** 十三國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
 export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   china: CHINA_ERA_SLOTS,
   japan: JAPAN_ERA_SLOTS,
@@ -210,6 +270,10 @@ export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   philippines: PHILIPPINES_ERA_SLOTS,
   indonesia: INDONESIA_ERA_SLOTS,
   india: INDIA_ERA_SLOTS,
+  myanmar: MYANMAR_ERA_SLOTS,
+  cambodia: CAMBODIA_ERA_SLOTS,
+  singapore: SINGAPORE_ERA_SLOTS,
+  mongolia: MONGOLIA_ERA_SLOTS,
 }
 
 export function eraSlotsForTopic(topic: AppTopic): EraSlotMeta<string>[] {
@@ -220,7 +284,7 @@ export function countryLabelForTopic(topic: AppTopic): string {
   return TOPIC_META.find((t) => t.id === topic)?.label ?? topic
 }
 
-/** 由時代 id 反查所屬國家；九國槽位互不重疊，查不到即不認識的鍵。 */
+/** 由時代 id 反查所屬國家；十三國槽位互不重疊，查不到即不認識的鍵。 */
 export function topicForEra(eraId: string): AppTopic | null {
   for (const topic of Object.keys(COUNTRY_ERA_SLOTS) as AppTopic[]) {
     if (COUNTRY_ERA_SLOTS[topic].some((s) => s.id === eraId)) return topic
@@ -239,6 +303,10 @@ const DEFAULT_ERA: Record<AppTopic, string> = {
   philippines: 'phspanish',
   indonesia: 'idkingdoms',
   india: 'inancient',
+  myanmar: 'mmpagan',
+  cambodia: 'khfunan',
+  singapore: 'sgtemasek',
+  mongolia: 'mnsteppe',
 }
 
 interface TopicContextValue {
@@ -248,7 +316,7 @@ interface TopicContextValue {
   setChinaEra: (e: ChinaEraSlot) => void
   japanEra: JapanEraSlot
   setJapanEra: (e: JapanEraSlot) => void
-  /** 目前國家的目前時代（九國通用）。 */
+  /** 目前國家的目前時代（十三國通用）。 */
   activeEra: string
   /** 換某個國家的時代；時代 id 不屬該國時不生效，避免畫面整頁空白。 */
   setEraForTopic: (topic: AppTopic, era: string) => void

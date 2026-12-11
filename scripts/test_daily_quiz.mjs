@@ -7,7 +7,7 @@
  *  2 年份題線索不洩漏答案年份；干擾年份與答案及其他干擾相距 ≥5 年；
  *  3 戰績分享文字的格式（每日／練習兩種模式）；
  *  4 連續天數規則（昨天續連、今日重玩不加、中斷重置）；
- *  5 SEO 產物：57 個時代頁＋總覽頁＋站點地圖 116 條 <url>；
+ *  5 SEO 產物：73 個時代頁＋總覽頁＋站點地圖 148 條 <url>；
  *  6 PWA 產物：manifest 可解析且欄位齊；sw.js 語法通過 node --check。
  *
  * 前置：先跑 npm run build（dist/ 與 public/search-index.json 都要在）。
@@ -149,7 +149,7 @@ const eraPages = existsSync(eraDir)
       (d) => d.isDirectory() && existsSync(join(eraDir, d.name, 'index.html')),
     )
   : []
-check(eraPages.length === 57, `57 個時代頁（實得 ${eraPages.length}）`)
+check(eraPages.length === 73, `73 個時代頁（實得 ${eraPages.length}）`)
 const firstEra = eraPages.length > 0 ? eraPages[0].name : ''
 const sample = firstEra
   ? readFileSync(join(eraDir, firstEra, 'index.html'), 'utf8')
@@ -160,11 +160,11 @@ check(sample.includes('application/ld+json'), '時代頁帶 JSON-LD 結構化資
 check(sample.includes('prefers-color-scheme: dark'), '時代頁支援深色配色')
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8')
 const urlCount = (sitemap.match(/<url>/g) ?? []).length
-check(urlCount === 116, `站點地圖 116 條 <url>（實得 ${urlCount}）`)
+check(urlCount === 148, `站點地圖 148 條 <url>（實得 ${urlCount}）`)
 check(sitemap.includes('<loc>https://historyfirst.vercel.app/</loc>'), '含首頁')
 check(sitemap.includes('<loc>https://historyfirst.vercel.app/era/</loc>'), '含時代總覽')
 const interactive = (sitemap.match(/\?c=[a-z]+&amp;e=[a-z]+/g) ?? []).length
-check(interactive === 57, `含 57 條互動網址（實得 ${interactive}）`)
+check(interactive === 73, `含 73 條互動網址（實得 ${interactive}）`)
 
 /* ── 6. PWA 產物 ── */
 process.stdout.write('6) PWA 產物\n')

@@ -7,7 +7,8 @@
  *
  * 2026-11-27 新增 critical：關鍵事變的缺口與未標卡（見 reports/critical-incidents.md）。
  * 2026-11-28 新增 country：四國包（韓國／泰國／越南／馬來西亞）的 country_check 與下游佇列；
- * 2026-12-09 擴至七國（＋菲律賓／印尼／印度）。
+ * 2026-12-09 擴至七國（＋菲律賓／印尼／印度）；
+ * 2026-12-11 擴至十一國（＋緬甸／柬埔寨／新加坡／蒙古）。
  * 2026-12-10：countryRuns 加 --no-wiki（佇列行屬離線快閘，死鏈由 audit:wiki-links 負責）；
  * plan 的待辦計數與 --done 索引排除 blocked 行（與 unified-relay 同一口徑）。
  *
@@ -15,7 +16,7 @@
  *   node scripts/agent-queue.mjs          印各支的剩餘量（適合人看）
  *   node scripts/agent-queue.mjs <key>    印該支的明細（agent 用）
  *   node scripts/agent-queue.mjs country --country=korea
- *                                         只跑一個國家（korea／thailand／vietnam／malaysia／philippines／indonesia／india）
+ *                                         只跑一個國家（korea／thailand／vietnam／malaysia／philippines／indonesia／india／myanmar／cambodia／singapore／mongolia）
  */
 import { execSync } from 'node:child_process'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -34,11 +35,11 @@ const run = (cmd) => {
 const last = (s, pat) => s.split('\n').filter((l) => pat.test(l)).pop() ?? '（找不到總結行）'
 const head = (s, n) => s.split('\n').slice(0, n).join('\n')
 
-/** 七國（韓國／泰國／越南／馬來西亞／菲律賓／印尼／印度）：`--country=<c>` 把佇列縮到一國，
+/** 十一國（韓國／泰國／越南／馬來西亞／菲律賓／印尼／印度／緬甸／柬埔寨／新加坡／蒙古）：`--country=<c>` 把佇列縮到一國，
  *  預設跑全部。包清單由目錄掃出來——寫死名單就會有「包已上線、佇列從未見過」。 */
 const COUNTRY_ARG = process.argv.find((x) => x.startsWith('--country='))
 const COUNTRY_ONLY = COUNTRY_ARG ? COUNTRY_ARG.slice('--country='.length) : null
-const COUNTRIES = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india'].filter(
+const COUNTRIES = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia'].filter(
   (c) => !COUNTRY_ONLY || c === COUNTRY_ONLY,
 )
 
@@ -177,7 +178,7 @@ const detail = {
     const rows = countryRuns()
     const bad = rows.filter((r) => !r.pass)
     const lines = [
-      `七國包 country_check：${rows.length - bad.length}/${rows.length} 通過` +
+      `十一國包 country_check：${rows.length - bad.length}/${rows.length} 通過` +
         (COUNTRY_ONLY ? `（--country=${COUNTRY_ONLY}）` : ''),
       '',
     ]
@@ -188,13 +189,13 @@ const detail = {
         lines.push(r.problems.length ? r.problems.join('\n') : `（country_check 冇印問題行，末行：${r.tail}）`)
       }
     } else {
-      lines.push('28/28 全過 country_check。七國包的欄位完整性已閉幕，改做下面的下游佇列。')
+      lines.push('44/44 全過 country_check。十一國包的欄位完整性已閉幕，改做下面的下游佇列。')
     }
     lines.push('', COUNTRY_NOTE)
     // 下游三條都已經自然覆蓋 src/countries/：enrich 預設 --only src，
-    // accuracy 走全 src 的引文掃描，critical 已登記七國 28 槽。這裡只列清單，不另造統計。
+    // accuracy 走全 src 的引文掃描，critical 已登記十一國 44 槽。這裡只列清單，不另造統計。
     // ⚠ `--only` 只認空格形（`optVal` 用 argv.indexOf），寫成 `--only=src/countries`
-    // 會無聲 fallback 到整個 src——佇列就變回全庫清單，七國反而被淹死。
+    // 會無聲 fallback 到整個 src——佇列就變回全庫清單，十一國反而被淹死。
     const depth = run('node scripts/audit_event_depth.mjs --only src/countries --todo 8')
     const crit = run('node scripts/audit_critical.mjs --todo 8')
     const critCountry = crit
@@ -221,7 +222,7 @@ const CRITICAL_NOTE = `
 「缺口」造新卡時：正史／六國史為據，引文用 node scripts/qsrc.py 查原文與卷次，
 不得憑空創造地圖上的政權；新增行軍線一律示意並吸附既有表。`
 /**
- * 七國包（hf-country）嘅下游指引。country_check 只驗「欄位齊唔齊、id 有冇對得上」，
+ * 十一國包（hf-country）嘅下游指引。country_check 只驗「欄位齊唔齊、id 有冇對得上」，
  * 內容深淺與引文真假要靠既有三條佇列，唔使亦唔准另起一套口徑。
  */
 const COUNTRY_NOTE = `
@@ -229,8 +230,8 @@ country_check 驗的是欄位與掛載（欄位齊唔齊、era id 有冇對上 T
 內容質素改做既有佇列，唔好另起口徑：
   hf-enrich    node scripts/audit_event_depth.mjs --only src/countries --todo 12
                （注意：--only 只認空格，寫 --only=… 會靜默掃整個 src）
-  hf-accuracy  node scripts/audit_quotes.mjs --todo --limit 12   （掃全 src，已含七國）
-  hf-critical  node scripts/audit_critical.mjs --todo 12         （已登記四國 16 槽）
+  hf-accuracy  node scripts/audit_quotes.mjs --todo --limit 12   （掃全 src，已含十一國）
+  hf-critical  node scripts/audit_critical.mjs --todo 12         （已登記十一國 44 槽）
   hf-map       node scripts/audit_map_accuracy.mjs               （版圖鍵要喺亞洲戰區畫布有幾何）
 改完必跑：node scripts/country_check.mjs <pack.ts>、npm run gates。
 正體與引文口徑照 AGENTS.md：史料題名用《》『』，只換字形不改措辭。`

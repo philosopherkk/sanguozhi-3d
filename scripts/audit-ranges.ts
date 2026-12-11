@@ -943,7 +943,7 @@ for (const file of JAPAN_PACK_FILES) {
 // --- 四國深究包（src/countries/<國家>/<時期>Pack.ts）---
 // 同一套出處與年份規則。檔案名單由目錄掃出來，唔寫死：新加一包就自動入閘，
 // 寫死名單就會出現「包已經上線、閘門從未見過」嘅靜默盲區。
-const COUNTRY_DIRS = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india']
+const COUNTRY_DIRS = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia']
 const countryPackFiles: { country: string; file: string }[] = []
 for (const country of COUNTRY_DIRS) {
   const dir = join(ROOT, 'src/countries', country)

@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 /**
- * gen_asia_country_domains.mjs — 七國領域環（韓／泰／越／馬／菲／印尼／印度）生成器
+ * gen_asia_country_domains.mjs — 十一國領域環（韓／泰／越／緬／柬／星／蒙／馬／菲／印尼／印度）生成器
  *
  * 方法：每個領域的通說內陸多邊形（含分治線：韓 38 線 ko_central_n/s、越 17 度線 vn_central_n/s）
  *       與 Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json）求交集（polygon-clipping），
  *       使沿岸線貼合今測海岸線，並保留內陸分區與邊界斷言。
  *
- * 群組另有 clipTo 模式（菲 608、印尼 360、印度 356）：先載入該國自己的 MultiPolygon，
- *       逐項以剩餘國土依序做差（remaining = difference(remaining, env)），最後一項 env 為 null，
+ * 群組另有 clipTo 模式（緬 104、柬 116、星 702、蒙 496、菲 608、印尼 360、印度 356）：
+ *       先載入該國自己的 MultiPolygon，逐項以剩餘國土依序做差
+ *       （remaining = difference(remaining, env)），最後一項 env 為 null，
  *       承接該國所有未分配島嶼——零重疊、零漏島由構造保證，不必逐島手探。
+ *       群組可選配 tol／noise（預設 TOL／NOISE_DEG）：新加坡一類彈丸小國用更細的
+ *       剪裁容差，避免 simplifyRing 把小島吞掉。
  *
  * 輸出：src/geo/asiaCountryDomains.ts（以 poly(...)／polys(...) 寫回經緯度頂點，
  *       供 scripts/check_country_ring_landmarks.py 直接解析驗收）。
@@ -180,6 +183,116 @@ const GROUPS = [
     ],
   },
   {
+    exportName: 'MYANMAR_DOMAINS',
+    doc: '緬甸：若開海岸、丹那沙林南廊、撣邦高原、下緬甸三角洲與上緬甸（含克欽北境）五區',
+    clipTo: '104',
+    items: [
+      {
+        id: 'mm_rakhine',
+        name: '緬甸西部（若開・妙烏）',
+        env: rect(92.0, 17.2, 94.6, 21.5),
+      },
+      {
+        id: 'mm_tenasserim',
+        name: '緬甸東南沿海（丹那沙林・毛淡棉・土瓦）',
+        env: rect(97.0, 9.8, 100.0, 16.6),
+      },
+      {
+        id: 'mm_shan',
+        name: '緬甸東部（撣邦・東枝・臘戌）',
+        env: rect(96.8, 19.3, 101.4, 24.5),
+      },
+      {
+        id: 'mm_lower',
+        name: '緬甸南部（仰光・勃固）',
+        env: rect(94.0, 15.5, 97.6, 19.3),
+      },
+      {
+        id: 'mm_upper',
+        name: '緬甸中北部（蒲甘・曼德勒・密支那）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'CAMBODIA_DOMAINS',
+    doc: '柬埔寨：吳哥西北、湄公河上游東北、西南海岸與金邊中央平原四區',
+    clipTo: '116',
+    items: [
+      {
+        id: 'kh_angkor',
+        name: '柬埔寨西北部（吳哥・馬德望）',
+        env: rect(102.0, 12.2, 105.0, 14.9),
+      },
+      {
+        id: 'kh_mekong_n',
+        name: '柬埔寨東北部（上丁・桔井）',
+        env: rect(105.0, 12.0, 107.8, 14.9),
+      },
+      {
+        id: 'kh_coast',
+        name: '柬埔寨西南海岸（西哈努克・貢布）',
+        env: rect(102.0, 10.2, 104.5, 12.2),
+      },
+      {
+        id: 'kh_central',
+        name: '柬埔寨中南部（金邊・烏棟・茶膠）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'SINGAPORE_DOMAINS',
+    doc: '新加坡：彈丸小國依東西分西部、東部與中南核心三塊（剪裁容差與去噪門檻另以 tol／noise 細化）',
+    clipTo: '702',
+    tol: 0.005,
+    noise: 0.04,
+    items: [
+      {
+        id: 'sg_west',
+        name: '新加坡西部（裕廊・武吉巴督）',
+        env: rect(103.6, 1.2, 103.78, 1.5),
+      },
+      {
+        id: 'sg_east',
+        name: '新加坡東部（淡濱尼・勿洛・樟宜）',
+        env: rect(103.9, 1.2, 104.1, 1.5),
+      },
+      {
+        id: 'sg_central',
+        name: '新加坡中南部（淡馬錫・新加坡河口・碧山）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'MONGOLIA_DOMAINS',
+    doc: '蒙古：西部阿爾泰、南部戈壁、東部草原與中部杭愛—鄂爾渾河谷四區',
+    clipTo: '496',
+    items: [
+      {
+        id: 'mn_west',
+        name: '蒙古西部（科布多・烏蘭固木・烏里雅蘇台）',
+        env: rect(87.5, 44.5, 98.5, 51.5),
+      },
+      {
+        id: 'mn_gobi',
+        name: '蒙古南部（南戈壁・達蘭扎德嘎德）',
+        env: rect(96.0, 41.4, 112.5, 45.8),
+      },
+      {
+        id: 'mn_east',
+        name: '蒙古東部（喬巴山・溫都爾汗）',
+        env: rect(109.5, 45.8, 120.2, 50.8),
+      },
+      {
+        id: 'mn_central',
+        name: '蒙古中部（哈拉和林・額爾登特・烏蘭巴托）',
+        env: null,
+      },
+    ],
+  },
+  {
     exportName: 'MALAYSIA_DOMAINS',
     doc: '馬來西亞：馬來半島、淡馬錫與婆羅洲兩州',
     items: [
@@ -310,21 +423,22 @@ if (!fs.existsSync(SRC)) {
 
 const land = loadLandMultiPolygon(SRC)
 
-/** 剪裁結果 → 淨化 rings（去噪、簡化、解自交、按面積排序；legacy 與 clipTo 共用同一條清洗管線） */
-function extractRings(id, clipped) {
+/** 剪裁結果 → 淨化 rings（去噪、簡化、解自交、按面積排序；legacy 與 clipTo 共用同一條清洗管線）。
+ *  tol／noise 可逐群組覆預設（新加坡一類彈丸小國用更細的剪裁容差與去噪門檻） */
+function extractRings(id, clipped, tol = TOL, noise = NOISE_DEG) {
   const rings = []
   for (const poly of clipped || []) {
     for (const raw of poly) {
       if (raw.length < 4) continue
       const open = raw.slice(0, -1)
       const [x0, x1, y0, y1] = bboxOf(open)
-      if (x1 - x0 < NOISE_DEG && y1 - y0 < NOISE_DEG) continue
-      const simple = simplifyRing(open, TOL)
+      if (x1 - x0 < noise && y1 - y0 < noise) continue
+      const simple = simplifyRing(open, tol)
       const a0 = area(open)
       const areaOk = (pts) => a0 === 0 || Math.abs(area(pts) - a0) / Math.max(a0, 1e-6) < 0.03
       let use = simple.length >= 3 && areaOk(simple) ? simple : open
       if (selfInters(use)) {
-        const clean = [TOL / 2, TOL / 4, TOL / 8]
+        const clean = [tol / 2, tol / 4, tol / 8]
           .map((t) => simplifyRing(open, t))
           .find((s) => s.length >= 3 && areaOk(s) && !selfInters(s))
         use = clean || (!selfInters(open) ? open : uncrossRing(open))
@@ -359,6 +473,8 @@ function fmtRing(pts, indent) {
 
 const blocks = []
 for (const g of GROUPS) {
+  const tol = g.tol ?? TOL
+  const noise = g.noise ?? NOISE_DEG
   const lines = [`/** ${g.doc} */`, `export const ${g.exportName}: DeepDiveDomain[] = [`]
   let remaining = g.clipTo ? loadCountryMultiPolygon(SRC, g.clipTo) : null
   for (const item of g.items) {
@@ -366,7 +482,7 @@ for (const g of GROUPS) {
     if (remaining) {
       if (item.env === null) {
         // 承接該國所有未分配島嶼／領土的最後一區
-        rings = extractRings(item.id, remaining)
+        rings = extractRings(item.id, remaining, tol, noise)
         remaining = []
       } else {
         const closed = item.env.map(([lo, la]) => [lo, la])
@@ -378,7 +494,7 @@ for (const g of GROUPS) {
           throw new Error(`${item.id} 剪裁失敗：${e.message}`)
         }
         remaining = polygonClipping.difference(remaining, [[closed]]) || []
-        rings = extractRings(item.id, clipped)
+        rings = extractRings(item.id, clipped, tol, noise)
       }
     } else {
       rings = clipDomain(item.id, item.env)
@@ -402,11 +518,12 @@ for (const g of GROUPS) {
 }
 
 const outText = `/**
- * 朝鮮半島・中南半島・馬來群島・菲律賓・印尼・印度之領域名海岸剪裁多邊形與矢量底圖
+ * 朝鮮半島・中南半島・緬甸・柬埔寨・新加坡・蒙古・馬來群島・菲律賓・印尼・印度之領域名海岸剪裁多邊形與矢量底圖
  *
  * 生成：node scripts/gen_asia_country_domains.mjs scripts/.cache/countries-10m.json
  * 資料：Natural Earth 1:10m 陸地（world-atlas@2 countries-10m.json，公有領域）；
- *       菲、印尼、印度三國另以 countries-10m 之各國多邊形（數碼 id 608／360／356）
+ *       緬、柬、星、蒙、菲、印尼、印度七國另以 countries-10m 之各國多邊形
+ *       （數碼 id 104／116／702／496／608／360／356）
  *       逐項依序差集剪裁，鄰國陸地不入色，剩餘島嶼由該國最後一區承接。
  * 投影：\`asiaPx(lon, lat)\`（等圓柱，經 60–190°、緯 -14–62°，畫布 1710×1000），
  *       與 \`asiaWarBase.ts\` 同一套座標；頂點一律以經緯度撰寫，不手填畫布像素。
@@ -417,7 +534,7 @@ const outText = `/**
 
 import type { DeepDiveDomain, DeepDiveVectorBasemap } from '../japanEras/deepDiveTypes'
 // 幾何出處聲明統一放在 provenance 註冊表（與戰區範圍、CODH 環同處），本檔只轉出，
-// 免得 App 為一行文字把整個七國色塊檔拖進主 chunk。
+// 免得 App 為一行文字把整個十一國色塊檔拖進主 chunk。
 export { ASIA_COUNTRY_GEOMETRY_PROVENANCE } from '../data/territory/provenance'
 import { ASIA_GRATICULE, ASIA_LAND, asiaPx } from './asiaWarBase'
 
@@ -437,9 +554,19 @@ export function polys(rings: [number, number][][]): string {
   return rings.map(poly).join(' ')
 }
 
-/** 七國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
+/** 十一國矢量底圖（框住該國與周邊，陸地與經緯線同戰區底圖） */
 export const COUNTRY_BASEMAPS: Record<
-  'korea' | 'thailand' | 'vietnam' | 'malaysia' | 'philippines' | 'indonesia' | 'india',
+  | 'korea'
+  | 'thailand'
+  | 'vietnam'
+  | 'malaysia'
+  | 'philippines'
+  | 'indonesia'
+  | 'india'
+  | 'myanmar'
+  | 'cambodia'
+  | 'singapore'
+  | 'mongolia',
   DeepDiveVectorBasemap
 > = {
   korea: {
@@ -504,6 +631,44 @@ export const COUNTRY_BASEMAPS: Record<
     credit: 'Natural Earth 1:50m 陸地（公有領域）',
     title: '印度次大陸歷史示意（今測海岸線）',
     view: { x: 78.9, y: 322.4, w: 440.7, h: 427.6 },
+  },
+  myanmar: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '緬甸歷史示意（今測海岸線）',
+    view: { x: 420.9, y: 439.5, w: 118.4, h: 247.3 },
+  },
+  cambodia: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '柬埔寨歷史示意（今測海岸線）',
+    view: { x: 549.8, y: 617.1, w: 81.6, h: 68.4 },
+  },
+  singapore: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '新加坡歷史示意（今測海岸線）',
+    // 框新加坡島＋柔佛海峽＋新加坡海峽：103.35–104.35°E、1.05–1.65°N，島佔視野之半
+    view: { x: 570.2, y: 794.1, w: 13.2, h: 7.9 },
+  },
+  mongolia: {
+    land: ASIA_LAND,
+    graticule: ASIA_GRATICULE,
+    w: 1710,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '蒙古歷史示意（今測海岸線）',
+    // 框蒙古本國＋邊境草原：86.5–121.0°E、40.5–53.0°N
+    view: { x: 348.6, y: 118.4, w: 453.8, h: 164.5 },
   },
 }
 
