@@ -223,6 +223,28 @@ const ROUTES: MarchRoute[] = [
       '此線取奎松市兵營、艾莎大道集結點與總統府三者之向示意，各點皆取陸地。',
     points: [P(121.05, 14.6), P(121.03, 14.63), P(120.98, 14.58)],
   },
+  {
+    id: 'ph-1983-qa-return',
+    name: '阿基諾返國遇刺至喪儀之地之向',
+    year: 1983,
+    faction: F.martial,
+    kind: 'land',
+    source:
+      '《菲律賓群島史》：1983年阿基諾結束流亡返國，於機場遇刺，其後喪儀在大學聚議之地舉行的通說；' +
+      '通說整理，非逐字引文。此線但示自機場至喪儀之地的一向，各點取陸地，非實錄之往還。',
+    points: [P(121.02, 14.51), P(121.04, 14.65)],
+  },
+  {
+    id: 'ph-1991-base-axis',
+    name: '克拉克蘇比克兩大基地南北之軸',
+    year: 1991,
+    faction: F.aq,
+    kind: 'land',
+    source:
+      '《美菲軍事基地協定》：1991年美軍交還克拉克，蘇比克灣海軍基地翌年關閉；通說整理，非逐字引文。' +
+      '此線但示兩大基地之間的一向，各點取陸地，非實錄之往還。',
+    points: [P(120.55, 15.19), P(120.28, 14.83)],
+  },
 ]
 
 export const PHMODERN_PACK: JapanDeepDivePack = {
@@ -314,10 +336,12 @@ export const PHMODERN_PACK: JapanDeepDivePack = {
         '1972年9月21日，馬可斯簽第1081號戒嚴令，宣布全國戒嚴。',
       factions: [F.martial],
       type: 'politics',
-      critical: false,
+      critical: true,
       disputed: false,
       source: '《第1081號戒嚴令》；通說整理，非逐字引文。',
       location: '馬尼拉',
+      note:
+        '本卡所以標關鍵者：本包圖籍之政權色塊於本年退出菲律賓共和國而轉入馬可斯政權（政權數據以第1081號戒嚴令為本年之始）；政權之出現與退出即關鍵事變之準，故標以關鍵。',
     },
     {
       id: 'ph-1983',
