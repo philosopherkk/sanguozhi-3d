@@ -135,6 +135,18 @@ const ROUTES: MarchRoute[] = [
     source: '《琉璃宮編年史》；通說整理，非逐字引文。',
     points: [P(96.483, 17.333), P(95.22, 18.82), P(95.98, 21.88)],
   },
+  {
+    id: 'toungoo-1551-return',
+    name: '勃印曩自南還京即位于東吁之線',
+    year: 1551,
+    faction: F.toungoo,
+    kind: 'land',
+    source:
+      '《琉璃宮編年史》《明史·東吁傳》：德彬瑞梯遇刺，國亂，' +
+      '勃印曩自南還平之，即位于東吁；通說整理，非逐字引文。' +
+      '其還也一說發於勃固，此線但示自南還京之一向，非實錄之征行。',
+    points: [P(96.483, 17.333), P(96.4, 18.1), P(96.433, 18.933)],
+  },
 ]
 
 export const MM_TOUNGOO_PACK: JapanDeepDivePack = {
