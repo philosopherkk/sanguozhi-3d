@@ -8,7 +8,7 @@
 2. 數字只沿用條目既有欄位已登記之數；不准編造引文，不確定處加「說者謂」。
 3. 全站文字一律正體中文書面語；引文與史料題名照原形保留。
 
-☐ src/imperial/data/civilWarPack.ts｜補齊小學生層（進度目標 42/64）：本檔原有 university 層 64 個、elementary 層 32 個；為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜驗收=node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/civilWarPack.ts:42
+☑ src/imperial/data/civilWarPack.ts｜補齊小學生層（進度目標 42/64）：本檔原有 university 層 64 個、elementary 層 32 個；為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜驗收=node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/civilWarPack.ts:42
 ☐ src/imperial/data/civilWarPack.ts｜補齊小學生層（進度目標 52/64）：本檔原有 university 層 64 個、elementary 層 32 個；為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜驗收=node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/civilWarPack.ts:52
 ☐ src/imperial/data/civilWarPack.ts｜補齊小學生層（進度目標 62/64）：本檔原有 university 層 64 個、elementary 層 32 個；為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜驗收=node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/civilWarPack.ts:62
 ☐ src/imperial/data/civilWarPack.ts｜補齊小學生層（進度目標 64/64）：本檔原有 university 層 64 個、elementary 層 32 個；為尚未具備小學生層之事件卡補寫小學生層（以淺白書面語書寫、同一史實，≥60 字且維持三層分級，不准灌水）｜驗收=node scripts/audit_reading_layers.mjs --require-elem-count=src/imperial/data/civilWarPack.ts:64｜ blocked: 其餘 29 張薄卡（18 事件卡＋11 路線卡）之 secondary／university 層僅 30–37 字，三層比率（中層≥1.5 倍小學層、大學層≥3 倍小學層）只容 11 字以下之 elementary 層，與「≥60 字」之要求矛盾；3 張厚路線卡排列於薄卡之後，audit_reading_layers 按位置配對，跳過薄卡插入即錯位（實測確認：第 33 組 1 項失敗）；須先加厚薄卡之中學與大學層，或調低字數下限，方可解封
