@@ -59,6 +59,22 @@
   <url><loc>https://historyfirst.vercel.app/era/inmughal/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/inbritish/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/inmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mmpagan/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mmtoungoo/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mmkonbaung/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mmmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/khfunan/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/khangkor/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/khpostangkor/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/khmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/sgtemasek/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/sgstraits/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/sgwwii/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/sgrepublic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mnsteppe/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mnempire/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mnnorthern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mnmodern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -116,4 +132,20 @@
   <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inmughal</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inbritish</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=india&amp;e=inmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=myanmar&amp;e=mmpagan</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=myanmar&amp;e=mmtoungoo</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=myanmar&amp;e=mmkonbaung</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=myanmar&amp;e=mmmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=cambodia&amp;e=khfunan</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=cambodia&amp;e=khangkor</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=cambodia&amp;e=khpostangkor</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=cambodia&amp;e=khmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=singapore&amp;e=sgtemasek</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=singapore&amp;e=sgstraits</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=singapore&amp;e=sgwwii</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=singapore&amp;e=sgrepublic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnsteppe</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnempire</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnnorthern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnmodern</loc></url>
 </urlset>
