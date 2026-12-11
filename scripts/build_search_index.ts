@@ -155,6 +155,34 @@ const INDIA_SLOTS: Slot[] = [
   { id: 'inmodern', from: 1947, to: 2026 },
 ]
 
+const MYANMAR_SLOTS: Slot[] = [
+  { id: 'mmpagan', from: 1044, to: 1287 },
+  { id: 'mmtoungoo', from: 1531, to: 1753 },
+  { id: 'mmkonbaung', from: 1752, to: 1885 },
+  { id: 'mmmodern', from: 1942, to: 2021 },
+]
+
+const CAMBODIA_SLOTS: Slot[] = [
+  { id: 'khfunan', from: 100, to: 802 },
+  { id: 'khangkor', from: 1113, to: 1431 },
+  { id: 'khpostangkor', from: 1431, to: 1863 },
+  { id: 'khmodern', from: 1953, to: 2000 },
+]
+
+const SINGAPORE_SLOTS: Slot[] = [
+  { id: 'sgtemasek', from: 1299, to: 1818 },
+  { id: 'sgstraits', from: 1819, to: 1941 },
+  { id: 'sgwwii', from: 1942, to: 1964 },
+  { id: 'sgrepublic', from: 1965, to: 2000 },
+]
+
+const MONGOLIA_SLOTS: Slot[] = [
+  { id: 'mnsteppe', from: -209, to: 1205 },
+  { id: 'mnempire', from: 1206, to: 1368 },
+  { id: 'mnnorthern', from: 1368, to: 1910 },
+  { id: 'mnmodern', from: 1911, to: 1992 },
+]
+
 const ALL_SLOTS = new Map<string, Slot>()
 for (const slot of [
   ...CHINA_SLOTS,
@@ -166,6 +194,10 @@ for (const slot of [
   ...PHILIPPINES_SLOTS,
   ...INDONESIA_SLOTS,
   ...INDIA_SLOTS,
+  ...MYANMAR_SLOTS,
+  ...CAMBODIA_SLOTS,
+  ...SINGAPORE_SLOTS,
+  ...MONGOLIA_SLOTS,
 ]) {
   ALL_SLOTS.set(slot.id, slot)
 }
@@ -181,6 +213,10 @@ const COUNTRY_SLOT_IDS: Record<string, string[]> = {
   philippines: PHILIPPINES_SLOTS.map((s) => s.id),
   indonesia: INDONESIA_SLOTS.map((s) => s.id),
   india: INDIA_SLOTS.map((s) => s.id),
+  myanmar: MYANMAR_SLOTS.map((s) => s.id),
+  cambodia: CAMBODIA_SLOTS.map((s) => s.id),
+  singapore: SINGAPORE_SLOTS.map((s) => s.id),
+  mongolia: MONGOLIA_SLOTS.map((s) => s.id),
 }
 
 /**
@@ -460,6 +496,22 @@ const TS_IMPORTS: [string, string][] = [
   ['INMUGHAL_PACK', 'countries/india/inmughalPack.ts'],
   ['INBRITISH_PACK', 'countries/india/inbritishPack.ts'],
   ['INMODERN_PACK', 'countries/india/inmodernPack.ts'],
+  ['MM_PAGAN_PACK', 'countries/myanmar/mmpaganPack.ts'],
+  ['MM_TOUNGOO_PACK', 'countries/myanmar/mmtoungooPack.ts'],
+  ['MM_KONBAUNG_PACK', 'countries/myanmar/mmkonbaungPack.ts'],
+  ['MM_MODERN_PACK', 'countries/myanmar/mmmodernPack.ts'],
+  ['KH_FUNAN_PACK', 'countries/cambodia/khfunanPack.ts'],
+  ['KH_ANGKOR_PACK', 'countries/cambodia/khangkorPack.ts'],
+  ['KH_POSTANGKOR_PACK', 'countries/cambodia/khpostangkorPack.ts'],
+  ['KH_MODERN_PACK', 'countries/cambodia/khmodernPack.ts'],
+  ['SG_TEMASEK_PACK', 'countries/singapore/sgtemasekPack.ts'],
+  ['SG_STRAITS_PACK', 'countries/singapore/sgstraitsPack.ts'],
+  ['SG_WW2_PACK', 'countries/singapore/sgww2Pack.ts'],
+  ['SG_REPUBLIC_PACK', 'countries/singapore/sgrepublicPack.ts'],
+  ['MN_STEPPE_PACK', 'countries/mongolia/mnsteppePack.ts'],
+  ['MN_EMPIRE_PACK', 'countries/mongolia/mnempirePack.ts'],
+  ['MN_NORTHERN_PACK', 'countries/mongolia/mnnorthernPack.ts'],
+  ['MN_MODERN_PACK', 'countries/mongolia/mnmodernPack.ts'],
 ]
 
 async function loadTsData(): Promise<Record<string, unknown>> {
@@ -618,7 +670,7 @@ function main(): void {
       for (const id of ids) slotTopic.set(id, topic)
     }
 
-    // ---- 1. pack（日本八＋imperial 十＋七國二十八）------------------------
+    // ---- 1. pack（日本八＋imperial 十＋十一國四十四）----------------------
     // pack 先落：同名的話 pack 版（網站真正渲染嗰版）喺 dedup 入面贏。
     const depthEvents = ts.DEPTH_EVENTS as Record<string, EvLike[]>
     const depthPeople = ts.DEPTH_PEOPLE as Record<string, PeLike[]>

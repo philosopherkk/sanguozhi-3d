@@ -82,7 +82,7 @@ const READINGS: Record<string, EraReading> = {
   'mm-1826': {
     quote:
       '「1824年英軍進攻緬甸，緬軍屢敗；1826年議和於楊達波，割阿薩姆、曼尼普爾、阿臘干、德林達依，償款百萬鎊。」通說整理，非逐字引文。',
-    source: '楊達波條約約文與英屬印度政府檔案；通說整理，非逐字引文。',
+    source: '《楊達波條約》約文與英屬印度政府檔案；通說整理，非逐字引文。',
     layers: {
       elementary:
         '1824年，英國軍隊進攻緬甸，緬軍連打敗仗，名將班都拉也戰死了。1826年，兩邊在楊達波講和，緬甸割讓四個地方，還賠了一百萬鎊。從這一年起，英國勢力闖進國境，國家一天比一天弱。',
@@ -95,7 +95,7 @@ const READINGS: Record<string, EraReading> = {
   'mm-1885': {
     quote:
       '「1885年英軍北上，曼德勒陷，錫袍王被虜流放印度，貢榜王朝亡，緬甸併入英屬印度。」通說整理，非逐字引文。',
-    source: '第三次英緬戰爭戰記與英屬印度政府公文；通說整理，非逐字引文。',
+    source: '《第三次英緬戰爭》戰記與《英屬印度政府公文》；通說整理，非逐字引文。',
     layers: {
       elementary:
         '1885年，英國軍隊再攻緬甸，一路打到首都曼德勒。錫袍王被抓走，流放到印度，貢榜王朝結束，緬甸成了英國的殖民地。緬甸人抵抗了好多年，獨立的路走得很長。',
@@ -114,7 +114,7 @@ const ROUTES: MarchRoute[] = [
     year: 1826,
     faction: F.british,
     kind: 'land',
-    source: '楊達波條約約文與英屬印度政府檔案；通說整理，非逐字引文。',
+    source: '《楊達波條約》約文與英屬印度政府檔案；通說整理，非逐字引文。',
     points: [P(96.16, 16.795), P(95.22, 18.82), P(94.867, 21.167), P(95.364, 21.637)],
   },
   {
@@ -123,7 +123,7 @@ const ROUTES: MarchRoute[] = [
     year: 1885,
     faction: F.british,
     kind: 'land',
-    source: '第三次英緬戰爭戰記；通說整理，非逐字引文。',
+    source: '《第三次英緬戰爭》戰記；通說整理，非逐字引文。',
     points: [P(96.16, 16.795), P(95.22, 18.82), P(95.1827, 19.325), P(96.084, 21.983)],
   },
 ]
@@ -150,7 +150,7 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
     { id: F.mon, name: '孟人諸部', color: '#7a5318', activeFrom: 1752, activeTo: 1757, source: '《琉璃宮編年史》；通說整理，非逐字引文。' },
     { id: F.shan, name: '撣族諸酋', color: '#4e5d3a', activeFrom: 1752, activeTo: 1885, source: '《琉璃宮編年史》；通說整理，非逐字引文。' },
     { id: F.rakhine, name: '阿臘干', color: '#2d6a4f', activeFrom: 1752, activeTo: 1826, source: '《明史·外國傳》；通說整理，非逐字引文。' },
-    { id: F.british, name: '英屬印度', color: '#5a3d7a', activeFrom: 1824, activeTo: 1885, source: '楊達波條約約文；通說整理，非逐字引文。' },
+    { id: F.british, name: '英屬印度', color: '#5a3d7a', activeFrom: 1824, activeTo: 1885, source: '《楊達波條約》約文；通說整理，非逐字引文。' },
   ],
   keyYears: [1752, 1826, 1885],
   territoryByYear: {
@@ -193,7 +193,7 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       factions: [F.konbaung, F.british],
       location: '楊達波',
       type: 'war',
-      source: '楊達波條約約文；通說整理，非逐字引文。',
+      source: '《楊達波條約》約文；通說整理，非逐字引文。',
       critical: true,
       note: '國勢之變，故標關鍵。條約簽於1826年2月24日，本條從其年。',
     },
@@ -207,7 +207,7 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       factions: [F.konbaung, F.british],
       location: '曼德勒',
       type: 'war',
-      source: '第三次英緬戰爭戰記與英屬印度政府公文；通說整理，非逐字引文。',
+      source: '《第三次英緬戰爭》戰記與《英屬印度政府公文》；通說整理，非逐字引文。',
       critical: true,
       note: '政權之亡，故標關鍵。明年1月1日，英廷正式宣布併緬甸於英屬印度。',
     },
@@ -239,7 +239,7 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       summary:
         '貢榜末帝。1878年即位，宮中數有內難，朝廷震動。1885年英軍北上，曼德勒陷，' +
         '被虜流放印度之拉特納吉里，卒於異鄉。',
-      source: '第三次英緬戰爭戰記；通說整理，非逐字引文。',
+      source: '《第三次英緬戰爭》戰記；通說整理，非逐字引文。',
       note: '中文維基條目標題「錫袍」。',
     },
     {
@@ -261,7 +261,7 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       military: fact('象軍與步騎兼用；與英人交後，器與餉之道其勢已懸。', '《琉璃宮編年史》；通說整理，非逐字引文。'),
       grain: fact('三角洲之稻饒，國賦所資。', '《琉璃宮編年史》；通說整理，非逐字引文。', true),
       politics: fact('王權與私人臣屬相扶；諸酋聽命歲貢，然陰為自計。', '《琉璃宮編年史》；通說整理，非逐字引文。'),
-      economy: fact('控上下游往來之衝；季年英商輸入，舊制浸壞。', '楊達波條約約文；通說整理，非逐字引文。', true),
+      economy: fact('控上下游往來之衝；季年英商輸入，舊制浸壞。', '《楊達波條約》約文；通說整理，非逐字引文。', true),
     }),
     [F.mon]: profile({
       population: fact('孟人聚於南服江海之閒，城邑棋布，戶口史闕。', '《琉璃宮編年史》；通說整理，非逐字引文。', true),
@@ -281,15 +281,15 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       population: fact('阿臘干西據海隅，其民半耕半舟，戶口史闕。', '《明史·外國傳》；通說整理，非逐字引文。', true),
       military: fact('舟師之利行於海，陸城之守非其所長。', '《琉璃宮編年史》；通說整理，非逐字引文。'),
       grain: fact('海岸之田與魚鹽之饒，自給而有餘。', '《明史·外國傳》；通說整理，非逐字引文。', true),
-      politics: fact('西向自長；1784年入貢榜版籍，1826年割於英。', '楊達波條約約文；通說整理，非逐字引文。'),
+      politics: fact('西向自長；1784年入貢榜版籍，1826年割於英。', '《楊達波條約》約文；通說整理，非逐字引文。'),
       economy: fact('海上之市通於錫蘭與東印度，其港口為西海之衝。', '《明史·外國傳》；通說整理，非逐字引文。', true),
     }),
     [F.british]: profile({
-      population: fact('流寓者寡，其治出於印度之總督。', '楊達波條約約文；通說整理，非逐字引文。', true),
-      military: fact('舟炮之利，以外海之餉續之，旅師雖寡能久。', '第三次英緬戰爭戰記；通說整理，非逐字引文。'),
-      grain: fact('資仰印緬之稻與上游之賦。', '第三次英緬戰爭戰記；通說整理，非逐字引文。', true),
-      politics: fact('併緬之後，行省制，以總督領之。', '英屬印度政府公文；通說整理，非逐字引文。'),
-      economy: fact('茶、稻與木材之利，引之入於世界之市。', '英屬印度政府公文；通說整理，非逐字引文。', true),
+      population: fact('流寓者寡，其治出於印度之總督。', '《楊達波條約》約文；通說整理，非逐字引文。', true),
+      military: fact('舟炮之利，以外海之餉續之，旅師雖寡能久。', '《第三次英緬戰爭》戰記；通說整理，非逐字引文。'),
+      grain: fact('資仰印緬之稻與上游之賦。', '《第三次英緬戰爭》戰記；通說整理，非逐字引文。', true),
+      politics: fact('併緬之後，行省制，以總督領之。', '《英屬印度政府公文》；通說整理，非逐字引文。'),
+      economy: fact('茶、稻與木材之利，引之入於世界之市。', '《英屬印度政府公文》；通說整理，非逐字引文。', true),
     }),
   },
   leadersByYear: {
@@ -297,10 +297,10 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       { faction: F.konbaung, name: '雍笈牙', role: '見推為王，建國之始', source: '《琉璃宮編年史》；通說整理，非逐字引文。' },
     ],
     1826: [
-      { faction: F.konbaung, name: '貢榜朝廷', role: '遣使請和，簽楊達波條約', source: '楊達波條約約文；通說整理，非逐字引文。' },
+      { faction: F.konbaung, name: '貢榜朝廷', role: '遣使請和，簽楊達波條約', source: '《楊達波條約》約文；通說整理，非逐字引文。' },
     ],
     1885: [
-      { faction: F.konbaung, name: '錫袍', role: '末帝，本年被虜', source: '第三次英緬戰爭戰記；通說整理，非逐字引文。' },
+      { faction: F.konbaung, name: '錫袍', role: '末帝，本年被虜', source: '《第三次英緬戰爭》戰記；通說整理，非逐字引文。' },
     ],
   },
   shadeNotes: {
@@ -309,10 +309,10 @@ export const MM_KONBAUNG_PACK: JapanDeepDivePack = {
       '示王朝方立，其勢猶止一隅。所本之檔為《琉璃宮編年史》；通說整理，非逐字引文。',
     1826:
       '上游、下游、撣邦皆作貢榜之色，阿臘干與德林達依作英屬印度之色，' +
-      '示楊達波約後，籓籬盡棄，京師暴露。所本之檔為楊達波條約約文；通說整理，非逐字引文。',
+      '示楊達波約後，籓籬盡棄，京師暴露。所本之檔為《楊達波條約》約文；通說整理，非逐字引文。',
     1885:
       '五域皆作貢榜之色，然王朝已亡，英人方至；色之同者，未亡之象也，' +
-      '讀是包者宜於此年深察之。所本之檔為第三次英緬戰爭戰記；通說整理，非逐字引文。',
+      '讀是包者宜於此年深察之。所本之檔為《第三次英緬戰爭》戰記；通說整理，非逐字引文。',
   },
   emptyHint:
     '此年無登錄專條。本包但立三事為綱：1752、1826、1885；貢榜五域之色，' +

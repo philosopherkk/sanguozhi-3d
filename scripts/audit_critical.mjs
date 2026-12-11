@@ -640,7 +640,8 @@ for (const [label, file] of [
   ['明治大正昭和', 'modernJapanPack.ts'],
 ]) packSlot(label, 'japanEras/packs', file)
 
-/* 七國深究包（韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度）：同日本深究包同一個 `JapanDeepDivePack`
+/* 十一國深究包（韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度、緬甸、柬埔寨、新加坡、蒙古）：
+ * 同日本深究包同一個 `JapanDeepDivePack`
  * shape，`packSlot` 靠 `yearMin`／`yearMax`／`ticks`／`keyYears`／`territoryByYear`／`events`
  * 就食到，唔使另寫一條路。標籤一律「國家·時期」，報告先分得出邊個國家。 */
 for (const [label, dir, file] of [
@@ -672,6 +673,22 @@ for (const [label, dir, file] of [
   ['印度·德里蘇丹國與蒙兀兒', 'countries/india', 'inmughalPack.ts'],
   ['印度·英屬印度', 'countries/india', 'inbritishPack.ts'],
   ['印度·獨立與當代', 'countries/india', 'inmodernPack.ts'],
+  ['緬甸·蒲甘王朝', 'countries/myanmar', 'mmpaganPack.ts'],
+  ['緬甸·東吁王朝', 'countries/myanmar', 'mmtoungooPack.ts'],
+  ['緬甸·貢榜王朝', 'countries/myanmar', 'mmkonbaungPack.ts'],
+  ['緬甸·現代', 'countries/myanmar', 'mmmodernPack.ts'],
+  ['柬埔寨·扶南與真臘', 'countries/cambodia', 'khfunanPack.ts'],
+  ['柬埔寨·吳哥極盛', 'countries/cambodia', 'khangkorPack.ts'],
+  ['柬埔寨·洛韋與保護國', 'countries/cambodia', 'khpostangkorPack.ts'],
+  ['柬埔寨·現代', 'countries/cambodia', 'khmodernPack.ts'],
+  ['新加坡·淡馬錫與柔佛', 'countries/singapore', 'sgtemasekPack.ts'],
+  ['新加坡·開埠與海峽殖民地', 'countries/singapore', 'sgstraitsPack.ts'],
+  ['新加坡·昭南淪陷與自治', 'countries/singapore', 'sgww2Pack.ts'],
+  ['新加坡·獨立與現代化', 'countries/singapore', 'sgrepublicPack.ts'],
+  ['蒙古·匈奴突厥與草原諸部', 'countries/mongolia', 'mnsteppePack.ts'],
+  ['蒙古·大蒙古國', 'countries/mongolia', 'mnempirePack.ts'],
+  ['蒙古·北元與喀爾喀', 'countries/mongolia', 'mnnorthernPack.ts'],
+  ['蒙古·獨立與民主轉型', 'countries/mongolia', 'mnmodernPack.ts'],
 ]) packSlot(label, dir, file)
 
 /** 獨立槽（冇 pack 物件）：周、秦漢、三國、平安、幕末、戰國 */

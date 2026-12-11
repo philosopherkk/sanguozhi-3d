@@ -4,14 +4,14 @@
  * 網站主體是單頁應用，爬蟲看不見各時代內容；本腳本在 vite build 之後
  * 向 dist/ 補一組純靜態頁面（零 JS、全部正體中文書面語）：
  *
- *   dist/era/index.html        時代總覽（連去 57 個時代頁）
- *   dist/era/<時代id>/index.html × 57
- *   dist/sitemap.xml           116 條 <url>：
- *                              / ＋ /era/ ＋ 57 時代頁 ＋ 57 條互動網址
+ *   dist/era/index.html        時代總覽（連去 73 個時代頁）
+ *   dist/era/<時代id>/index.html × 73
+ *   dist/sitemap.xml           148 條 <url>：
+ *                              / ＋ /era/ ＋ 73 時代頁 ＋ 73 條互動網址
  *                              （/?c=<國家>&e=<時代>，直入應用對應槽位）
  *
  * 時代目錄鏡像 src/lib/dailyQuiz.ts 的 ERA_CATALOG（同一份純資料表，
- * 與 src/state/TopicContext.tsx 的 57 槽一致）；各時代的事件數與範例
+ * 與 src/state/TopicContext.tsx 的 73 槽一致）；各時代的事件數與範例
  * 事件讀 public/search-index.json（build:search 的產物，屬可重現輸出、
  * 不入庫），檔不存在時只寫骨架、不報錯。
  *
@@ -19,7 +19,7 @@
  * SITE_ORIGIN 用 Vercel 正式網域（應用本體由 Vercel 以根路徑部署）。
  *
  * 注意：public/sitemap.xml（32 條、開發模式用）會先被 vite 複製進 dist，
- * 本腳本其後以 116 條版本覆蓋 dist/sitemap.xml——建置順序保證以本腳本為準；
+ * 本腳本其後以 148 條版本覆蓋 dist/sitemap.xml——建置順序保證以本腳本為準；
  * 倉內那支不動，避免建置輸出弄髒工作區。robots.txt 沿用 public/ 的版本。
  */
 import {
@@ -210,7 +210,7 @@ function countryIdOf(era: CatalogEra): string {
   return ''
 }
 
-/** 總覽頁：57 個時代分組列表。 */
+/** 總覽頁：73 個時代分組列表。 */
 function eraIndexHtml(): string {
   const sections = ERA_CATALOG.map((country) => {
     const items = country.eras
@@ -248,7 +248,7 @@ ${sections}
   })
 }
 
-/** 站點地圖：/ ＋ /era/ ＋ 57 時代頁 ＋ 57 條互動網址 ＝ 116 條。 */
+/** 站點地圖：/ ＋ /era/ ＋ 73 時代頁 ＋ 73 條互動網址 ＝ 148 條。 */
 function sitemapXml(): string {
   const urls: string[] = [`${SITE_ORIGIN}/`, `${SITE_ORIGIN}/era/`]
   const interactive: string[] = []
@@ -273,8 +273,8 @@ ${entries}
 
 function main(): void {
   const total = ERA_CATALOG.reduce((sum, c) => sum + c.eras.length, 0)
-  if (total !== 57) {
-    throw new Error(`時代目錄應為 57 槽，實得 ${total}——請同步 TopicContext`)
+  if (total !== 73) {
+    throw new Error(`時代目錄應為 73 槽，實得 ${total}——請同步 TopicContext`)
   }
   const stats = loadEraStats()
   mkdirSync(ERA_DIR, { recursive: true })
@@ -297,8 +297,8 @@ function main(): void {
   process.stdout.write(
     `build:seo — 時代頁 ${pages} ＋ 總覽 1；sitemap <url> ${urlCount} 條\n`,
   )
-  if (urlCount !== 116) {
-    throw new Error(`sitemap 應為 116 條 <url>，實得 ${urlCount}`)
+  if (urlCount !== 148) {
+    throw new Error(`sitemap 應為 148 條 <url>，實得 ${urlCount}`)
   }
 }
 

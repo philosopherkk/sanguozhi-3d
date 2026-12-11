@@ -42,7 +42,7 @@ export interface DailyQuizStats {
   totalPlayed: number
 }
 
-/* ── 九國時代目錄（鏡像 src/state/TopicContext.tsx 的槽位表） ── */
+/* ── 十三國時代目錄（鏡像 src/state/TopicContext.tsx 的槽位表） ── */
 
 export interface CatalogEra {
   id: string
@@ -166,6 +166,46 @@ export const ERA_CATALOG: CatalogCountry[] = [
       { id: 'inmughal', label: '德里蘇丹國與蒙兀兒', range: '1206–1757' },
       { id: 'inbritish', label: '英屬印度', range: '1757–1947' },
       { id: 'inmodern', label: '獨立與當代', range: '1947–2026' },
+    ],
+  },
+  {
+    id: 'myanmar',
+    label: '緬甸',
+    eras: [
+      { id: 'mmpagan', label: '蒲甘王朝', range: '1044–1287' },
+      { id: 'mmtoungoo', label: '東吁王朝', range: '1531–1753' },
+      { id: 'mmkonbaung', label: '貢榜王朝', range: '1752–1885' },
+      { id: 'mmmodern', label: '現代', range: '1942–2021' },
+    ],
+  },
+  {
+    id: 'cambodia',
+    label: '柬埔寨',
+    eras: [
+      { id: 'khfunan', label: '扶南與真臘', range: '100–802' },
+      { id: 'khangkor', label: '吳哥極盛', range: '1113–1431' },
+      { id: 'khpostangkor', label: '洛韋與保護國', range: '1431–1863' },
+      { id: 'khmodern', label: '現代', range: '1953–2000' },
+    ],
+  },
+  {
+    id: 'singapore',
+    label: '新加坡',
+    eras: [
+      { id: 'sgtemasek', label: '淡馬錫與柔佛', range: '1299–1818' },
+      { id: 'sgstraits', label: '開埠與海峽殖民地', range: '1819–1941' },
+      { id: 'sgwwii', label: '昭南淪陷與自治', range: '1942–1964' },
+      { id: 'sgrepublic', label: '獨立與現代化', range: '1965–2000' },
+    ],
+  },
+  {
+    id: 'mongolia',
+    label: '蒙古',
+    eras: [
+      { id: 'mnsteppe', label: '匈奴突厥與草原諸部', range: '前209–1205' },
+      { id: 'mnempire', label: '大蒙古國', range: '1206–1368' },
+      { id: 'mnnorthern', label: '北元與喀爾喀', range: '1368–1910' },
+      { id: 'mnmodern', label: '獨立與民主轉型', range: '1911–1992' },
     ],
   },
 ]

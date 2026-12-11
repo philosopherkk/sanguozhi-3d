@@ -13,11 +13,15 @@ import {
   eraSlotsForTopic,
   TopicProvider,
   useTopic,
+  type CambodiaEraSlot,
   type IndonesiaEraSlot,
   type IndiaEraSlot,
   type KoreaEraSlot,
   type MalaysiaEraSlot,
+  type MongoliaEraSlot,
+  type MyanmarEraSlot,
   type PhilippinesEraSlot,
+  type SingaporeEraSlot,
   type ThailandEraSlot,
   type VietnamEraSlot,
 } from './state/TopicContext'
@@ -192,7 +196,8 @@ const PrcApp = lazyPack(() =>
 )
 
 /**
- * 韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度七國二十八包的共同補充欄。
+ * 韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度、緬甸、柬埔寨、新加坡、蒙古
+ * 十一國四十四包的共同補充欄。
  * pack 檔本身不動：維基總覽連結、成語語域與領土口徑都在這裡補上，
  * 免得把「亞洲—太平洋戰區」的戰區口徑誤掛到馬六甲或素可泰的地圖上。
  */
@@ -203,7 +208,11 @@ const COUNTRY_WIKI_URL: Record<
   | 'malaysia'
   | 'philippines'
   | 'indonesia'
-  | 'india',
+  | 'india'
+  | 'myanmar'
+  | 'cambodia'
+  | 'singapore'
+  | 'mongolia',
   string
 > = {
   korea: 'https://zh.wikipedia.org/wiki/韓國歷史',
@@ -213,6 +222,10 @@ const COUNTRY_WIKI_URL: Record<
   philippines: 'https://zh.wikipedia.org/wiki/菲律賓歷史',
   indonesia: 'https://zh.wikipedia.org/wiki/印尼歷史',
   india: 'https://zh.wikipedia.org/wiki/印度歷史',
+  myanmar: 'https://zh.wikipedia.org/wiki/緬甸歷史',
+  cambodia: 'https://zh.wikipedia.org/wiki/柬埔寨',
+  singapore: 'https://zh.wikipedia.org/wiki/新加坡歷史',
+  mongolia: 'https://zh.wikipedia.org/wiki/蒙古歷史',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
@@ -538,6 +551,166 @@ const InModernApp = lazyPack(() =>
   ]).then(([app, data]) => ({
     default: function InModernEra() {
       return <app.DeepDiveApp pack={countryPack(data.INMODERN_PACK, 'india')} />
+    },
+  })),
+)
+const MmPaganApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/myanmar/mmpaganPack'),
+  ]).then(([app, data]) => ({
+    default: function MmPaganEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MM_PAGAN_PACK, 'myanmar')} />
+    },
+  })),
+)
+const MmToungooApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/myanmar/mmtoungooPack'),
+  ]).then(([app, data]) => ({
+    default: function MmToungooEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MM_TOUNGOO_PACK, 'myanmar')} />
+    },
+  })),
+)
+const MmKonbaungApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/myanmar/mmkonbaungPack'),
+  ]).then(([app, data]) => ({
+    default: function MmKonbaungEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MM_KONBAUNG_PACK, 'myanmar')} />
+    },
+  })),
+)
+const MmModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/myanmar/mmmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function MmModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MM_MODERN_PACK, 'myanmar')} />
+    },
+  })),
+)
+const KhFunanApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/cambodia/khfunanPack'),
+  ]).then(([app, data]) => ({
+    default: function KhFunanEra() {
+      return <app.DeepDiveApp pack={countryPack(data.KH_FUNAN_PACK, 'cambodia')} />
+    },
+  })),
+)
+const KhAngkorApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/cambodia/khangkorPack'),
+  ]).then(([app, data]) => ({
+    default: function KhAngkorEra() {
+      return <app.DeepDiveApp pack={countryPack(data.KH_ANGKOR_PACK, 'cambodia')} />
+    },
+  })),
+)
+const KhPostAngkorApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/cambodia/khpostangkorPack'),
+  ]).then(([app, data]) => ({
+    default: function KhPostAngkorEra() {
+      return <app.DeepDiveApp pack={countryPack(data.KH_POSTANGKOR_PACK, 'cambodia')} />
+    },
+  })),
+)
+const KhModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/cambodia/khmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function KhModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.KH_MODERN_PACK, 'cambodia')} />
+    },
+  })),
+)
+const SgTemasekApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/singapore/sgtemasekPack'),
+  ]).then(([app, data]) => ({
+    default: function SgTemasekEra() {
+      return <app.DeepDiveApp pack={countryPack(data.SG_TEMASEK_PACK, 'singapore')} />
+    },
+  })),
+)
+const SgStraitsApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/singapore/sgstraitsPack'),
+  ]).then(([app, data]) => ({
+    default: function SgStraitsEra() {
+      return <app.DeepDiveApp pack={countryPack(data.SG_STRAITS_PACK, 'singapore')} />
+    },
+  })),
+)
+const SgWw2App = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/singapore/sgww2Pack'),
+  ]).then(([app, data]) => ({
+    default: function SgWw2Era() {
+      return <app.DeepDiveApp pack={countryPack(data.SG_WW2_PACK, 'singapore')} />
+    },
+  })),
+)
+const SgRepublicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/singapore/sgrepublicPack'),
+  ]).then(([app, data]) => ({
+    default: function SgRepublicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.SG_REPUBLIC_PACK, 'singapore')} />
+    },
+  })),
+)
+const MnSteppeApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mongolia/mnsteppePack'),
+  ]).then(([app, data]) => ({
+    default: function MnSteppeEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MN_STEPPE_PACK, 'mongolia')} />
+    },
+  })),
+)
+const MnEmpireApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mongolia/mnempirePack'),
+  ]).then(([app, data]) => ({
+    default: function MnEmpireEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MN_EMPIRE_PACK, 'mongolia')} />
+    },
+  })),
+)
+const MnNorthernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mongolia/mnnorthernPack'),
+  ]).then(([app, data]) => ({
+    default: function MnNorthernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MN_NORTHERN_PACK, 'mongolia')} />
+    },
+  })),
+)
+const MnModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mongolia/mnmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function MnModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MN_MODERN_PACK, 'mongolia')} />
     },
   })),
 )
@@ -868,6 +1041,94 @@ function TopicRoot() {
         }
         break
       }
+      case 'myanmar': {
+        const era = activeEra as MyanmarEraSlot
+        switch (era) {
+          case 'mmpagan':
+            screen = <MmPaganApp />
+            break
+          case 'mmtoungoo':
+            screen = <MmToungooApp />
+            break
+          case 'mmkonbaung':
+            screen = <MmKonbaungApp />
+            break
+          case 'mmmodern':
+            screen = <MmModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'cambodia': {
+        const era = activeEra as CambodiaEraSlot
+        switch (era) {
+          case 'khfunan':
+            screen = <KhFunanApp />
+            break
+          case 'khangkor':
+            screen = <KhAngkorApp />
+            break
+          case 'khpostangkor':
+            screen = <KhPostAngkorApp />
+            break
+          case 'khmodern':
+            screen = <KhModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'singapore': {
+        const era = activeEra as SingaporeEraSlot
+        switch (era) {
+          case 'sgtemasek':
+            screen = <SgTemasekApp />
+            break
+          case 'sgstraits':
+            screen = <SgStraitsApp />
+            break
+          case 'sgwwii':
+            screen = <SgWw2App />
+            break
+          case 'sgrepublic':
+            screen = <SgRepublicApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'mongolia': {
+        const era = activeEra as MongoliaEraSlot
+        switch (era) {
+          case 'mnsteppe':
+            screen = <MnSteppeApp />
+            break
+          case 'mnempire':
+            screen = <MnEmpireApp />
+            break
+          case 'mnnorthern':
+            screen = <MnNorthernApp />
+            break
+          case 'mnmodern':
+            screen = <MnModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
       default: {
         const _exhaustive: never = topic
         screen = _exhaustive
@@ -941,7 +1202,7 @@ function UrlBridge() {
   useEffect(() => {
     const slot = eraSlotsForTopic(topic).find((s) => s.id === eraId)
     const country = countryLabelForTopic(topic)
-    // 九國共用一個書名：規模已超出中日，站名統一做「歷史回顧」。
+    // 十三國共用一個書名：規模已超出中日，站名統一做「歷史回顧」。
     const brand = '歷史回顧'
     const title = slot ? `${country}·${slot.label}（${slot.range}）｜${brand}` : brand
     document.title = title
@@ -953,7 +1214,7 @@ function UrlBridge() {
     setMeta('meta[name="twitter:title"]', title)
     const desc = slot
       ? `${country}${slot.label}（${slot.range}）——正史疆域、勢力與人物、行軍路徑逐年對照`
-      : '歷史回顧——中國（夏—當代）、日本（有史以來—當代）、韓國（前108—當代）、泰國（1238—當代）、越南（前111—當代）、馬來西亞（1400—當代）、菲律賓（1565—當代）、印尼（650—當代）、印度（前321—當代）的正史疆域、勢力與人物互動年表'
+      : '歷史回顧——中國（夏—當代）、日本（有史以來—當代）、韓國（前108—當代）、泰國（1238—當代）、越南（前111—當代）、馬來西亞（1400—當代）、菲律賓（1565—當代）、印尼（650—當代）、印度（前321—當代）、緬甸（1044—2021）、柬埔寨（100—2000）、新加坡（1299—2000）、蒙古（前209—1992）的正史疆域、勢力與人物互動年表'
     setMeta('meta[property="og:description"]', desc)
     setMeta('meta[name="description"]', desc)
     setMeta('meta[name="twitter:description"]', desc)
