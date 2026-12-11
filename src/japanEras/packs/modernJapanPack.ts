@@ -505,11 +505,11 @@ const events: EraEvent[] = [
     critical: true,
   },
   {
-    id: 'mj-1952-sovereignty', year: 1952, title: '占領終結與自衛隊創設',
+    id: 'mj-1952-sovereignty', year: 1952, critical: true, title: '占領終結與自衛隊創設',
     desc: '1951年9月8日舊金山和約與日美安全保障條約簽訂，1952年4月28日生效：主權回復、占領終結，但沖繩仍在米軍統治之下。警察予備隊（1950）→保安隊（1952）→自衛隊（1954年7月1日，自衛隊法）。日本國憲法第9條與實力維持的關係自此成為長期爭點。',
     factions: [F.jp], location: '日本（沖繩另計）', type: 'politics',
     source: '防衛省『防衛白書』沿革；自衛隊法',
-    note: '條約終結占領、主權恢復，於本槽地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
+    note: '舊金山和約與日美安全保障條約生效，占領終結、主權恢復；本槽 territoryByYear 的1952幀較1945幀移除樺太南部、關東州、朝鮮半島、台灣・澎湖四區（色塊因條約生效而退），相鄰幀的政權集合因之有變，屬關鍵年，故標 critical。',
   },
   {
     id: 'mj-1972-okinawa', year: 1972, critical: true, title: '沖繩之歸還與承認之移轉',
