@@ -473,8 +473,43 @@ function verifyRed(files) {
   return unexpected
 }
 
+/**
+ * 承襲上一期計畫同軌道中已標 `blocked:` 之條目：以驗收指令為鍵比對，
+ * 避免新開日期目錄時把本機代理已查實不可解之封鎖項重新洗成待辦、白燒算力。
+ */
+function previousBlockedByAcceptance(track) {
+  const dirs = planDirs().filter((d) => d !== DATE)
+  const srcDir = dirs[dirs.length - 1]
+  const map = new Map()
+  if (!srcDir) return map
+  const p = join(PLANS, srcDir, `${track}.md`)
+  if (!existsSync(p)) return map
+  for (const line of readFileSync(p, 'utf8').split('\n')) {
+    if (!/^\s*☐/.test(line)) continue
+    const bm = /(\s*｜\s*blocked:.*)$/iu.exec(line)
+    if (!bm) continue
+    const cmd = acceptanceOf(line)
+    if (cmd && !map.has(cmd)) map.set(cmd, bm[1])
+  }
+  return map
+}
+function applyPreviousBlocked(fileObj) {
+  const blockedMap = previousBlockedByAcceptance(fileObj.track)
+  let preserved = 0
+  fileObj.lines = fileObj.lines.map((line) => {
+    if (/\bblocked\s*:/i.test(line)) return line
+    const cmd = acceptanceOf(line)
+    const suffix = cmd ? blockedMap.get(cmd) : null
+    if (!suffix) return line
+    preserved++
+    return line + suffix
+  })
+  fileObj.preservedBlocked = preserved
+  return fileObj
+}
+
 // --- 主流程 -------------------------------------------------------------------------------
-const files = [buildEnrichment(), buildMap(), buildMarch()]
+const files = [buildEnrichment(), buildMap(), buildMarch()].map(applyPreviousBlocked)
 files.push(
   carryForward(
     'citations',
@@ -492,15 +527,16 @@ console.log(`gen_work_orders — 日期 ${DATE}（${WRITE ? 'write' : 'dry-run'}
 let total = 0
 for (const f of files) {
   total += f.lines.length
+  const bNote = f.preservedBlocked ? `，其中承襲封鎖 ${f.preservedBlocked} 條` : ''
   if (f.track === 'enrichment') {
     console.log(
       `  enrichment.md  ☐ ${f.lines.length} 條（小學生層 ${f.counts.elem}＋關鍵事變 ${f.counts.critical}` +
-        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}）`,
+        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}${bNote}）`,
     )
   } else if (f.track === 'map') {
-    console.log(`  map.md         ☐ ${f.lines.length} 條（示意框色塊 ${f.counts.schematic} key）`)
+    console.log(`  map.md         ☐ ${f.lines.length} 條（示意框色塊 ${f.counts.schematic} key${bNote}）`)
   } else if (f.track === 'march') {
-    console.log(`  march.md       ☐ ${f.lines.length} 條（行軍線不足）`)
+    console.log(`  march.md       ☐ ${f.lines.length} 條（行軍線不足${bNote}）`)
   } else {
     console.log(`  ${f.track}.md       ☐ ${f.lines.length} 條（承襲）`)
   }
