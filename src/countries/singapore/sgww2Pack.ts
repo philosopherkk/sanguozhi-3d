@@ -190,7 +190,7 @@ export const SG_WW2_PACK: JapanDeepDivePack = {
       factions: [F.japan, F.british],
       location: '新加坡（日軍改稱昭南島）',
       type: 'war',
-      source: '日軍第25軍戰史、盟軍降書與戰後研究；通說整理，非逐字引文。',
+      source: '《新加坡英軍投降書》（1942年2月15日）與戰後遠東戰史研究；通說整理，非逐字引文。',
       critical: true,
       disputed: true,
       note: '肅清慘案死難人數，日方、華人社會與戰後研究之統計分歧甚大，本條不寫定數；投降之日爲1942年2月15日，各方記載一致。',

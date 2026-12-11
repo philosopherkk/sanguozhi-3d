@@ -158,9 +158,9 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
     { year: 1990, label: '政權交接' },
   ],
   factions: [
-    { id: F.republic, name: '新加坡共和國', color: '#1f4e79', activeFrom: 1965, activeTo: 2000, source: '據共和國憲制；通說整理，非逐字引文。' },
-    { id: F.british, name: '英國', color: '#8b2635', activeFrom: 1965, activeTo: 1975, source: '據駐軍撤離之通說；通說整理，非逐字引文。' },
-    { id: F.malaysia, name: '馬來西亞', color: '#7a5318', activeFrom: 1965, activeTo: 1966, source: '據分家與對抗終結之通說；通說整理，非逐字引文。' },
+    { id: F.republic, name: '新加坡共和國', color: '#1f4e79', activeFrom: 1965, activeTo: 2000, source: '據《新加坡共和國獨立協定》（1965年）與《新加坡共和國憲法》；通說整理，非逐字引文。' },
+    { id: F.british, name: '英國', color: '#8b2635', activeFrom: 1965, activeTo: 1975, source: '據英國國防白皮書（1967—1968年蘇伊士以東撤軍聲明）與《五國聯防協議》；通說整理，非逐字引文。' },
+    { id: F.malaysia, name: '馬來西亞', color: '#7a5318', activeFrom: 1965, activeTo: 1966, source: '據《新加坡共和國獨立協定》（1965年）；通說整理，非逐字引文。' },
   ],
   keyYears: [1965, 1968, 1990],
   territoryByYear: {
@@ -201,7 +201,7 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       factions: [F.republic],
       location: '新加坡（裕廊、新市鎮）',
       type: 'politics',
-      source: '經濟發展局與建屋發展局之檔案；通說整理，非逐字引文。',
+      source: '《經濟發展局年報》與《建屋發展局年報》；通說整理，非逐字引文。',
       critical: true,
       note: '此期之統計數字，各年口徑略有出入，本條不寫定數；工業化之開始，諸說一般繫於1961年經濟發展局之成立與裕廊工業區之開闢。',
     },
@@ -215,7 +215,7 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       factions: [F.republic],
       location: '新加坡（政權交接）',
       type: 'politics',
-      source: '國會紀錄與行動黨檔案；通說整理，非逐字引文。',
+      source: '《新加坡國會議事錄》與《李光耀回憶錄》；通說整理，非逐字引文。',
       critical: true,
       note: '交接之席次與1991年大選之細節，本條不取定數；吳作棟之出任政務部長，係1985年，諸說一致。',
     },
@@ -246,7 +246,7 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
         '新加坡人。1976年當選國會議員，歷任要職；' +
         '1985年出任政務部長，1990年李光耀卸任後繼任總理，' +
         '連任至2004年卸任，由李顯龍繼任。',
-      source: '據政權交接之通說；通說整理，非逐字引文。',
+      source: '據《新加坡國會議事錄》與《吳作棟傳》；通說整理，非逐字引文。',
       note: '中文維基有條目「吳作棟」。',
     },
     {
