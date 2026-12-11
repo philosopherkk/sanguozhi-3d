@@ -8,7 +8,7 @@
 3. 做完即跑該行驗收（含 check_route_landmarks.py），exit 0 後把 `☐` 改 `☑` 並提交。
 
 ☑ src/countries/philippines/phmodernPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/philippines/phmodernPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
-☐ src/countries/philippines/phrevolutionPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/philippines/phrevolutionPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
+☑ src/countries/philippines/phrevolutionPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/philippines/phrevolutionPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
 ☐ src/countries/philippines/phspanishPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/philippines/phspanishPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
 ☐ src/countries/philippines/phwarPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/philippines/phwarPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
 ☐ src/countries/indonesia/iddutchPack.ts｜行軍線不足：現有 3 條，補至 ≥5 條代表路線（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜驗收=node scripts/country_check.mjs src/countries/indonesia/iddutchPack.ts --no-wiki --min-routes=5 && python3 scripts/check_route_landmarks.py
