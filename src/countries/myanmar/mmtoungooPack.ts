@@ -118,6 +118,15 @@ const ROUTES: MarchRoute[] = [
     points: [P(96.433, 18.933), P(95.22, 18.82)],
   },
   {
+    id: 'toungoo-1564-ayutthaya',
+    name: '東吁軍南征大城線',
+    year: 1564,
+    faction: F.toungoo,
+    kind: 'land',
+    source: '《琉璃宮編年史》；通說整理，非逐字引文。東吁五軍自勃固發，水陸俱下，破甘烹碧，大城王棄城西走，東吁軍入其都。',
+    points: [P(96.483, 17.333), P(99.52, 16.48), P(100.57, 14.35)],
+  },
+  {
     id: 'toungoo-1752-mon-north',
     name: '孟族北上取阿瓦線',
     year: 1752,
