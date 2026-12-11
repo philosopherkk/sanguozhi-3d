@@ -103,6 +103,27 @@ const ROUTES: MarchRoute[] = [
     source: '《柬埔寨史》；通說整理，非逐字引文。',
     points: [P(104.75, 11.87), P(104.0, 13.3), P(103.3, 14.9), P(102.9, 16.4), P(102.6, 17.9)],
   },
+  {
+    id: 'kh3-1594-captive-land',
+    name: '暹羅擄高棉人北赴阿瑜陀耶線',
+    year: 1594,
+    faction: F.siam,
+    kind: 'land',
+    source:
+      '《柬埔寨史》；通說整理，非逐字引文。此線取暹羅征服者將數千高棉人強行帶回都城阿瑜陀耶之孔道示意，' +
+      '非實錄之日程與駐地。',
+    points: [P(104.75, 11.87), P(102.66, 13.11), P(100.56, 14.35)],
+  },
+  {
+    id: 'kh3-1594-oudong-land',
+    name: '洛韋既陷新都復遷烏棟線',
+    year: 1594,
+    faction: F.cambodia,
+    kind: 'land',
+    source:
+      '《柬埔寨史》；通說整理，非逐字引文。此線取新都復遷洛韋以南之烏棟之孔道示意，非實錄之日程與駐地。',
+    points: [P(104.75, 11.87), P(104.74, 11.82)],
+  },
 ]
 
 export const KH_POSTANGKOR_PACK: JapanDeepDivePack = {
