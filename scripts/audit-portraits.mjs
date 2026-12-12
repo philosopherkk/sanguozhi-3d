@@ -11,7 +11,10 @@
  *  3. 身份配對：該筆記錄的 id 與 name 必須與 manifest 相同
  *
  * `--teeth` 會把破壞注入記憶體副本（錯名、錯檔、資料路徑被換、count 被改、
- * 授權缺署名等），每種都必須被同一支稽核咬到，防止日後把規則改弱而數字仍然全綠。
+ * 授權缺署名、缺縮圖、出處過短、資料掛了圖卻沒進 manifest），每種都必須被同一支稽核咬到，
+ * 防止日後把規則改弱而數字仍然全綠。
+ * 結構探針共 7 項（原有姓名、檔案、掛載、count，加上縮圖、出處、反向掃描）；
+ * 授權探針另計，末行仍印「探針 7 項」。
  *
  * 授權（2026-11-28 使用者裁定：准 CC BY-SA）：
  *   白名單＝Public domain／PD-*／CC0／CC BY／CC BY-SA（可帶版本號）；
@@ -248,6 +251,10 @@ function check(rows, opts = {}) {
     if (!rel.endsWith('/' + row.id + '.jpg')) {
       fail('manifest-id-file', rel, `id=${row.id} 與檔名不符`)
     }
+    const basis = String(row.basis ?? '').trim()
+    if (basis.length < 6) {
+      fail('basis-short', rel, 'basis 不可空，且不得少於 6 字')
+    }
     if (!existsSync(file)) {
       fail('file-missing', rel, '圖檔不存在')
       continue
@@ -255,6 +262,13 @@ function check(rows, opts = {}) {
     const size = jpegSize(file)
     if (!size || size[0] !== 1024 || size[1] !== 1024) {
       fail('file-size', rel, `尺寸 ${size ? size.join('x') : '非 JPEG'}，期望 1024x1024`)
+    }
+    const missingThumb = [80, 192].filter((width) => {
+      if (opts.absentThumbs?.has(rel)) return true
+      return !existsSync(join(ROOT, 'public', 'portraits', '_thumb', row.era, `${row.id}-${width}.jpg`))
+    })
+    if (missingThumb.length) {
+      fail('thumb-missing', rel, `缺少 ${missingThumb.join('、')}px 縮圖`)
     }
   }
 
@@ -354,6 +368,17 @@ function check(rows, opts = {}) {
     }
   }
 
+  const listed = new Set(rows.map((row) => '/portraits/' + row.file))
+  const dataRels = new Set([DEPTH, ...Object.values(ERA_FILES).flat()])
+  for (const rel of dataRels) {
+    const text = overrides[rel] ? overrides[rel].join('\n') : readFileSync(join(ROOT, rel), 'utf8')
+    for (const match of text.matchAll(/portrait\s*:\s*['"](\/portraits\/[^'"]+)['"]/g)) {
+      if (!listed.has(match[1])) {
+        fail('portrait-unlisted', `${rel}:${match[1]}`, '資料已掛圖，但 manifest 沒有這一筆')
+      }
+    }
+  }
+
   const files = rows.filter((r) => existsSync(join(ROOT, 'public', 'portraits', r.file))).length
   return { issues, linked, files }
 }
@@ -415,6 +440,29 @@ if (process.argv.includes('--teeth')) {
       expect: 'manifest-count',
       run: () => check(rows.slice(1), { count: rows.length }),
     },
+    {
+      name: 'thumb-missing',
+      expect: 'thumb-missing',
+      run: () => check(rows, { absentThumbs: new Set([rows[0].file]) }),
+    },
+    {
+      name: 'basis-short',
+      expect: 'basis-short',
+      run: () => check(rows.map((row, i) => (i === 0 ? { ...row, basis: '短' } : row))),
+    },
+    {
+      name: 'portrait-unlisted',
+      expect: 'portrait-unlisted',
+      run: () =>
+        check(rows, {
+          overrides: {
+            [DEPTH]: [
+              ...depthLines,
+              "  { portrait: '/portraits/imperial-jin/not-in-manifest.jpg', portrait_note: '探針' },",
+            ],
+          },
+        }),
+    },
     // 授權四針：真庫裡目前一張 CC 圖都未有，用合成條目測（合成檔名會另外觸發
     // file-missing／not-linked，屬預期噪聲，探針只認自己那一個錯誤碼）
     {
@@ -475,7 +523,24 @@ if (process.argv.includes('--teeth')) {
       console.error(`  合規 BY-SA — 被誤判 ${bad.map((i) => i.code).join('、')}`)
     }
   }
+  const structural = [
+    'manifest-name',
+    'manifest-file',
+    'data-unlink',
+    'manifest-count',
+    'thumb-missing',
+    'basis-short',
+    'portrait-unlisted',
+  ]
+  const names = new Set(teeth.map((tooth) => tooth.name))
+  for (const name of structural) {
+    if (!names.has(name)) {
+      failed++
+      console.error(`  結構探針缺 ${name}`)
+    }
+  }
   console.log(`audit:portraits --teeth — 失敗 ${failed} 項`)
+  console.log(`探針 ${structural.length} 項`)
   process.exit(failed ? 1 : 0)
 }
 

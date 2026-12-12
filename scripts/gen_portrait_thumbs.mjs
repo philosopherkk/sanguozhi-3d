@@ -9,14 +9,43 @@
 // 縮影屬於一次性產生、隨原始檔一併提交的靜態產物（原圖同樣提交於 public/），
 // CI 不需要重跑本腳本。用法：
 //   npm i --no-save sharp && node scripts/gen_portrait_thumbs.mjs
-import { readdir, mkdir, stat } from 'node:fs/promises'
+//   node scripts/gen_portrait_thumbs.mjs --check
+//
+// --check 只讀 manifest，缺 80 或 192 縮圖就列出路徑並 exit 1，不寫任何檔。
+import { readdir, mkdir, stat, access } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import sharp from 'sharp'
 
 const ROOT = 'public/portraits'
 const OUT = path.join(ROOT, '_thumb')
 const WIDTHS = [80, 192]
 const QUALITY = 80
+
+if (process.argv.includes('--check')) {
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'))
+  const missing = []
+  for (const row of manifest.portraits ?? []) {
+    for (const width of WIDTHS) {
+      const file = path.join(OUT, row.era, `${row.id}-${width}.jpg`)
+      try {
+        await access(file)
+      } catch {
+        missing.push(file)
+      }
+    }
+  }
+  if (missing.length) {
+    for (const file of missing) console.log(file)
+    console.log(`缺縮圖 ${missing.length} 個`)
+    process.exit(1)
+  }
+  console.log(`縮圖檢查通過：${(manifest.portraits ?? []).length} 筆皆有 80 與 192`)
+  process.exit(0)
+}
+
+// --check 不可在載入階段依賴 sharp，否則未安裝時唯讀檢查無法啟動。
+// 產圖仍是等比縮小後以 jpeg 品質 80 寫出，與原先相同。
+const sharp = (await import('sharp')).default
 
 async function* walk(dir) {
   for (const ent of await readdir(dir, { withFileTypes: true })) {
