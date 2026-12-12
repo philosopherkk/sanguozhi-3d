@@ -845,6 +845,8 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     {
       id: 'ko-p-kimku',
       name: '金九',
+      portrait: '/portraits/komodern/ko-p-kimku.jpg',
+      portrait_note: 'Wikimedia Commons「File:Kim Gu in 1949.jpg」（Public domain，Unknown authorUnknown author）',
       aka: '白凡',
       birth: 1876,
       death: 1949,
@@ -857,6 +859,8 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
     {
       id: 'ko-p-synghman',
       name: '李承晚',
+      portrait: '/portraits/komodern/ko-p-synghman.jpg',
+      portrait_note: 'Wikimedia Commons「File:Syngman Rhee 2.jpg」（Public domain，未署）',
       aka: '承晚李博士',
       birth: 1875,
       death: 1965,

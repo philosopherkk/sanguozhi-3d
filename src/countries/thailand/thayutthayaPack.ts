@@ -921,6 +921,8 @@ export const THAYUTTHAYA_PACK: JapanDeepDivePack = {
     {
       id: 'th-p-taksin',
       name: '鄭昭',
+      portrait: '/portraits/thayutthaya/th-p-taksin.jpg',
+      portrait_note: 'Wikimedia Commons「File:King Taksin of Thonburi Portrait Painting.png」（Public domain，Italian artist or a disciple of a Jesuit.）',
       aka: '鄭國華',
       birth: 1734,
       death: 1782,

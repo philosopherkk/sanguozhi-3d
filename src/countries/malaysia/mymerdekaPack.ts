@@ -706,7 +706,7 @@ export const MYMERDEKA_PACK: JapanDeepDivePack = {
 
   people: [
     {
-      id: 'myp3-tunku', name: '東姑阿都拉曼', aka: '聯邦之建國者', birth: 1903, death: 1976, faction: F.umno,
+      id: 'myp3-tunku', name: '東姑阿都拉曼', portrait: '/portraits/mymerdeka/myp3-tunku.jpg', portrait_note: 'Wikimedia Commons「File:Tunku Abdul Rahman 1960.jpg」（CC0，Harry Pot for Anefo）', aka: '聯邦之建國者', birth: 1903, death: 1976, faction: F.umno,
       role: '以族群相讓之約得獨立，又以合與分之策定聯邦之形',
       summary:
         '出吉打之宗室，前後在英學法，戰時曾與日方之官署周旋而未掌其權。戰後合馬來之邦長立馬來民族統一機構，' +

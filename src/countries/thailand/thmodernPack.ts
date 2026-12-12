@@ -811,6 +811,8 @@ export const THMODERN_PACK: JapanDeepDivePack = {
     {
       id: 'th-p-rama7',
       name: '巴尼差約蘇安',
+      portrait: '/portraits/thmodern/th-p-rama7.jpg',
+      portrait_note: 'Wikimedia Commons「File:King Rama VII watching the performance in Kabukiza.jpg」（Public domain，東京市）',
       aka: '拉瑪七世',
       birth: 1891,
       death: 1941,
