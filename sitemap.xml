@@ -75,6 +75,22 @@
   <url><loc>https://historyfirst.vercel.app/era/mnempire/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/mnnorthern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/mnmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/egpharaonic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/egptolemaic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/egislamic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/egmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/irpersia/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/irislamic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/irsafavid/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/irmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/iqmesopotamia/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/iqabbasid/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/iqottoman/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/iqmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/trancient/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/trseljuk/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/trottoman/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/trrepublic/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -148,4 +164,20 @@
   <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnempire</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnnorthern</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=mongolia&amp;e=mnmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=egypt&amp;e=egpharaonic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=egypt&amp;e=egptolemaic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=egypt&amp;e=egislamic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=egypt&amp;e=egmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iran&amp;e=irpersia</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iran&amp;e=irislamic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iran&amp;e=irsafavid</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iran&amp;e=irmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iraq&amp;e=iqmesopotamia</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iraq&amp;e=iqabbasid</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iraq&amp;e=iqottoman</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=iraq&amp;e=iqmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trancient</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trseljuk</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trottoman</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trrepublic</loc></url>
 </urlset>
