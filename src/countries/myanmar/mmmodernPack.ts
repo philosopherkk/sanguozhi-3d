@@ -16,6 +16,8 @@ const F = {
   afpefp: '反法西斯人民自由同盟',
   army: '陸軍',
   nld: '全國民主聯盟',
+  japan: '日軍',
+  british: '英軍',
 } as const
 
 const DETAILS: Record<string, EraDetail> = {
@@ -211,6 +213,30 @@ const ROUTES: MarchRoute[] = [
       '此線取返程孔道示意，循原路而返，非實錄之日程與駐地。',
     points: [P(97.5208, 20.9917), P(97.035, 20.784), P(96.2, 19.75), P(96.43, 18.93), P(96.48, 17.33), P(96.16, 16.8)],
   },
+  {
+    id: 'modern-1942-pegu-advance',
+    name: '日軍自東吁南經勃固取仰光之主攻線',
+    year: 1942,
+    faction: F.japan,
+    kind: 'land',
+    source:
+      '《劍橋東南亞史》與《大英帝國二戰史·對日作戰卷》：一九四二年日軍南進，' +
+      '自東吁沿鐵道孔道南攻，取勃固，陷仰光；通說整理，非逐字引文。' +
+      '此線取東吁至仰光之孔道示意，非實錄之日程與駐地。',
+    points: [P(96.43, 18.93), P(96.48, 17.33), P(96.16, 16.8)],
+  },
+  {
+    id: 'modern-1942-evacuation',
+    name: '仰光陷後英軍與平民自海口撤離之海線',
+    year: 1942,
+    faction: F.british,
+    kind: 'sea',
+    source:
+      '《劍橋東南亞史》與《大英帝國二戰史·對日作戰卷》：一九四二年三月仰光陷後，' +
+      '英軍與平民自仰光港疏散出海；通說整理，非逐字引文。' +
+      '此為海線：自仰光啟碇，海上之點皆在海面。',
+    points: [P(96.16, 16.795), P(95.9, 16.1), P(95.5, 15.8), P(94.6, 15.4), P(94.3, 15.0)],
+  },
 ]
 
 export const MM_MODERN_PACK: JapanDeepDivePack = {
@@ -234,6 +260,8 @@ export const MM_MODERN_PACK: JapanDeepDivePack = {
     { id: F.afpefp, name: '反法西斯人民自由同盟', color: '#8b2635', activeFrom: 1944, activeTo: 1962, source: '反法西斯人民自由同盟之建黨文書；通說整理，非逐字引文。' },
     { id: F.army, name: '陸軍', color: '#2d6a4f', activeFrom: 1962, activeTo: 2021, source: '《緬甸過渡憲法》與政變後之公文；通說整理，非逐字引文。' },
     { id: F.nld, name: '全國民主聯盟', color: '#5a3d7a', activeFrom: 1988, activeTo: 2021, source: '《全國民主聯盟之建黨文書》；通說整理，非逐字引文。' },
+    { id: F.japan, name: '日軍', color: '#c1121f', activeFrom: 1942, activeTo: 1945, source: '《劍橋東南亞史》與《大英帝國二戰史·對日作戰卷》；通說整理，非逐字引文。' },
+    { id: F.british, name: '英軍', color: '#1d3557', activeFrom: 1942, activeTo: 1945, source: '《劍橋東南亞史》與《大英帝國二戰史·對日作戰卷》；通說整理，非逐字引文。' },
   ],
   keyYears: [1947, 1948, 1962],
   territoryByYear: {
