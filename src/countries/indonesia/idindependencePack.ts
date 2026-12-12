@@ -267,6 +267,29 @@ const ROUTES: MarchRoute[] = [
       '各點取陸地，非實錄之征行。城錨取條目代表點之南陸點，以條目代表點在海面。',
     points: [P(112.4, -7.5), P(112.7, -7.28)],
   },
+  {
+    id: 'id-1942-merak-advance',
+    name: '日軍自默拉客登陸點向巴達維亞推進之陸路',
+    year: 1942,
+    faction: F.jp,
+    kind: 'land',
+    source:
+      '《日佔荷屬東印度軍政公文書》：一九四二年三月一日日軍於萬丹海峽默拉客一線登陸，' +
+      '其後向巴達維亞推進；通說整理，非逐字引文。此線但示登陸後向都城推進之一向，' +
+      '各點取陸地，非實錄之征行。',
+    points: [P(106.0, -5.93), P(106.45, -6.05), P(106.85, -6.13)],
+  },
+  {
+    id: 'id-1942-bandung-advance',
+    name: '日軍自默拉客登陸點分兵向萬隆推進之陸路',
+    year: 1942,
+    faction: F.jp,
+    kind: 'land',
+    source:
+      '《日佔荷屬東印度軍政公文書》：一九四二年三月間日軍西爪哇兵團登陸後分兵，' +
+      '一軍向萬隆推進；通說整理，非逐字引文。此線但示向萬隆推進之一向，各點取陸地，非實錄之征行。',
+    points: [P(106.0, -5.93), P(106.9, -6.5), P(107.61, -6.92)],
+  },
 ]
 
 export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
@@ -373,7 +396,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《印度尼西亞獨立宣言》（1945年）與印尼獨立革命史研究；通說整理，非逐字引文。',
       location: '泗水',
     },
     {
@@ -385,7 +408,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《聯合國安全理事會第27號決議》與《倫維爾協定》（1948年）；通說整理，非逐字引文。',
       location: '爪哇、蘇門答臘',
     },
     {
@@ -397,7 +420,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'politics',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《1950年印度尼西亞共和國臨時憲法》與荷印圓桌會議文件；通說整理，非逐字引文。',
       location: '雅加達',
     },
     {

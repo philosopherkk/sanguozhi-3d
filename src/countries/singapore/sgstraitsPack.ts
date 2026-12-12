@@ -137,6 +137,32 @@ const ROUTES: MarchRoute[] = [
       '通說整理，非逐字引文。此線取海峽南口之海道示意，海上之點皆在海面。',
     points: [P(103.85, 1.28), P(103.0, 1.6), P(102.3, 1.9), P(102.25, 2.19)],
   },
+  {
+    id: 'sg2-1819-landing-river',
+    name: '自登陸點至河口之陸路（開埠之徑，示意）',
+    year: 1819,
+    faction: F.british,
+    kind: 'land',
+    source:
+      '據《東印度公司文書》、1819年之約文：萊佛士登島，入河口而約成，自由港由是宣布；' +
+      '通說整理，非逐字引文。此線取陸路示意，陸上之點皆在陸地。',
+    points: [
+      P(103.82, 1.27), P(103.84, 1.28), P(103.86, 1.29),
+    ],
+  },
+  {
+    id: 'sg2-1824-strait-divide',
+    name: '自新加坡東南出至荷屬外海（條約所畫之界，示意）',
+    year: 1824,
+    faction: F.british,
+    kind: 'sea',
+    source:
+      '據《1824年英荷條約》之文：約成，海峽為兩屬所分，自新加坡東南出即荷屬之外海；' +
+      '通說整理，非逐字引文。此線取海路示意，海上之點皆在海面。',
+    points: [
+      P(103.85, 1.28), P(103.95, 1.1), P(104.0, 0.8), P(104.1, 0.6),
+    ],
+  },
 ]
 
 export const SG_STRAITS_PACK: JapanDeepDivePack = {
@@ -288,7 +314,7 @@ export const SG_STRAITS_PACK: JapanDeepDivePack = {
   leadersByYear: {
     1819: [
       { faction: F.british, name: '萊佛士', role: '開埠立約之主議', source: '《東印度公司文書》；通說整理，非逐字引文。' },
-      { faction: F.johor, name: '天猛公（典城之官）', role: '與萊佛士立約開埠', source: '柔佛之舊記；通說整理，非逐字引文。' },
+      { faction: F.johor, name: '天猛公（典城之官）', role: '與萊佛士立約開埠', source: '《1819年新加坡條約》與《馬來紀年》；通說整理，非逐字引文。' },
     ],
     1824: [
       { faction: F.british, name: '海峽之總督（在任者）', role: '約成，收馬六甲之防，移其官於新加坡', source: '《1824年英荷條約》；通說整理，非逐字引文。' },

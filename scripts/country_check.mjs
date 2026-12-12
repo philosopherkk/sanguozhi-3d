@@ -13,6 +13,9 @@
 //  - 維基死鏈檢查：重用 audit_wiki_links 的 collectLinks／findDead；--no-wiki 跳過，
 //    離線或限速時保守記錄為未驗證（offline-skip），不判失敗。
 //  - --min-events／--min-people／--min-routes 計數斷言（工作單驗收用）。
+// 2026-12-12 升級（出處點名快閘）：
+//  - 對齊 audit-ranges.ts 規則 16：events／people／routes／leadersByYear／situation.*.politics
+//    的 source 必須含《》或『』具名出處，擋下 source-generic 與 source-wiki-only。
 import { readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -116,6 +119,24 @@ if (args.includes('--selftest')) {
 }
 `,
   )
+  write(
+    'src-generic.ts',
+    `export const srcGeneric = {
+  events: [
+    { id: 'e1', source: '各方日報；通說整理，非逐字引文。' },
+  ],
+}
+`,
+  )
+  write(
+    'src-wiki.ts',
+    `export const srcWiki = {
+  people: [
+    { id: 'p1', source: '中文維基條目「某人」；通說整理，非逐字引文。' },
+  ],
+}
+`,
+  )
 
   const rConcat = run('concat.ts')
   chk('concat 失敗偵測', rConcat.status === 1 && rConcat.stdout.includes('concat'))
@@ -131,12 +152,16 @@ if (args.includes('--selftest')) {
   chk('計數斷言不足時失敗', rCountBad.status === 1 && rCountBad.stdout.includes('counts'))
   const rCountOk = run('counts.ts', ['--min-events=2'])
   chk('計數斷言足夠時通過', rCountOk.status === 0)
+  const rSrcGen = run('src-generic.ts')
+  chk('source-generic 偵測', rSrcGen.status === 1 && rSrcGen.stdout.includes('generic@'))
+  const rSrcWiki = run('src-wiki.ts')
+  chk('source-wiki-only 偵測', rSrcWiki.status === 1 && rSrcWiki.stdout.includes('wiki-only@'))
   const realPack = join(here, '..', 'src', 'countries', 'philippines', 'phspanishPack.ts')
   const rReal = spawnSync(process.execPath, [self, realPack, '--no-wiki'], { encoding: 'utf8' })
   chk('現有 pack 以 --no-wiki 通過', rReal.status === 0 && rReal.stdout.includes('PASS'))
 
   rmSync(dir, { recursive: true, force: true })
-  console.log(bad ? `✗ selftest ${bad} 項失敗` : '✓ selftest 全部通過（8 項）')
+  console.log(bad ? `✗ selftest ${bad} 項失敗` : '✓ selftest 全部通過（10 項）')
   process.exit(bad ? 1 : 0)
 }
 
@@ -278,10 +303,8 @@ function matchBracket(from) {
   }
   return -1
 }
-// bodyOf: run regex, then locate the bracket it opens ('auto' = last char of
-// match already IS the bracket; otherwise skip to next non-ws char == opener).
-// Returns the inner text of the matched [..]/{..} block, or null.
-function bodyOf(reKey, opener) {
+// bodySpan: like bodyOf, returning { start, end } indices into src, or null.
+function bodySpan(reKey, opener) {
   const m = reKey.exec(src)
   if (!m) return null
   let start
@@ -293,7 +316,14 @@ function bodyOf(reKey, opener) {
   }
   const end = matchBracket(start)
   if (end < 0) return null
-  return src.slice(start, end + 1)
+  return { start, end: end + 1 }
+}
+// bodyOf: run regex, then locate the bracket it opens ('auto' = last char of
+// match already IS the bracket; otherwise skip to next non-ws char == opener).
+// Returns the inner text of the matched [..]/{..} block, or null.
+function bodyOf(reKey, opener) {
+  const sp = bodySpan(reKey, opener)
+  return sp ? src.slice(sp.start, sp.end) : null
 }
 function collectField(key) {
   const res = []
@@ -626,6 +656,68 @@ else {
     ok.push(`wiki  offline-skip (${String((e && e.message) || e).slice(0, 40)})`)
   }
 }
+
+// --- 4f) 出處點名（對齊 audit-ranges.ts 規則 16）---------------------------------
+// events／people／routes／leadersByYear 的 source 與 situation.*.politics 的第二參數
+// 必須含《》或『』具名出處（書名、條約名、憲法、檔案名），不接受純通說或純維基。
+function fieldSpan(key) {
+  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
+  if (!m) return null
+  const p = skipWs(m.index + m[0].length)
+  if (src[p] === '[' || src[p] === '{') {
+    const end = matchBracket(p)
+    return end < 0 ? null : { start: p, end: end + 1 }
+  }
+  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+  if (!idm) return null
+  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*([\\[\\{])').exec(src)
+  if (!cm) return null
+  const cp = cm.index + cm[0].length - 1
+  const end = matchBracket(cp)
+  return end < 0 ? null : { start: cp, end: end + 1 }
+}
+const NAMED_SOURCE = /《|『/
+const WIKI_SOURCE = /維基|[Ww]ikipedia/
+const sourceFails = []
+let sourceCount = 0
+function checkSourceLiteral(text, line) {
+  sourceCount++
+  if (!text.trim()) sourceFails.push(`missing@L${line}`)
+  else if (!NAMED_SOURCE.test(text)) {
+    sourceFails.push(`${WIKI_SOURCE.test(text) ? 'wiki-only' : 'generic'}@L${line}`)
+  }
+}
+for (const key of ['events', 'people', 'routes', 'leadersByYear']) {
+  const sp = fieldSpan(key)
+  if (!sp) continue
+  const slice = src.slice(sp.start, sp.end)
+  const re = /(?:^|[\s{,])source\s*:/g
+  let m
+  while ((m = re.exec(slice))) {
+    const colon = sp.start + m.index + m[0].length - 1
+    const v = readValue(colon + 1)
+    if (!v.hasLiteral) continue
+    checkSourceLiteral(v.text, lineAt(colon))
+  }
+}
+const sitSpan = fieldSpan('situation')
+if (sitSpan) {
+  const slice = src.slice(sitSpan.start, sitSpan.end)
+  const re = /\bpolitics\s*:\s*fact\s*\(/g
+  let m
+  while ((m = re.exec(slice))) {
+    const arg1Start = sitSpan.start + m.index + m[0].length
+    const v1 = readValue(arg1Start)
+    if (!v1.hasLiteral) continue
+    const comma = skipWs(v1.end)
+    if (src[comma] !== ',') continue
+    const v2 = readValue(comma + 1)
+    if (!v2.hasLiteral) continue
+    checkSourceLiteral(v2.text, lineAt(comma + 1))
+  }
+}
+if (sourceFails.length === 0) ok.push(`sources  ${sourceCount} named (《》/『』)`)
+else problems.push({ cat: 'sources', detail: sourceFails, n: sourceFails.length })
 
 // --- 5) wiring: route years vs event years; territory ids vs domain ids ------
 const wireFails = []

@@ -269,6 +269,31 @@ const ROUTES: MarchRoute[] = [
       '此線但示東線自加爾各答抵達達卡之陸路孔道，各點取陸地，非實錄之征行。',
     points: [P(88.36, 22.57), P(89.0, 23.0), P(89.7, 23.4), P(90.41, 23.71)],
   },
+  {
+    id: 'in-1947-partition-punjab',
+    name: '分治期間旁遮普界線一節拉合爾至阿姆利則之遷徙軸線',
+    year: 1947,
+    faction: F.dominion,
+    kind: 'land',
+    source:
+      '《一九四七年印度獨立法》《蒙巴頓計畫》：一九四七年分治，旁遮普剖為兩部，' +
+      '拉合爾歸巴基斯坦、阿姆利則歸印度，兩城之間界線分析，居民沿路遷徙；' +
+      '示意路線；通說整理，非逐字引文。此線取自拉合爾東行抵阿姆利則之向示意，' +
+      '各點取陸地，非實錄之征行；沿線遷徙係兩城之間一節，不指一路。',
+    points: [P(74.34, 31.55), P(74.6, 31.6), P(74.87, 31.63)],
+  },
+  {
+    id: 'in-1971-longewala-axis',
+    name: '第三次印巴戰爭西線隆格瓦拉一節衝突軸線示意',
+    year: 1971,
+    faction: F.republic,
+    kind: 'land',
+    source:
+      '《隆格瓦拉戰役》：一九七一年十二月，巴軍裝甲隊指向印度邊哨隆格瓦拉，' +
+      '為印軍守軍所阻；通說整理，非逐字引文。此線僅示西線隆格瓦拉一節衝突之向，' +
+      '各點取陸地，非實錄之征行。',
+    points: [P(69.5, 27.6), P(69.7, 27.5), P(69.9, 27.5), P(70.15, 27.52)],
+  },
 ]
 
 export const INMODERN_PACK: JapanDeepDivePack = {
@@ -384,7 +409,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '雙方死傷數字各執一詞，無公認定數；邊界線之地位至今仍有爭議。',
-      source: '中印雙方政府聲明；通說整理，非逐字引文。',
+      source: '《中印邊界問題往來照會》與近代中印外交史研究；通說整理，非逐字引文。',
       location: '中印邊境東西兩段',
     },
     {
@@ -397,7 +422,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '巴軍戰俘之人數或言約九萬、或言約九萬三千；戰時孟加拉平民死傷之估計，自數十萬至數百萬云云，皆無公認定數。',
-      source: '第三次印巴戰爭；通說整理，非逐字引文。',
+      source: '《1971年印巴達卡投降書》與《西姆拉協定》（1972年）；通說整理，非逐字引文。',
       location: '東巴達卡及印巴邊境',
     },
     {
@@ -410,7 +435,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '緊急狀態期間收押人數、強制絕育運動受術人數與其間死亡之數，各方估計懸殊，皆無公認定數。',
-      source: '印度緊急狀態；通說整理，非逐字引文。',
+      source: '《印度憲法》第352條緊急狀態令（1975年）；通說整理，非逐字引文。',
       location: '印度各地，以德里為中心',
     },
     {
