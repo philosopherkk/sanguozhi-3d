@@ -10,7 +10,8 @@
  * 用法：
  *   node scripts/harvest-agents.mjs            唯讀報告（不寫入任何地方）
  *   node scripts/harvest-agents.mjs --apply    推 harvest 分支並開 PR（不自動併入）
- *   node scripts/harvest-agents.mjs --land=231 併入 PR #231，再把 agent/* 重建到 main
+ *   node scripts/harvest-agents.mjs --land=231 等 CI 綠燈後併入 PR #231，再把 agent/* 重建到 main
+ *                                             （加 --no-wait-ci 可跳過 CI 輪詢；--ci-wait=N 調整上限，預設 35 分鐘）
  *
  *   node scripts/harvest-agents.mjs --rebuild=ui 只重建指定分支（--rebuild=all 全部）
  *
@@ -126,12 +127,15 @@ const CHECK_ONLY = args.includes('--check-output')
 const NO_PROBE = args.includes('--no-probe')
 /** `--apply --and-land`：同一把鎖之內等到 CI 綠燈就落地，中途不放手 */
 const AND_LAND = args.includes('--and-land')
+/** `--no-wait-ci`：供 `--land` 明確跳過 CI 輪詢（預設先輪詢 head check-runs 綠燈才併入） */
+const NO_WAIT_CI = args.includes('--no-wait-ci')
 const numOpt = (name, dflt) => {
   const a = args.find((x) => x.startsWith(`${name}=`))
   const n = a ? Number(a.split('=')[1]) : NaN
   return Number.isFinite(n) && n >= 0 ? n : dflt
 }
-const ciWaitMin = numOpt('--ci-wait', 20)
+const DEFAULT_CI_WAIT_MIN = 35
+const ciWaitMin = numOpt('--ci-wait', DEFAULT_CI_WAIT_MIN)
 /** 環境變數版：讀不到或非正數就用預設（與 agent-run.sh 的 shell 預設同步） */
 const numEnv = (name, dflt) => {
   const n = Number(process.env[name])
@@ -1328,8 +1332,13 @@ function selftest() {
     vroll
   )
   ok('commit status 仲喺度排：照樣算未結', ciVerdict([{ context: 'Vercel', state: 'PENDING' }]).pending.length === 1)
+  ok('commit status EXPECTED：照樣算未結', ciVerdict([{ context: 'Vercel', state: 'EXPECTED' }]).pending.length === 1)
   ok('commit status 失敗：判紅', ciVerdict([{ context: 'Vercel', state: 'FAILURE' }]).failed.length === 1)
   ok('gh 吐全空物件：當無此檢查（唔好當未結）', ciVerdict([{ __typename: 'StatusContext' }]).total === 0)
+  ok('--land 預設對 OPEN PR 先輪詢 CI', shouldPollCiBeforeLand('OPEN', false) === true)
+  ok('--land 對已 MERGED PR 跳過 CI 輪詢', shouldPollCiBeforeLand('MERGED', false) === false)
+  ok('--land 加 --no-wait-ci 時跳過 CI 輪詢', shouldPollCiBeforeLand('OPEN', true) === false)
+  ok('預設 --ci-wait 足夠覆蓋完整 build-and-audit（≥35 分鐘）', DEFAULT_CI_WAIT_MIN >= 35)
   // ---- 逐行包含證明（squash 落地後 append-only 檔必撞，樹 oid 相等永遠過唔到）----
   const lines = new Set(['新增甲：事件卡', '新增乙：出處', '}'])
   const has = (t) => lines.has(t)
@@ -1841,7 +1850,7 @@ function ciVerdict(rollup) {
     const name = c.name || c.context || '未命名檢查'
     if (!status && !concl && !state) continue
     total += 1
-    if ((status && status !== 'COMPLETED') || state === 'PENDING') {
+    if ((status && status !== 'COMPLETED') || state === 'PENDING' || state === 'EXPECTED') {
       pending.push(name)
       continue
     }
@@ -1906,11 +1915,16 @@ function waitForCi(num) {
   return false
 }
 
+/** 判斷 `--land` 併入前是否需輪詢 head check-runs（OPEN 且未帶 `--no-wait-ci` 才等）。 */
+function shouldPollCiBeforeLand(state, noWaitCi = false) {
+  return state === 'OPEN' && !noWaitCi
+}
+
 /** 併入收割 PR 並重建 agent/*。呼叫者必須已持鎖（--land 或 --apply --and-land）。 */
-function landPullRequest(num) {
+function landPullRequest(num, { alreadyCheckedCi = false } = {}) {
   let info
   try {
-    info = JSON.parse(gh(['pr', 'view', num, '--json', 'headRefName,state,body']))
+    info = JSON.parse(gh(['pr', 'view', num, '--json', 'headRefName,headRefOid,state,body']))
   } catch (e) {
     die(`讀不到 PR #${num}：${String(e.stderr || e).trim()}`)
   }
@@ -1920,6 +1934,11 @@ function landPullRequest(num) {
     die(`PR #${num} 為 ${info.state}，不處理`)
   } else {
     if (!keysOfBody(info.body).length) die(`PR #${num} 內文沒有「收割分支：」一行，不敢重建 agent/*`)
+    if (!alreadyCheckedCi && shouldPollCiBeforeLand(info.state, NO_WAIT_CI)) {
+      const headShort = (info.headRefOid || '').slice(0, 8)
+      console.log(`\n併入 PR #${num}（head ${headShort || '未知'}）前先輪詢 head check-runs`)
+      if (!waitForCi(num)) process.exit(4)
+    }
     console.log(`\n併入 PR #${num}（rebase）`)
     let mergeOut = ''
     try {
@@ -2065,7 +2084,7 @@ if (!AND_LAND) {
   console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
   console.log('⚠ 本進程一退出就放手，到 --land 之間排程可能插隊開工；一次做完請加 --and-land')
 } else if (waitForCi(num)) {
-  landPullRequest(num)
+  landPullRequest(num, { alreadyCheckedCi: true })
 } else {
   process.exit(4)
 }
