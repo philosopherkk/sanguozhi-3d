@@ -183,6 +183,24 @@ const ROUTES: MarchRoute[] = [
     source: '《柬埔寨史》；通說整理，非逐字引文。',
     points: [P(100.44, 14.35), P(101.6, 13.8), P(103.2, 13.1), P(103.86, 13.41)],
   },
+  {
+    id: 'kh2-1431-relocate',
+    name: '博涅亞南遷都城線',
+    year: 1431,
+    faction: F.angkor,
+    kind: 'land',
+    source: '《殊域周咨錄》《明史》；通說整理，非逐字引文。',
+    points: [P(103.86, 13.41), P(105.13, 11.84), P(104.92, 11.56)],
+  },
+  {
+    id: 'kh2-1431-resist',
+    name: '博涅亞起兵抵抗暹羅軍線',
+    year: 1431,
+    faction: F.angkor,
+    kind: 'land',
+    source: '《柬埔寨史》；通說整理，非逐字引文。',
+    points: [P(104.92, 11.56), P(103.86, 13.41)],
+  },
 ]
 
 export const KH_ANGKOR_PACK: JapanDeepDivePack = {

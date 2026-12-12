@@ -426,6 +426,28 @@ const READINGS: Record<string, EraReading> = {
 
 const ROUTES: MarchRoute[] = [
   {
+    id: 'ph-1896-kati-cavite-spread',
+    name: '卡蒂普南起義自馬尼拉蔓延至卡維特起義中心之向',
+    year: 1896,
+    faction: F.kati,
+    kind: 'land',
+    source:
+      '《卡蒂普南章程》：1896年卡蒂普南起義發難，義師蔓延，卡維特為起義中心之一；' +
+      '通說整理，非逐字引文。此線但示蔓延之一向，各點取陸地，非實錄之征行。',
+    points: [P(120.98, 14.6), P(120.9, 14.43)],
+  },
+  {
+    id: 'ph-1898-manila-bay',
+    name: '美艦隊自馬尼拉灣口入灣擊滅西艦隊之向',
+    year: 1898,
+    faction: F.usa,
+    kind: 'sea',
+    source:
+      '《巴黎條約》：1898年美艦隊自馬尼拉灣口入灣，擊滅西班牙艦隊於卡維特軍港；通說整理，非逐字引文。' +
+      '此線為海線，取灣口至軍港一向示意，各點皆取海面，非實錄之航跡。',
+    points: [P(120.62, 14.43), P(120.88, 14.5)],
+  },
+  {
     id: 'ph-1898-malolos-drive',
     name: '革命軍自卡維特合圍馬尼拉，北移馬洛洛斯定憲',
     year: 1898,

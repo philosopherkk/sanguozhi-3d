@@ -103,6 +103,14 @@ export const MINGUO_PACK: ImperialPack = {
       a.kaifeng,
       a.youzhou,
     ]),
+    line('mg-zhifeng', '第一次直奉戰爭·奉軍入關進逼京津', 1922, '奉系', '近代史通說，非逐字引文。奉軍四月以調防為藉口入山海關，據秦皇島、塘沽，環布京津鐵路之小站、馬廠、長辛店諸處；張作霖於天津軍糧城自任鎮威軍總司令，下總攻擊令。直軍吳佩孚進駐涿州，五月四日佔長辛店、永清、靜海，奉軍潰退；其後張作霖返奉天，六月十七日停戰協議簽於秦皇島英艦，十九日奉軍自山海關撤兵。本線畫奉軍入關進逼之方向，節點為示意，非戰線逐日之位置。', [
+      a.shenyang,
+      a.jinzhou,
+      a.shanhaiguan,
+      a.qinhuangdao,
+      a.tianjin,
+      a.changxindian,
+    ]),
     line('mg-beifa', '北伐', 1928, '國民黨', '近代史通說，非逐字引文。國民革命軍1926年自廣州誓師，經長沙、武昌北進，沿長江東下南京，循津浦線北上至京畿，1928年事畢。', [
       a.guangzhou,
       a.changsha,
