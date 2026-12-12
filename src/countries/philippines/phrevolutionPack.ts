@@ -150,7 +150,8 @@ const DETAILS: Record<string, EraDetail> = {
     keyFigures: [],
     zhwikiUrl: 'https://zh.wikipedia.org/wiki/馬尼拉',
     brief: '1907年，菲律賓眾議院行首次全國選舉，議士全由民選；馬尼拉開議。',
-  },  'ph-1916': {
+  },
+  'ph-1916': {
     causes:
       '群島之美屬且二十年矣，總督恒出美方之命，立法之上院又盡由美方任命；島人之有民選下院者，權猶有限，自治之望與日俱增。威爾遜於1912年當選總統，競選之時已嘗布言，欲釋太平洋之前沿；時眾議院海島事務委員會之主席瓊斯，嘗欲上定獨立之期之案，遲遲未行。奎松以島之駐美專員，因自草自治之案，兩易其稿而後成。威爾遜既立，哈里森被任為總督莅島贊成之，案乃數上於國會。華府知軍治不可以久，民選自治所以慰島人之望，案遂日就。',
     course:
@@ -219,7 +220,7 @@ const DETAILS: Record<string, EraDetail> = {
     keyFigures: [
       { name: '曼努埃爾·羅哈斯', role: '共和國總統，戰時流亡建府' },
     ],
-    zhwikiUrl: 'https://zh.wikipedia.org/wiki/第二菲律賓共和國',
+    zhwikiUrl: 'https://zh.wikipedia.org/wiki/菲律賓第二共和國',
     brief: '1943年，流亡之府改建為第二共和國，議院另組，以恢復為主，法統因之不絕。',
   },
 
@@ -348,7 +349,8 @@ const READINGS: Record<string, EraReading> = {
       university:
         '1907年眾議院首屆之選，宜作參政之階之標本讀。其一，儲能之效：議士出於民選，島人治國之能由是而習；選政之行，所以練自治之資，其能既習，則自治之求不可以復抑。其二，名實之閒：上院出於簡任，大政決於兩院，而總督復得批准之權，議院之所議非可遂行；島人知其名而不知其實，故其爭恆在擴權之一隅。其三，遠效之觀：一九一六年立法所以卒許獨立之義者，由於此十餘年參政之積。觀美屬時代政教之漸者，於此宜致思。其四，時勢之助：島人習於選制者十餘年，一院之權卒有以自伸；然其所以能自伸者，亦時為之也：獨立之議日高，則美之所許者因以日增。並宜觀其後十餘年一院之權所以日伸之故，則知參政之積，非虛也。學者於此，並宜深致其思。',
     },
-  },  'ph-1916': {
+  },
+  'ph-1916': {
     quote: '《瓊斯法》行，立法兩院完全民選，獨立之諾始形諸法律；群島自治之途，一以是為準。',
     source: '《瓊斯法》（菲律賓自治法）；通說整理，非逐字引文。',
     layers: {
@@ -552,7 +554,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'politics',
       critical: false,
       disputed: false,
-      source: '巴石馬拉加托議和各方紀錄；通說整理，非逐字引文。',
+      source: '《邊那巴多條約》（Pact of Biak-na-Bato）；通說整理，非逐字引文。',
       location: '呂宋中部',
       note: '本年不改圖上色塊，故不標 critical。和約確日諸家所記小異，本條記其概。',
     },
@@ -566,7 +568,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: false,
       disputed: false,
-      source: '馬尼拉灣海戰各方紀錄；通說整理，非逐字引文。',
+      source: '《巴黎條約》（1898年）與《美國海軍馬尼拉灣戰報》；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年之色塊已於建國一卡見之，此卡但記海戰，故不標 critical。',
     },
@@ -624,7 +626,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: false,
       disputed: false,
-      source: '美菲戰爭各方紀錄；通說整理，非逐字引文。',
+      source: '《馬洛洛斯憲法》（1899年）與《巴黎條約》；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年不改圖上色塊，故不標 critical。啟釁之細故諸家所記小異，本條記其概。',
     },
@@ -652,7 +654,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'politics',
       critical: false,
       disputed: false,
-      source: '菲律賓臨時會議院首屆選舉各方紀錄；通說整理，非逐字引文。',
+      source: '《1902年菲律賓組織法》（Philippine Organic Act）與議會公報；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年不改圖上色塊，故不標 critical。',
     },
@@ -708,7 +710,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: false,
       disputed: false,
-      source: '太平洋戰爭開戰各方紀錄；通說整理，非逐字引文。',
+      source: '《美國陸軍第二次世界大戰史·菲律賓陷落卷》；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年不改圖上色塊，故不標 critical。聯軍死傷之數諸家所記互異，本條記其概而不取定數。',
     },
@@ -722,7 +724,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'politics',
       critical: false,
       disputed: false,
-      source: '第二共和國建府各方紀錄；通說整理，非逐字引文。',
+      source: '《1943年菲律賓憲法》與戰時公報；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年不改圖上色塊，故不標 critical。建府之確日諸家所記小異，本條記其概。',
     },
@@ -736,7 +738,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: false,
       disputed: false,
-      source: '群島光復各方紀錄；通說整理，非逐字引文。',
+      source: '《美國陸軍第二次世界大戰史·呂宋光復卷》；通說整理，非逐字引文。',
       location: '馬尼拉',
       note: '本年不改圖上色塊，故不標 critical。死傷之數諸家所記互異，本條記其概而不取定數。',
     },
@@ -799,7 +801,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       faction: F.repub,
       role: '馬洛洛斯憲法之主要起草者，共和國政府之顧問',
       summary: '明法律，為革命之首席謀主，時號革命之腦。馬洛洛斯憲法多出其手；其後以病退，不復預政。',
-      source: '共和國初年革命各方紀錄；通說整理，非逐字引文。',
+      source: '《馬洛洛斯憲法》（1899年）與《菲律賓革命史》；通說整理，非逐字引文。',
       note: '中文維基條目「阿波利納里奧·馬比尼」。',
     },
     {
@@ -809,7 +811,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       faction: F.repub,
       role: '義軍之總指揮，治軍甚嚴',
       summary: '馬尼拉人，習戎事；聞起義而歸，組織義軍，任總指揮之職。治軍嚴而與同列不睦，一八九九年內訌遇害，義軍由是稍挫。',
-      source: '共和國初年義軍各方紀錄；通說整理，非逐字引文。',
+      source: '《馬洛洛斯憲法》（1899年）與美菲戰爭史料；通說整理，非逐字引文。',
       note: '中文維基條目「安東尼奧·盧納」。',
     },
     {
@@ -819,7 +821,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       faction: F.comm,
       role: '眾議院議長，繼任自治邦總統',
       summary: '宿務人，長於眾議院；自治邦之世，為議長者有年。奎松歿後繼任總統，主戰時之府，以恢復為職；群島既復，主持重建。',
-      source: '自治邦議政各方紀錄；通說整理，非逐字引文。',
+      source: '《1902年菲律賓組織法》與《菲律賓自治邦憲法》；通說整理，非逐字引文。',
       note: '中文維基條目「塞爾希奧·奧斯梅納」。',
     },
     {
@@ -829,7 +831,7 @@ export const PHREVOLUTION_PACK: JapanDeepDivePack = {
       faction: F.usa,
       role: '美遠東艦隊將領，首任軍總督',
       summary: '美艦隊將領；一八九八年進擊馬尼拉灣，大破西班牙艦隊。其後美軍據群島，任首任軍總督，以綏集為職。',
-      source: '馬尼拉灣海戰各方紀錄；通說整理，非逐字引文。',
+      source: '《巴黎條約》（1898年）與《美國海軍馬尼拉灣戰報》；通說整理，非逐字引文。',
       note: '中文維基條目「喬治·杜威」。',
     },  ],
 

@@ -209,7 +209,7 @@ export const SG_TEMASEK_PACK: JapanDeepDivePack = {
   factions: [
     { id: F.temasek, name: '淡馬錫', color: '#8b2635', activeFrom: 1299, activeTo: 1613, source: '《馬來紀年》《島夷誌略》；通說整理，非逐字引文。' },
     { id: F.johor, name: '柔佛', color: '#7a5318', activeFrom: 1299, activeTo: 1818, source: '《馬來紀年》柔佛諸記；通說整理，非逐字引文。' },
-    { id: F.portuguese, name: '葡萄牙', color: '#1f4e79', activeFrom: 1511, activeTo: 1641, source: '葡萄牙遠東史料；通說整理，非逐字引文。' },
+    { id: F.portuguese, name: '葡萄牙', color: '#1f4e79', activeFrom: 1511, activeTo: 1641, source: '《阿爾布克爾克傳略》與葡萄牙遠東史料；通說整理，非逐字引文。' },
   ],
   keyYears: [1299, 1349, 1613],
   territoryByYear: {
@@ -264,7 +264,7 @@ export const SG_TEMASEK_PACK: JapanDeepDivePack = {
       factions: [F.portuguese],
       location: '滿剌加與海峽',
       type: 'politics',
-      source: '葡萄牙遠東史料；通說整理，非逐字引文。',
+      source: '《阿爾布克爾克傳略》（Commentaries of Afonso de Albuquerque）與《馬來紀年》；通說整理，非逐字引文。',
       critical: true,
       note: '據滿剌加為本包葡人政權出現之始，年月從通說；其後荷人代葡，見本包一六一三年之條。',
     },
@@ -347,7 +347,7 @@ export const SG_TEMASEK_PACK: JapanDeepDivePack = {
       population: fact('在東者皆船隊水手與寓居商賈，史闕其數。', '葡萄牙遠東史料；通說整理，非逐字引文。', true),
       military: fact('舟師之利行於滿剌加與海峽之間，能焚其聚落而不能居其地。', '葡萄牙遠東史料；通說整理，非逐字引文。'),
       grain: fact('仰給於海運與佔據之港，非一地之所能贍。', '葡萄牙遠東史料；通說整理，非逐字引文。', true),
-      politics: fact('據滿剌加以制東行海道，與荷蘭人爭衡於摩鹿加與海峽之間。', '葡萄牙遠東史料；通說整理，非逐字引文。'),
+      politics: fact('據滿剌加以制東行海道，與荷蘭人爭衡於摩鹿加與海峽之間。', '《阿爾布克爾克傳略》與葡萄牙遠東史料；通說整理，非逐字引文。'),
       economy: fact('以滿剌加為樞，榷東行之海道；淡馬錫河口之役，所以威柔佛而伸其權。', '葡萄牙遠東史料；通說整理，非逐字引文。'),
     }),
   },

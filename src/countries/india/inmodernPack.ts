@@ -409,7 +409,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '雙方死傷數字各執一詞，無公認定數；邊界線之地位至今仍有爭議。',
-      source: '中印雙方政府聲明；通說整理，非逐字引文。',
+      source: '《中印邊界問題往來照會》與近代中印外交史研究；通說整理，非逐字引文。',
       location: '中印邊境東西兩段',
     },
     {
@@ -422,7 +422,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '巴軍戰俘之人數或言約九萬、或言約九萬三千；戰時孟加拉平民死傷之估計，自數十萬至數百萬云云，皆無公認定數。',
-      source: '第三次印巴戰爭；通說整理，非逐字引文。',
+      source: '《1971年印巴達卡投降書》與《西姆拉協定》（1972年）；通說整理，非逐字引文。',
       location: '東巴達卡及印巴邊境',
     },
     {
@@ -435,7 +435,7 @@ export const INMODERN_PACK: JapanDeepDivePack = {
       critical: true,
       disputed: true,
       note: '緊急狀態期間收押人數、強制絕育運動受術人數與其間死亡之數，各方估計懸殊，皆無公認定數。',
-      source: '印度緊急狀態；通說整理，非逐字引文。',
+      source: '《印度憲法》第352條緊急狀態令（1975年）；通說整理，非逐字引文。',
       location: '印度各地，以德里為中心',
     },
     {

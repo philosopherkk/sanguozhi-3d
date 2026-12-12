@@ -68,7 +68,7 @@ const DETAILS: Record<string, EraDetail> = {
       { name: '伊藤博文', role: '時任統監，主責韓以失信之議' },
     ],
     brief: '韓廷密使赴海牙請援，執言不受，日本因逼高宗退位；丁未七條奪政、軍隊解散，義兵應之而起。',
-    zhwikiUrl: 'https://zh.wikipedia.org/wiki/海牙密使',
+    zhwikiUrl: 'https://zh.wikipedia.org/wiki/海牙密使事件',
   },
   'ko-1910': {
     causes:
@@ -235,7 +235,7 @@ const DETAILS: Record<string, EraDetail> = {
       { name: '金載圭', role: '中央情報部部長，1979年行刺' },
     ],
     brief: '1972年朴正熙下緊急措施、行維新改憲，許總統無限制連任；其治終於1979年遇刺。',
-    zhwikiUrl: 'https://zh.wikipedia.org/wiki/維新憲法',
+    zhwikiUrl: 'https://zh.wikipedia.org/wiki/維新體制',
   },
   'ko-1988': {
     causes:
@@ -280,7 +280,7 @@ const DETAILS: Record<string, EraDetail> = {
       { name: '金正日', role: '北方最高領導人，與會簽宣言' },
     ],
     brief: '2000年6月金大中訪平壤，與金正日簽六·一五共同宣言；其後離散家族會見續行，金大中獲諾貝爾和平獎。',
-    zhwikiUrl: 'https://zh.wikipedia.org/wiki/六・一五共同宣言',
+    zhwikiUrl: 'https://zh.wikipedia.org/wiki/南北共同宣言',
   },
 }
 
@@ -789,7 +789,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       factions: [F.rokkuk],
       location: '漢城、馬山',
       type: 'politics',
-      source: '國會之紀錄、李承晚退休聲明；通說整理，非逐字引文。',
+      source: '《大韓民國憲法》與四一九革命史料；通說整理，非逐字引文。',
       note: '本年不改圖上色塊，故不標 critical。死傷之數，官方與民間之計互異，不取定數。',
     },
     {
@@ -826,7 +826,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       factions: [F.rokkuk, F.dprk],
       location: '平壤',
       type: 'politics',
-      source: '六·一五共同宣言約文、各方日報；通說整理，非逐字引文。',
+      source: '《六·一五南北共同宣言》約文與公報；通說整理，非逐字引文。',
       note: '本年不改圖上色塊，故不標 critical。會談之日數與宣言條文之解釋，南北各執一詞，不取定數。',
     },
     {
@@ -888,7 +888,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       faction: F.empire,
       role: '義兵參謀中將',
       summary: '1909年於哈爾濱車站刺殺日本初代統監伊藤博文，渡交日領府就審獄中，1962年追授建國勳章。',
-      source: '哈爾濱審判記錄、行狀資料；通說整理，非逐字引文。',
+      source: '《安應七歷史》與哈爾濱審判公判紀錄；通說整理，非逐字引文。',
       note: '刺殺之細節與審判之記錄，各方所述有異；中文維基條目「安重根」。',
     },
     {
@@ -900,7 +900,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       faction: F.dprk,
       role: '朝鮮民主主義人民共和國建國者',
       summary: '曾於中國東北參加抗日武裝鬥爭，光復後返北方任職，1948年建政，其後為北方最高領導人。',
-      source: '中文維基條目「金日成」；通說整理，非逐字引文。',
+      source: '《朝鮮民主主義人民共和國憲法》（1948年）與當代朝鮮史研究；通說整理，非逐字引文。',
       note: '早年行誼之細節，南北記錄懸殊，生年亦有異說；中文維基條目「金日成」。',
     },
     {
@@ -912,7 +912,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       faction: F.rokkuk,
       role: '大韓民國第十三任總統',
       summary: '陸軍士官學校十一期出身，曾涉雙十二兵變；六一九宣言後轉入民主，當選總統，行北方政策，1988年主辦漢城奧運。',
-      source: '中文維基條目「盧泰愚」；通說整理，非逐字引文。',
+      source: '《六二九民主化宣言》與《大韓民國憲法》；通說整理，非逐字引文。',
       note: '其後期對兵變之定評與北方政策之得失，各方評價不一；中文維基條目「盧泰愚」。',
     },
     {
@@ -924,7 +924,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       faction: F.rokkuk,
       role: '大韓民國第五任至第九任總統',
       summary: '出身軍旅，1961年兵變奪權，行開發之治十餘年；1972年行維新，許無限制連任；1979年為中央情報部部長金載圭所刺。',
-      source: '中文維基條目「朴正熙」；通說整理，非逐字引文。',
+      source: '《大韓民國憲法》（1972年維新憲法）與近代韓國史研究；通說整理，非逐字引文。',
       note: '其治之評，開發之績與威權之政並論，至今為韓國史學之爭；中文維基條目「朴正熙」。',
     },
     {
@@ -936,7 +936,7 @@ export const KOMODERN_PACK: JapanDeepDivePack = {
       faction: F.dprk,
       role: '朝鮮民主主義人民共和國之第二代領導人',
       summary: '金日成之子與繼承人，1994年金日成歿後主政，行先軍政治；2000年與金大中行南北首腦會談，簽六·一五共同宣言。',
-      source: '中文維基條目「金正日」；通說整理，非逐字引文。',
+      source: '《六·一五南北共同宣言》與當代朝鮮史研究；通說整理，非逐字引文。',
       note: '生年有1941、1942兩說，歿日之公布南北各異，故標 disputed；中文維基條目「金正日」。',
       disputed: true,
     },

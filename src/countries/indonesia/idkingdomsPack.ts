@@ -479,7 +479,7 @@ export const IDKINGDOMS_PACK: JapanDeepDivePack = {
       critical: false,
       disputed: true,
       note: '碑刻所載之役，規模與結果學者取捨不一：泰米爾碑刻記拉吉德拉一世遠征海路，然其究竟攻取幾何、室利佛逝霸權由此中衰與否，學界仍有分歧，故標 disputed。',
-      source: '泰米爾碑刻與銅牌評書；通說整理，非逐字引文。',
+      source: '《坦賈武爾碑刻》（Tanjore Inscription）與南洋史研究；通說整理，非逐字引文。',
       location: '南印度海—馬六甲海峽—蘇門答臘',
     },
     {
@@ -541,7 +541,7 @@ export const IDKINGDOMS_PACK: JapanDeepDivePack = {
       critical: false,
       disputed: true,
       note: '淡目開國之年代與拉登·帕塔赫之世系，碑刻與後世編年史所記未能吻合，建國確切年歲與首任君主之屬，學界仍有異議，故標 disputed。',
-      source: '淡目碑刻與後世編年史；通說整理，非逐字引文。',
+      source: '《爪哇諸王紀》（Babad Tanah Jawi）與爪哇碑刻研究；通說整理，非逐字引文。',
       location: '爪哇北岸（淡目）',
     },
   ],

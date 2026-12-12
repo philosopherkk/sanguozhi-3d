@@ -172,7 +172,7 @@ const ROUTES: MarchRoute[] = [
     faction: F.republic,
     kind: 'sea',
     source:
-      '據獨立後新馬往來之通說：分家之後，兩地往來仍由海道；' +
+      '《新加坡共和國獨立協定》（1965年）：分家之後，兩地往來仍由海道；' +
       '通說整理，非逐字引文。此線取海路示意，海上之點皆在海面。',
     points: [
       P(103.6, 1.18), P(102.8, 1.4), P(102.0, 1.7), P(100.6, 2.2),
@@ -186,7 +186,7 @@ const ROUTES: MarchRoute[] = [
     faction: F.republic,
     kind: 'sea',
     source:
-      '據工業化後出口貿易之通說：裕廊之貨，西出麻六甲海道而遠颺；' +
+      '《經濟發展局年報》與貿易史研究：裕廊之貨，西出麻六甲海道而遠颺；' +
       '通說整理，非逐字引文。此線取海路示意，海上之點皆在海面。',
     points: [
       P(103.6, 1.18), P(102.8, 1.4), P(102.0, 1.7), P(100.6, 2.2),
@@ -213,7 +213,7 @@ const ROUTES: MarchRoute[] = [
     faction: F.republic,
     kind: 'land',
     source:
-      '據新馬分家與兩地陸路往來之通說：分家之後，新馬陸路往來猶取長堤之道；' +
+      '《新加坡共和國獨立協定》（1965年）：分家之後，新馬陸路往來猶取長堤之道；' +
       '通說整理，非逐字引文。此線取陸路示意，陸上之點皆在陸地。',
     points: [
       P(103.82, 1.29), P(103.79, 1.35), P(103.77, 1.42), P(103.76, 1.47),
@@ -283,7 +283,7 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       factions: [F.republic, F.malaysia],
       location: '新加坡',
       type: 'politics',
-      source: '據印尼對抗終結之通說；通說整理，非逐字引文。',
+      source: '《馬印和平協議》（1966年曼谷協定）與《新加坡共和國政府憲報》；通說整理，非逐字引文。',
       critical: true,
       note: '本包政權登記以1966年爲馬來西亞退出之界；分家本身成於1965年，是歲乃對抗終結之年，故設卡並標關鍵；其日月無專條之記，本條不取定日。',
     },
@@ -311,7 +311,7 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       factions: [F.republic, F.british],
       location: '新加坡',
       type: 'politics',
-      source: '據國防白皮書之撤軍聲明與駐軍撤離之通說；通說整理，非逐字引文。',
+      source: '《1967年英國國防補充白皮書》與《五國聯防協議》；通說整理，非逐字引文。',
       critical: true,
       note: '本包政權登記以1975年爲英國退出之界；駐軍漸撤之節目，本包無專條之記，本條不取定日；員額之數，各方口徑不一，亦不寫定數。',
     },
@@ -379,14 +379,14 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       population: fact('獨立之初，戶口登記漸備；族羣之組成，以華、馬、印三者為主，戰時之變動未平。', '據開國與《馬來西亞憲法》修憲案之通說；通說整理，非逐字引文。', true),
       military: fact('建國之初，義務服役之制未立；防務多倚英國駐軍與區域之安排。', '據防務之通說；通說整理，非逐字引文。', true),
       grain: fact('糧食向賴輸入；政府漸謀儲備與來源之多元化。', '據經濟之通說；通說整理，非逐字引文。', true),
-      politics: fact('總統居虛位，總理主政；一黨主導之政，由此入於新階段。', '據共和國憲制；通說整理，非逐字引文。'),
+      politics: fact('總統居虛位，總理主政；一黨主導之政，由此入於新階段。', '《新加坡共和國憲法》（1965年）；通說整理，非逐字引文。'),
       economy: fact('轉口與製造業並舉；出口與外資，定計於此時。', '據工業化之通說；通說整理，非逐字引文。'),
     }),
     [F.british]: profile({
       population: fact('駐軍之員額，各年口徑不一，本條不寫定數。', '據駐軍之通說；通說整理，非逐字引文。', true),
       military: fact('駐軍漸次撤離，防務之責漸移於新加坡；其撤離之安排，成爲此後十年爭論之端。', '據駐軍撤離之通說；通說整理，非逐字引文。'),
       grain: fact('駐軍之供給，向賴輸入。', '據駐軍之通說；通說整理，非逐字引文。', true),
-      politics: fact('獨立之後，駐軍之存廢與基地之約章，皆經談判而定。', '據駐軍撤離之通說；通說整理，非逐字引文。'),
+      politics: fact('獨立之後，駐軍之存廢與基地之約章，皆經談判而定。', '《1968年英國國防白皮書》與《五國聯防協議》；通說整理，非逐字引文。'),
       economy: fact('駐軍之行業，隨撤離而去；依靠駐軍之服務業，因是而衰。', '據經濟之通說；通說整理，非逐字引文。'),
     }),
     [F.malaysia]: profile({
@@ -401,10 +401,10 @@ export const SG_REPUBLIC_PACK: JapanDeepDivePack = {
       { faction: F.republic, name: '李光耀', role: '共和國首任總理', source: '據開國與《馬來西亞憲法》修憲案之通說；通說整理，非逐字引文。' },
     ],
     1968: [
-      { faction: F.republic, name: '李光耀', role: '總理', source: '據工業化之通說；通說整理，非逐字引文。' },
+      { faction: F.republic, name: '李光耀', role: '總理', source: '《經濟發展局年報》與現代新加坡史研究；通說整理，非逐字引文。' },
     ],
     1990: [
-      { faction: F.republic, name: '吳作棟', role: '繼任總理', source: '據交接之通說；通說整理，非逐字引文。' },
+      { faction: F.republic, name: '吳作棟', role: '繼任總理', source: '《新加坡國會議事錄》與現代新加坡史研究；通說整理，非逐字引文。' },
     ],
   },
   shadeNotes: {

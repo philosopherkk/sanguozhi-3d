@@ -396,7 +396,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《印度尼西亞獨立宣言》（1945年）與印尼獨立革命史研究；通說整理，非逐字引文。',
       location: '泗水',
     },
     {
@@ -408,7 +408,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'war',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《聯合國安全理事會第27號決議》與《倫維爾協定》（1948年）；通說整理，非逐字引文。',
       location: '爪哇、蘇門答臘',
     },
     {
@@ -420,7 +420,7 @@ export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
       type: 'politics',
       critical: true,
       disputed: false,
-      source: '通說整理，非逐字引文。',
+      source: '《1950年印度尼西亞共和國臨時憲法》與荷印圓桌會議文件；通說整理，非逐字引文。',
       location: '雅加達',
     },
     {

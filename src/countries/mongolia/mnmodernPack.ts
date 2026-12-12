@@ -142,7 +142,7 @@ const ROUTES: MarchRoute[] = [
     year: 1992,
     faction: F.mprp,
     kind: 'land',
-    source: '過渡時期議決與新聞檔案；通說整理，非逐字引文。',
+    source: '《1992年蒙古國憲法》與過渡時期大呼拉爾決議；通說整理，非逐字引文。',
     points: [
       P(106.91, 47.92), P(106.93, 47.93), P(106.94, 47.91),
     ],

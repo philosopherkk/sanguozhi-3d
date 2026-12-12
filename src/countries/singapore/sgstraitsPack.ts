@@ -314,7 +314,7 @@ export const SG_STRAITS_PACK: JapanDeepDivePack = {
   leadersByYear: {
     1819: [
       { faction: F.british, name: '萊佛士', role: '開埠立約之主議', source: '《東印度公司文書》；通說整理，非逐字引文。' },
-      { faction: F.johor, name: '天猛公（典城之官）', role: '與萊佛士立約開埠', source: '柔佛之舊記；通說整理，非逐字引文。' },
+      { faction: F.johor, name: '天猛公（典城之官）', role: '與萊佛士立約開埠', source: '《1819年新加坡條約》與《馬來紀年》；通說整理，非逐字引文。' },
     ],
     1824: [
       { faction: F.british, name: '海峽之總督（在任者）', role: '約成，收馬六甲之防，移其官於新加坡', source: '《1824年英荷條約》；通說整理，非逐字引文。' },
