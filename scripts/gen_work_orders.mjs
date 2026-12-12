@@ -176,7 +176,7 @@ function countUniOccurrences(src) {
 }
 
 // --- 國家包清單（深化與行軍兩軌共用） --------------------------------------------
-const COUNTRIES = ['thailand', 'korea', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia']
+const COUNTRIES = ['thailand', 'korea', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia', 'egypt', 'iran', 'iraq', 'turkey']
 function countryPacks() {
   const out = []
   for (const c of COUNTRIES) {
