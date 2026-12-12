@@ -608,7 +608,7 @@ export const MYMALACCA_PACK: JapanDeepDivePack = {
       note: '「首相」為舊官稱之譯寫，世職之名與次序諸本不同；中文維基條目「馬六甲蘇丹國」之官制節。',
     },
     {
-      id: 'myp1-albuquerque', name: '阿爾布克爾克', aka: '葡人之東向統帥', birth: 1453, death: 1515, faction: F.portuguese,
+      id: 'myp1-albuquerque', name: '阿爾布克爾克', portrait: '/portraits/mymalacca/myp1-albuquerque.jpg', portrait_note: 'Wikimedia Commons「File:Portret van Alfons d\'Albuquerque, RP-P-1905-1408.jpg」（CC0，Rijksmuseum）', aka: '葡人之東向統帥', birth: 1453, death: 1515, faction: F.portuguese,
       role: '取果阿、斷海峽，以封鎖與登陸破馬六甲',
       summary:
         '奉葡王之命主東向之兵，1510年取果阿，遂以東取馬六甲為制香料之利之策。1511年7月至港外，' +

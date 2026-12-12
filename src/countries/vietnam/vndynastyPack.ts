@@ -1028,7 +1028,7 @@ export const VNDYNASTY_PACK: JapanDeepDivePack = {
       source: '《大越史記全書》本紀、《宋史》之記載；通說整理，非逐字引文。',
     },
     {
-      id: 'vnp2-lythuongkiet', name: '李常傑', aka: '李太尉', birth: 1019, death: 1105, faction: F.ly,
+      id: 'vnp2-lythuongkiet', name: '李常傑', portrait: '/portraits/vndynasty/vnp2-lythuongkiet.jpg', portrait_note: 'Wikimedia Commons「File:Ly Thuong Kiet (1019-1105) Defeated Song China Invasion of 1077 (9732106811).jpg」（CC0，Gary Todd from Xinzheng, China）', aka: '李太尉', birth: 1019, death: 1105, faction: F.ly,
       role: '李朝之名將，却宋師於如月江',
       summary: '將門之子，以文武自任。宋師之來，度其聚糧待期，乃先將兵北入廣南之驛，破欽州、廉州；' +
         '既而宋師至，則堅壁不與戰，伺其乏食而後出，却之於如月江。其功在保李朝之基業，其論兵以「坐待' +

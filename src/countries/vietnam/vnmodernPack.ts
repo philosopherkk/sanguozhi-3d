@@ -999,7 +999,7 @@ export const VNMODERN_PACK: JapanDeepDivePack = {
 
   people: [
     {
-      id: 'vnp4-hochiminh', name: '胡志明', aka: '阮愛國', birth: 1890, death: 1969, faction: F.drv,
+      id: 'vnp4-hochiminh', name: '胡志明', portrait: '/portraits/vnmodern/vnp4-hochiminh.jpg', portrait_note: 'Wikimedia Commons「File:Nguyen Aïn Nuä\'C (Ho-Chi-Minh), délégué indochinois, Congrès communiste de Marseille, 1921, Meurisse, BNF Gallica.jpg」（Public domain，Agence de presse Meurisse）', aka: '阮愛國', birth: 1890, death: 1969, faction: F.drv,
       role: '立越盟、宣獨立，為北方之號召',
       summary: '起於南圻，奔走於法國、蘇聯與中國之間，以越之名合農工之眾。1941年歸國立越盟，以抗日與分田之義結鄉里；' +
         '1945年八月革命之後於河內宣獨立，以共和之號召代阮氏之舊統。其後讓其位而守其望，凡和戰之決策、蘇中之取舍，' +
@@ -1047,7 +1047,7 @@ export const VNMODERN_PACK: JapanDeepDivePack = {
       source: '《法國外交文書》、南越之紀錄；通說整理，非逐字引文。',
     },
     {
-      id: 'vnp4-ngodinhdiem', name: '吳廷琰', birth: 1901, death: 1963, faction: F.rgv,
+      id: 'vnp4-ngodinhdiem', name: '吳廷琰', portrait: '/portraits/vnmodern/vnp4-ngodinhdiem.jpg', portrait_note: 'Wikimedia Commons「File:Ngo Dinh Diem at Washington - ARC 542189.jpg」（Public domain，Department of Defense. Department of the Air Force. NAIL Control Number: NWDNS-342-AF-18302USAF）', birth: 1901, death: 1963, faction: F.rgv,
       role: '越南共和國之總統，以鎮壓失鄉里',
       summary: '出於中圻之儒宦之家，以反法之名拒越盟而南。1955年廢保大而立共和國，拒行日內瓦之選舉，' +
         '以「公民」之號召代市易之實；其治倚親族、行密查，鄉里之怨積，故民族解放陣線得起於其世。' +

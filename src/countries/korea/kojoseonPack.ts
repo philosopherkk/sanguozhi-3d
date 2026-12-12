@@ -813,6 +813,8 @@ export const KOJOSEON_PACK: JapanDeepDivePack = {
     {
       id: 'ko-p-taejo',
       name: '李成桂',
+      portrait: '/portraits/kojoseon/ko-p-taejo.jpg',
+      portrait_note: 'Wikimedia Commons「File:King Taejo Yi 02.jpg」（Public domain，Jo Jung-muk(?-?), Pak Gijun(?-?), Baek Eunbae(1820-?), Yu Suk(1827-1873)）',
       aka: '朝鮮太祖',
       birth: 1335,
       death: 1408,

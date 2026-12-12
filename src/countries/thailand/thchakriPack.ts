@@ -887,6 +887,8 @@ export const THCHAKRI_PACK: JapanDeepDivePack = {
     {
       id: 'th-p-mongkut',
       name: '蒙固',
+      portrait: '/portraits/thchakri/th-p-mongkut.jpg',
+      portrait_note: 'Wikimedia Commons「File:King Rama IV of Siam (Mongkut) Portrait.jpg」（Public domain，Unknown authorUnknown author）',
       aka: '拉瑪四世',
       birth: 1804,
       death: 1868,
@@ -899,6 +901,8 @@ export const THCHAKRI_PACK: JapanDeepDivePack = {
     {
       id: 'th-p-chulalongkorn',
       name: '朱拉隆功',
+      portrait: '/portraits/thchakri/th-p-chulalongkorn.jpg',
+      portrait_note: 'Wikimedia Commons「File:King Chulalongkorn with Vajirunhis and Entourage wear Raj Pattern Photo Kaulfuss 1890.jpg」（Public domain，August E. Kaulfuss (1861-1908)）',
       aka: '拉瑪五世',
       birth: 1853,
       death: 1910,

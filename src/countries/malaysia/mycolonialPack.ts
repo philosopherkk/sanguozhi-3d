@@ -846,7 +846,7 @@ export const MYCOLONIAL_PACK: JapanDeepDivePack = {
       note: '其即位之年與此役之功過，公司之日誌與柔佛之傳互異；中文維基條目「柔佛蘇丹國」。',
     },
     {
-      id: 'myp2-light', name: '萊特', aka: '檳榔嶼之取者', birth: 1739, death: 1789, faction: F.british,
+      id: 'myp2-light', name: '萊特', portrait: '/portraits/mycolonial/myp2-light.jpg', portrait_note: 'Wikimedia Commons「File:Colonel William Light - Self portrait - Google Art Project.jpg」（Public domain，Colonel William LIGHT (1786 - 1839)  (Australia) Born in Kuala Kedah, Malaya. Died in Adelaide. Details on Google Art Project）', aka: '檳榔嶼之取者', birth: 1739, death: 1789, faction: F.british,
       role: '公司之代表，定約取島而立市',
       summary:
         '奉英國東印度公司之命，主馬來海岸立港之議。1786年與吉打蘇丹定約，取其島而立堡壘、定市基、' +
@@ -883,7 +883,7 @@ export const MYCOLONIAL_PACK: JapanDeepDivePack = {
       note: '「顧問」之職掌見於約文者與見於續約者不同，英檔與馬來之傳互異；中文維基條目「安德魯·克拉克」。',
     },
     {
-      id: 'myp2-brooke', name: '砂拉越之拉惹', aka: '白人拉惹（一世至三世）', faction: F.rajah,
+      id: 'myp2-brooke', name: '砂拉越之拉惹', portrait: '/portraits/mycolonial/myp2-brooke.jpg', portrait_note: 'Wikimedia Commons「File:Sir James Brooke (1847) by Francis Grant.jpg」（Public domain，Francis Grant）', aka: '白人拉惹（一世至三世）', faction: F.rajah,
       role: '因勃泥之內爭而有其地，以家法治砂拉越',
       summary:
         '19世紀中葉，勃泥之東部亂，其酋請一英人平之；其人遂有其地，受「拉惹」之號，' +
