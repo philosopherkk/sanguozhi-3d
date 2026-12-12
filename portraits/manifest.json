@@ -3,7 +3,7 @@
   "style": "統一的歷史書卡通胸像：均勻墨線、石青朱紅赭石松綠的平塗、暖紙底、三分面、無文字。每張都從同一張風格稿改畫，避免各畫各的。",
   "convention": "檔名即資料 id。同一人若在多個時代各有 id，各存一份。各圖已按 id 與時代資料夾掛回人物記錄，並由 audit:portraits 核對姓名與檔案。",
   "limits": "正史寫了形貌的，按那幾句畫。沒寫的，不發明紅臉、疤、眼罩或戲曲冠。近現代有公開照片者，依照片改畫服裝，仍屬想像圖而非照片或史料。",
-  "count": 352,
+  "count": 366,
   "portraits": [
     {
       "era": "bakumatsu",
@@ -1280,6 +1280,62 @@
       "basis": "奈良天皇。朝服與冠。無可靠的寫生。"
     },
     {
+      "era": "kojoseon",
+      "id": "ko-p-taejo",
+      "name": "李成桂",
+      "file": "kojoseon/ko-p-taejo.jpg",
+      "basis": "Wikimedia Commons「File:King Taejo Yi 02.jpg」（Public domain，Jo Jung-muk(?-?), Pak Gijun(?-?), Baek Eunbae(1820-?), Yu Suk(1827-1873)）",
+      "license": "Public domain"
+    },
+    {
+      "era": "komodern",
+      "id": "ko-p-kimku",
+      "name": "金九",
+      "file": "komodern/ko-p-kimku.jpg",
+      "basis": "Wikimedia Commons「File:Kim Gu in 1949.jpg」（Public domain，Unknown authorUnknown author）",
+      "license": "Public domain"
+    },
+    {
+      "era": "komodern",
+      "id": "ko-p-synghman",
+      "name": "李承晚",
+      "file": "komodern/ko-p-synghman.jpg",
+      "basis": "Wikimedia Commons「File:Syngman Rhee 2.jpg」（Public domain，未署）",
+      "license": "Public domain"
+    },
+    {
+      "era": "mycolonial",
+      "id": "myp2-brooke",
+      "name": "砂拉越之拉惹",
+      "file": "mycolonial/myp2-brooke.jpg",
+      "basis": "Wikimedia Commons「File:Sir James Brooke (1847) by Francis Grant.jpg」（Public domain，Francis Grant）",
+      "license": "Public domain"
+    },
+    {
+      "era": "mycolonial",
+      "id": "myp2-light",
+      "name": "萊特",
+      "file": "mycolonial/myp2-light.jpg",
+      "basis": "Wikimedia Commons「File:Colonel William Light - Self portrait - Google Art Project.jpg」（Public domain，Colonel William LIGHT (1786 - 1839)  (Australia) Born in Kuala Kedah, Malaya. Died in Adelaide. Details on Google Art Project）",
+      "license": "Public domain"
+    },
+    {
+      "era": "mymalacca",
+      "id": "myp1-albuquerque",
+      "name": "阿爾布克爾克",
+      "file": "mymalacca/myp1-albuquerque.jpg",
+      "basis": "Wikimedia Commons「File:Portret van Alfons d'Albuquerque, RP-P-1905-1408.jpg」（CC0，Rijksmuseum）",
+      "license": "CC0"
+    },
+    {
+      "era": "mymerdeka",
+      "id": "myp3-tunku",
+      "name": "東姑阿都拉曼",
+      "file": "mymerdeka/myp3-tunku.jpg",
+      "basis": "Wikimedia Commons「File:Tunku Abdul Rahman 1960.jpg」（CC0，Harry Pot for Anefo）",
+      "license": "CC0"
+    },
+    {
       "era": "qinhan",
       "id": "chen-sheng",
       "name": "陳勝",
@@ -1978,6 +2034,62 @@
       "name": "上杉謙信",
       "file": "sengoku/uesugi-kenshin.jpg",
       "basis": "入道。後世畫像：清瘦、白頭巾。不畫神佛裝。"
+    },
+    {
+      "era": "thayutthaya",
+      "id": "th-p-taksin",
+      "name": "鄭昭",
+      "file": "thayutthaya/th-p-taksin.jpg",
+      "basis": "Wikimedia Commons「File:King Taksin of Thonburi Portrait Painting.png」（Public domain，Italian artist or a disciple of a Jesuit.）",
+      "license": "Public domain"
+    },
+    {
+      "era": "thchakri",
+      "id": "th-p-chulalongkorn",
+      "name": "朱拉隆功",
+      "file": "thchakri/th-p-chulalongkorn.jpg",
+      "basis": "Wikimedia Commons「File:King Chulalongkorn with Vajirunhis and Entourage wear Raj Pattern Photo Kaulfuss 1890.jpg」（Public domain，August E. Kaulfuss (1861-1908)）",
+      "license": "Public domain"
+    },
+    {
+      "era": "thchakri",
+      "id": "th-p-mongkut",
+      "name": "蒙固",
+      "file": "thchakri/th-p-mongkut.jpg",
+      "basis": "Wikimedia Commons「File:King Rama IV of Siam (Mongkut) Portrait.jpg」（Public domain，Unknown authorUnknown author）",
+      "license": "Public domain"
+    },
+    {
+      "era": "thmodern",
+      "id": "th-p-rama7",
+      "name": "巴尼差約蘇安",
+      "file": "thmodern/th-p-rama7.jpg",
+      "basis": "Wikimedia Commons「File:King Rama VII watching the performance in Kabukiza.jpg」（Public domain，東京市）",
+      "license": "Public domain"
+    },
+    {
+      "era": "vndynasty",
+      "id": "vnp2-lythuongkiet",
+      "name": "李常傑",
+      "file": "vndynasty/vnp2-lythuongkiet.jpg",
+      "basis": "Wikimedia Commons「File:Ly Thuong Kiet (1019-1105) Defeated Song China Invasion of 1077 (9732106811).jpg」（CC0，Gary Todd from Xinzheng, China）",
+      "license": "CC0"
+    },
+    {
+      "era": "vnmodern",
+      "id": "vnp4-hochiminh",
+      "name": "胡志明",
+      "file": "vnmodern/vnp4-hochiminh.jpg",
+      "basis": "Wikimedia Commons「File:Nguyen Aïn Nuä'C (Ho-Chi-Minh), délégué indochinois, Congrès communiste de Marseille, 1921, Meurisse, BNF Gallica.jpg」（Public domain，Agence de presse Meurisse）",
+      "license": "Public domain"
+    },
+    {
+      "era": "vnmodern",
+      "id": "vnp4-ngodinhdiem",
+      "name": "吳廷琰",
+      "file": "vnmodern/vnp4-ngodinhdiem.jpg",
+      "basis": "Wikimedia Commons「File:Ngo Dinh Diem at Washington - ARC 542189.jpg」（Public domain，Department of Defense. Department of the Air Force. NAIL Control Number: NWDNS-342-AF-18302USAF）",
+      "license": "Public domain"
     },
     {
       "era": "zhou",
