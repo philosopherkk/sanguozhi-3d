@@ -28,6 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOMAINS_TS = ROOT / "src" / "geo" / "asiaCountryDomains.ts"
+MENA_DOMAINS_TS = ROOT / "src" / "geo" / "menaCountryDomains.ts"
 BASE_TS = ROOT / "src" / "geo" / "asiaWarBase.ts"
 
 # 畫布與投影邊界一律從現行來源檔讀，不在這裡另抄常數（同 check_route_landmarks.py 口徑）。
@@ -60,6 +61,12 @@ ARRAYS = {
     "philippines": "PHILIPPINES_DOMAINS",
     "indonesia": "INDONESIA_DOMAINS",
     "india": "INDIA_DOMAINS",
+}
+MENA_ARRAYS = {
+    "egypt": "EGYPT_DOMAINS",
+    "iran": "IRAN_DOMAINS",
+    "iraq": "IRAQ_DOMAINS",
+    "turkey": "TURKEY_DOMAINS",
 }
 
 
@@ -104,13 +111,9 @@ def edge_margin_km(lonlat, ring):
     return min(_seg_point_km(lonlat, ring[i], ring[(i + 1) % len(ring)]) for i in range(len(ring)))
 
 
-def load_domains(path=DOMAINS_TS):
-    """來源檔 → {domain_id: {country, name, ring}}。一個 object 一個 object 拆，
-    再把 id／name／poly 個別抓出——整段一條正則的寫法會被欄位間之註解或空行弄到
-    靜靜少一個 domain。少一個就中止，不要假裝驗過了。"""
+def _parse_domain_file(path, arrays, out):
     src = path.read_text(encoding="utf-8")
-    out = {}
-    for country, arr in ARRAYS.items():
+    for country, arr in arrays.items():
         head = f"{arr}: DeepDiveDomain[] = ["
         if head not in src:
             sys.exit(f"check_country_ring_landmarks — 讀不到 {arr}，來源檔結構已變")
@@ -161,6 +164,16 @@ def load_domains(path=DOMAINS_TS):
             out[did] = {"country": country, "name": mname.group(1), "ring": rings[0], "rings": rings}
         if len([d for d in out.values() if d["country"] == country]) != len(objs):
             sys.exit(f"check_country_ring_landmarks — {arr} 有 {len(objs)} 個 object 但只解析出部分，拒絕繼續")
+
+
+def load_domains(path=DOMAINS_TS):
+    """來源檔 → {domain_id: {country, name, ring}}。一個 object 一個 object 拆，
+    再把 id／name／poly 個別抓出——整段一條正則的寫法會被欄位間之註解或空行弄到
+    靜靜少一個 domain。少一個就中止，不要假裝驗過了。"""
+    out = {}
+    _parse_domain_file(path, ARRAYS, out)
+    if MENA_DOMAINS_TS.exists():
+        _parse_domain_file(MENA_DOMAINS_TS, MENA_ARRAYS, out)
     return out
 
 
@@ -501,6 +514,106 @@ LANDMARKS = [
       "zh.wiki 〈成吉思市〉110.65E,47.32N，肯特省首府，舊稱溫都爾汗（2013 年更名），居克魯倫河上游"),
     ("mn_east", "out", "烏蘭巴托", (106.91, 47.89),
       "今蒙古首都，屬「蒙古中部」，不得塗進東部草原"),
+    # 埃及：西奈半島、下埃及三角洲、中上埃及尼羅河谷、西部沙漠四區（clipTo 818 逐項差集）
+    ("eg_sinai", "in", "聖凱瑟琳（西奈腹地）", (33.95, 28.56),
+      "西奈半島南部山地中心，屬西奈半島領域主判準"),
+    ("eg_sinai", "in", "阿里什南郊（北西奈）", (33.80, 30.85),
+      "北西奈內陸重鎮，驗證北西奈涵蓋在內"),
+    ("eg_sinai", "out", "耶路撒冷", (35.22, 31.77),
+      "鄰國核心城市，不得塗進西奈半島"),
+    ("eg_lower", "in", "開羅", (31.24, 30.04),
+      "埃及首都與法蒂瑪—馬穆魯克都城，屬下埃及主判準"),
+    ("eg_lower", "in", "坦塔（尼羅河三角洲）", (31.00, 30.79),
+      "尼羅河三角洲腹地中心，驗證下埃及覆蓋三角洲"),
+    ("eg_lower", "out", "盧克索", (32.64, 25.69),
+      "古底比斯所在，屬中上埃及，不得塗進下埃及"),
+    ("eg_upper", "in", "盧克索（古底比斯）", (32.64, 25.69),
+      "新王國都城底比斯故址，屬中上埃及主判準"),
+    ("eg_upper", "in", "阿斯旺", (32.90, 24.09),
+      "上埃及南疆尼羅河第一瀑布重鎮，本區副判準"),
+    ("eg_upper", "out", "開羅", (31.24, 30.04),
+      "屬下埃及，不得塗進中上埃及"),
+    ("eg_west", "in", "錫瓦綠洲", (25.52, 29.20),
+      "西部沙漠歷史綠洲（亞歷山大大帝神諭地），屬西漠主判準"),
+    ("eg_west", "in", "達赫拉綠洲", (29.00, 25.50),
+      "西部沙漠中南部綠洲，驗證西漠覆蓋"),
+    ("eg_west", "out", "開羅", (31.24, 30.04),
+      "屬下埃及，不得塗進西部沙漠"),
+    # 伊朗：西北高原、西南與法爾斯、呼羅珊與東部、中部高原四區（clipTo 364 逐項差集）
+    ("ir_northwest", "in", "大不里士", (46.29, 38.08),
+      "伊兒汗國與薩非王朝早期都城，屬西北伊朗主判準"),
+    ("ir_northwest", "in", "哈馬丹（埃克巴坦那）", (48.51, 34.80),
+      "米底與阿契美尼德夏都故址，西北伊朗副判準"),
+    ("ir_northwest", "out", "巴庫", (49.87, 40.41),
+      "鄰國亞塞拜然首都，不得塗進西北伊朗"),
+    ("ir_fars", "in", "設拉子（近波斯波利斯）", (52.53, 29.59),
+      "法爾斯核心名城，屬西南與法爾斯主判準"),
+    ("ir_fars", "in", "阿瓦士（胡齊斯坦）", (48.67, 31.32),
+      "胡齊斯坦（古埃蘭）首府，驗證西南涵蓋在內"),
+    ("ir_fars", "out", "德黑蘭", (51.39, 35.69),
+      "伊朗首都，屬中部高原，不得塗進法爾斯"),
+    ("ir_khorasan", "in", "馬什哈德", (59.61, 36.30),
+      "呼羅珊核心重鎮，屬呼羅珊與東部高原主判準"),
+    ("ir_khorasan", "in", "克爾曼", (57.08, 30.28),
+      "伊朗東南部古都，呼羅珊與東部高原副判準"),
+    ("ir_khorasan", "out", "赫拉特", (62.20, 34.35),
+      "鄰國阿富汗重鎮，不得塗進伊朗東部"),
+    ("ir_central", "in", "德黑蘭", (51.39, 35.69),
+      "卡扎爾至今之伊朗首都，屬中部高原主判準"),
+    ("ir_central", "in", "伊斯法罕", (51.67, 32.65),
+      "薩非王朝極盛都城，中部高原副判準"),
+    ("ir_central", "out", "馬什哈德", (59.61, 36.30),
+      "屬呼羅珊，不得塗進中部高原"),
+    # 伊拉克：上美索不達米亞、中部兩河、下美索不達米亞、西部安巴爾四區（clipTo 368 逐項差集）
+    ("iq_north", "in", "摩蘇爾（古尼尼微）", (43.13, 36.34),
+      "亞述帝國首都尼尼微對岸，屬上美索不達米亞主判準"),
+    ("iq_north", "in", "埃爾比勒", (44.01, 36.19),
+      "高加米拉戰役近地與北伊拉克重鎮，本區副判準"),
+    ("iq_north", "out", "巴格達", (44.37, 33.31),
+      "屬中部兩河流域，不得塗進北部"),
+    ("iq_central", "in", "巴格達", (44.37, 33.31),
+      "阿拔斯王朝首都與今伊拉克首都，屬中部兩河主判準"),
+    ("iq_central", "in", "希拉（古巴比倫）", (44.42, 32.48),
+      "古巴比倫遺址所在，中部兩河副判準"),
+    ("iq_central", "out", "巴斯拉", (47.78, 30.51),
+      "屬下美索不達米亞，不得塗進中部"),
+    ("iq_south", "in", "納西里耶（古烏爾近地）", (46.26, 31.05),
+      "蘇美爾古都烏爾近地，屬下美索不達米亞主判準"),
+    ("iq_south", "in", "阿馬拉（底格里斯下游）", (47.15, 31.83 - 0.3),
+      "底格里斯河下游沼澤重鎮，驗證南部兩河在內"),
+    ("iq_south", "out", "科威特市", (47.98, 29.37),
+      "鄰國科威特首都，不得塗進伊拉克南部"),
+    ("iq_west", "in", "魯特拜（安巴爾西漠）", (40.28, 33.04),
+      "安巴爾省西部沙漠交通樞紐，屬西部邊區主判準"),
+    ("iq_west", "in", "卡伊姆南郊（幼發拉底西境）", (41.05, 33.90),
+      "伊拉克西部幼發拉底河以南高地，本區副判準"),
+    ("iq_west", "out", "大馬士革", (36.29, 33.51),
+      "鄰國敘利亞首都，不得塗進伊拉克西部"),
+    # 土耳其：色雷斯與愛琴海、黑海沿岸、中部安納托利亞、東部安納托利亞四區（clipTo 792 逐項差集）
+    ("tr_west", "in", "布爾薩（奧斯曼初都）", (29.06, 40.18),
+      "奧斯曼帝國早期都城，屬西部安納托利亞主判準"),
+    ("tr_west", "in", "馬尼薩（愛琴海內陸）", (27.43, 38.61),
+      "愛琴海西岸歷史重鎮（近伊茲密爾），本區副判準"),
+    ("tr_west", "out", "雅典", (23.73, 37.98),
+      "鄰國希臘首都，不得塗進土耳其西部"),
+    ("tr_blacksea", "in", "特拉布宗（南郊內陸）", (39.72, 40.82),
+      "特拉比松帝國故都，屬黑海沿岸與本都主判準"),
+    ("tr_blacksea", "in", "阿馬西亞（本都內陸）", (35.83, 40.65),
+      "古本都王國都城，驗證黑海沿岸區覆蓋"),
+    ("tr_blacksea", "out", "安卡拉", (32.86, 39.93),
+      "屬中部安納托利亞高原，不得塗進黑海沿岸"),
+    ("tr_central", "in", "安卡拉", (32.86, 39.93),
+      "土耳其共和國首都，屬中部安納托利亞主判準"),
+    ("tr_central", "in", "孔亞（魯姆塞爾柱都城）", (32.49, 37.87),
+      "塞爾柱魯姆蘇丹國故都，中部安納托利亞副判準"),
+    ("tr_central", "out", "大馬士革", (36.29, 33.51),
+      "鄰國敘利亞首都，不得塗進安納托利亞"),
+    ("tr_east", "in", "迪亞巴克爾", (40.22, 37.91),
+      "上美索不達米亞北緣歷史重鎮，屬東部安納托利亞主判準"),
+    ("tr_east", "in", "埃爾祖魯姆", (41.27, 39.90),
+      "東安納托利亞高原要塞，本區副判準"),
+    ("tr_east", "out", "葉里溫", (44.51, 40.18),
+      "鄰國亞美尼亞首都，不得塗進東部安納托利亞"),
 ]
 
 

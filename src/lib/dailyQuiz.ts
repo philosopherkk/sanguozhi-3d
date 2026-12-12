@@ -208,6 +208,46 @@ export const ERA_CATALOG: CatalogCountry[] = [
       { id: 'mnmodern', label: '獨立與民主轉型', range: '1911–1992' },
     ],
   },
+  {
+    id: 'egypt',
+    label: '埃及',
+    eras: [
+      { id: 'egpharaonic', label: '古王國至新王國', range: '前3100–前1070' },
+      { id: 'egptolemaic', label: '托勒密與羅馬埃及', range: '前332–641' },
+      { id: 'egislamic', label: '法蒂瑪、馬穆魯克與奧斯曼', range: '641–1798' },
+      { id: 'egmodern', label: '現代化與共和國', range: '1798–2011' },
+    ],
+  },
+  {
+    id: 'iran',
+    label: '伊朗',
+    eras: [
+      { id: 'irpersia', label: '阿契美尼德與薩珊波斯', range: '前550–651' },
+      { id: 'irislamic', label: '伊斯蘭化與伊兒汗時代', range: '651–1501' },
+      { id: 'irsafavid', label: '薩非王朝至立憲革命', range: '1501–1925' },
+      { id: 'irmodern', label: '巴列維與伊斯蘭共和國', range: '1925–2000' },
+    ],
+  },
+  {
+    id: 'iraq',
+    label: '伊拉克',
+    eras: [
+      { id: 'iqmesopotamia', label: '蘇美爾、巴比倫與亞述', range: '前3000–前539' },
+      { id: 'iqabbasid', label: '阿拔斯哈里發與巴格達', range: '637–1258' },
+      { id: 'iqottoman', label: '伊兒汗至奧斯曼兩河', range: '1258–1918' },
+      { id: 'iqmodern', label: '王國獨立與現代共和國', range: '1920–2003' },
+    ],
+  },
+  {
+    id: 'turkey',
+    label: '土耳其',
+    eras: [
+      { id: 'trancient', label: '赫梯、安納托利亞與拜占庭', range: '前1600–1071' },
+      { id: 'trseljuk', label: '塞爾柱魯姆與奧斯曼崛起', range: '1071–1453' },
+      { id: 'trottoman', label: '奧斯曼帝國盛衰', range: '1453–1918' },
+      { id: 'trrepublic', label: '土耳其共和國', range: '1919–2000' },
+    ],
+  },
 ]
 
 /** 依時代 id 反查所屬國家與時代資料；查不到回 null。 */

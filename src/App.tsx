@@ -14,8 +14,11 @@ import {
   TopicProvider,
   useTopic,
   type CambodiaEraSlot,
+  type EgyptEraSlot,
   type IndonesiaEraSlot,
   type IndiaEraSlot,
+  type IranEraSlot,
+  type IraqEraSlot,
   type KoreaEraSlot,
   type MalaysiaEraSlot,
   type MongoliaEraSlot,
@@ -23,6 +26,7 @@ import {
   type PhilippinesEraSlot,
   type SingaporeEraSlot,
   type ThailandEraSlot,
+  type TurkeyEraSlot,
   type VietnamEraSlot,
 } from './state/TopicContext'
 import type { JapanDeepDivePack } from './japanEras/deepDiveTypes'
@@ -212,7 +216,11 @@ const COUNTRY_WIKI_URL: Record<
   | 'myanmar'
   | 'cambodia'
   | 'singapore'
-  | 'mongolia',
+  | 'mongolia'
+  | 'egypt'
+  | 'iran'
+  | 'iraq'
+  | 'turkey',
   string
 > = {
   korea: 'https://zh.wikipedia.org/wiki/韓國歷史',
@@ -226,6 +234,10 @@ const COUNTRY_WIKI_URL: Record<
   cambodia: 'https://zh.wikipedia.org/wiki/柬埔寨',
   singapore: 'https://zh.wikipedia.org/wiki/新加坡歷史',
   mongolia: 'https://zh.wikipedia.org/wiki/蒙古歷史',
+  egypt: 'https://zh.wikipedia.org/wiki/埃及歷史',
+  iran: 'https://zh.wikipedia.org/wiki/伊朗歷史',
+  iraq: 'https://zh.wikipedia.org/wiki/伊拉克',
+  turkey: 'https://zh.wikipedia.org/wiki/土耳其',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
@@ -714,6 +726,166 @@ const MnModernApp = lazyPack(() =>
     },
   })),
 )
+const EgPharaonicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/egypt/egpharaonicPack'),
+  ]).then(([app, data]) => ({
+    default: function EgPharaonicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.EG_PHARAONIC_PACK, 'egypt')} />
+    },
+  })),
+)
+const EgPtolemaicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/egypt/egptolemaicPack'),
+  ]).then(([app, data]) => ({
+    default: function EgPtolemaicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.EG_PTOLEMAIC_PACK, 'egypt')} />
+    },
+  })),
+)
+const EgIslamicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/egypt/egislamicPack'),
+  ]).then(([app, data]) => ({
+    default: function EgIslamicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.EG_ISLAMIC_PACK, 'egypt')} />
+    },
+  })),
+)
+const EgModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/egypt/egmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function EgModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.EG_MODERN_PACK, 'egypt')} />
+    },
+  })),
+)
+const IrPersiaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iran/irpersiaPack'),
+  ]).then(([app, data]) => ({
+    default: function IrPersiaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IR_PERSIA_PACK, 'iran')} />
+    },
+  })),
+)
+const IrIslamicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iran/irislamicPack'),
+  ]).then(([app, data]) => ({
+    default: function IrIslamicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IR_ISLAMIC_PACK, 'iran')} />
+    },
+  })),
+)
+const IrSafavidApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iran/irsafavidPack'),
+  ]).then(([app, data]) => ({
+    default: function IrSafavidEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IR_SAFAVID_PACK, 'iran')} />
+    },
+  })),
+)
+const IrModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iran/irmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function IrModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IR_MODERN_PACK, 'iran')} />
+    },
+  })),
+)
+const IqMesopotamiaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iraq/iqmesopotamiaPack'),
+  ]).then(([app, data]) => ({
+    default: function IqMesopotamiaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IQ_MESOPOTAMIA_PACK, 'iraq')} />
+    },
+  })),
+)
+const IqAbbasidApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iraq/iqabbasidPack'),
+  ]).then(([app, data]) => ({
+    default: function IqAbbasidEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IQ_ABBASID_PACK, 'iraq')} />
+    },
+  })),
+)
+const IqOttomanApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iraq/iqottomanPack'),
+  ]).then(([app, data]) => ({
+    default: function IqOttomanEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IQ_OTTOMAN_PACK, 'iraq')} />
+    },
+  })),
+)
+const IqModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/iraq/iqmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function IqModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.IQ_MODERN_PACK, 'iraq')} />
+    },
+  })),
+)
+const TrAncientApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/turkey/trancientPack'),
+  ]).then(([app, data]) => ({
+    default: function TrAncientEra() {
+      return <app.DeepDiveApp pack={countryPack(data.TR_ANCIENT_PACK, 'turkey')} />
+    },
+  })),
+)
+const TrSeljukApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/turkey/trseljukPack'),
+  ]).then(([app, data]) => ({
+    default: function TrSeljukEra() {
+      return <app.DeepDiveApp pack={countryPack(data.TR_SELJUK_PACK, 'turkey')} />
+    },
+  })),
+)
+const TrOttomanApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/turkey/trottomanPack'),
+  ]).then(([app, data]) => ({
+    default: function TrOttomanEra() {
+      return <app.DeepDiveApp pack={countryPack(data.TR_OTTOMAN_PACK, 'turkey')} />
+    },
+  })),
+)
+const TrRepublicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/turkey/trrepublicPack'),
+  ]).then(([app, data]) => ({
+    default: function TrRepublicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.TR_REPUBLIC_PACK, 'turkey')} />
+    },
+  })),
+)
 
 function TopicRoot() {
   const { topic, chinaEra, japanEra, activeEra } = useTopic()
@@ -1121,6 +1293,94 @@ function TopicRoot() {
             break
           case 'mnmodern':
             screen = <MnModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'egypt': {
+        const era = activeEra as EgyptEraSlot
+        switch (era) {
+          case 'egpharaonic':
+            screen = <EgPharaonicApp />
+            break
+          case 'egptolemaic':
+            screen = <EgPtolemaicApp />
+            break
+          case 'egislamic':
+            screen = <EgIslamicApp />
+            break
+          case 'egmodern':
+            screen = <EgModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'iran': {
+        const era = activeEra as IranEraSlot
+        switch (era) {
+          case 'irpersia':
+            screen = <IrPersiaApp />
+            break
+          case 'irislamic':
+            screen = <IrIslamicApp />
+            break
+          case 'irsafavid':
+            screen = <IrSafavidApp />
+            break
+          case 'irmodern':
+            screen = <IrModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'iraq': {
+        const era = activeEra as IraqEraSlot
+        switch (era) {
+          case 'iqmesopotamia':
+            screen = <IqMesopotamiaApp />
+            break
+          case 'iqabbasid':
+            screen = <IqAbbasidApp />
+            break
+          case 'iqottoman':
+            screen = <IqOttomanApp />
+            break
+          case 'iqmodern':
+            screen = <IqModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'turkey': {
+        const era = activeEra as TurkeyEraSlot
+        switch (era) {
+          case 'trancient':
+            screen = <TrAncientApp />
+            break
+          case 'trseljuk':
+            screen = <TrSeljukApp />
+            break
+          case 'trottoman':
+            screen = <TrOttomanApp />
+            break
+          case 'trrepublic':
+            screen = <TrRepublicApp />
             break
           default: {
             const _exhaustive: never = era

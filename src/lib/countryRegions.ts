@@ -36,6 +36,10 @@ const COUNTRY_REGION_MAP: Record<string, CountryRegion> = {
   cambodia: '東南亞',
   singapore: '東南亞',
   mongolia: '東亞',
+  egypt: '西亞與中東',
+  iran: '西亞與中東',
+  iraq: '西亞與中東',
+  turkey: '西亞與中東',
 }
 
 export function regionForCountry(topicId: AppTopic | string): CountryRegion {

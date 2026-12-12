@@ -183,6 +183,34 @@ const MONGOLIA_SLOTS: Slot[] = [
   { id: 'mnmodern', from: 1911, to: 1992 },
 ]
 
+const EGYPT_SLOTS: Slot[] = [
+  { id: 'egpharaonic', from: -3100, to: -1070 },
+  { id: 'egptolemaic', from: -332, to: 641 },
+  { id: 'egislamic', from: 641, to: 1798 },
+  { id: 'egmodern', from: 1798, to: 2011 },
+]
+
+const IRAN_SLOTS: Slot[] = [
+  { id: 'irpersia', from: -550, to: 651 },
+  { id: 'irislamic', from: 651, to: 1501 },
+  { id: 'irsafavid', from: 1501, to: 1925 },
+  { id: 'irmodern', from: 1925, to: 2000 },
+]
+
+const IRAQ_SLOTS: Slot[] = [
+  { id: 'iqmesopotamia', from: -3000, to: -539 },
+  { id: 'iqabbasid', from: 637, to: 1258 },
+  { id: 'iqottoman', from: 1258, to: 1918 },
+  { id: 'iqmodern', from: 1920, to: 2003 },
+]
+
+const TURKEY_SLOTS: Slot[] = [
+  { id: 'trancient', from: -1600, to: 1071 },
+  { id: 'trseljuk', from: 1071, to: 1453 },
+  { id: 'trottoman', from: 1453, to: 1918 },
+  { id: 'trrepublic', from: 1919, to: 2000 },
+]
+
 const ALL_SLOTS = new Map<string, Slot>()
 for (const slot of [
   ...CHINA_SLOTS,
@@ -198,6 +226,10 @@ for (const slot of [
   ...CAMBODIA_SLOTS,
   ...SINGAPORE_SLOTS,
   ...MONGOLIA_SLOTS,
+  ...EGYPT_SLOTS,
+  ...IRAN_SLOTS,
+  ...IRAQ_SLOTS,
+  ...TURKEY_SLOTS,
 ]) {
   ALL_SLOTS.set(slot.id, slot)
 }
@@ -217,6 +249,10 @@ const COUNTRY_SLOT_IDS: Record<string, string[]> = {
   cambodia: CAMBODIA_SLOTS.map((s) => s.id),
   singapore: SINGAPORE_SLOTS.map((s) => s.id),
   mongolia: MONGOLIA_SLOTS.map((s) => s.id),
+  egypt: EGYPT_SLOTS.map((s) => s.id),
+  iran: IRAN_SLOTS.map((s) => s.id),
+  iraq: IRAQ_SLOTS.map((s) => s.id),
+  turkey: TURKEY_SLOTS.map((s) => s.id),
 }
 
 /**
@@ -512,6 +548,22 @@ const TS_IMPORTS: [string, string][] = [
   ['MN_EMPIRE_PACK', 'countries/mongolia/mnempirePack.ts'],
   ['MN_NORTHERN_PACK', 'countries/mongolia/mnnorthernPack.ts'],
   ['MN_MODERN_PACK', 'countries/mongolia/mnmodernPack.ts'],
+  ['EG_PHARAONIC_PACK', 'countries/egypt/egpharaonicPack.ts'],
+  ['EG_PTOLEMAIC_PACK', 'countries/egypt/egptolemaicPack.ts'],
+  ['EG_ISLAMIC_PACK', 'countries/egypt/egislamicPack.ts'],
+  ['EG_MODERN_PACK', 'countries/egypt/egmodernPack.ts'],
+  ['IR_PERSIA_PACK', 'countries/iran/irpersiaPack.ts'],
+  ['IR_ISLAMIC_PACK', 'countries/iran/irislamicPack.ts'],
+  ['IR_SAFAVID_PACK', 'countries/iran/irsafavidPack.ts'],
+  ['IR_MODERN_PACK', 'countries/iran/irmodernPack.ts'],
+  ['IQ_MESOPOTAMIA_PACK', 'countries/iraq/iqmesopotamiaPack.ts'],
+  ['IQ_ABBASID_PACK', 'countries/iraq/iqabbasidPack.ts'],
+  ['IQ_OTTOMAN_PACK', 'countries/iraq/iqottomanPack.ts'],
+  ['IQ_MODERN_PACK', 'countries/iraq/iqmodernPack.ts'],
+  ['TR_ANCIENT_PACK', 'countries/turkey/trancientPack.ts'],
+  ['TR_SELJUK_PACK', 'countries/turkey/trseljukPack.ts'],
+  ['TR_OTTOMAN_PACK', 'countries/turkey/trottomanPack.ts'],
+  ['TR_REPUBLIC_PACK', 'countries/turkey/trrepublicPack.ts'],
 ]
 
 async function loadTsData(): Promise<Record<string, unknown>> {

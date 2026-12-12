@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { announceTimeline, readTimelineFromUrl } from '../lib/timelineUrl'
 
-/** 頂欄十三國。中國＝三國志深潛；日本＝戰國深潛；韓國、泰國、越南、馬來西亞、菲律賓、印尼、印度、緬甸、柬埔寨、新加坡、蒙古＝時代深潛。 */
+/** 頂欄十七國。中國＝三國志深潛；日本＝戰國深潛；其餘十五國＝時代深潛。 */
 export type AppTopic =
   | 'china'
   | 'japan'
@@ -24,6 +24,10 @@ export type AppTopic =
   | 'cambodia'
   | 'singapore'
   | 'mongolia'
+  | 'egypt'
+  | 'iran'
+  | 'iraq'
+  | 'turkey'
 
 export interface TopicMeta {
   id: AppTopic
@@ -45,6 +49,10 @@ export const TOPIC_META: TopicMeta[] = [
   { id: 'cambodia', label: '柬埔寨', range: '100–2000' },
   { id: 'singapore', label: '新加坡', range: '1299–2000' },
   { id: 'mongolia', label: '蒙古', range: '前209–1992' },
+  { id: 'egypt', label: '埃及', range: '前3100–2011' },
+  { id: 'iran', label: '伊朗', range: '前550–2000' },
+  { id: 'iraq', label: '伊拉克', range: '前3000–2003' },
+  { id: 'turkey', label: '土耳其', range: '前1600–2000' },
 ]
 
 export type ChinaEraSlot =
@@ -129,6 +137,26 @@ export type MongoliaEraSlot =
   | 'mnempire'
   | 'mnnorthern'
   | 'mnmodern'
+export type EgyptEraSlot =
+  | 'egpharaonic'
+  | 'egptolemaic'
+  | 'egislamic'
+  | 'egmodern'
+export type IranEraSlot =
+  | 'irpersia'
+  | 'irislamic'
+  | 'irsafavid'
+  | 'irmodern'
+export type IraqEraSlot =
+  | 'iqmesopotamia'
+  | 'iqabbasid'
+  | 'iqottoman'
+  | 'iqmodern'
+export type TurkeyEraSlot =
+  | 'trancient'
+  | 'trseljuk'
+  | 'trottoman'
+  | 'trrepublic'
 
 export interface EraSlotMeta<T extends string> {
   id: T
@@ -259,7 +287,39 @@ export const MONGOLIA_ERA_SLOTS: EraSlotMeta<MongoliaEraSlot>[] = [
   { id: 'mnmodern', label: '獨立與民主轉型', range: '1911–1992' },
 ]
 
-/** 十三國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
+/** 埃及四期：年界與 src/countries/egypt/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const EGYPT_ERA_SLOTS: EraSlotMeta<EgyptEraSlot>[] = [
+  { id: 'egpharaonic', label: '古王國至新王國', range: '前3100–前1070' },
+  { id: 'egptolemaic', label: '托勒密與羅馬埃及', range: '前332–641' },
+  { id: 'egislamic', label: '法蒂瑪、馬穆魯克與奧斯曼', range: '641–1798' },
+  { id: 'egmodern', label: '現代化與共和國', range: '1798–2011' },
+]
+
+/** 伊朗四期：年界與 src/countries/iran/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const IRAN_ERA_SLOTS: EraSlotMeta<IranEraSlot>[] = [
+  { id: 'irpersia', label: '阿契美尼德與薩珊波斯', range: '前550–651' },
+  { id: 'irislamic', label: '伊斯蘭化與伊兒汗時代', range: '651–1501' },
+  { id: 'irsafavid', label: '薩非王朝至立憲革命', range: '1501–1925' },
+  { id: 'irmodern', label: '巴列維與伊斯蘭共和國', range: '1925–2000' },
+]
+
+/** 伊拉克四期：年界與 src/countries/iraq/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const IRAQ_ERA_SLOTS: EraSlotMeta<IraqEraSlot>[] = [
+  { id: 'iqmesopotamia', label: '蘇美爾、巴比倫與亞述', range: '前3000–前539' },
+  { id: 'iqabbasid', label: '阿拔斯哈里發與巴格達', range: '637–1258' },
+  { id: 'iqottoman', label: '伊兒汗至奧斯曼兩河', range: '1258–1918' },
+  { id: 'iqmodern', label: '王國獨立與現代共和國', range: '1920–2003' },
+]
+
+/** 土耳其四期：年界與 src/countries/turkey/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const TURKEY_ERA_SLOTS: EraSlotMeta<TurkeyEraSlot>[] = [
+  { id: 'trancient', label: '赫梯、安納托利亞與拜占庭', range: '前1600–1071' },
+  { id: 'trseljuk', label: '塞爾柱魯姆與奧斯曼崛起', range: '1071–1453' },
+  { id: 'trottoman', label: '奧斯曼帝國盛衰', range: '1453–1918' },
+  { id: 'trrepublic', label: '土耳其共和國', range: '1919–2000' },
+]
+
+/** 十七國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
 export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   china: CHINA_ERA_SLOTS,
   japan: JAPAN_ERA_SLOTS,
@@ -274,6 +334,10 @@ export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   cambodia: CAMBODIA_ERA_SLOTS,
   singapore: SINGAPORE_ERA_SLOTS,
   mongolia: MONGOLIA_ERA_SLOTS,
+  egypt: EGYPT_ERA_SLOTS,
+  iran: IRAN_ERA_SLOTS,
+  iraq: IRAQ_ERA_SLOTS,
+  turkey: TURKEY_ERA_SLOTS,
 }
 
 export function eraSlotsForTopic(topic: AppTopic): EraSlotMeta<string>[] {
@@ -307,6 +371,10 @@ const DEFAULT_ERA: Record<AppTopic, string> = {
   cambodia: 'khfunan',
   singapore: 'sgtemasek',
   mongolia: 'mnsteppe',
+  egypt: 'egpharaonic',
+  iran: 'irpersia',
+  iraq: 'iqmesopotamia',
+  turkey: 'trancient',
 }
 
 interface TopicContextValue {

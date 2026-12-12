@@ -689,6 +689,22 @@ for (const [label, dir, file] of [
   ['蒙古·大蒙古國', 'countries/mongolia', 'mnempirePack.ts'],
   ['蒙古·北元與喀爾喀', 'countries/mongolia', 'mnnorthernPack.ts'],
   ['蒙古·獨立與民主轉型', 'countries/mongolia', 'mnmodernPack.ts'],
+  ['埃及·古王國至新王國', 'countries/egypt', 'egpharaonicPack.ts'],
+  ['埃及·托勒密與羅馬埃及', 'countries/egypt', 'egptolemaicPack.ts'],
+  ['埃及·法蒂瑪、馬穆魯克與奧斯曼', 'countries/egypt', 'egislamicPack.ts'],
+  ['埃及·現代化與共和國', 'countries/egypt', 'egmodernPack.ts'],
+  ['伊朗·阿契美尼德與薩珊波斯', 'countries/iran', 'irpersiaPack.ts'],
+  ['伊朗·伊斯蘭化與伊兒汗時代', 'countries/iran', 'irislamicPack.ts'],
+  ['伊朗·薩非王朝至立憲革命', 'countries/iran', 'irsafavidPack.ts'],
+  ['伊朗·巴列維與伊斯蘭共和國', 'countries/iran', 'irmodernPack.ts'],
+  ['伊拉克·蘇美爾、巴比倫與亞述', 'countries/iraq', 'iqmesopotamiaPack.ts'],
+  ['伊拉克·阿拔斯哈里發與巴格達', 'countries/iraq', 'iqabbasidPack.ts'],
+  ['伊拉克·伊兒汗至奧斯曼兩河', 'countries/iraq', 'iqottomanPack.ts'],
+  ['伊拉克·王國獨立與現代共和國', 'countries/iraq', 'iqmodernPack.ts'],
+  ['土耳其·赫梯、安納托利亞與拜占庭', 'countries/turkey', 'trancientPack.ts'],
+  ['土耳其·塞爾柱魯姆與奧斯曼崛起', 'countries/turkey', 'trseljukPack.ts'],
+  ['土耳其·奧斯曼帝國盛衰', 'countries/turkey', 'trottomanPack.ts'],
+  ['土耳其·土耳其共和國', 'countries/turkey', 'trrepublicPack.ts'],
 ]) packSlot(label, dir, file)
 
 /** 獨立槽（冇 pack 物件）：周、秦漢、三國、平安、幕末、戰國 */

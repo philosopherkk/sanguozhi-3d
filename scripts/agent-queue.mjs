@@ -39,7 +39,7 @@ const head = (s, n) => s.split('\n').slice(0, n).join('\n')
  *  預設跑全部。包清單由目錄掃出來——寫死名單就會有「包已上線、佇列從未見過」。 */
 const COUNTRY_ARG = process.argv.find((x) => x.startsWith('--country='))
 const COUNTRY_ONLY = COUNTRY_ARG ? COUNTRY_ARG.slice('--country='.length) : null
-const COUNTRIES = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia'].filter(
+const COUNTRIES = ['korea', 'thailand', 'vietnam', 'malaysia', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia', 'egypt', 'iran', 'iraq', 'turkey'].filter(
   (c) => !COUNTRY_ONLY || c === COUNTRY_ONLY,
 )
 

@@ -108,6 +108,23 @@ const ERA_FILES = {
   mnempire: ['src/countries/mongolia/mnempirePack.ts'],
   mnnorthern: ['src/countries/mongolia/mnnorthernPack.ts'],
   mnmodern: ['src/countries/mongolia/mnmodernPack.ts'],
+  // 2026-12-12：埃及、伊朗、伊拉克、土耳其 16 槽，同樣先登記鍵。
+  egpharaonic: ['src/countries/egypt/egpharaonicPack.ts'],
+  egptolemaic: ['src/countries/egypt/egptolemaicPack.ts'],
+  egislamic: ['src/countries/egypt/egislamicPack.ts'],
+  egmodern: ['src/countries/egypt/egmodernPack.ts'],
+  irpersia: ['src/countries/iran/irpersiaPack.ts'],
+  irislamic: ['src/countries/iran/irislamicPack.ts'],
+  irsafavid: ['src/countries/iran/irsafavidPack.ts'],
+  irmodern: ['src/countries/iran/irmodernPack.ts'],
+  iqmesopotamia: ['src/countries/iraq/iqmesopotamiaPack.ts'],
+  iqabbasid: ['src/countries/iraq/iqabbasidPack.ts'],
+  iqottoman: ['src/countries/iraq/iqottomanPack.ts'],
+  iqmodern: ['src/countries/iraq/iqmodernPack.ts'],
+  trancient: ['src/countries/turkey/trancientPack.ts'],
+  trseljuk: ['src/countries/turkey/trseljukPack.ts'],
+  trottoman: ['src/countries/turkey/trottomanPack.ts'],
+  trrepublic: ['src/countries/turkey/trrepublicPack.ts'],
 }
 const DEPTH = 'src/imperial/data/depth.ts'
 const DEPTH_SECTION = {
@@ -168,6 +185,22 @@ const ELEVEN_COUNTRY_ERAS = new Set([
   'mnempire',
   'mnnorthern',
   'mnmodern',
+  'egpharaonic',
+  'egptolemaic',
+  'egislamic',
+  'egmodern',
+  'irpersia',
+  'irislamic',
+  'irsafavid',
+  'irmodern',
+  'iqmesopotamia',
+  'iqabbasid',
+  'iqottoman',
+  'iqmodern',
+  'trancient',
+  'trseljuk',
+  'trottoman',
+  'trrepublic',
 ])
 
 /** 授權與署名的判定口徑在 portrait_license.mjs（閘門與產生器共用一份）。 */

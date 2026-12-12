@@ -138,6 +138,26 @@ const RESPONSIVE_LAYER_ERAS = new Set([
   'mnempire',
   'mnnorthern',
   'mnmodern',
+  // 埃及
+  'egpharaonic',
+  'egptolemaic',
+  'egislamic',
+  'egmodern',
+  // 伊朗
+  'irpersia',
+  'irislamic',
+  'irsafavid',
+  'irmodern',
+  // 伊拉克
+  'iqmesopotamia',
+  'iqabbasid',
+  'iqottoman',
+  'iqmodern',
+  // 土耳其
+  'trancient',
+  'trseljuk',
+  'trottoman',
+  'trrepublic',
 ])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -174,6 +194,10 @@ function eraList() {
     ...grab('CAMBODIA_ERA_SLOTS').map((e) => [e, 'cambodia']),
     ...grab('SINGAPORE_ERA_SLOTS').map((e) => [e, 'singapore']),
     ...grab('MONGOLIA_ERA_SLOTS').map((e) => [e, 'mongolia']),
+    ...grab('EGYPT_ERA_SLOTS').map((e) => [e, 'egypt']),
+    ...grab('IRAN_ERA_SLOTS').map((e) => [e, 'iran']),
+    ...grab('IRAQ_ERA_SLOTS').map((e) => [e, 'iraq']),
+    ...grab('TURKEY_ERA_SLOTS').map((e) => [e, 'turkey']),
   ]
 }
 
