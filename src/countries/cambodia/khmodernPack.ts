@@ -18,6 +18,7 @@ const F = {
   khmer: '高棉共和國',
   kr: '紅色高棉',
   cambodia: '柬埔寨',
+  vietnam: '越南',
 } as const
 
 const DETAILS: Record<string, EraDetail> = {
@@ -209,6 +210,28 @@ const ROUTES: MarchRoute[] = [
       '東趨詩梳風之孔道示意，非實錄之日程與駐地。',
     points: [P(103.2, 13.1), P(103.55, 13.25), P(103.86, 13.36)],
   },
+  {
+    id: 'kh4-1979-vietnam-land',
+    name: '越軍攻略金邊線',
+    year: 1979,
+    faction: F.vietnam,
+    kind: 'land',
+    source:
+      '據《柬埔寨史》與越軍入柬之通說；通說整理，非逐字引文。' +
+      '此線取越軍自越柬邊境趨金邊之孔道示意，非實錄之日程與駐地。',
+    points: [P(106.7, 10.78), P(106.0, 11.0), P(105.3, 11.3), P(104.92, 11.56)],
+  },
+  {
+    id: 'kh4-1979-retreat',
+    name: '赤柬殘部退守泰柬邊境線',
+    year: 1979,
+    faction: F.kr,
+    kind: 'land',
+    source:
+      '據《柬埔寨史》與赤柬殘部退守泰柬邊境之通說；通說整理，非逐字引文。' +
+      '此線取金邊失守後殘部西北退卻之向示意，非實錄之日程與駐地。',
+    points: [P(104.92, 11.56), P(103.9, 12.5), P(102.98, 13.6), P(102.62, 12.9)],
+  },
 ]
 
 export const KH_MODERN_PACK: JapanDeepDivePack = {
@@ -234,6 +257,7 @@ export const KH_MODERN_PACK: JapanDeepDivePack = {
     { id: F.khmer, name: F.khmer, color: '#7a5318', activeFrom: 1970, activeTo: 1975, source: '《柬埔寨史》；通說整理，非逐字引文。' },
     { id: F.kr, name: F.kr, color: '#4e5d3a', activeFrom: 1975, activeTo: 1979, source: '《柬埔寨史》；通說整理，非逐字引文。' },
     { id: F.cambodia, name: F.cambodia, color: '#5a3d7a', activeFrom: 1979, activeTo: 2000, source: '《柬埔寨史》；通說整理，非逐字引文。' },
+    { id: F.vietnam, name: F.vietnam, color: '#2f5d8a', activeFrom: 1979, activeTo: 1979, source: '《柬埔寨史》；通說整理，非逐字引文。' },
   ],
   keyYears: [1953, 1970, 1975, 1991],
   territoryByYear: {

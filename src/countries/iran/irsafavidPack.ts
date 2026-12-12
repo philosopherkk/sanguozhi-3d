@@ -112,6 +112,32 @@ const ROUTES: MarchRoute[] = [
       P(51.67, 32.65), P(53.39, 35.57), P(54.34, 36.17), P(57.68, 36.21), P(59.61, 36.30),
     ],
   },
+  {
+    id: 'ir4-1906-constitutional-axis',
+    name: '立憲運動庫姆—德黑蘭路線（示意）',
+    year: 1906,
+    faction: F.constitutional,
+    kind: 'land',
+    source:
+      '據《伊朗立憲憲法》與本卡之通說：一九〇六年庫姆等聖城宗教學者集體抗議，' +
+      '穆扎法爾丁沙被迫簽署立憲敕令；通說整理，非逐字引文。陸上之點皆在陸地。',
+    points: [
+      P(50.88, 34.64), P(51.15, 35.15), P(51.39, 35.69),
+    ],
+  },
+  {
+    id: 'ir4-1909-tabriz-restore',
+    name: '立憲派大不里士起兵光復德黑蘭路線（示意）',
+    year: 1909,
+    faction: F.constitutional,
+    kind: 'land',
+    source:
+      '據《伊朗立憲憲法》與本卡之通說：大不里士薩塔爾汗與巴赫蒂亞里部族起兵反攻，' +
+      '一九〇九年光復德黑蘭恢復憲政；通說整理，非逐字引文。陸上之點皆在陸地。',
+    points: [
+      P(46.29, 38.08), P(48.48, 36.67), P(50.00, 36.27), P(51.39, 35.69),
+    ],
+  },
 ]
 
 export const IR_SAFAVID_PACK: JapanDeepDivePack = {
