@@ -40,7 +40,9 @@ const optNum = (name) => {
 const minEvents = optNum('--min-events')
 const minPeople = optNum('--min-people')
 const minRoutes = optNum('--min-routes')
-const noWiki = args.includes('--no-wiki')
+// 批次複驗（plan_verify.mjs）設 COUNTRY_CHECK_NO_WIKI=1：gate-ci 已另跑完整 audit:wiki-links，
+// 避免數百條 ☑ 逐一重覆打維基 API 觸發限流與逾時。單獨手跑仍預設驗維基連結。
+const noWiki = args.includes('--no-wiki') || process.env.COUNTRY_CHECK_NO_WIKI === '1'
 const target = args.find((a) => !a.startsWith('--'))
 
 // --- selftest --------------------------------------------------------------------

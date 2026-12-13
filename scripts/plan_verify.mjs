@@ -41,7 +41,26 @@ const ONLY = (() => {
   return a ? a.slice(7) : null
 })();
 const VERBOSE = process.argv.includes('--verbose')
+const WITH_WIKI = process.argv.includes('--with-wiki')
 const TIMEOUT = 180_000
+const CHILD_ENV = WITH_WIKI
+  ? process.env
+  : { ...process.env, COUNTRY_CHECK_NO_WIKI: '1' }
+
+/**
+ * 純「&&」串聯且不含管線／重導向／變數展開／子殼層的唯讀指令，可安全拆成子指令並於單次執行內快取。
+ * 同一份工作樹在 plan_verify 期間不會被改寫（MUTATING 已擋掉），故重複的
+ * `country_check.mjs <同檔>` 或 `check_route_landmarks.py` 只跑一次即可，免得數百條 ☑ 耗時數十分鐘。
+ */
+const UNSAFE_SHELL_META = /[|;<>()`$\\"\n]/
+function splitAndChain(cmd) {
+  if (UNSAFE_SHELL_META.test(cmd)) return [cmd]
+  const parts = cmd
+    .split(/\s+&&\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+  return parts.length ? parts : [cmd]
+}
 
 /** 會改倉庫／帳本的旗標：這種驗收不可以在 CI 跑 */
 const MUTATING = [/--mark\b/, /--apply\b/, /--fix\b/, /\bsed\s+-i\b/, /--write\b/]
@@ -206,7 +225,9 @@ for (const file of planFiles()) {
 let pass = 0
 let fail = 0
 let skip = 0
+let cacheHits = 0
 const failures = []
+const subCmdCache = new Map()
 console.log(`工作單複驗 —— ${planFiles().length} 個計畫檔、${rows.length} 條 ☑（☐ 不跑）`)
 for (const r of rows) {
   const tag = `${r.file}:${r.line}`
@@ -225,19 +246,37 @@ for (const r of rows) {
     console.log(`  ⊘ ${tag} 驗收會叫回閘門本身（自我遞迴），要改寫該行\n      ${r.what}`)
     continue
   }
-  let ok = false
+  let ok = true
   let out = ''
-  try {
-    out = execFileSync('/bin/bash', ['-c', r.cmd], {
-      cwd: ROOT,
-      encoding: 'utf8',
-      timeout: TIMEOUT,
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
-    ok = true
-  } catch (e) {
-    out = (e.stdout || '') + (e.stderr || '')
-    if (e.code === 'ETIMEDOUT') out += `\n（逾時 ${TIMEOUT / 1000}s）`
+  const parts = splitAndChain(r.cmd)
+  for (const part of parts) {
+    let res = subCmdCache.get(part)
+    if (res) {
+      cacheHits++
+    } else {
+      let partOk = false
+      let partOut = ''
+      try {
+        partOut = execFileSync('/bin/bash', ['-c', part], {
+          cwd: ROOT,
+          env: CHILD_ENV,
+          encoding: 'utf8',
+          timeout: TIMEOUT,
+          stdio: ['ignore', 'pipe', 'pipe'],
+        })
+        partOk = true
+      } catch (e) {
+        partOut = (e.stdout || '') + (e.stderr || '')
+        if (e.code === 'ETIMEDOUT') partOut += `\n（逾時 ${TIMEOUT / 1000}s）`
+      }
+      res = { ok: partOk, out: partOut }
+      subCmdCache.set(part, res)
+    }
+    if (res.out) out += (out ? '\n' : '') + res.out
+    if (!res.ok) {
+      ok = false
+      break
+    }
   }
   if (ok) {
     pass++
@@ -268,6 +307,7 @@ const pending = planFiles().reduce(
   (n, f) => n + readFileSync(f, 'utf8').split('\n').filter((l) => /^☐/.test(l)).length,
   0,
 )
+if (cacheHits) console.log(`\n（同樹去重命中 ${cacheHits} 次，實跑唯讀子指令 ${subCmdCache.size} 條）`)
 console.log(`\n=== 通過 ${pass}｜失敗 ${fail}｜跳過 ${skip}｜未完成 ☐ ${pending}`)
 if (fail) console.log('工作單複驗 — 失敗')
 else console.log('工作單複驗 — 全部通過')
