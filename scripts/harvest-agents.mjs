@@ -2036,6 +2036,16 @@ const markers = shOrEmpty(['grep', '-I', '-n', '-E', '^<{7}|^>{7}', 'HEAD', '--'
 if (markers) die('合併樹殘留衝突標記：\n' + markers.slice(0, 2000))
 
 if (!existsSync(join(HARVEST, 'node_modules'))) symlinkSync(join(MAIN, 'node_modules'), join(HARVEST, 'node_modules'), 'dir')
+console.log('跑型別檢查 npx tsc -b…')
+beat()
+const tc = spawnSync('npx', ['tsc', '-b'], { cwd: HARVEST, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+beat()
+if (tc.status !== 0) {
+  const tcOut = (tc.stdout || '') + (tc.stderr || '')
+  console.error('✗ 合併樹型別檢查（tsc -b）未過，拒絕推分支。摘要：')
+  console.error(tcOut.split('\n').filter(Boolean).slice(-25).join('\n'))
+  process.exit(2)
+}
 console.log('跑完整閘門 npm run gates（數分鐘）…')
 beat() // 閘門是唯一會超過心跳間距的步驟：進出各刷新一次
 const g = spawnSync('npm', ['run', 'gates'], { cwd: HARVEST, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024 })
@@ -2076,16 +2086,35 @@ const body = [
   '下次想一次做完（鎖從頭握到尾、不給 `:10` 的排程插隊）：`node scripts/harvest-agents.mjs --apply --and-land`。',
 ].join('\n')
 
-sh(['push', '-q', '-u', 'origin', prBranch])
+// 同日重建重跑時遠端 harvest/<date> 已有舊分支：用 --force-with-lease 安全覆寫，免被 non-fast-forward 擋下。
+sh(['push', '-q', '--force-with-lease', '-u', 'origin', prBranch], HARVEST)
 const file = join(tmpdir(), `harvest-${date}.md`)
 writeFileSync(file, body.replace('{{PR}}', '（開好 PR 後以 --land 編號取代）'))
-// `gh pr create` 沒有 --json（實測 gh 2.106），成功時 stdout 只有新建 PR 的 URL
-const url = gh(['pr', 'create', '--base', 'main', '--head', prBranch, '--title', `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`, '--body-file', file]).trim()
-const num = url.split('/').pop()
-// 內文要寫上自己的 PR 編號，故開好 PR 後改寫一次（先寫檔再 edit，避免引號滲入 shell）
-writeFileSync(file, body.replace('{{PR}}', num))
-gh(['pr', 'edit', num, '--body-file', file])
-console.log(`\n已開 PR #${num}：${url}`)
+const title = `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`
+// 若同日 PR 尚開，直接更新標題與內文而非重開失敗；否則新建 PR。
+let existing = []
+try {
+  existing = JSON.parse(gh(['pr', 'list', '--head', prBranch, '--state', 'open', '--json', 'number,url']) || '[]')
+} catch {
+  existing = []
+}
+let num
+let url
+if (existing.length > 0) {
+  num = String(existing[0].number)
+  url = String(existing[0].url)
+  writeFileSync(file, body.replace('{{PR}}', num))
+  gh(['pr', 'edit', num, '--title', title, '--body-file', file])
+  console.log(`\n已更新既有 PR #${num}：${url}`)
+} else {
+  // `gh pr create` 沒有 --json（實測 gh 2.106），成功時 stdout 只有新建 PR 的 URL
+  url = gh(['pr', 'create', '--base', 'main', '--head', prBranch, '--title', title, '--body-file', file]).trim()
+  num = url.split('/').pop()
+  // 內文要寫上自己的 PR 編號，故開好 PR 後改寫一次（先寫檔再 edit，避免引號滲入 shell）
+  writeFileSync(file, body.replace('{{PR}}', num))
+  gh(['pr', 'edit', num, '--body-file', file])
+  console.log(`\n已開 PR #${num}：${url}`)
+}
 if (!AND_LAND) {
   console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
   console.log('⚠ 本進程一退出就放手，到 --land 之間排程可能插隊開工；一次做完請加 --and-land')
