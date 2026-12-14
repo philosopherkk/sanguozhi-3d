@@ -363,11 +363,11 @@ const events: EraEvent[] = [
     source: '陸軍省『明治三十七八年戰史』；日本海海戰研究通說',
   },
   {
-    id: 'mj-1905-portsmouth', year: 1905, title: '波特斯茅斯條約',
+    id: 'mj-1905-portsmouth', year: 1905, critical: true, title: '波特斯茅斯條約',
     desc: '1905年9月5日，在小村壽太郎與羅斯福調停下簽訂：日本取得樺太北緯50度以南、關東州租借權、南滿鐵支線與朝鮮半島的優越權，無賠款。國內不滿引發日比谷燒打事件。',
     factions: [F.jp], location: '波特斯茅斯（美國）', type: 'politics',
     source: '『明治條約集』；日本外交史通說',
-    note: '條約移轉租借地與鐵路權益，於本槽地圖無政權出現或退出，非關鍵事變，不標 critical；其後設置別見後續條。',
+    note: '本槽 territoryByYear 之1905幀較1895幀新增樺太南部、關東州租借地與朝鮮半島（優越權示意）三區之色塊，色塊因條約生效而改，屬關鍵年，故標 critical；其後設置別見後續條。',
   },
   {
     id: 'mj-1910-korea', year: 1910, critical: true, title: '朝鮮合併',

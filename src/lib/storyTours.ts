@@ -580,6 +580,298 @@ export const STORY_TOURS: readonly StoryTour[] = [
       },
     ],
   },
+  {
+    id: 'crescent-to-nile-antiquity',
+    title: '兩河與尼羅：古代王國之興替',
+    subtitle:
+      '從蘇美爾城邦之興、上下埃及之統，經漢摩拉比之法典與卡迭石之和約，至阿契美尼德大帝國與托勒密王朝：肥沃月彎與尼羅河流域古代帝國之興替，以羅馬併吞埃及為其終。',
+    themeTag: '古代王國時代',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egpharaonic',
+        year: -3100,
+        eventId: 'eg1-m3100',
+        headline: '上下埃及統一',
+        narration:
+          '約前三一〇〇年，南方君長兼併三角洲諸邦，定都白城孟菲斯，法老兼戴雙冠。上下埃及由此統一，第一王朝建立，中央統治體制延續三千年。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqmesopotamia',
+        year: -3000,
+        eventId: 'iq-m3000',
+        headline: '蘇美爾城邦興起',
+        narration:
+          '約前三〇〇〇年，下美索不達米亞進入早王朝時代，烏魯克、烏爾、拉格什、基什等城邦相繼興起，神廟成為經濟與祭祀中心。楔形文字漸用於行政記錄，蘇美爾城邦時代由此肇始。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqmesopotamia',
+        year: -1760,
+        eventId: 'iq-m1760',
+        headline: '漢摩拉比一統兩河',
+        narration:
+          '約前一七六〇年前後，古巴比倫王漢摩拉比先後吞併拉爾薩、埃什努納與馬里，一統兩河沖積平原。其後立玄武岩碑，頒行成文法典，兩河之地由城邦之爭轉入統一王國之治。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egpharaonic',
+        year: -1274,
+        eventId: 'eg1-m1274',
+        headline: '卡迭石之役與和約',
+        narration:
+          '前一二七四年，新王國軍團北上敘利亞，與赫梯激戰於奧龍特斯河畔，戰局僵持數載。兩方終和，所締和約為史上最早留存條文之雙邊國際和約。',
+      },
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: -550,
+        eventId: 'ir-m550',
+        headline: '居魯士建阿契美尼德帝國',
+        narration:
+          '安善王居魯士二世推翻米底宗主並整合伊朗高原，繼而西併呂底亞與巴比倫，締造橫跨西亞的首個波斯大帝國。阿契美尼德王統於是立，西亞之地入於大帝國之治。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egptolemaic',
+        year: -305,
+        eventId: 'eg2-m305',
+        headline: '托勒密王朝肇立',
+        narration:
+          '約前三〇五年，托勒密一世正式稱王，以亞歷山大城為都，建托勒密王朝。王朝興繆斯神廟與圖書館，埃及遂入希臘化之世。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egptolemaic',
+        year: -30,
+        eventId: 'eg2-m30',
+        headline: '羅馬併吞埃及',
+        narration:
+          '前三〇年，屋大維軍團攻佔亞歷山大城，克麗奧佩脫拉七世自盡，托勒密王朝遂亡。埃及成為羅馬元首直轄之核心糧倉行省，古代埃及之運於是終結。',
+      },
+    ],
+  },
+  {
+    id: 'islamic-golden-age-corridor',
+    title: '巴格達與學術走廊：伊斯蘭時代知識之興替',
+    subtitle:
+      '以阿拔斯帝都巴格達與智慧宮為軸，串聯兩河、波斯與埃及之學術、翻譯與天文曆算：自兩河入伊斯蘭時代，經翻譯運動之盛，至旭烈兀破城而學術遷於馬拉蓋。',
+    themeTag: '伊斯蘭學術時代',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 637,
+        eventId: 'iq-637',
+        headline: '兩河入伊斯蘭時代',
+        narration:
+          '六三七年，阿拉伯軍攻略薩珊冬季都城泰西封，伊嗣俟三世東走，薩珊王朝遂亡。兩河入於正統哈里發國，西亞之伊斯蘭化由此起。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 641,
+        eventId: 'eg3-641',
+        headline: '阿拉伯軍定埃及',
+        narration:
+          '六四一年，阿姆魯・伊本・阿斯克入埃及，營建福斯塔特，並與拜占庭簽約而接收亞歷山大城。埃及入於伊斯蘭時代，尼羅河流域遂為伊斯蘭政權之一部。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 762,
+        eventId: 'iq-762',
+        headline: '曼蘇爾營建巴格達',
+        narration:
+          '七六二年，哈里發曼蘇爾擇定底格里斯河西岸動工，營建巴格達圓城，四門通達四方。兩河重躍為歐亞政治與商貿之核心，阿拔斯帝都由此奠定。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 830,
+        eventId: 'iq-830',
+        headline: '馬蒙興智慧宮',
+        narration:
+          '約八三〇年，哈里發馬蒙擴建巴格達智慧宮，彙集多族群學者，系統譯注希臘、波斯與印度之典籍。代數、天文與醫學由是躍進，翻譯運動於是大盛。',
+      },
+      {
+        topic: 'iran',
+        era: 'irislamic',
+        year: 875,
+        eventId: 'ir-875',
+        headline: '薩曼王朝與波斯語復興',
+        narration:
+          '波斯貴族薩曼家族獲阿拔斯哈里發正式敕封並統轄東部重鎮，推行新波斯語文學與史學著述。新波斯語之文學與史學由是而興，民族文化復興之基遂奠。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 1258,
+        eventId: 'iq-1258',
+        headline: '蒙古破巴格達',
+        narration:
+          '一二五八年二月，蒙古西征軍破巴格達城，處決末代哈里發穆斯台爾綏木，延續逾五百年之巴格達阿拔斯政權就此終結。西亞之政樞雖毀，學術之勢未隨以亡。',
+      },
+      {
+        topic: 'iran',
+        era: 'irislamic',
+        year: 1259,
+        eventId: 'ir-1259',
+        headline: '馬拉蓋天文臺',
+        narration:
+          '一二五九年，旭烈兀於馬拉蓋建天文臺，延納西爾丁・圖西主之，四方治曆算之學者並集。《伊兒汗曆表》由是成書，西亞學術復盛。',
+      },
+    ],
+  },
+  {
+    id: 'ottoman-safavid-mamluk',
+    title: '奧斯曼、薩非與馬穆魯克：西亞三強之角力',
+    subtitle:
+      '追蹤馬穆魯克蘇丹國、薩非王朝與奧斯曼帝國之興亡：自馬穆魯克建國、薩非崛起，經查爾迪蘭之役、馬穆魯克之亡，至祖哈卜條約定兩河之界。',
+    themeTag: '近世西亞',
+    durationLabel: '8 站 · 緩讀約十六分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 1250,
+        eventId: 'eg3-1250',
+        headline: '馬穆魯克蘇丹國建立',
+        narration:
+          '一二五〇年，埃及巴哈里馬穆魯克軍刺殺阿尤布蘇丹土蘭沙阿，馬穆魯克蘇丹國由此建立。馬穆魯克政權崛起於埃及，其後阻蒙古西漸於阿音札魯特。',
+      },
+      {
+        topic: 'iran',
+        era: 'irsafavid',
+        year: 1501,
+        eventId: 'ir-1501',
+        headline: '薩非王朝建立',
+        narration:
+          '一五〇一年，薩非教團領袖伊斯瑪儀擊敗白羊王朝，於大不里士稱王，確立十二伊瑪目什葉派為國教。薩非王朝由此興起，近代伊朗之版圖與認同因之一變。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trottoman',
+        year: 1514,
+        eventId: 'tr-1514',
+        headline: '查爾迪蘭之役',
+        narration:
+          '一五一四年，塞利姆一世破伊斯瑪儀一世於查爾迪蘭，東安納托利亞入奧斯曼版圖，白羊王朝與東部諸部之勢因衰。奧斯曼與薩非之爭由此開局，而奧斯曼與馬穆魯克之決戰亦將至。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 1516,
+        eventId: 'eg3-1516',
+        headline: '馬爾吉達比克之役',
+        narration:
+          '一五一六年秋，奧斯曼塞利姆一世大破馬穆魯克軍於馬爾吉達比克，敘利亞北境因亡。馬穆魯克蘇丹國喪失敘利亞，其與奧斯曼之爭遂入決戰之局。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trottoman',
+        year: 1517,
+        eventId: 'tr-1517',
+        headline: '奧斯曼滅馬穆魯克',
+        narration:
+          '塞利姆一世西征滅馬穆魯克蘇丹國，埃及、漢志與兩聖城入奧斯曼版圖。馬穆魯克既亡，西亞之爭遂專為奧斯曼與薩非相持之局，西亞共主之局由是改觀。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqottoman',
+        year: 1534,
+        eventId: 'iq-1534',
+        headline: '蘇萊曼攻克巴格達',
+        narration:
+          '一五三四年十一月，奧斯曼蘇萊曼一世親征越山，攻取巴格達並招撫巴斯拉，結束薩非短期統治。兩河入於奧斯曼行省之制，兩河行省基業由此奠定。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqottoman',
+        year: 1623,
+        eventId: 'iq-1623',
+        headline: '阿拔斯一世重奪巴格達',
+        narration:
+          '一六二三年，奧斯曼宮廷動亂、巴格達駐軍嘩變，阿拔斯一世乘虛而入，重奪巴格達與納傑夫卡爾巴拉。兩河再入薩非版圖，美索不達米亞之爭復開。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqottoman',
+        year: 1639,
+        eventId: 'iq-1639',
+        headline: '祖哈卜條約',
+        narration:
+          '穆拉德四世重克巴格達後，奧斯曼與薩非於一六三九年五月締約，確定全美索不達米亞歸奧斯曼，並劃定近代土伊波邊界雛形。奧斯曼與薩非兩河之爭，由此定於條約。',
+      },
+    ],
+  },
+  {
+    id: 'modern-mena-crossroads',
+    title: '運河、石油與共和國：現代中東之轉折',
+    subtitle:
+      '自蘇伊士運河開通與埃及、土耳其之獨立建國，經伊朗石油國有化與蘇伊士危機，至伊拉克七月十四日革命：現代中東之轉折，以運河、石油與共和國為主軸。',
+    themeTag: '現代中東',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1869,
+        eventId: 'eg4-1869',
+        headline: '蘇伊士運河開通',
+        narration:
+          '一八六九年，貫通地中海與紅海之蘇伊士運河盛大啟航，改寫歐亞海運格局。然外債沉重引來英國購股與軍事佔領，埃及命運遂與列強日益糾纏。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1922,
+        eventId: 'eg4-1922',
+        headline: '英國宣告埃及獨立',
+        narration:
+          '一九二二年二月，英政府單方宣告埃及獨立，福阿德被立為蘇丹。然英軍猶留駐運河區，主權之問於是未竟。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trrepublic',
+        year: 1923,
+        eventId: 'tr-1923',
+        headline: '土耳其共和國建立',
+        narration:
+          '獨立戰爭獲勝後，安卡拉政權迫使協約國簽署對等和約，確認主權。十月廢除舊制，建立現代共和國，現代化之途於是開端。',
+      },
+      {
+        topic: 'iran',
+        era: 'irmodern',
+        year: 1951,
+        eventId: 'ir-1951',
+        headline: '伊朗石油國有化',
+        narration:
+          '一九五一年，伊朗議會通過石油國有化法案，摩薩台組閣，收回英伊石油公司之控制權。英美封鎖隨之而至，一九五三年之政變亦伏於此。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1956,
+        eventId: 'eg4-1956',
+        headline: '蘇伊士危機',
+        narration:
+          '一九五六年，納賽爾宣布收回運河公司主權，英法以三國聯兵進攻，而在國際壓力下被迫撤離。舊殖民霸權於中東之落幕，於是役見之。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqmodern',
+        year: 1958,
+        eventId: 'iq-1958',
+        headline: '伊拉克七月十四日革命',
+        narration:
+          '一九五八年七月十四日，卡塞姆與阿里夫率自由軍官團突襲巴格達，推翻哈希姆王朝，宣布成立伊拉克共和國，並轉向反殖與土改。',
+      },
+    ],
+  },
 ]
 
 /** 依 id 尋找導覽；查無此 id 回 undefined。 */

@@ -2288,5 +2288,35 @@
     "stamp": "7113c5cd",
     "page": "大南寔錄/大南寔錄正編第一紀/卷17",
     "at": "2026-12-06"
+  },
+  "src/countries/cambodia/khangkorPack.ts#kh-1113": {
+    "stamp": "cb0d424",
+    "page": "真臘風土記 (四庫全書本)",
+    "at": "2026-12-14"
+  },
+  "src/countries/cambodia/khfunanPack.ts#kh-245": {
+    "stamp": "f8fdc467",
+    "page": "南史 (維基文庫點校本)/卷78",
+    "at": "2026-12-14"
+  },
+  "src/countries/cambodia/khfunanPack.ts#kh-300": {
+    "stamp": "dcffe41a",
+    "page": "南史 (維基文庫點校本)/卷78",
+    "at": "2026-12-14"
+  },
+  "src/countries/cambodia/khfunanPack.ts#kh-705": {
+    "stamp": "7b3bf18f",
+    "page": "隋書 (維基文庫點校本)/卷82",
+    "at": "2026-12-14"
+  },
+  "src/countries/myanmar/mmpaganPack.ts#mm-1057": {
+    "stamp": "93849741",
+    "page": "嶺外代答/卷02",
+    "at": "2026-12-14"
+  },
+  "src/countries/singapore/sgtemasekPack.ts#sg-1345": {
+    "stamp": "9f2ad921",
+    "page": "島夷誌略",
+    "at": "2026-12-14"
   }
 }
