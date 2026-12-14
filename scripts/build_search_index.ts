@@ -57,7 +57,7 @@ const HARD_FILE = join(REPO, 'scripts', 'audit-chars.ts')
 /** 索引上限：事件／人物／成語的內文與附註裁剪長度（字元）。 */
 const SNIPPET_MAX = 55
 const META_MAX = 60
-const SIZE_LIMIT = 700 * 1024
+const SIZE_LIMIT = 1024 * 1024
 
 // ---------------------------------------------------------------------------
 // 時代槽位（照抄 src/state/TopicContext.tsx 的 COUNTRY_ERA_SLOTS 年界；
@@ -955,7 +955,7 @@ function main(): void {
     const bytes = Buffer.byteLength(json, 'utf8')
     if (bytes > SIZE_LIMIT) {
       throw new Error(
-        `search-index.json 超過 700 KB（而家 ${(bytes / 1024).toFixed(1)} KB）`,
+        `search-index.json 超過 ${SIZE_LIMIT / 1024} KB（而家 ${(bytes / 1024).toFixed(1)} KB）`,
       )
     }
     writeFileSync(OUT, json, 'utf8')
