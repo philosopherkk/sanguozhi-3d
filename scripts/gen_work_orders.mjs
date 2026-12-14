@@ -11,7 +11,7 @@
  *                  （audit_critical --todo）＋國家包深化（事件／人物下限）
  *                  ＋故事導覽四支（verify_tours --require）
  *   map.md         示意框色塊逐 key 一單（audit_war_shape --json 去重）
- *   march.md       行軍線不足五條的國家包（country_check --min-routes）
+ *   march.md       行軍線不足六條的國家包（country_check --min-routes）
  *   citations.md   自最新舊計畫目錄原樣承襲未完成 ☐ 行（含 blocked 標記）
  *   portraits.md   同上
  *
@@ -111,21 +111,31 @@ function countTopObjects(slice) {
 }
 /** 數 pack 檔內 `key:` 陣列的頂層物件；引用常數（`routes: ROUTES`）會追到定義處。 */
 function countField(src, key) {
-  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
-  if (!m) return null
-  let p = m.index + m[0].length
-  while (p < src.length && /\s/.test(src[p])) p++
-  if (src[p] === '[') {
-    const end = matchBracket(src, p)
-    return end < 0 ? null : countTopObjects(src.slice(p, end + 1))
+  const re = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*', 'g')
+  let m
+  while ((m = re.exec(src))) {
+    let p = m.index + m[0].length
+    while (p < src.length && /\s/.test(src[p])) p++
+    if (src[p] === '[') {
+      const end = matchBracket(src, p)
+      if (end >= 0) return countTopObjects(src.slice(p, end + 1))
+    } else {
+      const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+      if (idm) {
+        const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
+        if (cm) {
+          const cp = cm.index + cm[0].length - 1
+          const end = matchBracket(src, cp)
+          if (end >= 0) return countTopObjects(src.slice(cp, end + 1))
+        }
+      }
+    }
   }
-  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
-  if (!idm) return null
-  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
-  if (!cm) return null
-  const cp = cm.index + cm[0].length - 1
-  const end = matchBracket(src, cp)
-  return end < 0 ? null : countTopObjects(src.slice(cp, end + 1))
+  const sm = new RegExp('\\b(?:const|let|var)\\s+' + key + '\\b[^=]*=\\s*\\[').exec(src)
+  if (!sm) return null
+  const sp = sm.index + sm[0].length - 1
+  const end = matchBracket(src, sp)
+  return end < 0 ? null : countTopObjects(src.slice(sp, end + 1))
 }
 function matchBracket(src, from) {
   const open = src[from]
@@ -176,7 +186,23 @@ function countUniOccurrences(src) {
 }
 
 // --- 國家包清單（深化與行軍兩軌共用） --------------------------------------------
-const COUNTRIES = ['thailand', 'korea', 'philippines', 'indonesia', 'india', 'myanmar', 'cambodia', 'singapore', 'mongolia', 'egypt', 'iran', 'iraq', 'turkey']
+const COUNTRIES = [
+  'thailand',
+  'korea',
+  'philippines',
+  'indonesia',
+  'india',
+  'malaysia',
+  'vietnam',
+  'myanmar',
+  'cambodia',
+  'singapore',
+  'mongolia',
+  'egypt',
+  'iran',
+  'iraq',
+  'turkey',
+]
 function countryPacks() {
   const out = []
   for (const c of COUNTRIES) {
@@ -230,6 +256,46 @@ const TOURS = [
     id: 'modern-mena-crossroads',
     title: '運河、石油與現代中東重建',
     hint: '從蘇伊士運河開通與奧斯曼瓦解出發，串聯土耳其共和國、伊朗立憲與國有化、埃及與伊拉克近現代轉折。',
+  },
+  {
+    id: 'silk-road-oases-and-empires',
+    title: '絲綢之路：從長安到波斯與地中海',
+    hint: '串聯漢唐西域通使、伊朗安息與薩珊波斯、伊拉克巴格達商路與安納托利亞門戶，呈現歐亞內陸綠洲與帝國貿易網的興衰。',
+  },
+  {
+    id: 'steppe-empires-eurasia',
+    title: '草原帝國橫貫歐亞：從游牧部族到蒙古西征',
+    hint: '串聯蒙古高原游牧政權、元朝建制、波斯伊兒汗國與安納托利亞塞爾柱，對照草原騎兵如何改寫定居帝國版圖。',
+  },
+  {
+    id: 'mainland-sea-kingdoms',
+    title: '中南半島王權角力：吳哥、蒲甘、大城與大越',
+    hint: '串聯柬埔寨吳哥、緬甸蒲甘與東吁、泰國大城與越南諸朝，呈現中南半島灌溉王國與跨區征戰的興替。',
+  },
+  {
+    id: 'malacca-strait-entrepots',
+    title: '馬六甲海峽的百年港市：從淡馬錫到新加坡',
+    hint: '串聯三佛齊與淡馬錫、馬六甲蘇丹國、荷葡海權角逐與海峽殖民地，追蹤咽喉港市如何隨霸權轉移而重組。',
+  },
+  {
+    id: 'east-asian-classical-order',
+    title: '漢字與律令的東亞古典秩序：唐、新羅、日本與大越',
+    hint: '串聯中國隋唐制度、朝鮮三國與高麗、日本飛鳥奈良律令改革與越南科舉立國，呈現東亞古典政治文化的傳播與在地化。',
+  },
+  {
+    id: 'gunpowder-empires-and-east-asia',
+    title: '火器時代的亞洲變局：十六至十七世紀軍事革命',
+    hint: '串聯奧斯曼火砲、莫臥兒帝國、日本戰國鐵砲、明清火器與東南亞港城防務，對照火藥武器如何重塑亞洲戰場與政權。',
+  },
+  {
+    id: 'ww2-pacific-and-asia-front',
+    title: '二戰亞洲戰場全線：從盧溝橋、新加坡到菲律賓與沖繩',
+    hint: '串聯中國抗戰、太平洋戰爭爆發、新加坡陷落、緬甸與菲律賓戰役及戰後獨立潮，呈現反法西斯戰線在東亞與東南亞的連動。',
+  },
+  {
+    id: 'ancient-river-civilizations',
+    title: '大河流域的早期國家：黃河、印度河、兩河與尼羅河',
+    hint: '串聯商周中原、印度古國、美索不達米亞與法老埃及，對照四大古文明在文字、法典與早期國家形態上的異同。',
   },
 ]
 
@@ -388,7 +454,7 @@ function buildMarch() {
   for (const rel of countryPacks()) {
     const src = readFileSync(join(ROOT, rel), 'utf8')
     const routes = countField(src, 'routes')
-    if (routes === null || routes >= 5) continue
+    if (routes === null || routes >= 6) continue
     const R = routes + 2
     lines.push(
       `☐ ${rel}｜行軍線不足：現有 ${routes} 條，補至 ≥${R} 條代表路線` +
@@ -398,7 +464,7 @@ function buildMarch() {
     n++
   }
   const header = [
-    `# 執行計畫（${DATE}）— 行軍線（行軍線少於五條的國家包）`,
+    `# 執行計畫（${DATE}）— 行軍線（行軍線少於六條的國家包）`,
     '',
     '本檔由 `scripts/gen_work_orders.mjs` 產生，供排程代理 `march` 領單執行。',
     '',
