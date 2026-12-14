@@ -249,8 +249,8 @@ const DETAILS: Record<string, EraDetail> = {
 
 const READINGS: Record<string, EraReading> = {
   'kh-1113': {
-    quote: '魯班墓在南門外一里許，周圍可十里，石屋數百間。',
-    source: '《真臘風土記》',
+    quote: '魯般墓在南門外一里許，周圍可十里，石屋數百間。',
+    source: '《真臘風土記》（四庫全書本）',
     layers: {
       elementary:
         '約九百年前，柬埔寨吳哥王朝的國王蘇利耶跋摩二世動員全國力量，在吳哥建了一座宏大的神廟，叫吳哥窟，花了大約三十多年才完成。這是世界上最大的神廟，後來成為柬埔寨的象徵，國旗上就有它的圖案。',

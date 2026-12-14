@@ -5682,3 +5682,17 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 - 過程註記：`--done=35` 曾誤標 1493-meio（blocked 條）做 ☑，即時還原做 ☐ 再用正確序號標 1540-takeda；blocked 條一律唔准標 ☑。
 - 閘門：每 commit 前跑 `npm run audit:chars`（硬傷 0）同 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）；呢輪 20 個 commit（16 個數據＋plan、4 個 blocked 註記），加呢節報告 commit。全程冇 push。
 - `left accuracy` 最後印 LEFT（尚 15 分鐘）。最後指令 `end accuracy` 放鎖。
+
+## 第248輪（2026-12-14 21:27 開工）｜QUEUE_EMPTY——佇列六條點名查證全數入帳，兩池俱空提前收工
+
+- 開工：接力派工 `start accuracy 60` 印 GO（21:27 起，預算 60 分鐘）；`git status --porcelain` 0 行；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；rebase origin/main 成功無衝突。
+- 佇列：plan 軌道 citations 剩 0 條（36 條全部已封鎖，跳過）；accuracy 佇列 6 條點名查證，本輪全數完成。
+- 做了 6 條（每條先 `python3 scripts/qsrc.py` 逐字核對再 `--mark` 入帳）：
+  - `src/countries/cambodia/khangkorPack.ts#kh-1113` 魯班墓：四庫全書本原卷作「魯般」且無標點，quote 欄「魯班」改「魯般」，source 標明（四庫全書本）；`qsrc.py '真臘風土記 (四庫全書本)' '魯般墓在南門外一里許'` 匹配 1 處。
+  - `src/countries/cambodia/khfunanPack.ts#kh-245`／`#kh-300`：《南史（維基文庫點校本）/卷78》扶南國條，「去日南可七千里」「並羈屬扶南」各匹配 1 處，引文與原卷逐字相符，直接入帳。
+  - `src/countries/cambodia/khfunanPack.ts#kh-705`：《隋書（維基文庫點校本）/卷82》真臘條「郭下二萬餘家」匹配 1 處，入帳。
+  - `src/countries/myanmar/mmpaganPack.ts#mm-1057` 蒲甘條：原引「皆帶金冠……有寺數十處，僧皆黃衣」兩處漂移——點校本卷02 作「皆戴金冠」「有寺數十所」，且點校本「僧皆黃」（脫衣字）、四庫全書本作「僧皆黄衣」但無標點且「官貟」「黄」係原卷異體；引文改從點校本作「蒲甘國王、官員皆戴金冠……有寺數十所。」，source 標明版本。
+  - `src/countries/singapore/sgtemasekPack.ts#sg-1345` 暹條：《島夷誌略》暹條全句（含標點）逐字吻合，直接入帳。
+- 過程註記：kh-300 同 kh-705 兩條 `--mark` 併行執行撞同一帳本，kh-705 嗰條被覆掉（queue 重查先發現），已串行重跑入帳並 grep 帳本確認——`--mark` 必須串行。
+- 閘門：每 commit 前 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）＋`npm run audit:chars`（硬傷 0）＋`npm run audit:quotes`（錯誤 0）；本輪 4 個 commit（kh-1113 一隻、khfunan 三條一隻、mm-1057 一隻、sg-1345 一隻）再加呢節報告 commit。收工 `npx tsc -b` exit 0；`agent-probe-if-ui.sh` 印 mp=SKIP(no-ui-diff)。全程冇 push。
+- 收工狀態：`agent-queue.mjs accuracy --todo=2` 待辦 0 條；`audit:quotes -- --todo` 待辦 0 條；已查證 377→382、未查證 6→0。兩池俱空，提前收工。最後指令 `end accuracy` 放鎖。

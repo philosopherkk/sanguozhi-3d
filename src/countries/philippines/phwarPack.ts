@@ -718,13 +718,14 @@ export const PHWAR_PACK: JapanDeepDivePack = {
     {
       id: 'ph-1946',
       year: 1946,
+      critical: true,
       title: '共和國建國，羅哈斯承職，自治邦府解',
       desc: '一九四六年，菲律賓共和國既立，曼努埃爾·羅哈斯為首任總統，承自治邦之授；自治邦之府解職，奧斯梅尼亞於是解職。群島主權還之島民，島人之治島由此始新。',
       factions: [F.comm],
       location: '馬尼拉',
       type: 'politics',
       source: '《馬尼拉條約》；通說整理，非逐字引文。',
-      note: 'territoryByYear 無一九四六年條目，本年無色塊之改，故不標 critical；自治邦之解與共和國之立，相為終始，並記於此。',
+      note: '盟軍與菲律賓自治邦皆以登記之終年（一九四六）退出，本年亦為本時代之終點；主權還政與自治邦府之解職，乃時代收束之轉折，故標 critical；共和國之立與自治邦之解，相為終始，並記於此。',
     },
   ],
 
