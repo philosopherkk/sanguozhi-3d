@@ -1953,7 +1953,13 @@ function landPullRequest(num, { alreadyCheckedCi = false } = {}) {
     }
   }
   console.log('\n重建 agent/* 到 main（只動內容已全數在 main 的分支）')
-  const { done } = rebuildAll(keysOfBody(info.body))
+  // 全部軌道都核對，不止這支 PR 清單列到的：某支的尾段提交若經直推 PR 落地，
+  // 不會出現在收割清單，這個 hook 便永遠漏掉它（2026-12-13 實錄：march 的
+  // 尾段經直推 PR #319 落地，hook 只認 #318 的清單，分支留在舊基線，
+  // 其後每輪 rebase 都在 append-only 檔撞衝突）。rebuildAll 對每支都有
+  // 逐行包含證明，未就緒的軌道只跳過列原因，多核對安全。
+  const listed = keysOfBody(info.body)
+  const { done } = rebuildAll([...new Set([...listed, ...keys])])
   // PR 已併入，收割分支就可以刪：被跳過的分支要留的是它自己的 agent/*，不是 harvest 分支
   if (done.length) {
     try {

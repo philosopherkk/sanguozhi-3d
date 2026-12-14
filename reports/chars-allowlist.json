@@ -232,5 +232,35 @@
     "char": "辞",
     "context": "國史大辞典",
     "reason": "「國史大辞典」係日本辭書原題名（日文用字），屬可追蹤識別碼照原形；我方敘述部分正體。錨「國史大辞典」喺該行先豁免"
+  },
+  {
+    "file": "src/countries/singapore/sgtemasekPack.ts",
+    "char": "夸",
+    "context": "英人法夸爾",
+    "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「英人法夸爾」"
+  },
+  {
+    "file": "src/countries/singapore/sgtemasekPack.ts",
+    "char": "夸",
+    "context": "英員法夸爾",
+    "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「英員法夸爾」"
+  },
+  {
+    "file": "src/countries/singapore/sgtemasekPack.ts",
+    "char": "夸",
+    "context": "法夸爾之名",
+    "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「法夸爾之名」"
+  },
+  {
+    "file": "src/countries/singapore/sgtemasekPack.ts",
+    "char": "夸",
+    "context": "夸爾', role",
+    "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「夸爾', role」"
+  },
+  {
+    "file": "src/countries/singapore/sgtemasekPack.ts",
+    "char": "夸",
+    "context": "法夸爾與之",
+    "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「法夸爾與之」"
   }
 ]

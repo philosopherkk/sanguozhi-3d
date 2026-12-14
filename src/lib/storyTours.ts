@@ -306,6 +306,280 @@ export const STORY_TOURS: readonly StoryTour[] = [
       },
     ],
   },
+  {
+    id: 'archipelago-spice-trade',
+    title: '群島香料之路：海峽興亡與香料獨占',
+    subtitle:
+      '從室利佛逝扼海峽之咽喉，到滿剌加為葡荷相爭之聚焦：香料如何牽動群島海路的興亡，荷蘭東印度公司又以條約獨占收束其局。',
+    themeTag: '海上貿易時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 683,
+        eventId: 'id-683',
+        headline: '室利佛逝扼海峽之咽喉',
+        narration:
+          '六八三年，梵文碑刻《格度干武吉碑》出現，室利佛逝之名始見於史。王國據馬六甲海峽之咽喉而興，印度洋與南中國海之路往來，於是成市。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1400,
+        eventId: 'my-1400',
+        headline: '拜里米蘇拉立滿剌加蘇丹國',
+        narration:
+          '淡馬錫之政權為北方大城與爪哇所迫，流亡之王子拜里米蘇拉北走，擇馬六甲河口而立寨。其地當海峽最狹之段，滿剌加由是為海路之要港。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1509,
+        eventId: 'my-1509',
+        headline: '歐洲之船始至海峽',
+        narration:
+          '自好望角繞行而東之航路既通，葡萄牙之船一五零九年至馬六甲港外，為歐洲之船至此港之始。香料之利由是入武裝競爭之局。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1511,
+        eventId: 'my-1511',
+        headline: '阿爾布克爾克攻佔馬六甲',
+        narration:
+          '葡萄牙人以據海口為專香料之利之道，一五一一年攻佔馬六甲，蘇丹國由此中衰，海峽入歐洲武裝獨占之局。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'iddutch',
+        year: 1602,
+        eventId: 'id-1602',
+        headline: '荷蘭東印度公司成立',
+        narration:
+          '一六零二年荷蘭國會下詔，合諸舊公司為一，授東方貿易二十一年之專權，是為荷蘭東印度公司，股分聽民公開買賣。公司以東方群島之香料貿易為核心。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'iddutch',
+        year: 1667,
+        eventId: 'id-1667',
+        headline: '邦阿亞條約與望加錫獨占',
+        narration:
+          '一六六七年望加錫與公司簽邦阿亞條約：除荷人之外歐洲人盡驅，港口歸公司專賣，王國降為屬國。荷蘭由是收東方香料之場入獨占，群島香料之路終成公司之局。',
+      },
+    ],
+  },
+  {
+    id: 'indian-ocean-monsoon',
+    title: '印度洋季風航路：海峽港口興亡',
+    subtitle:
+      '從室利佛逝扼海峽之咽喉、滿剌加為往來之津，到葡荷相爭與新加坡開埠：古代海路以風信為期，港口城市於此興亡。',
+    themeTag: '海上貿易時代',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 683,
+        eventId: 'id-683',
+        headline: '室利佛逝扼海峽之咽喉',
+        narration:
+          '六八三年，梵文碑刻《格度干武吉碑》出現，室利佛逝之名始見於史。王國據馬六甲海峽之咽喉而興，往來印度與中國海路的船隊，必經其境。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 1025,
+        eventId: 'id-1025',
+        headline: '朱羅王朝越海遠征',
+        narration:
+          '一零二五年，南印度朱羅王朝拉吉德拉一世遣艦隊越海遠征，攻取其於吉打、蘇門答臘與馬來半島之諸港。室利佛逝的海上霸權由是而衰。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1400,
+        eventId: 'my-1400',
+        headline: '拜里米蘇拉立滿剌加蘇丹國',
+        narration:
+          '淡馬錫之政權為北方大城與爪哇所迫，流亡之王子拜里米蘇拉北走，擇馬六甲河口而立寨。其地當海峽最狹之段，滿剌加由是為海路要港。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1409,
+        eventId: 'my-1409',
+        headline: '鄭和寶船至滿剌加',
+        narration:
+          '永樂之世，明官船屢至滿剌加，宣詔賜印；海國之君亦欲得封爵以拒鄰壓，兩求遂合。寶船往來，滿剌加為海路之站。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1511,
+        eventId: 'my-1511',
+        headline: '葡萄牙攻佔滿剌加',
+        narration:
+          '葡萄牙人自好望角東來，以據海口為專香料之利之道，一五一一年攻佔滿剌加。蘇丹國由此中衰，海峽入歐洲武裝獨占之局。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mycolonial',
+        year: 1641,
+        eventId: 'my-1641',
+        headline: '荷蘭會柔佛之眾陷馬六甲',
+        narration:
+          '葡萄牙據馬六甲百三十年，築堡立關以征過港之船；柔佛屢以舟師梗其海道。一六四一年荷蘭東印度公司會柔佛之眾陷馬六甲，海峽入荷人之手。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mycolonial',
+        year: 1819,
+        eventId: 'my-1819',
+        headline: '萊佛士開新加坡為自由港',
+        narration:
+          '拿破崙之亂既平，英國還其暫取之荷蘭東屬，而兩強之界未定。萊佛士與柔佛立約，開新加坡（淡馬錫）為自由港，東方海路之樞由此一轉。',
+      },
+    ],
+  },
+  {
+    id: 'colonial-awakening-asia',
+    title: '亞洲的覺醒：民族運動與獨立浪潮',
+    subtitle:
+      '從一八五七年之役與國民大會黨之立，經卡蒂普南起義、至善社與食鹽進軍，到印尼獨立宣言與馬來亞以憲法得獨立：民族運動與殖民體制碰撞，戰後獨立浪潮於焉成形。',
+    themeTag: '殖民與獨立時代',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'india',
+        era: 'inbritish',
+        year: 1857,
+        eventId: 'in-1857',
+        headline: '印度民族起義',
+        narration:
+          '密拉特兵變蔓延全印；平定之後，王室廢東印度公司，改由總督直接管治。殖民體制於此一變，印度之局亦由此別開。',
+      },
+      {
+        topic: 'india',
+        era: 'inbritish',
+        year: 1885,
+        eventId: 'in-1885',
+        headline: '印度國民大會黨成立',
+        narration:
+          '一八八五年，退休英官休謨合各方代表建印度國民大會黨於孟買，首會與會者七十二人，以律師為多。印度民族運動於是得有常設之樞。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phrevolution',
+        year: 1896,
+        eventId: 'ph-1896',
+        headline: '卡蒂普南起義',
+        narration:
+          '一八九六年，秘密會社卡蒂普南會眾鼓譟於馬尼拉北郊，呂宋北部之民多響應；義軍以竹槍之屬當新式火器，群島革命由是發難。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'iddutch',
+        year: 1908,
+        eventId: 'id-1908',
+        headline: '至善社與民族覺醒',
+        narration:
+          '一九零八年五月二十日，爪哇諸高等學堂學生集於巴達維亞，宣告至善社成立，為荷屬東印度第一個民族主義組織。群島之民族覺醒，以此為始。',
+      },
+      {
+        topic: 'india',
+        era: 'inbritish',
+        year: 1930,
+        eventId: 'in-1930',
+        headline: '食鹽進軍',
+        narration:
+          '甘地步行至德地拾鹽，非暴力不合作席捲全國。自是以後，印度之抗爭以不合作為常式，獨立之途遂建於民權之上。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idindependence',
+        year: 1945,
+        eventId: 'id-1945',
+        headline: '印度尼西亞獨立宣言',
+        narration:
+          '一九四五年八月十七日，蘇卡諾與哈達宣布印度尼西亞獨立，文本草擬於雅加達，旋頒臨時憲法，定單一制共和國。戰後獨立浪潮，群島居其先聲。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymerdeka',
+        year: 1957,
+        eventId: 'my-1957',
+        headline: '馬來亞以憲法得獨立',
+        narration:
+          '大戰之後，英人之威既替；馬來亞聯合邦以憲法得獨立。錫與橡膠之利、勞力之眾，皆入建國之議，獨立遂由革命轉為立國。',
+      },
+    ],
+  },
+  {
+    id: 'buddhist-maritime-roads',
+    title: '佛教海上之路：由天竺至群島',
+    subtitle:
+      '從阿育王刻詔弘法、法顯泛海還國，到室利佛逝碑刻與婆羅浮屠佛寺，再至蒲甘與素可泰之尊上座部僧團：佛教南傳隨海路而行，留下寺塔與銘文。',
+    themeTag: '海上貿易時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'india',
+        era: 'inancient',
+        year: -261,
+        eventId: 'in-m261',
+        headline: '阿育王弘法刻詔',
+        narration:
+          '前二六一年，阿育王東征羯陵伽，悔禍而弘正法，摩崖石柱刻詔，佛教遂被世界。刻詔之石與弘法之使並行，法跡由此漸被四方。',
+      },
+      {
+        topic: 'india',
+        era: 'inancient',
+        year: 412,
+        eventId: 'in-412',
+        headline: '法顯泛海還國',
+        narration:
+          '四一二年前後，僧人法顯泛海還國，所經三十餘國，記其風俗物產為《佛國記》。求法之僧乘商船而歸，海路遂為法門之津樑。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 683,
+        eventId: 'id-683',
+        headline: '室利佛逝據海峽之咽喉',
+        narration:
+          '六八三年，梵文碑刻《格度干武吉碑》出現，室利佛逝之名始見於史。王國據馬六甲海峽之咽喉而興，往來之僧商皆經其境。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 778,
+        eventId: 'id-778',
+        headline: '夏連特拉王朝營建婆羅浮屠',
+        narration:
+          '七七八年前後，中爪哇夏連特拉王朝營建婆羅浮屠，為世界最大之佛寺。寺塔立於群島，佛教之跡由是彰。',
+      },
+      {
+        topic: 'myanmar',
+        era: 'mmpagan',
+        year: 1057,
+        eventId: 'mm-1057',
+        headline: '蒲甘立上座部為國教',
+        narration:
+          '一零五七年，阿奴律陀南征滅直通，獲其經卷僧徒與書手工匠，立上座部佛教為國教，流域之文化為之一變。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thsukhothai',
+        year: 1238,
+        eventId: 'th-1238-buddhism',
+        headline: '上座部為王權語言',
+        narration:
+          '素可泰立國之後，新王朝取上座部佛教與巴利儀式作為王權之語言；錫蘭一系僧團北上，上座部遂入半島之國。',
+      },
+    ],
+  },
 ]
 
 /** 依 id 尋找導覽；查無此 id 回 undefined。 */
