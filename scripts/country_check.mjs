@@ -112,12 +112,17 @@ if (args.includes('--selftest')) {
   )
   write(
     'counts.ts',
-    `export const countsPack = {
+    `const routes: { id: string }[] = [
+  { id: 'r1' },
+  { id: 'r2' },
+]
+export const countsPack = {
   id: 'counts',
   events: [
     { id: 'e1' },
     { id: 'e2' },
   ],
+  routes,
 }
 `,
   )
@@ -152,8 +157,8 @@ if (args.includes('--selftest')) {
   chk('desc-echo 偵測', rEcho.status === 1 && rEcho.stdout.includes('desc-echo'))
   const rCountBad = run('counts.ts', ['--min-events=99'])
   chk('計數斷言不足時失敗', rCountBad.status === 1 && rCountBad.stdout.includes('counts'))
-  const rCountOk = run('counts.ts', ['--min-events=2'])
-  chk('計數斷言足夠時通過', rCountOk.status === 0)
+  const rCountOk = run('counts.ts', ['--min-events=2', '--min-routes=2'])
+  chk('計數斷言足夠時通過（含 shorthand routes）', rCountOk.status === 0)
   const rSrcGen = run('src-generic.ts')
   chk('source-generic 偵測', rSrcGen.status === 1 && rSrcGen.stdout.includes('generic@'))
   const rSrcWiki = run('src-wiki.ts')
@@ -605,20 +610,30 @@ function countTopObjects(slice) {
   return n
 }
 function countField(key) {
-  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
-  if (!m) return null
-  const p = skipWs(m.index + m[0].length)
-  if (src[p] === '[') {
-    const end = matchBracket(p)
-    return end < 0 ? null : countTopObjects(src.slice(p, end + 1))
+  const re = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*', 'g')
+  let m
+  while ((m = re.exec(src))) {
+    const p = skipWs(m.index + m[0].length)
+    if (src[p] === '[') {
+      const end = matchBracket(p)
+      if (end >= 0) return countTopObjects(src.slice(p, end + 1))
+    } else {
+      const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+      if (idm) {
+        const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
+        if (cm) {
+          const cp = cm.index + cm[0].length - 1
+          const end = matchBracket(cp)
+          if (end >= 0) return countTopObjects(src.slice(cp, end + 1))
+        }
+      }
+    }
   }
-  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
-  if (!idm) return null
-  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*\\[').exec(src)
-  if (!cm) return null
-  const cp = cm.index + cm[0].length - 1
-  const end = matchBracket(cp)
-  return end < 0 ? null : countTopObjects(src.slice(cp, end + 1))
+  const sm = new RegExp('\\b(?:const|let|var)\\s+' + key + '\\b[^=]*=\\s*\\[').exec(src)
+  if (!sm) return null
+  const sp = sm.index + sm[0].length - 1
+  const end = matchBracket(sp)
+  return end < 0 ? null : countTopObjects(src.slice(sp, end + 1))
 }
 const countFails = []
 const countNote = []
@@ -663,20 +678,30 @@ else {
 // events／people／routes／leadersByYear 的 source 與 situation.*.politics 的第二參數
 // 必須含《》或『』具名出處（書名、條約名、憲法、檔案名），不接受純通說或純維基。
 function fieldSpan(key) {
-  const m = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*').exec(src)
-  if (!m) return null
-  const p = skipWs(m.index + m[0].length)
-  if (src[p] === '[' || src[p] === '{') {
-    const end = matchBracket(p)
-    return end < 0 ? null : { start: p, end: end + 1 }
+  const re = new RegExp('(?:^|[\\s{,])' + key + '\\s*:\\s*', 'g')
+  let m
+  while ((m = re.exec(src))) {
+    const p = skipWs(m.index + m[0].length)
+    if (src[p] === '[' || src[p] === '{') {
+      const end = matchBracket(p)
+      if (end >= 0) return { start: p, end: end + 1 }
+    } else {
+      const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
+      if (idm) {
+        const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*([\\[\\{])').exec(src)
+        if (cm) {
+          const cp = cm.index + cm[0].length - 1
+          const end = matchBracket(cp)
+          if (end >= 0) return { start: cp, end: end + 1 }
+        }
+      }
+    }
   }
-  const idm = /^([A-Za-z_$][\w$]*)/.exec(src.slice(p))
-  if (!idm) return null
-  const cm = new RegExp('\\b(?:const|let|var)\\s+' + idm[1] + '\\b[^=]*=\\s*([\\[\\{])').exec(src)
-  if (!cm) return null
-  const cp = cm.index + cm[0].length - 1
-  const end = matchBracket(cp)
-  return end < 0 ? null : { start: cp, end: end + 1 }
+  const sm = new RegExp('\\b(?:const|let|var)\\s+' + key + '\\b[^=]*=\\s*([\\[\\{])').exec(src)
+  if (!sm) return null
+  const sp = sm.index + sm[0].length - 1
+  const end = matchBracket(sp)
+  return end < 0 ? null : { start: sp, end: end + 1 }
 }
 const NAMED_SOURCE = /《|『/
 const WIKI_SOURCE = /維基|[Ww]ikipedia/
