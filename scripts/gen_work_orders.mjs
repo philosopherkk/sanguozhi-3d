@@ -211,6 +211,26 @@ const TOURS = [
     title: '佛教海上之路',
     hint: '跟隨求法僧與商船的軌跡，說明南傳佛教如何由印度經南海傳入東南亞群島，並留下寺塔與銘文。',
   },
+  {
+    id: 'crescent-to-nile-antiquity',
+    title: '兩河與尼羅河的古國興衰',
+    hint: '串聯美索不達米亞、法老埃及、阿契美尼德波斯與托勒密王朝，對照肥沃月彎與尼羅河流域早期帝國的興替。',
+  },
+  {
+    id: 'islamic-golden-age-corridor',
+    title: '巴格達與波斯的學術走廊',
+    hint: '以阿拔斯王朝巴格達智慧宮為軸，串聯伊斯蘭時期伊拉克、伊朗與埃及的學術、翻譯與跨區商路。',
+  },
+  {
+    id: 'ottoman-safavid-mamluk',
+    title: '奧斯曼、薩非與馬穆魯克的三強角力',
+    hint: '追蹤十六至十七世紀奧斯曼帝國、薩非波斯與馬穆魯克埃及在安納托利亞、兩河與紅海的權力消長。',
+  },
+  {
+    id: 'modern-mena-crossroads',
+    title: '運河、石油與現代中東重建',
+    hint: '從蘇伊士運河開通與奧斯曼瓦解出發，串聯土耳其共和國、伊朗立憲與國有化、埃及與伊拉克近現代轉折。',
+  },
 ]
 
 function buildEnrichment() {
@@ -290,12 +310,16 @@ function buildEnrichment() {
     }
   }
 
-  // D. 故事導覽：四支新導覽（STORY_TOURS 目前尚無這些 id）。
+  // D. 故事導覽：僅列出尚未寫入 src/lib/storyTours.ts 的導覽 id；
+  // 驗收先重產 public/search-index.json（該檔 gitignored，CI 乾淨樹上直接跑 verify_tours 會失敗）。
+  const tourFile = join(ROOT, 'src', 'lib', 'storyTours.ts')
+  const existingTourSrc = existsSync(tourFile) ? readFileSync(tourFile, 'utf8') : ''
   for (const t of TOURS) {
+    if (new RegExp(`id:\\s*['"]${t.id}['"]`).test(existingTourSrc)) continue
     lines.push(
       `☐ src/lib/storyTours.ts｜新增故事導覽 ${t.id}（${t.title}）：${t.hint}` +
         `至少 5 站，每站（topic, era, year, eventId）四元組必須存在於 public/search-index.json（先跑 npm run build:search 核對）｜` +
-        `驗收=node scripts/verify_tours.mjs --require=${t.id}`,
+        `驗收=node --experimental-strip-types scripts/build_search_index.ts && node scripts/verify_tours.mjs --require=${t.id}`,
     )
     counts.tour++
   }

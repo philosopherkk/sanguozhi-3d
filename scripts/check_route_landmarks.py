@@ -1307,11 +1307,22 @@ ASSERTS = [
         ("dongzhuo-rujing", "end", "洛陽（今洛陽市區）", (112.45, 34.62), 12, "同上引本線 source 所記自河東東南趨洛陽入京之事；座標見中文維基洛陽市條（112.45E,34.62N），與終點節點重合，容差十二公里"),
 ]
 
+# 已於 reports/march-route-handcheck.md 逐條裁定「起訖均為開闊海面或廣域草原、無可守居人錨」而延後之路線，
+# 不再列入 --unasserted 待辦，免得接力排程反覆喚醒 march 空轉。
+DEFERRED_UNASSERTED = {
+    "eg4-1869-canal": "開闊東地中海遠洋航道，起訖皆海面無居人錨（見 handcheck r98）",
+    "eg2-m30-grain": "開闊地中海運糧船隊航道，起訖皆海面無居人錨（見 handcheck r98）",
+    "mn2-1206-kurultai": "漠北草原廣域示意路線，無單一聚落點位（見 handcheck r98）",
+    "mn1-209-north": "草原北服丁零西逐月氏廣域示意線（見 handcheck r98）",
+    "mn1-552-jinshan": "金山至漠北廣域草原示意線（見 handcheck r98）",
+}
+
 # ---------------------------------------------------------------- 執行
 if "--unasserted" in sys.argv:
     # 佇列模式：列出尚無任何端點斷言的路線（含起訖點反算出的經緯度），供排程 agent 逐條補斷言
     done = {a[0] for a in ASSERTS}
-    todo = [rid for rid in routes if rid not in done]
+    deferred = [rid for rid in routes if rid not in done and rid in DEFERRED_UNASSERTED]
+    todo = [rid for rid in routes if rid not in done and rid not in DEFERRED_UNASSERTED]
     for rid in todo:
         r = routes[rid]
         a, b = r["pts"][0], r["pts"][-1]
@@ -1319,7 +1330,8 @@ if "--unasserted" in sys.argv:
             f"{rid}｜{r['name']}｜{r['year']}{'｜海' if r['sea'] else ''}｜"
             f"起 {a[0]:.2f}E,{a[1]:.2f}N｜訖 {b[0]:.2f}E,{b[1]:.2f}N"
         )
-    print(f"check_route_landmarks --unasserted — 在冊 {len(routes)} 條，無斷言 {len(todo)} 條")
+    suffix = f"（另略 {len(deferred)} 條已載明理由延後）" if deferred else ""
+    print(f"check_route_landmarks --unasserted — 在冊 {len(routes)} 條，無斷言 {len(todo)} 條{suffix}")
     sys.exit(0)
 
 if any(x.startswith("--only=") for x in sys.argv):
