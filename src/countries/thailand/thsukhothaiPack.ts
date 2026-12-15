@@ -587,6 +587,28 @@ const ROUTES: MarchRoute[] = [
       '此線但示清邁至素可泰循河谷而行之一條陸路孔道，各點取陸地，非實錄之征行。',
     points: [P(98.98, 18.79), P(99.7, 17.02)],
   },
+  {
+    id: 'th-1296-chiangsaen-migration',
+    name: '清盛之民徙實新清邁之陸路',
+    year: 1296,
+    faction: F.lanna,
+    kind: 'land',
+    source:
+      '《清邁編年史》、《孟萊王傳》：清邁既築，自清盛與蘭邦徙民實之；通說整理，非逐字引文。' +
+      '徙民之路諸說不一，此線取清盛指南之陸路示意，各點取陸地，非實錄之日程。',
+    points: [P(100.09, 20.28), P(99.0, 18.8)],
+  },
+  {
+    id: 'th-1351-two-courts-road',
+    name: '兩廷並立素可泰大城南北一線',
+    year: 1351,
+    faction: F.sukhothai,
+    kind: 'land',
+    source:
+      '《阿瑜陀耶編年》、後世編年：烏通徙都河口，舊廷猶留河谷，兩廷南北並立；通說整理，非逐字引文。' +
+      '兩廷往來之路無文書可稽，此線取昭披耶上游至河口之幹道示意，各點取陸地，非實錄之使節程記。',
+    points: [P(99.7, 17.02), P(100.14, 15.71), P(100.57, 14.35)],
+  },
 ]
 
 export const THSUKHOTHAI_PACK: JapanDeepDivePack = {

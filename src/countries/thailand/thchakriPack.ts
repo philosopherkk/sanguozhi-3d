@@ -630,6 +630,18 @@ const ROUTES: MarchRoute[] = [
       P(102.0, 6.2),
     ],
   },
+  {
+    id: 'th-1885-irrawaddy-advance',
+    name: '英軍自仰光沿江北上迄曼德勒之師行',
+    year: 1885,
+    faction: F.britain,
+    kind: 'land',
+    source:
+      '英印總督之文書、《緬甸編年》與英國外交文書：一八八五年英軍自仰光啟行，' +
+      '循伊洛瓦底江而上，歷沿江諸江防而抵曼德勒，王表降而貢榜亡；示意路線；通說整理，非逐字引文。' +
+      '此線循江谷孔道示意，各點取沿岸陸地，非實錄之日程。',
+    points: [P(96.16, 16.8), P(95.39, 21.46), P(96.08, 21.98)],
+  },
 ]
 
 export const THCHAKRI_PACK: JapanDeepDivePack = {

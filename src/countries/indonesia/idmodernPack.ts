@@ -628,6 +628,18 @@ const ROUTES: MarchRoute[] = [
       P(140.72, -2.53),
     ],
   },
+  {
+    id: 'id-1965-sukarno-halim-route',
+    name: '蘇卡諾一九六五年十月一日自獨立宮西行轉東赴東部空軍基地之路線',
+    year: 1965,
+    faction: F.gov,
+    kind: 'land',
+    source:
+      '《康奈爾報告》：一九六五年十月一日事起，蘇卡諾自獨立宮離宮，' +
+      '先赴西部住宅區之妻寓，繼東行入東部之城內空軍基地，會見事變方之副指揮官；' +
+      '通說整理，非逐字引文。此線但示當日總統行進之向示意，各點取陸地，非實錄之征行。',
+    points: [P(106.82, -6.17), P(106.79, -6.16), P(106.89, -6.27)],
+  },
 ]
 
 export const IDMODERN_PACK: JapanDeepDivePack = {

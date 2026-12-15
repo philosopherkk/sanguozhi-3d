@@ -585,6 +585,20 @@ const ROUTES: MarchRoute[] = [
       '此線但示政府北徙的一向，各點取陸地，非實錄之途程。',
     points: [P(120.81, 14.84), P(120.91, 15.31)],
   },
+  {
+    id: 'ph-1898-aguinaldo-return',
+    name: '阿奎納多自流放返呂宋：自維多利亞港至馬尼拉灣卡維特之向',
+    year: 1898,
+    faction: F.repub,
+    kind: 'sea',
+    source:
+      '阿奎納多自撰《The True Version of the Philippine Revolution》（一八九九年成書）記：' +
+      '1898年5月17日美艦自啟碇，19日中午抵卡維特（馬尼拉灣）外海，' +
+      '美艦遣小艇迎阿奎納多入旗艦會杜威，旋登陸卡維特海軍總部；' +
+      '通說整理，非逐字引文。海路各點一律取海面，不登陸畫線；' +
+      '起點取維多利亞港海面，訖點取馬尼拉灣卡維特外向海面，登陸之點在岸側。',
+    points: [P(114.17, 22.29), P(117.5, 18.5), P(120.8, 14.45)],
+  },
 ]
 
 export const PHREVOLUTION_PACK: JapanDeepDivePack = {

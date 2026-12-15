@@ -593,6 +593,19 @@ const ROUTES: MarchRoute[] = [
       '通說整理，非逐字引文。此線但示代表團自共和國之都赴議所之一向，各點取陸地，非實錄之途程。',
     points: [P(110.36, -7.8), P(108.48, -6.98)],
   },
+  {
+    id: 'id-1942-sumatra-lampung-advance',
+    name: '巨港役後日軍自巨港沿孔道向楠榜灣口舊城之向',
+    year: 1942,
+    faction: F.jp,
+    kind: 'land',
+    source:
+      '《The Invasion of the Dutch East Indies》（防衛省防衛研究所編）：第三十八師團佔巨港後，' +
+      '令下 Martapura 與 Tanjungkarang 兩機場速佔，並掃蕩 Lampung 灣與 Semangka 灣之海軍根據地；' +
+      '二月二十日支隊復於 Oosthaven（楠榜灣口之港）登岸；通說整理，非逐字引文。' +
+      '此線但示自巨港沿孔道向楠榜灣口舊城推進之一向示意，各點取陸地，非實錄之征行。',
+    points: [P(104.76, -2.99), P(104.31, -4.26), P(105.27, -5.45)],
+  },
 ]
 
 export const IDINDEPENDENCE_PACK: JapanDeepDivePack = {
