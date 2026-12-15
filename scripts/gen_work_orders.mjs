@@ -297,11 +297,79 @@ const TOURS = [
     title: '大河流域的早期國家：黃河、印度河、兩河與尼羅河',
     hint: '串聯商周中原、印度古國、美索不達米亞與法老埃及，對照四大古文明在文字、法典與早期國家形態上的異同。',
   },
+  {
+    id: 'arab-conquest-to-abbasids',
+    title: '阿拉伯崛起與阿拔斯帝國：從沙漠商旅到巴格達大城',
+    hint: '串聯伊斯蘭初興、法蒂瑪與阿拔斯巴格達、波斯納入與安納托利亞邊疆交鋒，呈現西亞北非政教秩序的重組。',
+  },
+  {
+    id: 'maritime-sea-thalassocracies',
+    title: '南海海洋帝國：室利佛逝、滿者伯夷與馬六甲',
+    hint: '串聯印尼群島海上王國、馬六甲海峽港市、淡馬錫與菲律賓群島商路，呈現海權與海峽貿易的興衰。',
+  },
+  {
+    id: 'korean-peninsula-crossroads',
+    title: '朝鮮半島的千年中樞：三國鼎立、高麗抗蒙與朝鮮壬辰',
+    hint: '串聯韓國三國、高麗、朝鮮王朝與中國隋唐元明清、日本豐臣及近代交會，呈現東北亞地緣樞紐的承壓與自立。',
+  },
+  {
+    id: 'persia-from-achaemenids-to-qajar',
+    title: '波斯高原的帝國輪迴：阿契美尼德、薩珊、薩非與立憲',
+    hint: '串聯伊朗四大時代及其與兩河流域、安納托利亞、南亞邊疆的互動，追蹤波斯政制與文化傳統的延續。',
+  },
+  {
+    id: 'anatolia-imperial-bridge',
+    title: '安納托利亞千年橋樑：赫梯、拜占庭、奧斯曼與現代土耳其',
+    hint: '串聯土耳其四時代並對照埃及、伊拉克與伊朗鄰境，呈現歐亞陸橋上多帝國遞嬗與共和國重建。',
+  },
+  {
+    id: 'indian-subcontinent-empires',
+    title: '南亞次大陸的統分之局：孔雀、莫臥兒、英屬與現代印度',
+    hint: '串聯印度四大時代與印度洋航道、波斯與東南亞文化往來，呈現南亞帝國統一、殖民與分治的長線演變。',
+  },
+  {
+    id: 'nile-crossroads-pharaohs-to-suez',
+    title: '尼羅河的文明與要衝：法老、托勒密、馬穆魯克與蘇伊士',
+    hint: '串聯埃及四大時代與兩河古國、奧斯曼帝國及近現代運河爭奪，追蹤紅海與地中海樞紐的千年變局。',
+  },
+  {
+    id: 'red-river-and-champa-frontiers',
+    title: '紅河三角洲與南進之路：越南獨立、陳朝抗蒙與阮朝一統',
+    hint: '串聯越南四大時代及其與中國歷代、占婆、柬埔寨與泰國之互動，呈現中南半島東岸政權的成形與獨立。',
+  },
+  {
+    id: 'irrawaddy-and-mekong-rivalries',
+    title: '伊洛瓦底與湄公河的王權競逐：緬甸、泰國與柬埔寨',
+    hint: '串聯蒲甘、東吁、吳哥、素可泰、大城至曼谷與殖民時代，對照中南半島內陸強權的此消彼長。',
+  },
+  {
+    id: 'philippine-galleon-to-republic',
+    title: '群島與大帆船貿易：菲律賓從西屬馬尼拉到獨立建國',
+    hint: '串聯菲律賓四時代並對照中國閩粵海商、馬六甲與太平洋戰場，呈現太平洋西緣群島的跨洋連結與民族獨立。',
+  },
+  {
+    id: 'cold-war-and-nonaligned-asia',
+    title: '冷戰與不結盟運動下的亞洲新秩序',
+    hint: '串聯新中國、印度、印尼、越南、韓國、埃及與東南亞諸國戰後建國與外交抉擇，對照冷戰格局中的亞洲道路。',
+  },
+  {
+    id: 'reform-and-modernization-asia',
+    title: '十九至二十世紀亞洲自強與現代化浪潮',
+    hint: '串聯日本明治維新、中國洋務變法、泰國拉瑪五世、伊朗立憲、土耳其凱末爾與埃及現代化，比較列強壓力下的制度轉型。',
+  },
+]
+
+// 既有成語條目中，時代與史實精準對應本庫事件節點但尚未把 eraLink.kind 接成 event 者。
+const CHENGYU_EVENT_TARGETS = [
+  { id: 'cn-chengyu-xietianzi', eventId: '196-xudu', year: 196, note: '曹操迎獻帝都許（196-xudu）' },
+  { id: 'cn-chengyu-wuyan', eventId: '223-liubei-death', year: 223, note: '劉備卒於永安託孤（223-liubei-death）' },
+  { id: 'cn-chengyu-sizhuge', eventId: '234-wuzhangyuan', year: 234, note: '五丈原諸葛亮卒（234-wuzhangyuan）' },
+  { id: 'cn-chengyu-lebusishu', eventId: '263-fall-of-shu', year: 263, note: '魏滅蜀、劉禪降魏（263-fall-of-shu）' },
 ]
 
 function buildEnrichment() {
   const lines = []
-  const counts = { elem: 0, critical: 0, country: 0, tour: 0 }
+  const counts = { elem: 0, critical: 0, country: 0, tour: 0, chengyu: 0 }
 
   // A. 小學生層缺口：imperial pack 依 +10 步進拆批（每批約 10–15 分鐘可完成並提交），
   //    避免單張大檔一次補 40 餘張而在 TIMEUP 前未能達標。
@@ -349,30 +417,42 @@ function buildEnrichment() {
     }
   }
 
-  // C. 國家包深化：分兩階推進至每包 ≥15 事、≥8 人物（每國四時代合計約 60 事、32 人物）。
-  //    每單增幅控制在 +4 事／+3 人物，適合本機模型單輪穩定交付且每單皆為可重跑之紅→綠斷言。
+  // C. 國家包深化：
+  //    - 尚未達 15 事／8 人物者維持既定第 1–2 階梯次（承襲既有封鎖註記不變）；
+  //    - 已達 15 事／8 人物但未達 18 事／10 人物者，推進第 3 階（每單增幅 ≤+3 事／+2 人物），
+  //      適合本機模型單輪穩定交付且每單皆為可重跑之紅→綠斷言。
   for (const rel of countryPacks()) {
     const src = readFileSync(join(ROOT, rel), 'utf8')
     const events = countField(src, 'events')
     const people = countField(src, 'people')
     if (events === null || people === null) continue
-    if (events >= 15 && people >= 8) continue
-    let curE = events
-    let curP = people
-    let tier = 1
-    while (curE < 15 || curP < 8) {
-      const nextE = curE < 15 ? Math.min(15, curE + 4) : curE
-      const nextP = curP < 8 ? Math.min(8, curP + 3) : curP
+    if (events < 15 || people < 8) {
+      let curE = events
+      let curP = people
+      let tier = 1
+      while (curE < 15 || curP < 8) {
+        const nextE = curE < 15 ? Math.min(15, curE + 4) : curE
+        const nextP = curP < 8 ? Math.min(8, curP + 3) : curP
+        lines.push(
+          `☐ ${rel}｜國家包深化第 ${tier} 階：事件由 ${curE} 張補至 ≥${nextE}、人物由 ${curP} 位補至 ≥${nextP}` +
+            `（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜` +
+            `驗收=node scripts/country_check.mjs ${rel} --no-wiki --min-events=${nextE} --min-people=${nextP}`,
+        )
+        counts.country++
+        curE = nextE
+        curP = nextP
+        tier++
+        if (tier > 3) break
+      }
+    } else if (events < 18 || people < 10) {
+      const nextE = Math.max(events, 18)
+      const nextP = Math.max(people, 10)
       lines.push(
-        `☐ ${rel}｜國家包深化第 ${tier} 階：事件由 ${curE} 張補至 ≥${nextE}、人物由 ${curP} 位補至 ≥${nextP}` +
+        `☐ ${rel}｜國家包深化第 3 階：事件由 ${events} 張補至 ≥${nextE}、人物由 ${people} 位補至 ≥${nextP}` +
           `（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜` +
           `驗收=node scripts/country_check.mjs ${rel} --no-wiki --min-events=${nextE} --min-people=${nextP}`,
       )
       counts.country++
-      curE = nextE
-      curP = nextP
-      tier++
-      if (tier > 3) break
     }
   }
 
@@ -388,6 +468,24 @@ function buildEnrichment() {
         `驗收=node --experimental-strip-types scripts/build_search_index.ts && node scripts/verify_tours.mjs --require=${t.id}`,
     )
     counts.tour++
+  }
+
+  // E. 成語事件連結：把精準對應本庫事件節點但尚未掛接 event 的成語補齊 eraLink（使年表能顯示成語卡）。
+  const idiomsPath = join(ROOT, 'src', 'chengyu', 'data', 'idioms.json')
+  if (existsSync(idiomsPath)) {
+    const idioms = JSON.parse(readFileSync(idiomsPath, 'utf8'))
+    const byId = new Map(idioms.map((it) => [it.id, it]))
+    for (const target of CHENGYU_EVENT_TARGETS) {
+      const it = byId.get(target.id)
+      if (!it || it.eraLink?.kind === 'event') continue
+      lines.push(
+        `☐ src/chengyu/data/idioms.json｜成語事件連結 ${target.id}（${it.lemma}）：` +
+          `將 eraLink 改接本庫既有事件 ${target.note}（kind: "event", id: "${target.eventId}", year: ${target.year}），` +
+          `使地圖年表能顯示該成語卡；保留原有出處與考證口徑｜` +
+          `驗收=node scripts/audit_chengyu_coverage.mjs --require=${target.id} && node scripts/audit_chengyu.mjs`,
+      )
+      counts.chengyu++
+    }
   }
 
   const header = [
@@ -454,8 +552,8 @@ function buildMarch() {
   for (const rel of countryPacks()) {
     const src = readFileSync(join(ROOT, rel), 'utf8')
     const routes = countField(src, 'routes')
-    if (routes === null || routes >= 6) continue
-    const R = routes + 2
+    if (routes === null || routes >= 8) continue
+    const R = Math.min(8, routes + 2)
     lines.push(
       `☐ ${rel}｜行軍線不足：現有 ${routes} 條，補至 ≥${R} 條代表路線` +
         `（年份錨定該包既有事件年份；座標以 P(lon, lat) 撰寫；海路加註海線口徑；出處具名引用實存史料或戰史《》）｜` +
@@ -464,7 +562,7 @@ function buildMarch() {
     n++
   }
   const header = [
-    `# 執行計畫（${DATE}）— 行軍線（行軍線少於六條的國家包）`,
+    `# 執行計畫（${DATE}）— 行軍線（行軍線少於八條的國家包）`,
     '',
     '本檔由 `scripts/gen_work_orders.mjs` 產生，供排程代理 `march` 領單執行。',
     '',
@@ -621,7 +719,7 @@ for (const f of files) {
   if (f.track === 'enrichment') {
     console.log(
       `  enrichment.md  ☐ ${f.lines.length} 條（小學生層 ${f.counts.elem}＋關鍵事變 ${f.counts.critical}` +
-        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}${bNote}）`,
+        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}＋成語連結 ${f.counts.chengyu}${bNote}）`,
     )
   } else if (f.track === 'map') {
     console.log(`  map.md         ☐ ${f.lines.length} 條（示意框色塊 ${f.counts.schematic} key${bNote}）`)
