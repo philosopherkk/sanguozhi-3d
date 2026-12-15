@@ -91,6 +91,26 @@
   <url><loc>https://historyfirst.vercel.app/era/trseljuk/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/trottoman/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/trrepublic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/dehre/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/deprussia/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/deweimar/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/demodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/ukmedieval/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uktudor/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/ukempire/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/ukmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/frmedieval/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/frbourbon/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/frrevolution/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/frmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/itrome/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/itrenaissance/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/itrisorgimento/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/itmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/esreconquista/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/esempire/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/esbourbon/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/esmodern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -180,4 +200,24 @@
   <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trseljuk</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trottoman</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=turkey&amp;e=trrepublic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=germany&amp;e=dehre</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=germany&amp;e=deprussia</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=germany&amp;e=deweimar</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=germany&amp;e=demodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=uk&amp;e=ukmedieval</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=uk&amp;e=uktudor</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=uk&amp;e=ukempire</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=uk&amp;e=ukmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=france&amp;e=frmedieval</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=france&amp;e=frbourbon</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=france&amp;e=frrevolution</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=france&amp;e=frmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=italy&amp;e=itrome</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=italy&amp;e=itrenaissance</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=italy&amp;e=itrisorgimento</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=italy&amp;e=itmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esreconquista</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esempire</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esbourbon</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esmodern</loc></url>
 </urlset>
