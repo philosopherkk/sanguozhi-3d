@@ -217,8 +217,8 @@ for (const f of files) {
 
   const eventPairs = new Set<string>()
   const pairRes = [
-    /id:\s*'([^']+)',\s*\n\s*year:\s*(-?\d+)/g,
-    /"id":\s*"([^"]+)",\s*\n\s*"year":\s*(-?\d+)/g,
+    /id:\s*'([^']+)',\s*\n(?:\s*(?:critical|disputed):\s*(?:true|false),\s*\n)*\s*year:\s*(-?\d+)/g,
+    /"id":\s*"([^"]+)",\s*\n(?:\s*"(?:critical|disputed)":\s*(?:true|false),\s*\n)*\s*"year":\s*(-?\d+)/g,
   ]
   for (const f of files) {
     if (f === idiomsPath) continue

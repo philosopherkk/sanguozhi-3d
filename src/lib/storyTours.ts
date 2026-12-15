@@ -872,6 +872,1241 @@ export const STORY_TOURS: readonly StoryTour[] = [
       },
     ],
   },
+  {
+    id: 'silk-road-oases-and-empires',
+    title: '絲綢之路：從長安到波斯與地中海',
+    subtitle:
+      '沿漢唐西域通使之跡西行：經河西走廊之闢、安息中介兩河之商，至巴格達為歐亞陸海樞紐，再經塞爾柱開門安納托利亞，終以奧斯曼扼守東地中海之門。綠洲與帝國之貿易網，其興衰備見於此。',
+    themeTag: '絲路時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'china',
+        era: 'han',
+        year: -121,
+        eventId: 'hexi',
+        headline: '河西走廊闢入漢疆',
+        narration:
+          '前一二一年，漢將霍去病兩出隴西，擊匈奴於河西走廊，休屠王降，其地遂入漢版圖。自是中原通西域之道開，使節商旅東西往來者相屬於道，絲路之主幹由此而立。',
+      },
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: -141,
+        eventId: 'ir-m141',
+        headline: '安息中介兩河之商',
+        narration:
+          '前一四一前後，安息王美特里達一世西向取兩河之地，塞琉古東境盡失。安息據西亞之西門，控絲路之中段，東西貿易多經其間，其王國因以富盛。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 762,
+        eventId: 'iq-762',
+        headline: '曼蘇爾營建巴格達',
+        narration:
+          '七六二年，哈里發曼蘇爾於底格里斯河與幼發拉底河之間建圓城巴格達，定為阿拔斯都城。其地處陸海貿易之衝，四方商賈雲集，巴格達之盛，實為絲路西段之樞紐。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trseljuk',
+        year: 1071,
+        eventId: 'tr-1071',
+        headline: '曼齊刻爾特開門安納托利亞',
+        narration:
+          '一〇七一年，塞爾柱蘇丹阿爾普・阿爾斯蘭大破拜占庭軍於曼齊刻爾特，虜其帝羅馬努斯四世。安納托利亞之門於是而開，突厥部族西向遷徙，其地漸入伊斯蘭之化。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trottoman',
+        year: 1453,
+        eventId: 'tr-1453',
+        headline: '奧斯曼扼東地中海之門',
+        narration:
+          '一四五三年，穆罕默德二世攻陷君士坦丁堡，東羅馬之統遂絕。奧斯曼既扼東地中海之門，陸路東西之商因受其制，歐人乃競尋新航路，大航海之世由此開。',
+      },
+    ],
+  },
+  {
+    id: 'steppe-empires-eurasia',
+    title: '草原帝國橫貫歐亞：從游牧部族到蒙古西征',
+    subtitle:
+      '自匈奴建庭於漠北、成吉思汗統一草原，經科塞山之役而羅姆臣服、旭烈兀西征而建伊利汗國，終以忽必烈建元而定一代規模：草原騎兵如何改寫定居帝國之版圖，其跡備見於此。',
+    themeTag: '草原帝國時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'mongolia',
+        era: 'mnsteppe',
+        year: -209,
+        eventId: 'mn-m209',
+        headline: '匈奴建庭，草原始一',
+        narration:
+          '前二〇九年，匈奴冒頓單于建庭自立，東破東胡、西走月氏，草原之上始有統一之游牧帝國。其後匈奴與漢室東西相距，草原騎兵與定居王朝之爭端，遂為千數百年不絕之局。',
+      },
+      {
+        topic: 'mongolia',
+        era: 'mnempire',
+        year: 1206,
+        eventId: 'mn-1206',
+        headline: '鐵木真即成吉思汗位',
+        narration:
+          '一二〇六年，草原諸部會於忽鄰勒台，推鐵木真即成吉思汗位，蒙古高原由此統一。蒙古軍旅自此四出征伐，草原騎兵復振，歐亞內陸之局為之大變。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trseljuk',
+        year: 1243,
+        eventId: 'tr-1243',
+        headline: '科塞山之役，羅姆臣服',
+        narration:
+          '一二四三年，蒙古軍大破塞爾柱羅姆軍於科塞山，羅姆蘇丹納貢稱臣。安納托利亞之門於是開於草原，其後突厥諸侯林立而興，皆基於此役之局。',
+      },
+      {
+        topic: 'iran',
+        era: 'irislamic',
+        year: 1256,
+        eventId: 'ir-1256',
+        headline: '旭烈兀西征建伊利汗國',
+        narration:
+          '一二五六年，旭烈兀奉命西征，定波斯木剌夷諸堡，其後建伊利汗國於西亞。蒙古西征於是入建國之程，西亞之政治版圖為之易色。',
+      },
+      {
+        topic: 'china',
+        era: 'yuanmingqing',
+        year: 1271,
+        eventId: 'ymq-1271',
+        headline: '忽必烈建元，草原入帝制',
+        narration:
+          '一二七一年，忽必烈定國號曰元，其後都大都、正朝儀，自立之規模一依漢法。蒙古政權於是自草原之汗國轉為承制中夏之王朝，草原帝國入於建制之世。',
+      },
+    ],
+  },
+  {
+    id: 'mainland-sea-kingdoms',
+    title: '中南半島王權角力：吳哥、蒲甘、大城與大越',
+    subtitle:
+      '自吳權破漢軍於白藤江、大越始立其統，經蒲甘建國、吳哥建窟，至大城崛起河口，而東吁以大軍臨暹羅：中南半島之灌溉王國與跨區征戰，其興替備見於此。',
+    themeTag: '中南半島王國時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'vietnam',
+        era: 'vnnorth',
+        year: 938,
+        eventId: 'vn-938',
+        headline: '白藤江之役，大越基立',
+        narration:
+          '九三八年，安南將吳權沈樁於白藤江口，以伏兵大破南漢舟師。安南節度之號既罷，土豪相承各擅其眾，大越自立之基於是而定。',
+      },
+      {
+        topic: 'myanmar',
+        era: 'mmpagan',
+        year: 1044,
+        eventId: 'mm-1044',
+        headline: '阿奴律陀建蒲甘',
+        narration:
+          '一〇四四年，阿奴律陀即位，蒲甘王朝以立，伊洛瓦底江流域歸於一統。其後定上座部佛教為國教，緬甸之王權與佛教相為倚仗，蒲甘遂為緬甸首個統一之王朝。',
+      },
+      {
+        topic: 'cambodia',
+        era: 'khangkor',
+        year: 1113,
+        eventId: 'kh-1113',
+        headline: '傾國建吳哥窟',
+        narration:
+          '一一一三年，蘇利耶跋摩二世以武力奪位即位，其後傾國之力營建吳哥窟。吳哥之灌溉王國於是臻於極盛，寺山一勝，遂為高棉之冠。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thsukhothai',
+        year: 1351,
+        eventId: 'th-1351',
+        headline: '烏通建阿瑜陀耶',
+        narration:
+          '一三五一年，烏通建阿瑜陀耶，暹羅之重心南移於昭披耶河口。素可泰之後身於是而起，阿瑜陀耶其後遂為中南半島東部之貿易與王權之樞。',
+      },
+      {
+        topic: 'myanmar',
+        era: 'mmtoungoo',
+        year: 1564,
+        eventId: 'mm-1564',
+        headline: '東吁臨暹羅，大城降',
+        narration:
+          '一五六四年，東吁王勃印曩徵白象之貢不得，大舉侵暹，剋其都城，其王降而立附庸。東吁王朝於是稱雄於中南半島，暹羅之興衰復與緬甸相為關聯。',
+      },
+    ],
+  },
+  {
+    id: 'malacca-strait-entrepots',
+    title: '馬六甲海峽的百年港市：從淡馬錫到新加坡',
+    subtitle:
+      '自淡馬錫興起於海表、滿剌加蘇丹國扼海峽之衝，而葡人荷人相繼爭奪，終以新加坡開埠為自由港：咽喉港市隨海權轉移而屢易其主，其百年之利備見於此。',
+    themeTag: '海上港市時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'singapore',
+        era: 'sgtemasek',
+        year: 1299,
+        eventId: 'sg-1299',
+        headline: '桑尼拉烏他瑪建獅城',
+        narration:
+          '相傳一二九九年，王子桑尼拉烏他瑪泛海至海峽南口，見赤獸而定單馬令之名（獅城），都於新加坡河口。淡馬錫由此自立於海表，是為新加坡有定居可考之始。',
+      },
+      {
+        topic: 'singapore',
+        era: 'sgtemasek',
+        year: 1349,
+        eventId: 'sg-1349',
+        headline: '汪大淵《島夷誌略》記龍牙門',
+        narration:
+          '一三四九年，元代航海家汪大淵撰《島夷誌略》，親記龍牙門與班卒聚落，稱其地扼東西海道之要衝、華夷雜居並通商賈，為淡馬錫最早域外實錄之一。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1400,
+        eventId: 'my-1400',
+        headline: '拜里米蘇拉立馬六甲蘇丹國',
+        narration:
+          '十四世紀末，淡馬錫為北方大城與爪哇所迫，流亡王子拜里米蘇拉北走，擇馬六甲河口立寨。其地當海峽最狹之段，往來船舶皆止其港；馬六甲遂為南海之轉口總匯，港務之利以立其國。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1511,
+        eventId: 'my-1511',
+        headline: '葡萄牙攻佔馬六甲',
+        narration:
+          '一五一一年，葡萄牙將領阿爾布克爾克攻取滿剌加，馬來之統遂分。歐洲海權初至海峽，其後葡荷相爭於東海之局，由此起端。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mycolonial',
+        year: 1641,
+        eventId: 'my-1641',
+        headline: '荷蘭會柔佛陷馬六甲',
+        narration:
+          '一六四一年，荷蘭東印度公司與柔佛合兵取馬六甲，海峽之衝入於荷人之手。荷人據之為東海據點，葡人之勢因以日衰。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mycolonial',
+        year: 1819,
+        eventId: 'my-1819',
+        headline: '萊佛士開新加坡為自由港',
+        narration:
+          '一八一九年，萊佛士與柔佛立約，關新加坡（淡馬錫）為自由港。自由港既開，群商輻輳，新加坡崛起而代海峽舊港為貿易之新樞；百年港市之利，由是轉移。',
+      },
+    ],
+  },
+  {
+    id: 'east-asian-classical-order',
+    title: '漢字與律令的東亞古典秩序：唐、新羅、日本與大越',
+    subtitle:
+      '自高句麗立太學、隋置進士之科、大化改新，至高麗採州縣科舉之制、李朝徙都昇龍而立朝儀：東亞之政治文化傳播於各地而在地化，其跡備見於此。',
+    themeTag: '古典秩序時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'korea',
+        era: 'koancient',
+        year: 372,
+        eventId: 'ko-372',
+        headline: '高句麗立太學，佛教傳入',
+        narration:
+          '三七二年，高句麗立太學，教貴族子弟以漢籍經典；同年佛像經文入國，佛教自此見於官方記載。三國競以中國之禮樂自高，學問由此為東亞政治之共基。',
+      },
+      {
+        topic: 'china',
+        era: 'sui',
+        year: 605,
+        eventId: 'sui-605-jinshi',
+        headline: '隋置進士之科',
+        narration:
+          '隋大業年間置進士之科，試以時務策，取士之權自此歸於中央。門閥分據官位之格局出現制度上之缺口，取士以考試之制由此起。',
+      },
+      {
+        topic: 'japan',
+        era: 'asuka',
+        year: 645,
+        eventId: 'as-645',
+        headline: '大化改新',
+        narration:
+          '六四五年，中大兄皇子與中臣鎌足誅蘇我入鹿，推改新。日本律令之改革由此始，飛鳥之廷於是轉入中央集權之治。',
+      },
+      {
+        topic: 'korea',
+        era: 'kogoryeo',
+        year: 918,
+        eventId: 'ko-918',
+        headline: '王建建高麗',
+        narration:
+          '九一八年，諸將廢弓裔，迎松嶺豪族王建即位，國號高麗。其後十年之間滅後百濟、受新羅納土，兼採州縣科舉之制，立三百年之基。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vndynasty',
+        year: 1010,
+        eventId: 'vn-1010',
+        headline: '李公蘊徙都昇龍',
+        narration:
+          '一〇一〇年，李公蘊受內禪之國，自華閭徙都大羅城，改號昇龍。其後營宮室、立朝儀、行常平倉，三角洲為國本，大越之古典政制於是成型。',
+      },
+    ],
+  },
+  {
+    id: 'gunpowder-empires-and-east-asia',
+    title: '火器時代的亞洲變局：十六至十七世紀軍事革命',
+    subtitle:
+      '自莫哈奇之役火槍砲兵稱雄、巴布爾建蒙兀兒帝國，經鐵砲傳入種子島而戰道一變，至萬曆援朝之役與荷人取馬六甲：火藥武器如何重塑亞洲戰場與政權，其跡備見於此。',
+    themeTag: '火器帝國時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'turkey',
+        era: 'trottoman',
+        year: 1526,
+        eventId: 'tr-1526',
+        headline: '莫哈奇之役，火槍砲兵稱雄',
+        narration:
+          '一五二六年，蘇萊曼一世率火槍砲兵大破匈牙利主力於莫哈奇，進軍中歐。奧斯曼軍之火器應用於此臻於極盛，中歐之局為之易色。',
+      },
+      {
+        topic: 'india',
+        era: 'inmughal',
+        year: 1526,
+        eventId: 'in-1526',
+        headline: '帕尼帕特之役，蒙兀兒建國',
+        narration:
+          '一五二六年，巴布爾自喀布爾東下，帕尼帕特一役以寡擊眾，仆德里末朝洛迪，建蒙兀兒帝國。北印度之局為之易色。',
+      },
+      {
+        topic: 'japan',
+        era: 'sengoku',
+        year: 1543,
+        eventId: '1543-teppo',
+        headline: '鐵砲傳入種子島',
+        narration:
+          '一五四三年，載葡萄牙人之漂流船至種子島，島主時堯買入火繩槍而求其射術。經堺、若狹、國友鍛冶仿造而速擴，戰國大名之兵器取得由領有轉為購買，戰道為之大變。',
+      },
+      {
+        topic: 'china',
+        era: 'yuanmingqing',
+        year: 1592,
+        eventId: 'ymq-1592',
+        headline: '萬曆朝鮮之役',
+        narration:
+          '一五九二年，豐臣秀吉軍渡海入朝鮮，朝鮮速失漢城、平壤；明軍援朝，復平壤、開城，其後轉入議和。七年戰亂使朝鮮戶口、田地與寺社大損，壬辰倭亂之記憶影響其對後金與明之立場。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mycolonial',
+        year: 1641,
+        eventId: 'my-1641',
+        headline: '荷人會柔佛取馬六甲',
+        narration:
+          '一六四一年，荷蘭東印度公司據巴達維亞，合柔佛與萬丹之眾，封海口、焚泊船、絕陸糧而攻其城堡，馬六甲遂陷。葡人百三十年之據於是而終，海峽之勢為之易色。',
+      },
+    ],
+  },
+  {
+    id: 'ww2-pacific-and-asia-front',
+    title: '二戰亞洲戰場全線：從盧溝橋、新加坡到菲律賓與沖繩',
+    subtitle:
+      '自盧溝橋事變而全面抗戰，經太平洋戰爭爆發、新加坡與巴丹相繼陷落，至英帕爾之敗與沖繩之戰：反法西斯戰線在東亞與東南亞之連動，其跡備見於此。',
+    themeTag: '二次大戰時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'japan',
+        era: 'modern',
+        year: 1937,
+        eventId: 'mj-1937-full-war',
+        headline: '盧溝橋事件到全面戰爭',
+        narration:
+          '一九三七年七月七日盧溝橋事件後戰事擴大：其後沿平漢、正太線攻勢，十一月佔太原；八月十三日上海事變，十二月十三日南京陷落。南京事件之遇難人數各方見解差距大，本條不寫具體數字。',
+      },
+      {
+        topic: 'japan',
+        era: 'modern',
+        year: 1941,
+        eventId: 'mj-1941-war-start',
+        headline: '對美開戰與南方作戰',
+        narration:
+          '一九四一年，美英蘭對日石油禁運之後，日本決定開戰：十二月八日馬來半島上陸與菲律賓空襲，同日偷襲珍珠港。短期內佔領資源帶成功，惟對美國工業動員力之估計長期被批評為誤判。',
+      },
+      {
+        topic: 'singapore',
+        era: 'sgwwii',
+        year: 1942,
+        eventId: 'sg-1942',
+        headline: '新加坡陷落',
+        narration:
+          '一九四二年二月，日軍進攻英屬新加坡，十五日英軍投降，島淪陷，日軍改稱新加坡為昭南島。淪陷期間，日軍對華人進行大規模審查與清洗，史稱肅清慘案，死難人數各方統計分歧甚大。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phwar',
+        year: 1942,
+        eventId: 'ph-1942-bataan',
+        headline: '巴丹半島淪陷',
+        narration:
+          '一九四二年四月九日，巴丹半島之美菲軍彈盡援絕，守將以眾降；降軍被迫陸行，轉戰於北方集中營，道斃者眾，是為巴丹行軍。群島之都相繼易手，美菲之守於是全挫。',
+      },
+      {
+        topic: 'japan',
+        era: 'modern',
+        year: 1944,
+        eventId: 'mj-1944-imphal-marianas',
+        headline: '英帕爾失敗、馬里亞納失守',
+        narration:
+          '一九四四年，第15軍向英帕爾攻勢因兵站缺如潰退；六月馬里亞納海戰艦載機損失，塞班陷落，本土進入遠程轟炸範圍；十月萊特海戰後聯合艦隊名存實亡。',
+      },
+      {
+        topic: 'japan',
+        era: 'modern',
+        year: 1945,
+        eventId: 'mj-1945-okinawa',
+        headline: '沖繩戰',
+        narration:
+          '一九四五年四月一日美軍登陸沖繩；第32軍向南退卻，六月組織戰鬥終止，七月以降在北部仍在抵抗。住民犧牲極大，犧牲人數只作推計、不寫定數。',
+      },
+    ],
+  },
+  {
+    id: 'ancient-river-civilizations',
+    title: '大河流域的早期國家：黃河、印度河、兩河與尼羅河',
+    subtitle:
+      '自上下埃及統一、蘇美爾城邦興起，經漢摩拉比一統兩河而頒成文法典，至武丁甲骨為商代政治之第一手記錄，孔雀王朝兼有恆河與印度河之域又別成一系：四大古文明在文字、法典與早期國家形態上之異同，其跡備見於此。',
+    themeTag: '古典秩序之前夜',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egpharaonic',
+        year: -3100,
+        eventId: 'eg1-m3100',
+        headline: '上下埃及統一，第一王朝建立',
+        narration:
+          '約前三一〇〇年，南方君長兼併三角洲諸邦，定都白城孟菲斯，法老兼戴雙冠，確立延續三千年之中央統治體制。尼羅河河谷之國家由此肇基。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqmesopotamia',
+        year: -3000,
+        eventId: 'iq-m3000',
+        headline: '蘇美爾早王朝，城邦興起',
+        narration:
+          '約前三〇〇〇年，下美索不達米亞進入早王朝時代，烏魯克、烏爾、拉格什、基什等城邦相繼興起，神廟成為經濟與祭祀中心，楔形文字漸用於行政記錄，蘇美爾城邦時代由此肇始。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqmesopotamia',
+        year: -1760,
+        eventId: 'iq-m1760',
+        headline: '漢摩拉比統一兩河與頒布法典',
+        narration:
+          '約前一七六〇年前後，古巴比倫王漢摩拉比先後吞併拉爾薩、埃什努納與馬里，一統兩河沖積平原，並立玄武岩碑頒行成文法典，兩河之治於是壹於法。',
+      },
+      {
+        topic: 'china',
+        era: 'shang',
+        year: -1250,
+        eventId: 'shang-wuding',
+        headline: '武丁與甲骨',
+        narration:
+          '商武丁時期卜辭數量最大，記祭祀、田獵、征伐方國（土方、羌方、人方）與婦好之事，是商代國家運作之第一手材料，亦中國同時代文字之起點。征伐有方向，沒有兵籍。',
+      },
+      {
+        topic: 'india',
+        era: 'inancient',
+        year: -321,
+        eventId: 'in-m321',
+        headline: '旃陀羅笈多建孔雀王朝',
+        narration:
+          '前三二一年，旃陀羅笈多滅難陀王朝，都華氏城，孔雀王朝立，印度古代第一大帝國之基成於此。河谷諸國之治，至此而一。',
+      },
+    ],
+  },
+  {
+    id: 'arab-conquest-to-abbasids',
+    title: '阿拉伯崛起與阿拔斯帝國：從沙漠商旅到巴格達大城',
+    subtitle:
+      '自阿拉伯軍定埃及、薩珊波斯之亡，經大扎卜一戰而阿拔斯建國、曼蘇爾營巴格達圓城，至法蒂瑪營建開羅、塞爾柱入主安納托利亞：西亞北非政教秩序之重組，其跡備見於此。',
+    themeTag: '伊斯蘭古典時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 641,
+        eventId: 'eg3-641',
+        headline: '阿拉伯軍定埃及，福斯塔特建城',
+        narration:
+          '六四一年，阿姆魯・伊本・阿斯克巴比倫堡並與拜占庭簽約接收亞歷山大城，營建福斯塔特，埃及入伊斯蘭時代。沙漠之政權自此臨尼羅河。',
+      },
+      {
+        topic: 'iran',
+        era: 'irislamic',
+        year: 651,
+        eventId: 'ir-651',
+        headline: '薩珊波斯滅亡與伊斯蘭化',
+        narration:
+          '薩珊末王伊嗣俟三世兵敗東退，並於木鹿遇害，阿拉伯哈里發平定伊朗高原，開啟波斯文明與伊斯蘭教交融之新紀元。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 750,
+        eventId: 'iq-750',
+        headline: '大扎卜之戰，阿拔斯建國',
+        narration:
+          '七五〇年，阿拔斯軍大破倭馬亞軍於大扎卜，麥爾萬二世東走被殺，阿布・阿拔斯即位於庫法，阿拔斯王朝立，兩河屬阿拔斯。',
+      },
+      {
+        topic: 'iraq',
+        era: 'iqabbasid',
+        year: 762,
+        eventId: 'iq-762',
+        headline: '曼蘇爾營建巴格達城',
+        narration:
+          '七六二年，哈里發曼蘇爾擇定底格里斯河西岸動工營建巴格達圓城，四門通達四方，使兩河重躍歐亞政治與商貿之核心。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 969,
+        eventId: 'eg3-969',
+        headline: '法蒂瑪王朝征服埃及並營建開羅',
+        narration:
+          '九六九年，焦海爾率北非大軍接管福斯塔特，另築新都卡希拉城與艾資哈爾寺，開羅從此崛起為中世紀伊斯蘭第一大都會。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trseljuk',
+        year: 1071,
+        eventId: 'tr-1071',
+        headline: '曼齊刻爾特戰役',
+        narration:
+          '塞爾柱突厥軍於東安納托利亞重創拜占庭主力並生擒皇帝，開啟突厥部族大規模遷徙與魯姆蘇丹國建政之路。西亞之政教秩序於是再變。',
+      },
+    ],
+  },
+  {
+    id: 'maritime-sea-thalassocracies',
+    title: '南海海洋帝國：室利佛逝、滿者伯夷與馬六甲',
+    subtitle:
+      '自室利佛逝據海峽咽喉而興、朱羅艦隊遠征而霸權漸衰，經滿者伯夷建國於東爪哇、暹羅舟師來侵淡馬錫，至鄭和寶船與大帆船之貿易：海權與海峽貿易之興衰，其跡備見於此。',
+    themeTag: '海洋貿易時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 683,
+        eventId: 'id-683',
+        headline: '室利佛逝崛起於巨港',
+        narration:
+          '六八三年，梵文碑刻《格度干武吉碑》出現，室利佛逝之名始見於史，據馬六甲海峽之咽喉而興。南海海道之勢，由此起。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 1025,
+        eventId: 'id-1025',
+        headline: '朱羅艦隊遠征室利佛逝',
+        narration:
+          '一〇二五年，南印度朱羅王朝拉吉德拉一世遣艦隊越海遠征，攻取其於吉打、蘇門答臘與馬來半島之諸港，室利佛逝海上霸權由是而衰。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idkingdoms',
+        year: 1293,
+        eventId: 'id-1293',
+        headline: '滿者伯夷建國',
+        narration:
+          '一二九三年，羅登·韋查耶卻元軍而定東爪哇，建滿者伯夷，後為群島最大之帝國。群島之政權重心自海峽移向東爪哇。',
+      },
+      {
+        topic: 'singapore',
+        era: 'sgtemasek',
+        year: 1345,
+        eventId: 'sg-1345',
+        headline: '暹羅舟師來侵淡馬錫',
+        narration:
+          '約一三四五年，暹羅舟師七十餘艘來侵淡馬錫，環攻其城，約一月不克；淡馬錫閉門固守，後聞爪哇使臣且至，暹人解去。事見汪大淵《島夷誌略》。',
+      },
+      {
+        topic: 'malaysia',
+        era: 'mymalacca',
+        year: 1409,
+        eventId: 'my-1409',
+        headline: '鄭和寶船至滿剌加',
+        narration:
+          '永樂之世，明官船屢至滿剌加，宣詔賜印，泊於港外之洲，築圍垣、立官廠、積糧貨以為後路；滿剌加之君隨船入朝，獻方物、受宴賚。自是絹布、瓷器、銅錢入其港，錫與胡椒隨船而北。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phspanish',
+        year: 1610,
+        eventId: 'ph-1610',
+        headline: '大帆船貿易臻於極盛',
+        narration:
+          '一六〇六年至一六一〇年間，大帆船之歲入三百萬披索以上，為史上之極盛。呂宋市易於是復盛，馬尼拉為群島與歐洲航路之樞。',
+      },
+    ],
+  },
+  {
+    id: 'korean-peninsula-crossroads',
+    title: '朝鮮半島的千年中樞：三國鼎立、高麗抗蒙與朝鮮壬辰',
+    subtitle:
+      '自朱蒙建高句麗於卒本川、薩水之役破隋軍，經高麗移御江華以抗蒙古，至朝鮮開國定都漢陽、壬辰倭亂而明師來援：東北亞地緣樞紐之承壓與自立，其跡備見於此。',
+    themeTag: '半島時代',
+    durationLabel: '5 站 · 緩讀約十分鐘',
+    stops: [
+      {
+        topic: 'korea',
+        era: 'koancient',
+        year: -37,
+        eventId: 'ko-m37',
+        headline: '朱蒙建高句麗',
+        narration:
+          '據《三國史記》之傳統記載：北扶餘王子朱蒙善騎射，為諸臣所忌，遂南奔至卒本川，依大川自固，築城郭，國號高句麗，王姓高氏。其國據遼東之東北、鴨綠上游之山地。',
+      },
+      {
+        topic: 'korea',
+        era: 'koancient',
+        year: 612,
+        eventId: 'ko-612',
+        headline: '薩水之役，乙支文德破隋軍',
+        narration:
+          '六一二年，隋帝第一次東征，九軍三十萬五千渡遼，圍平壤不克。高句麗大臣乙支文德數詐降以疲隋軍，宇文述之軍半濟薩水而遭四面鈔擊，諸軍俱潰，還至遼東唯二千七百人。',
+      },
+      {
+        topic: 'korea',
+        era: 'kogoryeo',
+        year: 1231,
+        eventId: 'ko-1231',
+        headline: '蒙古入侵，高麗移御江華',
+        narration:
+          '蒙古以殺使問罪，撒禮塔率兵拔義州、下西京。執國政之崔瑀決計移御江華，依山城海島相持。蒙古許和而還，崔瑀不從，其後蒙兵疊入，干戈三十年不息。',
+      },
+      {
+        topic: 'korea',
+        era: 'kojoseon',
+        year: 1392,
+        eventId: 'ko-1392',
+        headline: '朝鮮開國，定都漢陽',
+        narration:
+          '李成桂受高麗恭讓王之禪，改國號朝鮮，請命於明；定都漢陽，行科田法，革寺社之田，定六曹之制，性理之學定為官學。',
+      },
+      {
+        topic: 'korea',
+        era: 'kojoseon',
+        year: 1592,
+        eventId: 'ko-1592',
+        headline: '壬辰倭亂：倭軍入犯與明師來援',
+        narration:
+          '豐臣秀吉索假道不得，四月發兵自釜山浦登陸，十日陷漢陽，宣祖北幸義州乞師。明以宋應昌經略、李如松提遼騎入朝，克平壤；李舜臣以舟師扼海南水道，倭糧道中斷。兵連七年，三國之運皆移於此役。',
+      },
+    ],
+  },
+  {
+    id: 'persia-from-achaemenids-to-qajar',
+    title: '波斯高原的帝國輪迴：阿契美尼德、薩珊、薩非與立憲',
+    subtitle:
+      '自居魯士建阿契美尼德、大流士刻貝希斯敦銘文，經高加米拉而王統遂絕、薩珊虜羅馬皇帝，至薩非定什葉派國教、卡扎爾立憲而開議院：波斯政制與文化傳統之延續，其跡備見於此。',
+    themeTag: '波斯時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: -550,
+        eventId: 'ir-m550',
+        headline: '居魯士大帝建阿契美尼德帝國',
+        narration:
+          '安善王居魯士二世推翻米底宗主並整合伊朗高原，繼而西併呂底亞與巴比倫，締造橫跨西亞的首個波斯大帝國。',
+      },
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: -522,
+        eventId: 'ir-m522',
+        headline: '大流士一世即位與貝希斯敦銘文',
+        narration:
+          '大流士於宮廷動盪中登基並平息九方叛變，在貝希斯敦刻立三語紀功銘文，確立行省總督與御道制度。王統之制由此起。',
+      },
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: -331,
+        eventId: 'ir-m331',
+        headline: '高加米拉戰役與波斯帝國覆亡',
+        narration:
+          '馬其頓王亞歷山大在兩河上游平原擊破大流士三世大軍，隨後入主蘇薩與波斯波利斯，終結阿契美尼德統治。',
+      },
+      {
+        topic: 'iran',
+        era: 'irpersia',
+        year: 260,
+        eventId: 'ir-260',
+        headline: '沙普爾一世虜羅馬皇帝瓦勒良',
+        narration:
+          '二六〇年，薩珊王沙普爾一世於美索不達米亞北境虜羅馬皇帝瓦勒良，羅馬東境大震，薩珊西向開邊至於極盛。',
+      },
+      {
+        topic: 'iran',
+        era: 'irsafavid',
+        year: 1501,
+        eventId: 'ir-1501',
+        headline: '伊斯瑪儀一世大不里士建薩非王朝',
+        narration:
+          '薩非教團領袖伊斯瑪儀擊敗白羊王朝並於大不里士稱王，確立十二伊瑪目什葉派國教，重塑近代伊朗版圖與認同。',
+      },
+      {
+        topic: 'iran',
+        era: 'irsafavid',
+        year: 1906,
+        eventId: 'ir-1906',
+        headline: '伊朗立憲革命與首屆議會',
+        narration:
+          '巴扎商人、什葉派宗教學者與知識分子發起全國立憲抗爭，迫使卡扎爾王室頒布《伊朗立憲憲法》並召開國民議會。千年帝制之波斯，至此一變而為立憲。',
+      },
+    ],
+  },
+  {
+    id: 'anatolia-imperial-bridge',
+    title: '安納托利亞千年橋樑：赫梯、拜占庭、奧斯曼與現代土耳其',
+    subtitle:
+      '自赫梯肇基哈圖沙、埃赫和約為現存最早之對等條約，經君士坦丁定都拜占庭、塞爾柱自伊朗高原入主，至穆罕默德二世攻克君士坦丁堡、共和國成立：歐亞陸橋上多帝國遞嬗與共和國重建，其跡備見於此。',
+    themeTag: '陸橋時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'turkey',
+        era: 'trancient',
+        year: -1600,
+        eventId: 'tr-m1600',
+        headline: '赫梯古王國肇基，定都哈圖沙',
+        narration:
+          '約前十六世紀，哈圖沙之王拉庫巴一世兼併四鄰，建赫梯古王國；其子征服尼沙，王業漸盛，是為安納托利亞中部強權之始。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trancient',
+        year: -1259,
+        eventId: 'tr-m1259',
+        headline: '埃赫和約締結',
+        narration:
+          '約前十二五九年，赫梯大王哈圖西里三世與拉美西斯二世締結成文和約，鐫諸銀板，為人類歷史現存最早之對等條約。赫梯與埃及自此割據而定。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trancient',
+        year: 330,
+        eventId: 'tr-330',
+        headline: '君士坦丁大帝定都君士坦丁堡',
+        narration:
+          '羅馬重新一統後，君士坦丁於歐亞海峽畔擴建古港拜占庭為新帝都，確立東羅馬千年政經核心地位。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trseljuk',
+        year: 1071,
+        eventId: 'tr-1071',
+        headline: '曼齊刻爾特戰役與塞爾柱入主安納托利亞',
+        narration:
+          '塞爾柱突厥軍於東安納托利亞重創拜占庭主力並生擒皇帝，開啟突厥部族大規模遷徙與魯姆蘇丹國建政之路。其源出中亞，經伊朗高原而西來。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trottoman',
+        year: 1453,
+        eventId: 'tr-1453',
+        headline: '穆罕默德二世攻克君士坦丁堡',
+        narration:
+          '奧斯曼運用巨砲轟城並奇襲金角灣，攻陷博斯普魯斯千年古城並定為新都，終結東羅馬法統。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trrepublic',
+        year: 1923,
+        eventId: 'tr-1923',
+        headline: '洛桑條約與土耳其共和國成立',
+        narration:
+          '獨立戰爭獲勝後，安卡拉外交代表迫使協約國簽署對等和約確認主權，十月宣告廢除舊制並建立現代共和國。千年橋樑之運，至此別開新局。',
+      },
+    ],
+  },
+  {
+    id: 'indian-subcontinent-empires',
+    title: '南亞次大陸的統分之局：孔雀、莫臥兒、英屬與現代印度',
+    subtitle:
+      '自旃陀羅笈多建孔雀王朝、阿育王遣使遠及伊蘭，經巴布爾建蒙兀兒帝國、印度民族起義而英室親治，至食鹽進軍與印巴分治：南亞帝國統一、殖民與分治之長線演變，其跡備見於此。',
+    themeTag: '次大陸時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'india',
+        era: 'inancient',
+        year: -321,
+        eventId: 'in-m321',
+        headline: '旃陀羅笈多建立孔雀王朝',
+        narration:
+          '前三二一年，旃陀羅笈多滅難陀王朝，都華氏城，孔雀王朝立，印度古代第一大帝國之基成於此。',
+      },
+      {
+        topic: 'india',
+        era: 'inancient',
+        year: -245,
+        eventId: 'in-m245',
+        headline: '阿育王遣使弘法，遠及伊蘭',
+        narration:
+          '前二四五年前後，阿育王遣使四出弘法，北及伊蘭諸國，南踰海嶼；摩崖法敕所被，四方皆稟王之化。南亞與西亞、南洋之往來，自此而通。',
+      },
+      {
+        topic: 'india',
+        era: 'inmughal',
+        year: 1526,
+        eventId: 'in-1526',
+        headline: '第一次帕尼帕特戰役與巴布爾建蒙兀兒帝國',
+        narration:
+          '巴布爾自中亞細亞南下，於第一次帕尼帕特戰役大勝蘇丹軍，建蒙兀兒帝國於德里。波斯系之政制與文化遂入主南亞。',
+      },
+      {
+        topic: 'india',
+        era: 'inbritish',
+        year: 1857,
+        eventId: 'in-1857',
+        headline: '印度民族起義',
+        narration:
+          '密拉特兵變蔓延全印；平定後王室廢公司，改由總督直接管治。東印度公司之治遂終，英室親治印度始於此。',
+      },
+      {
+        topic: 'india',
+        era: 'inbritish',
+        year: 1930,
+        eventId: 'in-1930',
+        headline: '食鹽進軍',
+        narration:
+          '甘地步行至德地拾鹽，非暴力不合作席捲全國。獨立之運由此起。',
+      },
+      {
+        topic: 'india',
+        era: 'inmodern',
+        year: 1947,
+        eventId: 'in-1947',
+        headline: '印巴分治',
+        narration:
+          '蒙巴頓計畫剖分印度；印、巴兩自治領相繼獨立，數百萬人口遷徙。次大陸之統分之局，成於此役。',
+      },
+    ],
+  },
+  {
+    id: 'nile-crossroads-pharaohs-to-suez',
+    title: '尼羅河的文明與要衝：法老、托勒密、馬穆魯克與蘇伊士',
+    subtitle:
+      '自上下埃及統一、卡迭石之役與赫梯結和，經托勒密稱王而亞歷山大崛起、馬穆魯克建國而卻十字軍與蒙古，至奧斯曼併埃、蘇伊士運河通航：紅海與地中海樞紐之千年變局，其跡備見於此。',
+    themeTag: '尼羅河時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egpharaonic',
+        year: -3100,
+        eventId: 'eg1-m3100',
+        headline: '上下埃及統一，第一王朝建立',
+        narration:
+          '約前三一〇〇年，上下埃及統一，第一王朝建立，法老時代由此起。尼羅河之恩澤與王權相輔，河之南北遂為一國。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egpharaonic',
+        year: -1274,
+        eventId: 'eg1-m1274',
+        headline: '卡迭石戰役與埃及—赫梯和約',
+        narration:
+          '前一二七四年，新王國軍團北上敘利亞與赫梯激戰於奧龍特斯河畔，戰局僵持數載後終促成史上最早留存條文的雙邊國際和約。埃及與兩河古國之爭，至此以條約定。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egptolemaic',
+        year: -305,
+        eventId: 'eg2-m305',
+        headline: '托勒密一世稱王，托勒密王朝肇立',
+        narration:
+          '前三〇五年，托勒密一世稱王，托勒密王朝肇立，都亞歷山大城。希臘化之文明遂駐於尼羅河口。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 1250,
+        eventId: 'eg3-1250',
+        headline: '馬穆魯克蘇丹國建立',
+        narration:
+          '一二五〇年，埃及巴哈里馬穆魯克軍刺殺阿尤布蘇丹土蘭沙阿，馬穆魯克蘇丹國建立。此後百餘年間，埃及屢敗十字軍與蒙古軍。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egislamic',
+        year: 1517,
+        eventId: 'eg3-1517',
+        headline: '奧斯曼蘇丹塞利姆一世滅馬穆魯克',
+        narration:
+          '一五一七年，奧斯曼大軍挾火槍火砲於里達尼亞擊潰末代馬穆魯克軍並佔領開羅，埃及改制為帝國行省並歲納貢糧。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1869,
+        eventId: 'eg4-1869',
+        headline: '蘇伊士運河正式通航',
+        narration:
+          '一八六九年，貫通地中海與紅海的蘇伊士運河盛大啟航，改寫歐亞海運格局，卻亦因外債沉重引來英國購股與軍事佔領。河之樞紐，再啟風波。',
+      },
+    ],
+  },
+  {
+    id: 'red-river-and-champa-frontiers',
+    title: '紅河三角洲與南進之路：越南獨立、陳朝抗蒙與阮朝一統',
+    subtitle:
+      '自徵氏姊妹起兵、吳權沈樁白藤江破南漢，經陳興道三破蒙元、占城遂絕而南疆一統，至阮福映復國改元嘉隆、八月革命而阮統遂絕：中南半島東岸政權之成形與獨立，其跡備見於此。',
+    themeTag: '中南半島時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'vietnam',
+        era: 'vnnorth',
+        year: 40,
+        eventId: 'vn-40',
+        headline: '徵氏姊妹起兵，郡縣六十餘城響應',
+        narration:
+          '建武十六年，麊泠縣雒越之女徵側與其妹徵貳起兵，攻沒麊泠，九真、日南、合浦之里響應，下郡縣六十餘城，徵側自稱女王。嶺南郡縣之治，第一次全面動搖於此。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vnnorth',
+        year: 938,
+        eventId: 'vn-938',
+        headline: '吳權沈樁白藤江，破南漢舟師',
+        narration:
+          '天福三年冬，南漢帝遣其子耀與程寶督樓船浮海來伐，乘潮入白藤江。吳權度潮汐之候，伐木為樁而傅以鐵，沈之江中，伏舟於兩岸蘆蕩，以精兵挑之而佯北；南漢軍進而不能退。千年州郡之治，自此獨立。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vndynasty',
+        year: 1288,
+        eventId: 'vn-1288',
+        headline: '陳興道沈樁白藤江，破蒙元舟師',
+        narration:
+          '元師三度南來，皆以暑雨瘴癘與糧道遼遠為患。第三次以鎮南王統水陸之師，舟師自欽、廉浮海轉糧，以白藤江為門戶。陳興道總督諸軍，伐木為樁、包以鐵而沈之江中，伏舟師步卒於兩岸蘆蕩之間。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vndynasty',
+        year: 1697,
+        eventId: 'vn-1697',
+        headline: '占城遂絕：殘疆盡入於南',
+        narration:
+          '占城與黎氏世競，地日蹙而勢日卑，累世稱臣受封而已。至是歲阮主之師盡取其國之殘疆，占城之祀遂絕，自是南海之北岸一統於南主之世守。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vnnguyen',
+        year: 1802,
+        eventId: 'vn-1802',
+        headline: '阮福映復國，改元嘉隆',
+        narration:
+          '阮福映者阮主之裔，收嘉定之眾，得海上之船與華商之財，屯田於水真臘之故土，結暹羅而自重。水師循海而北，西山之眾崩散；一八〇二年五月入昇龍，改元嘉隆，南北歸於一。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vnnguyen',
+        year: 1945,
+        eventId: 'vn-1945',
+        headline: '八月革命與《獨立宣言》',
+        narration:
+          '一九四五年北圻大饑，凍餓死者以百萬計。八月十五日日本降，十六日總起義之令下：十九日河內之民入城，保大退位而交其寶劍寶璽，阮氏之統遂絕。紅河三角洲之政權，至此別開新頁。',
+      },
+    ],
+  },
+  {
+    id: 'irrawaddy-and-mekong-rivalries',
+    title: '伊洛瓦底與湄公河的王權競逐：緬甸、泰國與柬埔寨',
+    subtitle:
+      '自阿奴律陀即蒲甘王位、蘇利耶跋摩二世建吳哥窟，經素可泰脫吳哥自立、大城陷於貢榜，至卻克里定都曼谷、柬埔寨一九五三年獨立：中南半島內陸強權之此消彼長，其跡備見於此。',
+    themeTag: '中南半島時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'myanmar',
+        era: 'mmpagan',
+        year: 1044,
+        eventId: 'mm-1044',
+        headline: '阿奴律陀即位，蒲甘王朝建立',
+        narration:
+          '一〇四四年，阿奴律陀即蒲甘王位。王朝之立，不特在兵力，尤在王之志向：內整其眾，外結好鄰邦，統一伊洛瓦底流域之基業，於此暗定。',
+      },
+      {
+        topic: 'cambodia',
+        era: 'khangkor',
+        year: 1113,
+        eventId: 'kh-1113',
+        headline: '傾國之力建吳哥窟',
+        narration:
+          '十二世紀初，吳哥王朝國王蘇利耶跋摩二世遷都吳哥，奉毗濕奴派，傾全國之力建吳哥窟。婆羅門主祭司設計太廟，歷時約三十年而成，為世界上最大的神廟。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thsukhothai',
+        year: 1238,
+        eventId: 'th-1238',
+        headline: '素可泰立國，脫吳哥自立',
+        narration:
+          '昭披耶河上游之泰語頭人邦克蘭考與耀國底之帕鑾結約，合力逐走高棉留守之官將，據素可泰之城。邦克蘭考自立為王，號室利·因陀羅鐵，後世視為帕鑾王朝之祖。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thayutthaya',
+        year: 1767,
+        eventId: 'th-1767',
+        headline: '貢榜破大城，阿瑜陀耶之國亡',
+        narration:
+          '貢榜之兵分兩道入，北道取蘭納與上游諸城，南道掠地峽之港，歲末皆至大城之下，築長壘以絕出入，鑿壕引水以斷其援。城中不得樵採，米價騰踊，疫癘大作，一七六七年四月城陷，都城凡四百一十六年而為灰燼。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thchakri',
+        year: 1782,
+        eventId: 'th-1782',
+        headline: '卻克里代吞武里，定都曼谷',
+        narration:
+          '吞武里之君以軍功立國而刑賞過峻，疑獄既起，京師之眾不自保。大將昭披耶·卻克里統東方之師，聞變自柬埔寨引師而東，京師官民開門迎之，旋廢故君而立新朝，是為拉瑪一世。',
+      },
+      {
+        topic: 'cambodia',
+        era: 'khmodern',
+        year: 1953,
+        eventId: 'kh-1953',
+        headline: '柬埔寨王國獨立',
+        narration:
+          '一九五三年三月，西哈努克親赴法國遊說，與法員談判，備嘗艱阻。旋而警察與司法、軍隊相繼交接，同年十一月九日，新生之柬埔寨王國成立；西哈努克被尊為獨立之父。湄公河之國，重啟新頁。',
+      },
+    ],
+  },
+  {
+    id: 'philippine-galleon-to-republic',
+    title: '群島與大帆船貿易：菲律賓從西屬馬尼拉到獨立建國',
+    subtitle:
+      '自萊加斯皮建馬尼拉城、大帆船貿易臻於極盛，經卡蒂普南起義、卡維特宣告獨立，至萊特還島、第三共和國成立：太平洋西緣群島之跨洋連結與民族獨立，其跡備見於此。',
+    themeTag: '群島時代',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'philippines',
+        era: 'phspanish',
+        year: 1571,
+        eventId: 'ph-1571',
+        headline: '萊加斯皮建馬尼拉城，菲律賓治所北移',
+        narration:
+          '一五七一年，萊加斯皮自宿霧北上，入馬尼拉灣，經東度調停之王介言，據其地而建城。華商與土人之徙至者日眾，菲律賓之治所遂由宿霧移至馬尼拉。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phspanish',
+        year: 1610,
+        eventId: 'ph-1610',
+        headline: '大帆船貿易臻於極盛，歲入三百萬披索以上',
+        narration:
+          '一六〇三年事定之後，西人安集存者，許如舊貿易；一六〇四年，至呂宋之華商得舍於城內，市易復盛。一六〇六至一六一〇年間，大帆船之歲入三百萬披索以上，為史上之極盛。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phrevolution',
+        year: 1896,
+        eventId: 'ph-1896',
+        headline: '卡蒂普南起義，群島革命之發難',
+        narration:
+          '一八九六年，秘密會社卡蒂普南會眾鼓譟於馬尼拉北郊，呂宋北部之民多響應。義軍以竹槍之屬當新式火器，轉戰經年而敗，先驅黎剎死於是年十二月。役雖敗，菲律賓之民族主義由此而興。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phrevolution',
+        year: 1898,
+        eventId: 'ph-1898',
+        headline: '卡維特宣告獨立，菲律賓共和國建',
+        narration:
+          '一八九八年六月十二日，阿奎納多於甲米地卡維特宣告獨立，菲律賓第一共和國於是而建。其冬西班牙與美國議和，以群島轉屬美國，共和國之見擯由此而始。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phwar',
+        year: 1944,
+        eventId: 'ph-1944',
+        headline: '盟軍還島登陸萊特，國名復揚於其土',
+        narration:
+          '一九四四年十月二十日，盟軍大舉登陸萊特島，麥克阿瑟還島之諾由此而踐。其後數日，大海戰作於萊特海面，日本海軍主力由此不振。自治邦之府隨軍還島，菲律賓之收復由此而始。',
+      },
+      {
+        topic: 'philippines',
+        era: 'phmodern',
+        year: 1946,
+        eventId: 'ph-1946',
+        headline: '菲律賓獨立，第三共和國成立',
+        narration:
+          '一九四六年七月四日，菲律賓群島脫離美屬，第三共和國成立，羅哈斯就任總統。群島之治，至此別開新頁。',
+      },
+    ],
+  },
+  {
+    id: 'cold-war-and-nonaligned-asia',
+    title: '冷戰與不結盟運動下的亞洲新秩序',
+    subtitle:
+      '自印巴分治、新中國立國、印尼移交主權，經朝鮮停戰、埃及革命、日內瓦之約，至萬隆會議而亞非自建聲價：冷戰格局中的亞洲道路，其跡備見於此。',
+    themeTag: '冷戰時代',
+    durationLabel: '7 站 · 緩讀約十三分鐘',
+    stops: [
+      {
+        topic: 'india',
+        era: 'inmodern',
+        year: 1947,
+        eventId: 'in-1947',
+        headline: '印巴分治',
+        narration:
+          '一九四七年，蒙巴頓計畫剖分印度；印、巴兩自治領相繼獨立，數百萬人口遷徙。次大陸之區畫，由此一改。',
+      },
+      {
+        topic: 'china',
+        era: 'prc',
+        year: 1949,
+        eventId: 'prc-1949',
+        headline: '中華人民共和國成立',
+        narration:
+          '一九四九年九月中國人民政治協商會議第一屆全體會議在北平開會，通過《共同綱領》與中央人民政府組織法；十月一日中央人民政府在北京宣告成立。《共同綱領》為臨時憲法。',
+      },
+      {
+        topic: 'indonesia',
+        era: 'idindependence',
+        year: 1949,
+        eventId: 'id-1949',
+        headline: '圓桌會議移交主權',
+        narration:
+          '五年之戰後，海牙圓桌會議通過臨時憲法，荷蘭宣佈放棄管治權；一九四九年十二月二十七日移交主權，蘇卡諾就首任總統。',
+      },
+      {
+        topic: 'korea',
+        era: 'komodern',
+        year: 1950,
+        eventId: 'ko-1950',
+        headline: '朝鮮戰爭：三八線之戰與停戰',
+        narration:
+          '六月二十五日人民軍越線南進，國軍退守釜山環形陣地；九月仁川登陸切斷後路，十月聯軍北抵鴨綠江，志願軍入朝反推，漢城兩度易手。一九五一年夏戰線復歸三八線附近，一九五三年七月停戰於板門店。',
+      },
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1952,
+        eventId: 'eg4-1952',
+        headline: '自由軍官革命，赫迪夫時代終',
+        narration:
+          '一九五二年七月，納賽爾為首之自由軍官組織發動政變推翻法魯克國王，赫迪夫埃及與運河時代因以終。',
+      },
+      {
+        topic: 'vietnam',
+        era: 'vnmodern',
+        year: 1954,
+        eventId: 'vn-1954',
+        headline: '奠邊府之陷與日內瓦之約',
+        narration:
+          '抗法之戰既歷八年。一九五三年法軍以空降之師據奠邊府，越軍圍此地而漸進，五月七日陷芒清之指揮所，法軍之將被俘。七月二十一日日內瓦定約：停戰，以北緯十七度線附近之臨時軍事分界線為南北撤軍之區。',
+      },
+      {
+        topic: 'india',
+        era: 'inmodern',
+        year: 1955,
+        eventId: 'in-1955',
+        headline: '第一次亞非會議（萬隆會議）',
+        narration:
+          '一九五五年四月亞非二十有九國會於印尼萬隆，印度以尼赫魯為團長與會，通過十項原則。亞非之國遂於強權之間自建聲價。',
+      },
+    ],
+  },
+  {
+    id: 'reform-and-modernization-asia',
+    title: '十九至二十世紀亞洲自強與現代化浪潮',
+    subtitle:
+      '自埃及阿里之改革、中國總理衙門之設，經日本明治維新之始、暹羅五世之政，至伊朗立憲、土耳其建國與中國戊戌變法：列強壓力下的制度轉型，其跡備見於此。',
+    themeTag: '自強時代',
+    durationLabel: '7 站 · 緩讀約十三分鐘',
+    stops: [
+      {
+        topic: 'egypt',
+        era: 'egmodern',
+        year: 1805,
+        eventId: 'eg4-1805',
+        headline: '穆罕默德・阿里總督現代化改革',
+        narration:
+          '一八〇五年，穆罕默德・阿里出任埃及總督，掃除馬穆魯克舊閥，興辦新軍、水利、長絨棉專賣與專科學院，近代國家之基石由是而定。',
+      },
+      {
+        topic: 'china',
+        era: 'yuanmingqing',
+        year: 1861,
+        eventId: 'ymq-1861-zongli',
+        headline: '總理衙門之設',
+        narration:
+          '咸豐十年十二月，恭親王奕訢奏設總理各國事務衙門，以親王領之，為常設涉外中樞。洋務之政，於是有所專責。',
+      },
+      {
+        topic: 'japan',
+        era: 'modern',
+        year: 1868,
+        eventId: 'mj-1868-boshin',
+        headline: '戊辰戰爭與新政府軍編成',
+        narration:
+          '鳥羽伏見之戰之後，新政府以薩摩、長州為核心編成陸軍，設東征大總督府，向江戶、奧羽、北海道推進；箱館戰爭以五稜郭陷落終結，是明治維新的最後一役。',
+      },
+      {
+        topic: 'thailand',
+        era: 'thchakri',
+        year: 1868,
+        eventId: 'th-1868',
+        headline: '蒙固王歿而五世嗣位：攝政主國之局',
+        narration:
+          '蒙固王中年出寺，習西人算學測地與語言，又遣使觀外洋法度，為新政立其端；本年崩。朱拉隆功以十五歲嗣位，是為拉瑪五世，親政而後廢食邑之分散而給官俸，分置各部，核田賦人役之籍，廢奴隸之制。',
+      },
+      {
+        topic: 'iran',
+        era: 'irsafavid',
+        year: 1906,
+        eventId: 'ir-1906',
+        headline: '伊朗立憲革命與首屆議會',
+        narration:
+          '巴扎商人、什葉派宗教學者與知識分子發起全國立憲抗爭，迫使卡扎爾王室頒布《伊朗立憲憲法》並召開國民議會。',
+      },
+      {
+        topic: 'turkey',
+        era: 'trrepublic',
+        year: 1923,
+        eventId: 'tr-1923',
+        headline: '洛桑條約與土耳其共和國成立',
+        narration:
+          '獨立戰爭獲勝後，安卡拉外交代表迫使協約國簽署對等和約確認主權，十月宣告廢除舊制並建立現代共和國。',
+      },
+      {
+        topic: 'china',
+        era: 'yuanmingqing',
+        year: 1898,
+        eventId: 'ymq-1898-wuxu',
+        headline: '戊戌政變（詔定國是至九月訓政）',
+        narration:
+          '光緒二十四年四月詔定國是，百餘日間詔旨屢下；八月初六日皇太后復垂簾訓政，新政多廢，譚嗣同等六人就誅。變法之業，至此而敗。',
+      },
+    ],
+  },
 ]
 
 /** 依 id 尋找導覽；查無此 id 回 undefined。 */
