@@ -202,6 +202,11 @@ const COUNTRIES = [
   'iran',
   'iraq',
   'turkey',
+  'germany',
+  'uk',
+  'france',
+  'italy',
+  'spain',
 ]
 function countryPacks() {
   const out = []
