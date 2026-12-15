@@ -13,6 +13,7 @@ import {
   eraSlotsForTopic,
   TopicProvider,
   useTopic,
+  type BelgiumEraSlot,
   type CambodiaEraSlot,
   type EgyptEraSlot,
   type FranceEraSlot,
@@ -26,12 +27,17 @@ import {
   type MalaysiaEraSlot,
   type MongoliaEraSlot,
   type MyanmarEraSlot,
+  type NetherlandsEraSlot,
   type PhilippinesEraSlot,
+  type PolandEraSlot,
+  type RomaniaEraSlot,
+  type RussiaEraSlot,
   type SingaporeEraSlot,
   type SpainEraSlot,
   type ThailandEraSlot,
   type TurkeyEraSlot,
   type UkEraSlot,
+  type UkraineEraSlot,
   type VietnamEraSlot,
 } from './state/TopicContext'
 import type { JapanDeepDivePack } from './japanEras/deepDiveTypes'
@@ -230,7 +236,13 @@ const COUNTRY_WIKI_URL: Record<
   | 'uk'
   | 'france'
   | 'italy'
-  | 'spain',
+  | 'spain'
+  | 'russia'
+  | 'poland'
+  | 'ukraine'
+  | 'romania'
+  | 'netherlands'
+  | 'belgium',
   string
 > = {
   korea: 'https://zh.wikipedia.org/wiki/韓國歷史',
@@ -253,6 +265,12 @@ const COUNTRY_WIKI_URL: Record<
   france: 'https://zh.wikipedia.org/wiki/法國歷史',
   italy: 'https://zh.wikipedia.org/wiki/義大利歷史',
   spain: 'https://zh.wikipedia.org/wiki/西班牙歷史',
+  russia: 'https://zh.wikipedia.org/wiki/俄羅斯歷史',
+  poland: 'https://zh.wikipedia.org/wiki/波蘭歷史',
+  ukraine: 'https://zh.wikipedia.org/wiki/烏克蘭歷史',
+  romania: 'https://zh.wikipedia.org/wiki/羅馬尼亞歷史',
+  netherlands: 'https://zh.wikipedia.org/wiki/荷蘭歷史',
+  belgium: 'https://zh.wikipedia.org/wiki/比利時歷史',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
@@ -1101,6 +1119,246 @@ const EsModernApp = lazyPack(() =>
     },
   })),
 )
+const RuRusApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/russia/rurusPack'),
+  ]).then(([app, data]) => ({
+    default: function RuRusEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RU_RUS_PACK, 'russia')} />
+    },
+  })),
+)
+const RuEmpireApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/russia/ruempirePack'),
+  ]).then(([app, data]) => ({
+    default: function RuEmpireEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RU_EMPIRE_PACK, 'russia')} />
+    },
+  })),
+)
+const RuSovietApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/russia/rusovietPack'),
+  ]).then(([app, data]) => ({
+    default: function RuSovietEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RU_SOVIET_PACK, 'russia')} />
+    },
+  })),
+)
+const RuModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/russia/rumodernPack'),
+  ]).then(([app, data]) => ({
+    default: function RuModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RU_MODERN_PACK, 'russia')} />
+    },
+  })),
+)
+const PlPiastApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/poland/plpiastPack'),
+  ]).then(([app, data]) => ({
+    default: function PlPiastEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PL_PIAST_PACK, 'poland')} />
+    },
+  })),
+)
+const PlCommonwealthApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/poland/plcommonwealthPack'),
+  ]).then(([app, data]) => ({
+    default: function PlCommonwealthEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PL_COMMONWEALTH_PACK, 'poland')} />
+    },
+  })),
+)
+const PlInterwarApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/poland/plinterwarPack'),
+  ]).then(([app, data]) => ({
+    default: function PlInterwarEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PL_INTERWAR_PACK, 'poland')} />
+    },
+  })),
+)
+const PlModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/poland/plmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function PlModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PL_MODERN_PACK, 'poland')} />
+    },
+  })),
+)
+const UaKyivanApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/ukraine/uakyivanPack'),
+  ]).then(([app, data]) => ({
+    default: function UaKyivanEra() {
+      return <app.DeepDiveApp pack={countryPack(data.UA_KYIVAN_PACK, 'ukraine')} />
+    },
+  })),
+)
+const UaCossackApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/ukraine/uacossackPack'),
+  ]).then(([app, data]) => ({
+    default: function UaCossackEra() {
+      return <app.DeepDiveApp pack={countryPack(data.UA_COSSACK_PACK, 'ukraine')} />
+    },
+  })),
+)
+const UaSovietApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/ukraine/uasovietPack'),
+  ]).then(([app, data]) => ({
+    default: function UaSovietEra() {
+      return <app.DeepDiveApp pack={countryPack(data.UA_SOVIET_PACK, 'ukraine')} />
+    },
+  })),
+)
+const UaModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/ukraine/uamodernPack'),
+  ]).then(([app, data]) => ({
+    default: function UaModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.UA_MODERN_PACK, 'ukraine')} />
+    },
+  })),
+)
+const RoDaciaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/romania/rodaciaPack'),
+  ]).then(([app, data]) => ({
+    default: function RoDaciaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RO_DACIA_PACK, 'romania')} />
+    },
+  })),
+)
+const RoPrincipalitiesApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/romania/roprincipalitiesPack'),
+  ]).then(([app, data]) => ({
+    default: function RoPrincipalitiesEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RO_PRINCIPALITIES_PACK, 'romania')} />
+    },
+  })),
+)
+const RoKingdomApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/romania/rokingdomPack'),
+  ]).then(([app, data]) => ({
+    default: function RoKingdomEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RO_KINGDOM_PACK, 'romania')} />
+    },
+  })),
+)
+const RoModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/romania/romodernPack'),
+  ]).then(([app, data]) => ({
+    default: function RoModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.RO_MODERN_PACK, 'romania')} />
+    },
+  })),
+)
+const NlRevoltApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/netherlands/nlrevoltPack'),
+  ]).then(([app, data]) => ({
+    default: function NlRevoltEra() {
+      return <app.DeepDiveApp pack={countryPack(data.NL_REVOLT_PACK, 'netherlands')} />
+    },
+  })),
+)
+const NlGoldenApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/netherlands/nlgoldenPack'),
+  ]).then(([app, data]) => ({
+    default: function NlGoldenEra() {
+      return <app.DeepDiveApp pack={countryPack(data.NL_GOLDEN_PACK, 'netherlands')} />
+    },
+  })),
+)
+const NlKingdomApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/netherlands/nlkingdomPack'),
+  ]).then(([app, data]) => ({
+    default: function NlKingdomEra() {
+      return <app.DeepDiveApp pack={countryPack(data.NL_KINGDOM_PACK, 'netherlands')} />
+    },
+  })),
+)
+const NlModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/netherlands/nlmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function NlModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.NL_MODERN_PACK, 'netherlands')} />
+    },
+  })),
+)
+const BeFlandersApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/belgium/beflandersPack'),
+  ]).then(([app, data]) => ({
+    default: function BeFlandersEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BE_FLANDERS_PACK, 'belgium')} />
+    },
+  })),
+)
+const BeRevolutionApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/belgium/berevolutionPack'),
+  ]).then(([app, data]) => ({
+    default: function BeRevolutionEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BE_REVOLUTION_PACK, 'belgium')} />
+    },
+  })),
+)
+const BeWorldwarsApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/belgium/beworldwarsPack'),
+  ]).then(([app, data]) => ({
+    default: function BeWorldwarsEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BE_WORLDWARS_PACK, 'belgium')} />
+    },
+  })),
+)
+const BeModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/belgium/bemodernPack'),
+  ]).then(([app, data]) => ({
+    default: function BeModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BE_MODERN_PACK, 'belgium')} />
+    },
+  })),
+)
 
 function TopicRoot() {
   const { topic, chinaEra, japanEra, activeEra } = useTopic()
@@ -1706,6 +1964,138 @@ function TopicRoot() {
             break
           case 'esmodern':
             screen = <EsModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'russia': {
+        const era = activeEra as RussiaEraSlot
+        switch (era) {
+          case 'rurus':
+            screen = <RuRusApp />
+            break
+          case 'ruempire':
+            screen = <RuEmpireApp />
+            break
+          case 'rusoviet':
+            screen = <RuSovietApp />
+            break
+          case 'rumodern':
+            screen = <RuModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'poland': {
+        const era = activeEra as PolandEraSlot
+        switch (era) {
+          case 'plpiast':
+            screen = <PlPiastApp />
+            break
+          case 'plcommonwealth':
+            screen = <PlCommonwealthApp />
+            break
+          case 'plinterwar':
+            screen = <PlInterwarApp />
+            break
+          case 'plmodern':
+            screen = <PlModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'ukraine': {
+        const era = activeEra as UkraineEraSlot
+        switch (era) {
+          case 'uakyivan':
+            screen = <UaKyivanApp />
+            break
+          case 'uacossack':
+            screen = <UaCossackApp />
+            break
+          case 'uasoviet':
+            screen = <UaSovietApp />
+            break
+          case 'uamodern':
+            screen = <UaModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'romania': {
+        const era = activeEra as RomaniaEraSlot
+        switch (era) {
+          case 'rodacia':
+            screen = <RoDaciaApp />
+            break
+          case 'roprincipalities':
+            screen = <RoPrincipalitiesApp />
+            break
+          case 'rokingdom':
+            screen = <RoKingdomApp />
+            break
+          case 'romodern':
+            screen = <RoModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'netherlands': {
+        const era = activeEra as NetherlandsEraSlot
+        switch (era) {
+          case 'nlrevolt':
+            screen = <NlRevoltApp />
+            break
+          case 'nlgolden':
+            screen = <NlGoldenApp />
+            break
+          case 'nlkingdom':
+            screen = <NlKingdomApp />
+            break
+          case 'nlmodern':
+            screen = <NlModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'belgium': {
+        const era = activeEra as BelgiumEraSlot
+        switch (era) {
+          case 'beflanders':
+            screen = <BeFlandersApp />
+            break
+          case 'berevolution':
+            screen = <BeRevolutionApp />
+            break
+          case 'beworldwars':
+            screen = <BeWorldwarsApp />
+            break
+          case 'bemodern':
+            screen = <BeModernApp />
             break
           default: {
             const _exhaustive: never = era

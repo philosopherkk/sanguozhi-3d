@@ -57,7 +57,7 @@ const HARD_FILE = join(REPO, 'scripts', 'audit-chars.ts')
 /** 索引上限：事件／人物／成語的內文與附註裁剪長度（字元）。 */
 const SNIPPET_MAX = 55
 const META_MAX = 60
-const SIZE_LIMIT = 1024 * 1024
+const SIZE_LIMIT = 2560 * 1024
 
 // ---------------------------------------------------------------------------
 // 時代槽位（照抄 src/state/TopicContext.tsx 的 COUNTRY_ERA_SLOTS 年界；
@@ -246,6 +246,48 @@ const SPAIN_SLOTS: Slot[] = [
   { id: 'esmodern', from: 1931, to: 2005 },
 ]
 
+const RUSSIA_SLOTS: Slot[] = [
+  { id: 'rurus', from: 862, to: 1613 },
+  { id: 'ruempire', from: 1613, to: 1917 },
+  { id: 'rusoviet', from: 1917, to: 1991 },
+  { id: 'rumodern', from: 1991, to: 2008 },
+]
+
+const POLAND_SLOTS: Slot[] = [
+  { id: 'plpiast', from: 966, to: 1569 },
+  { id: 'plcommonwealth', from: 1569, to: 1795 },
+  { id: 'plinterwar', from: 1918, to: 1945 },
+  { id: 'plmodern', from: 1945, to: 2004 },
+]
+
+const UKRAINE_SLOTS: Slot[] = [
+  { id: 'uakyivan', from: 882, to: 1349 },
+  { id: 'uacossack', from: 1648, to: 1775 },
+  { id: 'uasoviet', from: 1917, to: 1991 },
+  { id: 'uamodern', from: 1991, to: 2014 },
+]
+
+const ROMANIA_SLOTS: Slot[] = [
+  { id: 'rodacia', from: 106, to: 1330 },
+  { id: 'roprincipalities', from: 1330, to: 1859 },
+  { id: 'rokingdom', from: 1859, to: 1947 },
+  { id: 'romodern', from: 1947, to: 2007 },
+]
+
+const NETHERLANDS_SLOTS: Slot[] = [
+  { id: 'nlrevolt', from: 1568, to: 1648 },
+  { id: 'nlgolden', from: 1602, to: 1795 },
+  { id: 'nlkingdom', from: 1815, to: 1945 },
+  { id: 'nlmodern', from: 1945, to: 2005 },
+]
+
+const BELGIUM_SLOTS: Slot[] = [
+  { id: 'beflanders', from: 1302, to: 1789 },
+  { id: 'berevolution', from: 1789, to: 1885 },
+  { id: 'beworldwars', from: 1914, to: 1957 },
+  { id: 'bemodern', from: 1958, to: 2005 },
+]
+
 const ALL_SLOTS = new Map<string, Slot>()
 for (const slot of [
   ...CHINA_SLOTS,
@@ -270,6 +312,12 @@ for (const slot of [
   ...FRANCE_SLOTS,
   ...ITALY_SLOTS,
   ...SPAIN_SLOTS,
+  ...RUSSIA_SLOTS,
+  ...POLAND_SLOTS,
+  ...UKRAINE_SLOTS,
+  ...ROMANIA_SLOTS,
+  ...NETHERLANDS_SLOTS,
+  ...BELGIUM_SLOTS,
 ]) {
   ALL_SLOTS.set(slot.id, slot)
 }
@@ -298,6 +346,12 @@ const COUNTRY_SLOT_IDS: Record<string, string[]> = {
   france: FRANCE_SLOTS.map((s) => s.id),
   italy: ITALY_SLOTS.map((s) => s.id),
   spain: SPAIN_SLOTS.map((s) => s.id),
+  russia: RUSSIA_SLOTS.map((s) => s.id),
+  poland: POLAND_SLOTS.map((s) => s.id),
+  ukraine: UKRAINE_SLOTS.map((s) => s.id),
+  romania: ROMANIA_SLOTS.map((s) => s.id),
+  netherlands: NETHERLANDS_SLOTS.map((s) => s.id),
+  belgium: BELGIUM_SLOTS.map((s) => s.id),
 }
 
 /**
@@ -629,6 +683,30 @@ const TS_IMPORTS: [string, string][] = [
   ['ES_EMPIRE_PACK', 'countries/spain/esempirePack.ts'],
   ['ES_BOURBON_PACK', 'countries/spain/esbourbonPack.ts'],
   ['ES_MODERN_PACK', 'countries/spain/esmodernPack.ts'],
+  ['RU_RUS_PACK', 'countries/russia/rurusPack.ts'],
+  ['RU_EMPIRE_PACK', 'countries/russia/ruempirePack.ts'],
+  ['RU_SOVIET_PACK', 'countries/russia/rusovietPack.ts'],
+  ['RU_MODERN_PACK', 'countries/russia/rumodernPack.ts'],
+  ['PL_PIAST_PACK', 'countries/poland/plpiastPack.ts'],
+  ['PL_COMMONWEALTH_PACK', 'countries/poland/plcommonwealthPack.ts'],
+  ['PL_INTERWAR_PACK', 'countries/poland/plinterwarPack.ts'],
+  ['PL_MODERN_PACK', 'countries/poland/plmodernPack.ts'],
+  ['UA_KYIVAN_PACK', 'countries/ukraine/uakyivanPack.ts'],
+  ['UA_COSSACK_PACK', 'countries/ukraine/uacossackPack.ts'],
+  ['UA_SOVIET_PACK', 'countries/ukraine/uasovietPack.ts'],
+  ['UA_MODERN_PACK', 'countries/ukraine/uamodernPack.ts'],
+  ['RO_DACIA_PACK', 'countries/romania/rodaciaPack.ts'],
+  ['RO_PRINCIPALITIES_PACK', 'countries/romania/roprincipalitiesPack.ts'],
+  ['RO_KINGDOM_PACK', 'countries/romania/rokingdomPack.ts'],
+  ['RO_MODERN_PACK', 'countries/romania/romodernPack.ts'],
+  ['NL_REVOLT_PACK', 'countries/netherlands/nlrevoltPack.ts'],
+  ['NL_GOLDEN_PACK', 'countries/netherlands/nlgoldenPack.ts'],
+  ['NL_KINGDOM_PACK', 'countries/netherlands/nlkingdomPack.ts'],
+  ['NL_MODERN_PACK', 'countries/netherlands/nlmodernPack.ts'],
+  ['BE_FLANDERS_PACK', 'countries/belgium/beflandersPack.ts'],
+  ['BE_REVOLUTION_PACK', 'countries/belgium/berevolutionPack.ts'],
+  ['BE_WORLDWARS_PACK', 'countries/belgium/beworldwarsPack.ts'],
+  ['BE_MODERN_PACK', 'countries/belgium/bemodernPack.ts'],
 ]
 
 async function loadTsData(): Promise<Record<string, unknown>> {

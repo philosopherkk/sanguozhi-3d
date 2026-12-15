@@ -45,6 +45,12 @@ const COUNTRY_REGION_MAP: Record<string, CountryRegion> = {
   france: '歐洲',
   italy: '歐洲',
   spain: '歐洲',
+  russia: '歐洲',
+  poland: '歐洲',
+  ukraine: '歐洲',
+  romania: '歐洲',
+  netherlands: '歐洲',
+  belgium: '歐洲',
 }
 
 export function regionForCountry(topicId: AppTopic | string): CountryRegion {

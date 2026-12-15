@@ -363,6 +363,12 @@ for (const f of files) {
     france: 'FRANCE_ERA_SLOTS',
     italy: 'ITALY_ERA_SLOTS',
     spain: 'SPAIN_ERA_SLOTS',
+    russia: 'RUSSIA_ERA_SLOTS',
+    poland: 'POLAND_ERA_SLOTS',
+    ukraine: 'UKRAINE_ERA_SLOTS',
+    romania: 'ROMANIA_ERA_SLOTS',
+    netherlands: 'NETHERLANDS_ERA_SLOTS',
+    belgium: 'BELGIUM_ERA_SLOTS',
   }
   const slotsByTopic: Record<string, { id: string; from: number | null; to: number | null }[]> = {}
   for (const [topic, name] of Object.entries(SLOT_SETS)) {

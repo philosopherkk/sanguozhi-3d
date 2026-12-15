@@ -183,6 +183,36 @@ const RESPONSIVE_LAYER_ERAS = new Set([
   'esempire',
   'esbourbon',
   'esmodern',
+  // 俄羅斯
+  'rurus',
+  'ruempire',
+  'rusoviet',
+  'rumodern',
+  // 波蘭
+  'plpiast',
+  'plcommonwealth',
+  'plinterwar',
+  'plmodern',
+  // 烏克蘭
+  'uakyivan',
+  'uacossack',
+  'uasoviet',
+  'uamodern',
+  // 羅馬尼亞
+  'rodacia',
+  'roprincipalities',
+  'rokingdom',
+  'romodern',
+  // 荷蘭
+  'nlrevolt',
+  'nlgolden',
+  'nlkingdom',
+  'nlmodern',
+  // 比利時
+  'beflanders',
+  'berevolution',
+  'beworldwars',
+  'bemodern',
 ])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -228,6 +258,12 @@ function eraList() {
     ...grab('FRANCE_ERA_SLOTS').map((e) => [e, 'france']),
     ...grab('ITALY_ERA_SLOTS').map((e) => [e, 'italy']),
     ...grab('SPAIN_ERA_SLOTS').map((e) => [e, 'spain']),
+    ...grab('RUSSIA_ERA_SLOTS').map((e) => [e, 'russia']),
+    ...grab('POLAND_ERA_SLOTS').map((e) => [e, 'poland']),
+    ...grab('UKRAINE_ERA_SLOTS').map((e) => [e, 'ukraine']),
+    ...grab('ROMANIA_ERA_SLOTS').map((e) => [e, 'romania']),
+    ...grab('NETHERLANDS_ERA_SLOTS').map((e) => [e, 'netherlands']),
+    ...grab('BELGIUM_ERA_SLOTS').map((e) => [e, 'belgium']),
   ]
 }
 

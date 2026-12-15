@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /**
- * gen_europe_country_domains.mjs — 歐洲各國領域環（Wave 4 德／英／法／義／西）生成器
+ * gen_europe_country_domains.mjs — 歐洲各國領域環（Wave 4 德／英／法／義／西 ＋ Wave 5 俄／波／烏／羅／荷／比）生成器
  *
  * 方法：讀取 Natural Earth 1:10m 國界多邊形（world-atlas@2 countries-10m.json，公有領域；
- *       數碼 id：德國 276、英國 826、法國 250、義大利 380、西班牙 724），
+ *       數碼 id：德國 276、英國 826、法國 250、義大利 380、西班牙 724、
+ *       俄羅斯 643、波蘭 616、烏克蘭 804、羅馬尼亞 642、荷蘭 528、比利時 056），
  *       先行剪至歐洲本土邊界框（排除海外省／外島），再逐項以剩餘國土依序做差
  *       （remaining = difference(remaining, env)），最後一項 env 為 null 承接該國剩餘領土，
  *       由構造保證零重疊、零漏島、鄰國陸地不入色。
@@ -255,6 +256,174 @@ const GROUPS = [
       },
     ],
   },
+  {
+    exportName: 'RUSSIA_DOMAINS',
+    clipTo: '643',
+    bounds: rect(19.5, 41.0, 62.0, 69.5),
+    doc: '俄羅斯（歐俄至烏拉爾）：西北波羅的海門戶、莫斯科中央、南部草原高加索、伏爾加中游與烏拉爾（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'ru_northwest',
+        name: '西北俄羅斯與波羅的海門戶（聖彼得堡・諾夫哥羅德・卡累利阿）',
+        env: rect(26.5, 57.5, 45.0, 69.5),
+      },
+      {
+        id: 'ru_moscow',
+        name: '莫斯科中央與伏爾加上游（莫斯科・弗拉基米爾・下諾夫哥羅德）',
+        env: rect(31.0, 52.0, 46.5, 57.5),
+      },
+      {
+        id: 'ru_south',
+        name: '南部草原・頓河與高加索北麓（羅斯托夫・伏爾加格勒・阿斯特拉罕）',
+        env: rect(36.0, 41.0, 49.5, 52.0),
+      },
+      {
+        id: 'ru_volga_ural',
+        name: '伏爾加中游與烏拉爾邊疆（喀山・薩馬拉・彼爾姆）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'POLAND_DOMAINS',
+    clipTo: '616',
+    bounds: rect(14.0, 48.8, 24.5, 55.0),
+    doc: '波蘭：波美拉尼亞沿岸、大波蘭與西里西亞、馬佐夫舍與華沙、小波蘭與克拉科夫（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'pl_pomorze',
+        name: '波美拉尼亞與波羅的海沿岸（格但斯克・什切青）',
+        env: rect(14.0, 53.2, 24.5, 55.0),
+      },
+      {
+        id: 'pl_greater',
+        name: '大波蘭與西里西亞（波茲南・弗羅茨瓦夫）',
+        env: rect(14.0, 49.8, 19.0, 53.2),
+      },
+      {
+        id: 'pl_mazovia',
+        name: '馬佐夫舍與華沙平原（華沙・盧布林）',
+        env: rect(19.0, 51.0, 24.5, 53.2),
+      },
+      {
+        id: 'pl_lesser',
+        name: '小波蘭與克拉科夫高地（克拉科夫）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'UKRAINE_DOMAINS',
+    clipTo: '804',
+    bounds: rect(22.0, 44.2, 40.5, 52.5),
+    doc: '烏克蘭：西烏克蘭加利西亞、第聶伯中游與基輔、東烏克蘭頓巴斯、黑海沿岸與克里米亞（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'ua_west',
+        name: '西烏克蘭與加利西亞（利沃夫・喀爾巴阡山麓）',
+        env: rect(22.0, 47.5, 27.5, 52.5),
+      },
+      {
+        id: 'ua_kyiv',
+        name: '第聶伯中游與基輔核心（基輔・切爾尼戈夫）',
+        env: rect(27.5, 48.8, 34.5, 52.5),
+      },
+      {
+        id: 'ua_east',
+        name: '東烏克蘭與頓巴斯草原（哈爾科夫・第聶伯羅・頓內次克）',
+        env: rect(34.5, 46.8, 40.5, 52.5),
+      },
+      {
+        id: 'ua_south',
+        name: '黑海沿岸・奧德薩與克里米亞（奧德薩・辛菲羅波爾）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'ROMANIA_DOMAINS',
+    clipTo: '642',
+    bounds: rect(20.0, 43.5, 30.0, 48.5),
+    doc: '羅馬尼亞：特蘭西瓦尼亞高原、摩爾達維亞東北、瓦拉幾亞多瑙河平原、巴納特西緣（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'ro_transylvania',
+        name: '特蘭西瓦尼亞高原（克盧日・錫比烏・布拉索夫）',
+        env: rect(22.3, 45.4, 26.2, 48.0),
+      },
+      {
+        id: 'ro_moldavia',
+        name: '摩爾達維亞與東北丘陵（雅西・蘇恰瓦）',
+        env: rect(26.2, 45.4, 30.0, 48.5),
+      },
+      {
+        id: 'ro_wallachia',
+        name: '瓦拉幾亞平原與多瑙河口（布加勒斯特・克拉約瓦）',
+        env: rect(22.3, 43.5, 30.0, 45.4),
+      },
+      {
+        id: 'ro_banat',
+        name: '巴納特與克里沙納西緣（蒂米什瓦拉・奧拉迪亞）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'NETHERLANDS_DOMAINS',
+    clipTo: '528',
+    bounds: rect(3.2, 50.7, 7.3, 53.7),
+    doc: '荷蘭本土：荷蘭省蘭斯塔德、北部弗里斯蘭、東部海爾德蘭、南部布拉邦與林堡（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'nl_holland',
+        name: '荷蘭省核心與蘭斯塔德（阿姆斯特丹・海牙・鹿特丹・烏特勒支）',
+        env: rect(3.2, 51.85, 5.4, 53.2),
+      },
+      {
+        id: 'nl_north',
+        name: '弗里斯蘭與北部低地（格羅寧根・呂伐登）',
+        env: rect(4.8, 52.6, 7.3, 53.7),
+      },
+      {
+        id: 'nl_east',
+        name: '海爾德蘭與東部諸省（阿納姆・恩斯赫德）',
+        env: rect(5.4, 51.82, 7.3, 52.6),
+      },
+      {
+        id: 'nl_south',
+        name: '澤蘭・北布拉邦與林堡（恩荷芬・馬斯垂克）',
+        env: null,
+      },
+    ],
+  },
+  {
+    exportName: 'BELGIUM_DOMAINS',
+    clipTo: '056',
+    bounds: rect(2.4, 49.4, 6.5, 51.6),
+    doc: '比利時：西東法蘭德斯、布魯塞爾與布拉邦、埃諾與那慕爾、列日與阿登高地（1:10m 國界依序差集剪裁）',
+    items: [
+      {
+        id: 'be_flanders_west',
+        name: '西法蘭德斯與東法蘭德斯（布魯日・根特）',
+        env: rect(2.4, 50.72, 4.15, 51.5),
+      },
+      {
+        id: 'be_brabant',
+        name: '布魯塞爾・安特衛普與布拉邦（布魯塞爾・安特衛普・魯汶）',
+        env: rect(4.15, 50.65, 5.4, 51.6),
+      },
+      {
+        id: 'be_hainaut',
+        name: '埃諾・那慕爾與桑布爾河谷（蒙斯・沙勒羅瓦・那慕爾）',
+        env: rect(2.8, 49.9, 5.15, 50.72),
+      },
+      {
+        id: 'be_liege_ardennes',
+        name: '列日・林堡與阿登高地（列日・巴斯托涅）',
+        env: null,
+      },
+    ],
+  },
 ]
 
 const blocks = []
@@ -340,7 +509,17 @@ export function polys(rings: [number, number][][]): string {
 
 /** 歐洲諸國矢量底圖（框住該國與周邊，陸地與經緯線同歐洲底圖） */
 export const EUROPE_COUNTRY_BASEMAPS: Record<
-  'germany' | 'uk' | 'france' | 'italy' | 'spain',
+  | 'germany'
+  | 'uk'
+  | 'france'
+  | 'italy'
+  | 'spain'
+  | 'russia'
+  | 'poland'
+  | 'ukraine'
+  | 'romania'
+  | 'netherlands'
+  | 'belgium',
   DeepDiveVectorBasemap
 > = {
   germany: {
@@ -387,6 +566,60 @@ export const EUROPE_COUNTRY_BASEMAPS: Record<
     credit: 'Natural Earth 1:50m 陸地（公有領域）',
     title: '伊比利亞半島歷史示意（今測海岸線）',
     view: ${viewOf(-10.5, 35.4, 5.2, 44.4)},
+  },
+  russia: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '歐俄至烏拉爾歷史示意（今測海岸線）',
+    view: ${viewOf(18.5, 40.5, 64.0, 69.5)},
+  },
+  poland: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '波蘭平原歷史示意（今測海岸線）',
+    view: ${viewOf(13.0, 48.2, 25.5, 55.6)},
+  },
+  ukraine: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '第聶伯河與黑海北岸歷史示意（今測海岸線）',
+    view: ${viewOf(21.0, 43.8, 41.5, 53.0)},
+  },
+  romania: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '喀爾巴阡與多瑙河下游歷史示意（今測海岸線）',
+    view: ${viewOf(19.5, 43.0, 30.8, 49.0)},
+  },
+  netherlands: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '低地荷蘭歷史示意（今測海岸線）',
+    view: ${viewOf(2.4, 50.2, 8.2, 54.1)},
+  },
+  belgium: {
+    land: EUROPE_LAND,
+    graticule: EUROPE_GRATICULE,
+    w: 1600,
+    h: 1000,
+    credit: 'Natural Earth 1:50m 陸地（公有領域）',
+    title: '法蘭德斯與瓦隆歷史示意（今測海岸線）',
+    view: ${viewOf(1.8, 49.0, 7.2, 52.0)},
   },
 }
 

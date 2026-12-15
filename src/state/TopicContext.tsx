@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { announceTimeline, readTimelineFromUrl } from '../lib/timelineUrl'
 
-/** 頂欄二十二國。中國＝三國志深潛；日本＝戰國深潛；其餘二十國＝時代深潛。 */
+/** 頂欄二十八國。中國＝三國志深潛；日本＝戰國深潛；其餘二十六國＝時代深潛。 */
 export type AppTopic =
   | 'china'
   | 'japan'
@@ -33,6 +33,12 @@ export type AppTopic =
   | 'france'
   | 'italy'
   | 'spain'
+  | 'russia'
+  | 'poland'
+  | 'ukraine'
+  | 'romania'
+  | 'netherlands'
+  | 'belgium'
 
 export interface TopicMeta {
   id: AppTopic
@@ -63,6 +69,12 @@ export const TOPIC_META: TopicMeta[] = [
   { id: 'france', label: '法國', range: '843–2005' },
   { id: 'italy', label: '義大利', range: '前509–2005' },
   { id: 'spain', label: '西班牙', range: '711–2005' },
+  { id: 'russia', label: '俄羅斯', range: '862–2008' },
+  { id: 'poland', label: '波蘭', range: '966–2004' },
+  { id: 'ukraine', label: '烏克蘭', range: '882–2014' },
+  { id: 'romania', label: '羅馬尼亞', range: '106–2007' },
+  { id: 'netherlands', label: '荷蘭', range: '1568–2005' },
+  { id: 'belgium', label: '比利時', range: '1302–2005' },
 ]
 
 export type ChinaEraSlot =
@@ -192,6 +204,36 @@ export type SpainEraSlot =
   | 'esempire'
   | 'esbourbon'
   | 'esmodern'
+export type RussiaEraSlot =
+  | 'rurus'
+  | 'ruempire'
+  | 'rusoviet'
+  | 'rumodern'
+export type PolandEraSlot =
+  | 'plpiast'
+  | 'plcommonwealth'
+  | 'plinterwar'
+  | 'plmodern'
+export type UkraineEraSlot =
+  | 'uakyivan'
+  | 'uacossack'
+  | 'uasoviet'
+  | 'uamodern'
+export type RomaniaEraSlot =
+  | 'rodacia'
+  | 'roprincipalities'
+  | 'rokingdom'
+  | 'romodern'
+export type NetherlandsEraSlot =
+  | 'nlrevolt'
+  | 'nlgolden'
+  | 'nlkingdom'
+  | 'nlmodern'
+export type BelgiumEraSlot =
+  | 'beflanders'
+  | 'berevolution'
+  | 'beworldwars'
+  | 'bemodern'
 
 export interface EraSlotMeta<T extends string> {
   id: T
@@ -394,7 +436,55 @@ export const SPAIN_ERA_SLOTS: EraSlotMeta<SpainEraSlot>[] = [
   { id: 'esmodern', label: '內戰、佛朗哥與民主轉型', range: '1931–2005' },
 ]
 
-/** 二十二國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
+/** 俄羅斯四期：年界與 src/countries/russia/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const RUSSIA_ERA_SLOTS: EraSlotMeta<RussiaEraSlot>[] = [
+  { id: 'rurus', label: '基輔羅斯與莫斯科公國', range: '862–1613' },
+  { id: 'ruempire', label: '俄羅斯帝國擴張與改革', range: '1613–1917' },
+  { id: 'rusoviet', label: '十月革命與蘇聯時代', range: '1917–1991' },
+  { id: 'rumodern', label: '蘇聯解體與現代俄羅斯', range: '1991–2008' },
+]
+
+/** 波蘭四期：年界與 src/countries/poland/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const POLAND_ERA_SLOTS: EraSlotMeta<PolandEraSlot>[] = [
+  { id: 'plpiast', label: '皮雅斯特與雅蓋隆王朝', range: '966–1569' },
+  { id: 'plcommonwealth', label: '波蘭立陶宛聯邦與瓜分', range: '1569–1795' },
+  { id: 'plinterwar', label: '復國與二戰抗爭', range: '1918–1945' },
+  { id: 'plmodern', label: '團結工聯與現代波蘭', range: '1945–2004' },
+]
+
+/** 烏克蘭四期：年界與 src/countries/ukraine/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const UKRAINE_ERA_SLOTS: EraSlotMeta<UkraineEraSlot>[] = [
+  { id: 'uakyivan', label: '基輔羅斯與加利西亞', range: '882–1349' },
+  { id: 'uacossack', label: '哥薩克酋長國', range: '1648–1775' },
+  { id: 'uasoviet', label: '二十世紀動盪與蘇維埃時期', range: '1917–1991' },
+  { id: 'uamodern', label: '獨立建國與現代烏克蘭', range: '1991–2014' },
+]
+
+/** 羅馬尼亞四期：年界與 src/countries/romania/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const ROMANIA_ERA_SLOTS: EraSlotMeta<RomaniaEraSlot>[] = [
+  { id: 'rodacia', label: '達契亞與羅馬行省', range: '106–1330' },
+  { id: 'roprincipalities', label: '瓦拉幾亞與摩爾達維亞公國', range: '1330–1859' },
+  { id: 'rokingdom', label: '統一獨立與羅馬尼亞王國', range: '1859–1947' },
+  { id: 'romodern', label: '戰後體制與現代羅馬尼亞', range: '1947–2007' },
+]
+
+/** 荷蘭四期：年界與 src/countries/netherlands/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const NETHERLANDS_ERA_SLOTS: EraSlotMeta<NetherlandsEraSlot>[] = [
+  { id: 'nlrevolt', label: '低地諸省與八十年戰爭', range: '1568–1648' },
+  { id: 'nlgolden', label: '荷蘭黃金時代與海上貿易', range: '1602–1795' },
+  { id: 'nlkingdom', label: '荷蘭王國與殖民帝國', range: '1815–1945' },
+  { id: 'nlmodern', label: '二戰重建與歐洲整合', range: '1945–2005' },
+]
+
+/** 比利時四期：年界與 src/countries/belgium/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const BELGIUM_ERA_SLOTS: EraSlotMeta<BelgiumEraSlot>[] = [
+  { id: 'beflanders', label: '法蘭德斯與勃艮第低地', range: '1302–1789' },
+  { id: 'berevolution', label: '獨立建國與立憲王國', range: '1789–1885' },
+  { id: 'beworldwars', label: '兩次大戰與戰後重建', range: '1914–1957' },
+  { id: 'bemodern', label: '聯邦轉型與歐盟中樞', range: '1958–2005' },
+]
+
+/** 二十八國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
 export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   china: CHINA_ERA_SLOTS,
   japan: JAPAN_ERA_SLOTS,
@@ -418,6 +508,12 @@ export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   france: FRANCE_ERA_SLOTS,
   italy: ITALY_ERA_SLOTS,
   spain: SPAIN_ERA_SLOTS,
+  russia: RUSSIA_ERA_SLOTS,
+  poland: POLAND_ERA_SLOTS,
+  ukraine: UKRAINE_ERA_SLOTS,
+  romania: ROMANIA_ERA_SLOTS,
+  netherlands: NETHERLANDS_ERA_SLOTS,
+  belgium: BELGIUM_ERA_SLOTS,
 }
 
 export function eraSlotsForTopic(topic: AppTopic): EraSlotMeta<string>[] {
@@ -460,6 +556,12 @@ const DEFAULT_ERA: Record<AppTopic, string> = {
   france: 'frmedieval',
   italy: 'itrome',
   spain: 'esreconquista',
+  russia: 'rurus',
+  poland: 'plpiast',
+  ukraine: 'uakyivan',
+  romania: 'rodacia',
+  netherlands: 'nlrevolt',
+  belgium: 'beflanders',
 }
 
 interface TopicContextValue {
