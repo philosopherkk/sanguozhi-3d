@@ -168,7 +168,7 @@ const WAR_THEATRE = /^src\/japanEras\/packs\/(modernJapanPack|imjinWar)\.ts$/
 // 後者嘅字面值由 audit_teeth_mutations.mjs 當錨點盯住，改半個字就斷牙。
 const COUNTRY_THEATRE = /^src\/countries\/.+\.ts$/
 const MENA_THEATRE = /^src\/countries\/(egypt|iran|iraq|turkey)\/.+\.ts$/
-const EUROPE_THEATRE = /^src\/countries\/(germany|uk|france|italy|spain)\/.+\.ts$/
+const EUROPE_THEATRE = /^src\/countries\/(germany|uk|france|italy|spain|russia|poland|ukraine|romania|netherlands|belgium)\/.+\.ts$/
 
 /**
  * 存量債帳本：海路畫在陸上的路線，座標要改（內容工作，由排程代理照計畫逐條修）。
