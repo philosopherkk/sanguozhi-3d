@@ -9,7 +9,7 @@ import {
 } from 'react'
 import { announceTimeline, readTimelineFromUrl } from '../lib/timelineUrl'
 
-/** 頂欄十七國。中國＝三國志深潛；日本＝戰國深潛；其餘十五國＝時代深潛。 */
+/** 頂欄二十二國。中國＝三國志深潛；日本＝戰國深潛；其餘二十國＝時代深潛。 */
 export type AppTopic =
   | 'china'
   | 'japan'
@@ -28,6 +28,11 @@ export type AppTopic =
   | 'iran'
   | 'iraq'
   | 'turkey'
+  | 'germany'
+  | 'uk'
+  | 'france'
+  | 'italy'
+  | 'spain'
 
 export interface TopicMeta {
   id: AppTopic
@@ -53,6 +58,11 @@ export const TOPIC_META: TopicMeta[] = [
   { id: 'iran', label: '伊朗', range: '前550–2000' },
   { id: 'iraq', label: '伊拉克', range: '前3000–2003' },
   { id: 'turkey', label: '土耳其', range: '前1600–2000' },
+  { id: 'germany', label: '德國', range: '962–2005' },
+  { id: 'uk', label: '英國', range: '1066–2005' },
+  { id: 'france', label: '法國', range: '843–2005' },
+  { id: 'italy', label: '義大利', range: '前509–2005' },
+  { id: 'spain', label: '西班牙', range: '711–2005' },
 ]
 
 export type ChinaEraSlot =
@@ -157,6 +167,31 @@ export type TurkeyEraSlot =
   | 'trseljuk'
   | 'trottoman'
   | 'trrepublic'
+export type GermanyEraSlot =
+  | 'dehre'
+  | 'deprussia'
+  | 'deweimar'
+  | 'demodern'
+export type UkEraSlot =
+  | 'ukmedieval'
+  | 'uktudor'
+  | 'ukempire'
+  | 'ukmodern'
+export type FranceEraSlot =
+  | 'frmedieval'
+  | 'frbourbon'
+  | 'frrevolution'
+  | 'frmodern'
+export type ItalyEraSlot =
+  | 'itrome'
+  | 'itrenaissance'
+  | 'itrisorgimento'
+  | 'itmodern'
+export type SpainEraSlot =
+  | 'esreconquista'
+  | 'esempire'
+  | 'esbourbon'
+  | 'esmodern'
 
 export interface EraSlotMeta<T extends string> {
   id: T
@@ -319,7 +354,47 @@ export const TURKEY_ERA_SLOTS: EraSlotMeta<TurkeyEraSlot>[] = [
   { id: 'trrepublic', label: '土耳其共和國', range: '1919–2000' },
 ]
 
-/** 十七國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
+/** 德國四期：年界與 src/countries/germany/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const GERMANY_ERA_SLOTS: EraSlotMeta<GermanyEraSlot>[] = [
+  { id: 'dehre', label: '神聖羅馬帝國', range: '962–1648' },
+  { id: 'deprussia', label: '普魯士與德意志帝國', range: '1648–1918' },
+  { id: 'deweimar', label: '威瑪與納粹德國', range: '1918–1945' },
+  { id: 'demodern', label: '分裂與現代德國', range: '1945–2005' },
+]
+
+/** 英國四期：年界與 src/countries/uk/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const UK_ERA_SLOTS: EraSlotMeta<UkEraSlot>[] = [
+  { id: 'ukmedieval', label: '諾曼與中世紀王國', range: '1066–1485' },
+  { id: 'uktudor', label: '都鐸與斯圖亞特革命', range: '1485–1707' },
+  { id: 'ukempire', label: '大英帝國與工業革命', range: '1707–1914' },
+  { id: 'ukmodern', label: '兩次大戰與現代英國', range: '1914–2005' },
+]
+
+/** 法國四期：年界與 src/countries/france/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const FRANCE_ERA_SLOTS: EraSlotMeta<FranceEraSlot>[] = [
+  { id: 'frmedieval', label: '法蘭克與百年戰爭', range: '843–1589' },
+  { id: 'frbourbon', label: '波旁絕對王權', range: '1589–1789' },
+  { id: 'frrevolution', label: '大革命與拿破崙時代', range: '1789–1871' },
+  { id: 'frmodern', label: '第三共和至現代法國', range: '1871–2005' },
+]
+
+/** 義大利四期：年界與 src/countries/italy/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const ITALY_ERA_SLOTS: EraSlotMeta<ItalyEraSlot>[] = [
+  { id: 'itrome', label: '古羅馬共和與帝國', range: '前509–476' },
+  { id: 'itrenaissance', label: '城邦與文藝復興', range: '1300–1600' },
+  { id: 'itrisorgimento', label: '復興運動與義大利王國', range: '1815–1922' },
+  { id: 'itmodern', label: '法西斯與現代共和國', range: '1922–2005' },
+]
+
+/** 西班牙四期：年界與 src/countries/spain/*Pack.ts 的 yearMin／yearMax 一致。 */
+export const SPAIN_ERA_SLOTS: EraSlotMeta<SpainEraSlot>[] = [
+  { id: 'esreconquista', label: '安達盧斯與收復失地', range: '711–1492' },
+  { id: 'esempire', label: '哈布斯堡黃金帝國', range: '1492–1700' },
+  { id: 'esbourbon', label: '波旁改革與憲政動盪', range: '1700–1931' },
+  { id: 'esmodern', label: '內戰、佛朗哥與民主轉型', range: '1931–2005' },
+]
+
+/** 二十二國時代槽位總表：槽位 id 全站唯一，任何一個時代 id 只屬一國。 */
 export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   china: CHINA_ERA_SLOTS,
   japan: JAPAN_ERA_SLOTS,
@@ -338,6 +413,11 @@ export const COUNTRY_ERA_SLOTS: Record<AppTopic, EraSlotMeta<string>[]> = {
   iran: IRAN_ERA_SLOTS,
   iraq: IRAQ_ERA_SLOTS,
   turkey: TURKEY_ERA_SLOTS,
+  germany: GERMANY_ERA_SLOTS,
+  uk: UK_ERA_SLOTS,
+  france: FRANCE_ERA_SLOTS,
+  italy: ITALY_ERA_SLOTS,
+  spain: SPAIN_ERA_SLOTS,
 }
 
 export function eraSlotsForTopic(topic: AppTopic): EraSlotMeta<string>[] {
@@ -375,6 +455,11 @@ const DEFAULT_ERA: Record<AppTopic, string> = {
   iran: 'irpersia',
   iraq: 'iqmesopotamia',
   turkey: 'trancient',
+  germany: 'dehre',
+  uk: 'ukmedieval',
+  france: 'frmedieval',
+  italy: 'itrome',
+  spain: 'esreconquista',
 }
 
 interface TopicContextValue {

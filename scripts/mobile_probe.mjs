@@ -158,6 +158,31 @@ const RESPONSIVE_LAYER_ERAS = new Set([
   'trseljuk',
   'trottoman',
   'trrepublic',
+  // 德國
+  'dehre',
+  'deprussia',
+  'deweimar',
+  'demodern',
+  // 英國
+  'ukmedieval',
+  'uktudor',
+  'ukempire',
+  'ukmodern',
+  // 法國
+  'frmedieval',
+  'frbourbon',
+  'frrevolution',
+  'frmodern',
+  // 義大利
+  'itrome',
+  'itrenaissance',
+  'itrisorgimento',
+  'itmodern',
+  // 西班牙
+  'esreconquista',
+  'esempire',
+  'esbourbon',
+  'esmodern',
 ])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
@@ -198,6 +223,11 @@ function eraList() {
     ...grab('IRAN_ERA_SLOTS').map((e) => [e, 'iran']),
     ...grab('IRAQ_ERA_SLOTS').map((e) => [e, 'iraq']),
     ...grab('TURKEY_ERA_SLOTS').map((e) => [e, 'turkey']),
+    ...grab('GERMANY_ERA_SLOTS').map((e) => [e, 'germany']),
+    ...grab('UK_ERA_SLOTS').map((e) => [e, 'uk']),
+    ...grab('FRANCE_ERA_SLOTS').map((e) => [e, 'france']),
+    ...grab('ITALY_ERA_SLOTS').map((e) => [e, 'italy']),
+    ...grab('SPAIN_ERA_SLOTS').map((e) => [e, 'spain']),
   ]
 }
 

@@ -168,6 +168,7 @@ const WAR_THEATRE = /^src\/japanEras\/packs\/(modernJapanPack|imjinWar)\.ts$/
 // 後者嘅字面值由 audit_teeth_mutations.mjs 當錨點盯住，改半個字就斷牙。
 const COUNTRY_THEATRE = /^src\/countries\/.+\.ts$/
 const MENA_THEATRE = /^src\/countries\/(egypt|iran|iraq|turkey)\/.+\.ts$/
+const EUROPE_THEATRE = /^src\/countries\/(germany|uk|france|italy|spain)\/.+\.ts$/
 
 /**
  * 存量債帳本：海路畫在陸上的路線，座標要改（內容工作，由排程代理照計畫逐條修）。
@@ -227,6 +228,7 @@ addFrom('src/geo/imjinTerritory.ts', ID_Q, warGeoIds)
 // 四國 pack 嘅版圖鍵幾何（src/countries/*／asiaCountryDomains.ts）：冇登記就會 territory-id-off-canvas 假紅。
 addFrom('src/geo/asiaCountryDomains.ts', ID_Q, warGeoIds)
 addFrom('src/geo/menaCountryDomains.ts', ID_Q, warGeoIds)
+addFrom('src/geo/europeCountryDomains.ts', ID_Q, warGeoIds)
 // 環檔嘅鍵係雙引號（`"matsumae": [[[`），正則唔認引號就一個都食唔到——
 // 呢條線斷咗嗰陣 matsumae／hokkaido／ryukyu 三個 id 對閘門完全消失。
 addFrom('src/geo/japanEraRings.ts', /"([a-z_0-9]+)"\s*:\s*\[/g)
@@ -459,6 +461,46 @@ if (MENA.polys.length === 0) {
   console.error('audit:map — 載入 MENA_LAND 失敗，西亞北非海陸規則無法執行（拒絕當成通過）')
   process.exit(1)
 }
+/** 歐洲底圖（德／英／法／義／西等國共用）：Natural Earth 1:50m，西經 12° 至東經 65°／北緯 34–70°。
+ *  保留多環結構，以奇偶規則（even-odd）判定陸海。 */
+const EUROPE = (() => {
+  const base = read(join(ROOT, 'src/geo/europeWarBase.ts'))
+  const num = (name) => {
+    const m = base.match(new RegExp(`export const ${name} = (-?[\\d.]+)`))
+    return m ? Number(m[1]) : null
+  }
+  const c = {
+    ww: num('EUROPE_WAR_W'),
+    wh: num('EUROPE_WAR_H'),
+    lo0: num('EUROPE_LON0'),
+    lo1: num('EUROPE_LON1'),
+    la0: num('EUROPE_LAT0'),
+    la1: num('EUROPE_LAT1'),
+  }
+  c.polys = []
+  const body = base.match(/export const EUROPE_LAND: string\[\] = \[([\s\S]*?)\n\]/)
+  if (body && [c.ww, c.wh, c.lo0, c.lo1, c.la0, c.la1].every((v) => v != null)) {
+    for (const s of body[1].matchAll(/'([^']{60,})'/g)) {
+      const subRings = []
+      for (const part of s[1].split('Z')) {
+        if (!part.trim()) continue
+        const ring = []
+        for (const seg of part.matchAll(/([ML])(-?[\d.]+)\s+(-?[\d.]+)/g)) {
+          const wx = Number(seg[2])
+          const wy = Number(seg[3])
+          ring.push([c.lo0 + (wx / c.ww) * (c.lo1 - c.lo0), c.la1 - (wy / c.wh) * (c.la1 - c.la0)])
+        }
+        if (ring.length >= 4) subRings.push(ring)
+      }
+      if (subRings.length) c.polys.push(subRings)
+    }
+  }
+  return c
+})()
+if (EUROPE.polys.length === 0) {
+  console.error('audit:map — 載入 EUROPE_LAND 失敗，歐洲海陸規則無法執行（拒絕當成通過）')
+  process.exit(1)
+}
 /**
  * 日本戰區底圖：japan_relief 等距圓柱（東漢—明治的日本圖都畫在呢度）。畫布尺寸讀
  * src/sengoku/data/regions.ts，投影邊界讀 scripts/tighten_land_borders.py 的 JP_N/S/W/E，
@@ -607,6 +649,25 @@ const ANCHORS = {
     ['伊斯法罕', 51.67, 32.65, true],
     ['馬什哈德', 59.61, 36.3, true],
   ],
+  // 歐洲畫布（德／英／法／義／西等國）：以 EUROPE_LAND 奇偶判定陸海。
+  europe: [
+    ['北海中央', 3.0, 56.0, false],
+    ['英吉利海峽中央', -2.0, 49.8, false],
+    ['比斯開灣中央', -5.0, 45.0, false],
+    ['西地中海中央', 5.0, 39.5, false],
+    ['亞得里亞海中央', 15.5, 43.0, false],
+    ['波羅的海中央', 19.0, 57.5, false],
+    ['倫敦', -0.12, 51.51, true],
+    ['巴黎', 2.35, 48.86, true],
+    ['柏林', 13.4, 52.52, true],
+    ['慕尼黑', 11.58, 48.14, true],
+    ['羅馬', 12.5, 41.9, true],
+    ['米蘭', 9.19, 45.46, true],
+    ['馬德里', -3.7, 40.42, true],
+    ['塞維亞', -5.98, 37.39, true],
+    ['華沙', 21.01, 52.23, true],
+    ['莫斯科', 37.62, 55.76, true],
+  ],
 }
 /** 四個畫布各自把對應底圖投過去；容差按各畫布 1° 經度的 px 數量算，不可共用一個常數。 */
 const CANVASES = {
@@ -635,6 +696,15 @@ const CANVASES = {
       ((MENA.la1 - lat) / (MENA.la1 - MENA.la0)) * MENA.wh,
     ],
   },
+  europe: {
+    label: '歐洲',
+    w: EUROPE.ww,
+    h: EUROPE.wh,
+    px: (lat, lon) => [
+      ((lon - EUROPE.lo0) / (EUROPE.lo1 - EUROPE.lo0)) * EUROPE.ww,
+      ((EUROPE.la1 - lat) / (EUROPE.la1 - EUROPE.la0)) * EUROPE.wh,
+    ],
+  },
 }
 const selfCheck = []
 for (const [key, c] of Object.entries(CANVASES)) {
@@ -645,8 +715,9 @@ for (const [key, c] of Object.entries(CANVASES)) {
     )
     process.exit(1)
   }
-  if (key === 'mena') {
-    const multiPolys = MENA.polys.map((subRings) => subRings.map((r) => r.map(([lon, lat]) => c.px(lat, lon))))
+  if (key === 'mena' || key === 'europe') {
+    const srcPolys = key === 'mena' ? MENA.polys : EUROPE.polys
+    const multiPolys = srcPolys.map((subRings) => subRings.map((r) => r.map(([lon, lat]) => c.px(lat, lon))))
     c.polys = multiPolys.flat()
     c.isLand = (p) =>
       multiPolys.some((subRings) => {
@@ -658,7 +729,7 @@ for (const [key, c] of Object.entries(CANVASES)) {
     c.polys = ASIA.rings.map((r) => r.map(([lon, lat]) => c.px(lat, lon)))
     c.isLand = (p) => c.polys.some((ring) => inRing(p, ring))
   }
-  const refLon = key === 'mena' ? 35 : 120
+  const refLon = key === 'mena' ? 35 : key === 'europe' ? 10 : 120
   const [deg1] = c.px(35, refLon + 1)
   const [deg0] = c.px(35, refLon)
   c.tolPx = Math.abs(deg1 - deg0) * COAST_TOL_DEG
@@ -712,6 +783,7 @@ const JAPAN_THEATRE = /^src\/(sengoku|bakumatsu|heian|japanEras)\//
 /** points 係 prop 名而非資料的檔案（渲染元件），唔在海陸判定範圍。 */
 const NON_DATA = /^src\/(components|lib)\//
 const canvasOf = (relPath) => {
+  if (EUROPE_THEATRE.test(relPath)) return CANVASES.europe
   if (MENA_THEATRE.test(relPath)) return CANVASES.mena
   if (WAR_THEATRE.test(relPath) || COUNTRY_THEATRE.test(relPath)) return CANVASES.war
   if (JAPAN_THEATRE.test(relPath)) return CANVASES.japan

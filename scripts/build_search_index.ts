@@ -211,6 +211,41 @@ const TURKEY_SLOTS: Slot[] = [
   { id: 'trrepublic', from: 1919, to: 2000 },
 ]
 
+const GERMANY_SLOTS: Slot[] = [
+  { id: 'dehre', from: 962, to: 1648 },
+  { id: 'deprussia', from: 1648, to: 1918 },
+  { id: 'deweimar', from: 1918, to: 1945 },
+  { id: 'demodern', from: 1945, to: 2005 },
+]
+
+const UK_SLOTS: Slot[] = [
+  { id: 'ukmedieval', from: 1066, to: 1485 },
+  { id: 'uktudor', from: 1485, to: 1707 },
+  { id: 'ukempire', from: 1707, to: 1914 },
+  { id: 'ukmodern', from: 1914, to: 2005 },
+]
+
+const FRANCE_SLOTS: Slot[] = [
+  { id: 'frmedieval', from: 843, to: 1589 },
+  { id: 'frbourbon', from: 1589, to: 1789 },
+  { id: 'frrevolution', from: 1789, to: 1871 },
+  { id: 'frmodern', from: 1871, to: 2005 },
+]
+
+const ITALY_SLOTS: Slot[] = [
+  { id: 'itrome', from: -509, to: 476 },
+  { id: 'itrenaissance', from: 1300, to: 1600 },
+  { id: 'itrisorgimento', from: 1815, to: 1922 },
+  { id: 'itmodern', from: 1922, to: 2005 },
+]
+
+const SPAIN_SLOTS: Slot[] = [
+  { id: 'esreconquista', from: 711, to: 1492 },
+  { id: 'esempire', from: 1492, to: 1700 },
+  { id: 'esbourbon', from: 1700, to: 1931 },
+  { id: 'esmodern', from: 1931, to: 2005 },
+]
+
 const ALL_SLOTS = new Map<string, Slot>()
 for (const slot of [
   ...CHINA_SLOTS,
@@ -230,6 +265,11 @@ for (const slot of [
   ...IRAN_SLOTS,
   ...IRAQ_SLOTS,
   ...TURKEY_SLOTS,
+  ...GERMANY_SLOTS,
+  ...UK_SLOTS,
+  ...FRANCE_SLOTS,
+  ...ITALY_SLOTS,
+  ...SPAIN_SLOTS,
 ]) {
   ALL_SLOTS.set(slot.id, slot)
 }
@@ -253,6 +293,11 @@ const COUNTRY_SLOT_IDS: Record<string, string[]> = {
   iran: IRAN_SLOTS.map((s) => s.id),
   iraq: IRAQ_SLOTS.map((s) => s.id),
   turkey: TURKEY_SLOTS.map((s) => s.id),
+  germany: GERMANY_SLOTS.map((s) => s.id),
+  uk: UK_SLOTS.map((s) => s.id),
+  france: FRANCE_SLOTS.map((s) => s.id),
+  italy: ITALY_SLOTS.map((s) => s.id),
+  spain: SPAIN_SLOTS.map((s) => s.id),
 }
 
 /**
@@ -564,6 +609,26 @@ const TS_IMPORTS: [string, string][] = [
   ['TR_SELJUK_PACK', 'countries/turkey/trseljukPack.ts'],
   ['TR_OTTOMAN_PACK', 'countries/turkey/trottomanPack.ts'],
   ['TR_REPUBLIC_PACK', 'countries/turkey/trrepublicPack.ts'],
+  ['DE_HRE_PACK', 'countries/germany/dehrePack.ts'],
+  ['DE_PRUSSIA_PACK', 'countries/germany/deprussiaPack.ts'],
+  ['DE_WEIMAR_PACK', 'countries/germany/deweimarPack.ts'],
+  ['DE_MODERN_PACK', 'countries/germany/demodernPack.ts'],
+  ['UK_MEDIEVAL_PACK', 'countries/uk/ukmedievalPack.ts'],
+  ['UK_TUDOR_PACK', 'countries/uk/uktudorPack.ts'],
+  ['UK_EMPIRE_PACK', 'countries/uk/ukempirePack.ts'],
+  ['UK_MODERN_PACK', 'countries/uk/ukmodernPack.ts'],
+  ['FR_MEDIEVAL_PACK', 'countries/france/frmedievalPack.ts'],
+  ['FR_BOURBON_PACK', 'countries/france/frbourbonPack.ts'],
+  ['FR_REVOLUTION_PACK', 'countries/france/frrevolutionPack.ts'],
+  ['FR_MODERN_PACK', 'countries/france/frmodernPack.ts'],
+  ['IT_ROME_PACK', 'countries/italy/itromePack.ts'],
+  ['IT_RENAISSANCE_PACK', 'countries/italy/itrenaissancePack.ts'],
+  ['IT_RISORGIMENTO_PACK', 'countries/italy/itrisorgimentoPack.ts'],
+  ['IT_MODERN_PACK', 'countries/italy/itmodernPack.ts'],
+  ['ES_RECONQUISTA_PACK', 'countries/spain/esreconquistaPack.ts'],
+  ['ES_EMPIRE_PACK', 'countries/spain/esempirePack.ts'],
+  ['ES_BOURBON_PACK', 'countries/spain/esbourbonPack.ts'],
+  ['ES_MODERN_PACK', 'countries/spain/esmodernPack.ts'],
 ]
 
 async function loadTsData(): Promise<Record<string, unknown>> {
