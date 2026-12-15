@@ -110,7 +110,7 @@ const KOREA_SLOTS: Slot[] = [
   { id: 'koancient', from: -108, to: 668 },
   { id: 'kogoryeo', from: 668, to: 1392 },
   { id: 'kojoseon', from: 1392, to: 1897 },
-  { id: 'komodern', from: 1897, to: 2026 },
+  { id: 'komodern', from: 1882, to: 2026 },
 ]
 
 const THAILAND_SLOTS: Slot[] = [

@@ -204,7 +204,7 @@ export const KOREA_ERA_SLOTS: EraSlotMeta<KoreaEraSlot>[] = [
   { id: 'koancient', label: '古朝鮮與三國', range: '前108–668' },
   { id: 'kogoryeo', label: '統一新羅與高麗', range: '668–1392' },
   { id: 'kojoseon', label: '朝鮮王朝', range: '1392–1897' },
-  { id: 'komodern', label: '韓國近現代', range: '1897–2026' },
+  { id: 'komodern', label: '韓國近現代', range: '1882–2026' },
 ]
 
 /** 泰國四期：年界與 src/countries/thailand/*Pack.ts 的 yearMin／yearMax 一致。 */
