@@ -5696,3 +5696,12 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
 - 過程註記：kh-300 同 kh-705 兩條 `--mark` 併行執行撞同一帳本，kh-705 嗰條被覆掉（queue 重查先發現），已串行重跑入帳並 grep 帳本確認——`--mark` 必須串行。
 - 閘門：每 commit 前 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）＋`npm run audit:chars`（硬傷 0）＋`npm run audit:quotes`（錯誤 0）；本輪 4 個 commit（kh-1113 一隻、khfunan 三條一隻、mm-1057 一隻、sg-1345 一隻）再加呢節報告 commit。收工 `npx tsc -b` exit 0；`agent-probe-if-ui.sh` 印 mp=SKIP(no-ui-diff)。全程冇 push。
 - 收工狀態：`agent-queue.mjs accuracy --todo=2` 待辦 0 條；`audit:quotes -- --todo` 待辦 0 條；已查證 377→382、未查證 6→0。兩池俱空，提前收工。最後指令 `end accuracy` 放鎖。
+
+## 第249輪（2026-12-15 15:49 開工）｜QUEUE_EMPTY——點名一條查證入帳，兩池俱空提前收工
+
+- 開工：接力派工 `start accuracy 60` 印 GO（15:49 起，預算 60 分鐘）；`git status --porcelain` 0 行；`MODEL_LOCK_OK：strata/qwen4-35b-a3b`；rebase origin/main 成功無衝突（上輪 commits 已進 main）。
+- 佇列：plan 軌道 citations 剩 0 條（36 條全部已封鎖，跳過）；accuracy 佇列 1 條點名查證，本輪完成。
+- 做了 1 條：
+  - `src/countries/korea/koancientPack.ts#ko-598` 開皇十八年隋伐高句麗：引文兩段（「漢王諒軍出臨渝關，值水潦，饋運不繼，軍中乏食，復遇疾疫」及「秋，九月，己丑，師還，死者什八九。高麗王元亦惶懼遣使謝罪，上表稱『遼東糞土臣元』，上於是罷兵，待之如初」）以 `qsrc.py '資治通鑑/卷178'` 逐段核對，各匹配 1 處、逐字相符（含「饋運不繼」與點校本「周羅□」缺字在省略號內），數據欄無需改動，直接 `--mark` 入帳（page＝資治通鑑/卷178）。
+- 閘門：commit 前 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）＋`npm run audit:chars`（硬傷 0）＋`npm run audit:quotes`（錯誤 0）；本輪 1 個數據 commit（73700e72）再加呢節報告 commit。收工 `npx tsc -b` exit 0；`agent-probe-if-ui.sh` 印 mp=SKIP(no-ui-diff)。全程冇 push。
+- 收工狀態：`agent-queue.mjs accuracy --todo=2` 待辦 0 條；`audit:quotes -- --todo` 待辦 0 條；已查證 382→383、未查證 0。兩池俱空，提前收工。最後指令 `end accuracy` 放鎖。

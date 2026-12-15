@@ -626,6 +626,18 @@ const ROUTES: MarchRoute[] = [
       P(78.7, 24.5),
     ],
   },
+  {
+    id: 'in-1942-gandhi-delhi',
+    name: '甘地自瓦爾達北上德里與克里普斯會商之路線',
+    year: 1942,
+    faction: F.congress,
+    kind: 'land',
+    source:
+      '《The Cripps Mission》（庫普蘭，一九四二年）：一九四二年三月克里普斯使團抵德里，' +
+      '電約甘地相見；甘地自瓦爾達北上德里，與克里普斯會商；通說整理，非逐字引文。' +
+      '此線但示甘地自瓦爾達北上德里之一向示意，各點取陸地，非實錄之征行。',
+    points: [P(78.61, 20.74), P(77.23, 28.61)],
+  },
 ]
 
 export const INBRITISH_PACK: JapanDeepDivePack = {
