@@ -111,6 +111,30 @@
   <url><loc>https://historyfirst.vercel.app/era/esempire/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/esbourbon/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/esmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/rurus/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/ruempire/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/rusoviet/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/rumodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/plpiast/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/plcommonwealth/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/plinterwar/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/plmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uakyivan/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uacossack/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uasoviet/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uamodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/rodacia/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/roprincipalities/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/rokingdom/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/romodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/nlrevolt/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/nlgolden/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/nlkingdom/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/nlmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/beflanders/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/berevolution/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/beworldwars/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/bemodern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -220,4 +244,28 @@
   <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esempire</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esbourbon</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=spain&amp;e=esmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=russia&amp;e=rurus</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=russia&amp;e=ruempire</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=russia&amp;e=rusoviet</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=russia&amp;e=rumodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=poland&amp;e=plpiast</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=poland&amp;e=plcommonwealth</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=poland&amp;e=plinterwar</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=poland&amp;e=plmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=ukraine&amp;e=uakyivan</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=ukraine&amp;e=uacossack</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=ukraine&amp;e=uasoviet</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=ukraine&amp;e=uamodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=romania&amp;e=rodacia</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=romania&amp;e=roprincipalities</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=romania&amp;e=rokingdom</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=romania&amp;e=romodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=netherlands&amp;e=nlrevolt</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=netherlands&amp;e=nlgolden</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=netherlands&amp;e=nlkingdom</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=netherlands&amp;e=nlmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=beflanders</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=berevolution</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=beworldwars</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=bemodern</loc></url>
 </urlset>
