@@ -361,7 +361,8 @@
     "reading": "xié tiān zǐ yǐ lìng zhū hóu",
     "meaningZhHant": "控制名義上的最高權威，以號令各方。",
     "eraLink": {
-      "kind": "year",
+      "kind": "event",
+      "id": "196-xudu",
       "year": 196
     },
     "source": {
@@ -377,8 +378,8 @@
     "reading": "lè bù sī shǔ",
     "meaningZhHant": "樂而忘本，不願再圖恢復故國。",
     "eraLink": {
-      "kind": "person",
-      "id": "liu-shan",
+      "kind": "event",
+      "id": "263-fall-of-shu",
       "year": 263
     },
     "source": {
@@ -429,7 +430,8 @@
     "reading": "sǐ Zhūgě zǒu shēng Zhòngdá",
     "meaningZhHant": "比喻對手活時難敵，死後仍令人畏懼退避。",
     "eraLink": {
-      "kind": "year",
+      "kind": "event",
+      "id": "234-wuzhangyuan",
       "year": 234
     },
     "source": {
@@ -445,8 +447,8 @@
     "reading": "wù yǐ è xiǎo ér wéi zhī，wù yǐ shàn xiǎo ér bù wéi",
     "meaningZhHant": "強調積小善、戒小惡的修養。",
     "eraLink": {
-      "kind": "person",
-      "id": "liu-bei",
+      "kind": "event",
+      "id": "223-liubei-death",
       "year": 223
     },
     "source": {
