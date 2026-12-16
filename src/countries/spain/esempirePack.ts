@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-9.50, 43.40), P(-7.50, 45.40), P(-5.20, 48.00), P(-2.50, 49.80), P(1.10, 50.90),
     ],
   },
+  {
+    id: 'es2-1519-toledo',
+    name: '新君承襲西班牙大統自瓦拉多利德赴托雷多巡幸路線（示意）',
+    year: 1519,
+    faction: F.habsburg,
+    kind: 'land',
+    source: '《西曼卡斯國家檔案》《查理五世時代史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-4.72, 41.65), P(-4.02, 39.86),
+    ],
+  },
+  {
+    id: 'es2-1561-escorial',
+    name: '王室自馬德里遷駐埃斯科里亞爾宮路線（示意）',
+    year: 1561,
+    faction: F.habsburg,
+    kind: 'land',
+    source: '《腓力二世敕令集》《埃斯科里亞爾宮檔案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(-4.15, 40.59),
+    ],
+  },
 ]
 
 export const ES_EMPIRE_PACK: JapanDeepDivePack = {

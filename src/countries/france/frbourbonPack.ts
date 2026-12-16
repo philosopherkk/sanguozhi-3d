@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(2.13, 48.80), P(4.03, 49.26), P(6.18, 49.12), P(7.75, 48.58),
     ],
   },
+  {
+    id: 'fr2-1682-move',
+    name: '宮廷自巴黎羅浮宮遷移凡爾賽宮路線（示意）',
+    year: 1682,
+    faction: F.bourbon,
+    kind: 'land',
+    source: '《路易十四時代》《聖西門回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(2.13, 48.80),
+    ],
+  },
+  {
+    id: 'fr2-1751-lyon',
+    name: '《百科全書》首卷刊行後經出版商運送圖冊至里昂路線（示意）',
+    year: 1751,
+    faction: F.enlightenment,
+    kind: 'land',
+    source: '《百科全書》《啟蒙時代出版史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(4.03, 49.26), P(4.83, 45.77),
+    ],
+  },
 ]
 
 export const FR_BOURBON_PACK: JapanDeepDivePack = {

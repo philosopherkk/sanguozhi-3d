@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-1.08, 53.96), P(-1.55, 53.80), P(-2.24, 53.48), P(-1.90, 52.49), P(-0.12, 51.51),
     ],
   },
+  {
+    id: 'uk3-1707-union',
+    name: '聯合法案生效後蘇格蘭專員自愛丁堡赴倫敦行進路線（示意）',
+    year: 1707,
+    faction: F.britain,
+    kind: 'land',
+    source: '《一七〇七年聯合法案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.19, 55.95), P(-0.12, 51.51),
+    ],
+  },
+  {
+    id: 'uk3-1832-riot',
+    name: '一八三二年改革風潮：布里斯托與諾丁漢騷動後局勢匯聚倫敦路線（示意）',
+    year: 1832,
+    faction: F.industry,
+    kind: 'land',
+    source: '《一八三二年改革法案》《英國議會辯論錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-2.60, 51.45), P(-1.15, 52.96), P(-0.12, 51.51),
+    ],
+  },
 ]
 
 export const UK_EMPIRE_PACK: JapanDeepDivePack = {

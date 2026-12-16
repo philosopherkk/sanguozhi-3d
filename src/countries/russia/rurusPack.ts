@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(44.00, 56.33), P(39.88, 57.63), P(38.13, 56.30), P(37.62, 55.76),
     ],
   },
+  {
+    id: 'ru1-1547-volga',
+    name: '加冕沙皇詔令自莫斯科向伏爾加中游城鎮宣達路線（示意）',
+    year: 1547,
+    faction: F.moscow,
+    kind: 'land',
+    source: '《全俄編年史全集》《莫斯科沙皇國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(44.00, 56.33),
+    ],
+  },
+  {
+    id: 'ru1-1613-kostroma',
+    name: '新君自科斯騰羅馬赴莫斯科登基路線（示意）',
+    year: 1613,
+    faction: F.moscow,
+    kind: 'land',
+    source: '《動亂紀事》《全俄編年史全集》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(40.93, 57.77), P(37.62, 55.76),
+    ],
+  },
 ]
 
 export const RU_RUS_PACK: JapanDeepDivePack = {

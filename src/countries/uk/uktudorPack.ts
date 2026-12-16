@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.53, 50.72), P(-1.80, 51.07), P(-0.97, 51.45), P(-0.12, 51.51),
     ],
   },
+  {
+    id: 'uk2-1534-york',
+    name: '至尊法案詔令自倫敦頒至北方修道院路線（示意）',
+    year: 1534,
+    faction: F.crown,
+    kind: 'land',
+    source: '《至尊法案》《宗教改革國會紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(-1.08, 53.96),
+    ],
+  },
+  {
+    id: 'uk2-1534-canterbury',
+    name: '至尊法案詔令自倫敦傳至坎特伯雷主教區路線（示意）',
+    year: 1534,
+    faction: F.crown,
+    kind: 'land',
+    source: '《至尊法案》《英格蘭教會史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(1.08, 51.28),
+    ],
+  },
 ]
 
 export const UK_TUDOR_PACK: JapanDeepDivePack = {

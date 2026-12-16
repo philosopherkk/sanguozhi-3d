@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(0.15, 50.35), P(0.70, 50.55), P(1.25, 50.80), P(1.65, 51.05),
     ],
   },
+  {
+    id: 'uk4-1948-nhs',
+    name: '國民保健署開辦政令自曼徹斯特至倫敦發布路線（示意）',
+    year: 1948,
+    faction: F.welfare,
+    kind: 'land',
+    source: '《貝弗里奇報告書》《一九四六年國民保健署法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-2.25, 53.48), P(-0.12, 51.51),
+    ],
+  },
+  {
+    id: 'uk4-1973-brussels',
+    name: '入歐談判外交往來：倫敦—布魯塞爾路線（示意）',
+    year: 1973,
+    faction: F.europe,
+    kind: 'land',
+    source: '《一九七二年歐洲共同體法案》《羅馬條約》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(4.35, 50.85),
+    ],
+  },
 ]
 
 export const UK_MODERN_PACK: JapanDeepDivePack = {

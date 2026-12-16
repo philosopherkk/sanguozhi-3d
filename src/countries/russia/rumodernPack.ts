@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(37.62, 55.76), P(39.20, 51.66), P(39.72, 47.23), P(45.69, 43.32),
     ],
   },
+  {
+    id: 'ru4-1998-piter',
+    name: '債務違約與盧布貶值消息自莫斯科傳至聖彼得堡路線（示意）',
+    year: 1998,
+    faction: F.kremlin,
+    kind: 'land',
+    source: '《一九九八年八月十七日俄羅斯中央銀行聲明》《現代俄羅斯史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(30.31, 59.94),
+    ],
+  },
+  {
+    id: 'ru4-2000-siberia',
+    name: '總統全權代表自莫斯科赴西伯利亞聯邦管區中心路線（示意）',
+    year: 2000,
+    faction: F.kremlin,
+    kind: 'land',
+    source: '《二〇〇〇年第八四九號總統令》《現代俄羅斯史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(82.95, 55.05),
+    ],
+  },
 ]
 
 export const RU_MODERN_PACK: JapanDeepDivePack = {

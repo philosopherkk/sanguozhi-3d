@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.70, 40.42), P(-0.88, 41.65), P(0.62, 41.62), P(2.00, 41.45), P(2.82, 41.98),
     ],
   },
+  {
+    id: 'es4-1936-valencia',
+    name: '西班牙共和國政府自馬德里遷駐巴倫西亞路線（示意）',
+    year: 1936,
+    faction: F.republic,
+    kind: 'land',
+    source: '《西班牙內戰史》《西班牙第二共和國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(-0.38, 39.47),
+    ],
+  },
+  {
+    id: 'es4-1975-zarzuela',
+    name: '新元首自王宮赴國會所在地宣誓就職路線（示意）',
+    year: 1975,
+    faction: F.democracy,
+    kind: 'land',
+    source: '《西班牙民主轉型史料》《西班牙王室史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.80, 40.48), P(-3.70, 40.42),
+    ],
+  },
 ]
 
 export const ES_MODERN_PACK: JapanDeepDivePack = {

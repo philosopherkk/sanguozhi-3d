@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(9.16, 45.19), P(11.34, 44.49), P(12.20, 44.42), P(12.39, 43.11), P(12.50, 41.90),
     ],
   },
+  {
+    id: 'it1-m216-alps',
+    name: '漢尼拔軍越阿爾卑斯山隘南下波河平原路線（示意）',
+    year: -216,
+    faction: F.rival,
+    kind: 'land',
+    source: '《通史》《羅馬史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(7.17, 45.87), P(7.69, 45.07), P(9.69, 45.05),
+    ],
+  },
+  {
+    id: 'it1-m27-cursus',
+    name: '帝制新朝驛路自羅馬城經阿里米努姆北上米蘭干線（示意）',
+    year: -27,
+    faction: F.empire,
+    kind: 'land',
+    source: '《羅馬史》《晚期羅馬史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(12.57, 44.06), P(9.19, 45.46),
+    ],
+  },
 ]
 
 export const IT_ROME_PACK: JapanDeepDivePack = {

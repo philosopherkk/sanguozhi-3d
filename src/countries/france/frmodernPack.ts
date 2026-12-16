@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-0.37, 49.18), P(0.09, 48.43), P(1.49, 48.44), P(2.35, 48.86),
     ],
   },
+  {
+    id: 'fr4-1944-provence',
+    name: '普羅旺斯登陸盟軍自馬賽北上羅納河谷協同路線（示意）',
+    year: 1944,
+    faction: F.freefrance,
+    kind: 'land',
+    source: '《戴高樂戰爭回憶錄》《巴黎解放紀實》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(5.37, 43.30), P(4.83, 45.77),
+    ],
+  },
+  {
+    id: 'fr4-1958-colombey',
+    name: '戴高樂自科隆貝鄉間應召赴巴黎主政路線（示意）',
+    year: 1958,
+    faction: F.republic5,
+    kind: 'land',
+    source: '《第五共和憲法》《戴高樂戰爭回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.89, 48.22), P(2.35, 48.86),
+    ],
+  },
 ]
 
 export const FR_MODERN_PACK: JapanDeepDivePack = {
