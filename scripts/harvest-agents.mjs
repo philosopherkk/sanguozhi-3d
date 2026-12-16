@@ -1542,8 +1542,114 @@ function selftest() {
   const tplCount = (srcSelf.match(/agent\/\$\{/g) || []).length
   ok('源碼掃描：agent/<key> 樣板出現恰好一次（branchOf fallback）', tplCount === 1, { tplCount })
   ok('DEFAULT_CRONS 有 enrich2 且可解析', Boolean(DEFAULT_CRONS.enrich2) && cronParse(DEFAULT_CRONS.enrich2) !== null, DEFAULT_CRONS.enrich2)
+  // 12-16 計畫檔勾選自動解衝突自檢
+  {
+    const headPlan = '# 計畫\n☐ item-a｜驗收=ok\n☐ item-b｜驗收=ok\n☐ item-wave7｜驗收=ok\n'
+    const pureDiff = '@@ -2,1 +2,1 @@\n-☐ item-a｜驗收=ok\n+☑ item-a｜驗收=ok\n'
+    const r1 = mergePlanCheckboxes(headPlan, pureDiff)
+    ok('計畫勾選合併：純 ☐→☑ 套回新版主線保留新增 Wave', r1.ok && r1.applied === 1 && r1.text.includes('☑ item-a｜驗收=ok') && r1.text.includes('☐ item-wave7｜驗收=ok'), r1)
+    const r2 = mergePlanCheckboxes(r1.text, pureDiff)
+    ok('計畫勾選合併：主線已勾 ☑ 視為冪等成功', r2.ok && r2.applied === 1, r2)
+    const missingDiff = '@@ -2,1 +2,1 @@\n-☐ item-gone｜驗收=ok\n+☑ item-gone｜驗收=ok\n'
+    const r3 = mergePlanCheckboxes(headPlan, missingDiff)
+    ok('計畫勾選合併：主線找不到對應待辦時保守拒絕', !r3.ok, r3)
+    const proseDiff = '@@ -1,2 +1,2 @@\n-# 計畫\n+# 計畫改標題\n-☐ item-a｜驗收=ok\n+☑ item-a｜驗收=ok\n'
+    const r4 = mergePlanCheckboxes(headPlan, proseDiff)
+    ok('計畫勾選合併：含非勾選文字改動時保守拒絕', !r4.ok, r4)
+  }
   console.log(bad ? `✗ selftest 失敗 ${bad} 項` : 'selftest 全過')
   return bad === 0
+}
+
+const PLAN_FILE_RE = /^docs\/plans\/\d{4}-\d{2}-\d{2}\/[^/]+\.md$/
+
+/**
+ * 純計畫檔勾選合併：當主線同日重產 `docs/plans/YYYY-MM-DD/*.md`（如合入新 Wave）
+ * 而 agent 分支僅把既有待辦行由 `☐` 改勾成 `☑` 時，git 3-way merge 會撞衝突。
+ * 本函式保守檢驗分支 diff 是否「100% 僅為純 `☐ → ☑` 勾選」；若是，且每條勾選行
+ * 皆能在主線新版找到對應 `☐`（或已為 `☑`），即無損套回主線新版；只要有任何
+ * 非純勾選改動或找不到對應行，即回 `{ ok: false }` 退回原衝突處理，絕不靜默丟失改動。
+ */
+function mergePlanCheckboxes(headText, branchDiffText) {
+  const removedBodies = []
+  const addedBodies = []
+  for (const line of String(branchDiffText || '').split('\n')) {
+    if (!line || line.startsWith('diff ') || line.startsWith('index ') || line.startsWith('--- ') || line.startsWith('+++ ') || line.startsWith('@@') || line.startsWith('\\')) {
+      continue
+    }
+    if (line.startsWith('-')) {
+      const rest = line.slice(1)
+      if (!rest.startsWith('☐ ')) return { ok: false, reason: `非純勾選刪行：${rest.slice(0, 60)}` }
+      removedBodies.push(rest.slice(2))
+    } else if (line.startsWith('+')) {
+      const rest = line.slice(1)
+      if (!rest.startsWith('☑ ')) return { ok: false, reason: `非純勾選增行：${rest.slice(0, 60)}` }
+      addedBodies.push(rest.slice(2))
+    }
+  }
+  if (!addedBodies.length) return { ok: false, reason: '分支計畫檔無新增 ☑ 行' }
+  const remSorted = [...removedBodies].sort()
+  const addSorted = [...addedBodies].sort()
+  if (remSorted.length !== addSorted.length || remSorted.some((v, i) => v !== addSorted[i])) {
+    return { ok: false, reason: '刪增待辦內容非一對一 ☐→☑ 配對' }
+  }
+  let merged = String(headText || '')
+  let applied = 0
+  for (const body of addedBodies) {
+    const todoLine = `☐ ${body}`
+    const doneLine = `☑ ${body}`
+    if (merged.includes(todoLine)) {
+      merged = merged.replace(todoLine, doneLine)
+      applied++
+    } else if (merged.includes(doneLine)) {
+      applied++
+    } else {
+      return { ok: false, reason: `主線計畫檔找不到對應待辦：${body.slice(0, 60)}` }
+    }
+  }
+  return { ok: true, text: merged, applied }
+}
+
+/** 純物件庫解開「僅限 docs/plans/YYYY-MM-DD/*.md」的勾選衝突，完全不碰工作區。 */
+function resolvePlanOnlyConflicts(headRef, branchRef, baseTree, conflicts) {
+  if (!conflicts.length || !conflicts.every((f) => PLAN_FILE_RE.test(f))) {
+    return { ok: false, reason: '含非計畫檔衝突' }
+  }
+  const mb = sh(['merge-base', headRef, branchRef])
+  const resolvedBlobs = []
+  let totalApplied = 0
+  for (const rel of conflicts) {
+    let headText
+    try {
+      headText = sh(['show', `${headRef}:${rel}`])
+    } catch {
+      return { ok: false, reason: `主線無此計畫檔：${rel}` }
+    }
+    const diffText = sh(['diff', '-U0', `${mb}..${branchRef}`, '--', rel])
+    const m = mergePlanCheckboxes(headText, diffText)
+    if (!m.ok) return { ok: false, reason: `${rel}：${m.reason}` }
+    const blob = execFileSync('git', ['hash-object', '-w', '--stdin'], {
+      cwd: MAIN,
+      input: m.text.endsWith('\n') ? m.text : `${m.text}\n`,
+      encoding: 'utf8',
+    }).trim()
+    resolvedBlobs.push({ rel, blob })
+    totalApplied += m.applied
+  }
+  const tmpIndex = join(tmpdir(), `harvest-plan-idx-${process.pid}-${Date.now()}`)
+  const env = { ...process.env, GIT_INDEX_FILE: tmpIndex }
+  try {
+    execFileSync('git', ['read-tree', baseTree], { cwd: MAIN, env, stdio: 'pipe' })
+    for (const { rel, blob } of resolvedBlobs) {
+      execFileSync('git', ['update-index', '--cacheinfo', `100644,${blob},${rel}`], { cwd: MAIN, env, stdio: 'pipe' })
+    }
+    const cleanTree = execFileSync('git', ['write-tree'], { cwd: MAIN, env, encoding: 'utf8' }).trim()
+    return { ok: true, tree: cleanTree, applied: totalApplied }
+  } catch (e) {
+    return { ok: false, reason: `物件庫寫樹失敗：${String(e.message || e).slice(0, 120)}` }
+  } finally {
+    rmSync(tmpIndex, { force: true })
+  }
 }
 
 if (SELFTEST) process.exit(selftest() ? 0 : 1)
@@ -2000,11 +2106,17 @@ let head = mainSha
 for (const r of todo) {
   const res = mergeTree(head, r.sha)
   if (res.fatal) die(`${r.branch} 合併失敗：${res.fatal}`)
+  let nextTree = res.tree
   if (res.conflicts.length) {
-    conflicted.push({ ...r, files: res.conflicts })
-    continue
+    const auto = resolvePlanOnlyConflicts(head, r.sha, res.tree, res.conflicts)
+    if (!auto.ok) {
+      conflicted.push({ ...r, files: res.conflicts })
+      continue
+    }
+    nextTree = auto.tree
+    console.log(`  ↻ ${r.branch}：自動解開 ${res.conflicts.length} 個計畫檔勾選衝突（套用 ${auto.applied} 筆 ☑）`)
   }
-  head = sh([...IDENT, 'commit-tree', res.tree, '-p', head, '-m', `合併 ${r.branch}`])
+  head = sh([...IDENT, 'commit-tree', nextTree, '-p', head, '-m', `合併 ${r.branch}`])
   merged.push(r)
 }
 if (conflicted.length) {
