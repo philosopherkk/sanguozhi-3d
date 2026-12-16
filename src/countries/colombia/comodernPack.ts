@@ -110,6 +110,28 @@ const ROUTES: MarchRoute[] = [
       P(-74.07, 4.71), P(-73.25, 4.14), P(-72.83, 3.74),
     ],
   },
+  {
+    id: 'co4-1958-nationalfront',
+    name: '國家陣線共治啟動後兩黨代表往來波哥大與麥德林之示意路線（波哥大—麥德林）',
+    year: 1958,
+    faction: F.national,
+    kind: 'land',
+    source: '《國家陣線公約》；通說整理，非逐字引文。',
+    points: [
+      P(-74.07, 4.71), P(-75.57, 6.24),
+    ],
+  },
+  {
+    id: 'co4-1991-assembly',
+    name: '一九九一年制憲大會代表自卡利赴波哥大集結之示意路線（卡利—波哥大）',
+    year: 1991,
+    faction: F.reform,
+    kind: 'land',
+    source: '《一九九一年政治憲法》；通說整理，非逐字引文。',
+    points: [
+      P(-76.53, 3.45), P(-74.07, 4.71),
+    ],
+  },
 ]
 
 export const CO_MODERN_PACK: JapanDeepDivePack = {

@@ -174,6 +174,28 @@ const ROUTES: MarchRoute[] = [
       P(12.50, 41.90), P(12.57, 44.06), P(9.19, 45.46),
     ],
   },
+  {
+    id: 'it1-m264-campania',
+    name: '第一次布匿戰爭爆發初期羅馬軍南下坎帕尼亞路線（羅馬—泰阿諾，示意）',
+    year: -264,
+    faction: F.republic,
+    kind: 'land',
+    source: '《羅馬史》《通史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(13.85, 41.70), P(14.07, 41.25),
+    ],
+  },
+  {
+    id: 'it1-m216-canusium',
+    name: '坎尼戰後羅馬執行官赴阿普利亞集軍路線（羅馬—卡諾薩，示意）',
+    year: -216,
+    faction: F.republic,
+    kind: 'land',
+    source: '《羅馬史》《通史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(16.07, 41.22),
+    ],
+  },
 ]
 
 export const IT_ROME_PACK: JapanDeepDivePack = {

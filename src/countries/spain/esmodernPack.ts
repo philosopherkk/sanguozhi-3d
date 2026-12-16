@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.80, 40.48), P(-3.70, 40.42),
     ],
   },
+  {
+    id: 'es4-1975-return',
+    name: '新國王自羅馬返抵西班牙主政路線（羅馬—馬德里，示意）',
+    year: 1975,
+    faction: F.democracy,
+    kind: 'land',
+    source: '《西班牙民主轉型史料》《西班牙王室史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(-3.70, 40.42),
+    ],
+  },
+  {
+    id: 'es4-1986-luxembourg',
+    name: '西班牙代表團赴盧森堡簽署入約條約路線（馬德里—盧森堡，示意）',
+    year: 1986,
+    faction: F.democracy,
+    kind: 'land',
+    source: '《西班牙與葡萄牙加入歐洲共同體條約》《歐洲結構基金評估報告》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(6.13, 49.82),
+    ],
+  },
 ]
 
 export const ES_MODERN_PACK: JapanDeepDivePack = {

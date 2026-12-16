@@ -153,6 +153,28 @@ const ROUTES: MarchRoute[] = [
       P(12.34, 45.44), P(9.50, 45.31),
     ],
   },
+  {
+    id: 'it2-1527-orvieto',
+    name: '克雷孟七世自羅馬奔烏爾維諾避劫路線（羅馬—烏爾維諾，示意）',
+    year: 1527,
+    faction: F.papal,
+    kind: 'land',
+    source: '《義大利史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(12.11, 42.72),
+    ],
+  },
+  {
+    id: 'it2-1454-ferrara',
+    name: '費拉拉代表團赴洛迪參與和談路線（費拉拉—洛迪，示意）',
+    year: 1454,
+    faction: F.citystates,
+    kind: 'land',
+    source: '《洛迪和約》《義大利史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(11.62, 44.84), P(9.50, 45.31),
+    ],
+  },
 ]
 
 export const IT_RENAISSANCE_PACK: JapanDeepDivePack = {

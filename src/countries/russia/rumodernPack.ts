@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(37.62, 55.76), P(82.95, 55.05),
     ],
   },
+  {
+    id: 'ru4-1993-urals',
+    name: '一九九三年憲法公投開票結果自莫斯科傳至烏拉爾工業區路線（示意）',
+    year: 1993,
+    faction: F.kremlin,
+    kind: 'land',
+    source: '《一九九三年俄羅斯聯邦憲法》《現代俄羅斯史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(60.61, 56.84),
+    ],
+  },
+  {
+    id: 'ru4-2000-vladivostok',
+    name: '總統全權代表自莫斯科赴遠東聯邦管區中心路線（莫斯科—海參崴，示意）',
+    year: 2000,
+    faction: F.kremlin,
+    kind: 'land',
+    source: '《二〇〇〇年第八四九號總統令》《現代俄羅斯史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(131.89, 43.12),
+    ],
+  },
 ]
 
 export const RU_MODERN_PACK: JapanDeepDivePack = {

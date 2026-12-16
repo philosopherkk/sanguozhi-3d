@@ -175,6 +175,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.70, 40.42), P(-4.15, 40.59),
     ],
   },
+  {
+    id: 'es2-1588-treasure',
+    name: '西印度寶船隊返航抵聖路卡爾港航線（示意，海線口徑）',
+    year: 1588,
+    faction: F.atlantic,
+    kind: 'sea',
+    source: '《西印度通商院條例》《無敵艦隊遠征檔案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-7.50, 36.00), P(-6.45, 36.70),
+    ],
+  },
+  {
+    id: 'es2-1588-news',
+    name: '無敵艦隊受挫消息自馬德里傳至塞維亞路線（示意）',
+    year: 1588,
+    faction: F.habsburg,
+    kind: 'land',
+    source: '《伊莉莎白朝編年史》《腓力二世敕令集》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(-5.98, 37.39),
+    ],
+  },
 ]
 
 export const ES_EMPIRE_PACK: JapanDeepDivePack = {

@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(13.40, 52.52), P(16.93, 52.41), P(22.20, 54.58),
     ],
   },
+  {
+    id: 'de2-1740-saxony-bohemia',
+    name: '腓特烈大帝自柏林經薩克森進軍波希米亞路線（柏林—德勒斯登—布拉格，示意）',
+    year: 1740,
+    faction: F.prussia,
+    kind: 'land',
+    source: '《腓特烈大帝戰史》《西里西亞戰爭檔案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(13.40, 52.52), P(13.74, 51.05), P(14.44, 50.08),
+    ],
+  },
+  {
+    id: 'de2-1914-tannenberg',
+    name: '德軍東普魯士反攻赴坦能堡戰場走廊（貢賓寧—什捷巴爾克，示意）',
+    year: 1914,
+    faction: F.prussia,
+    kind: 'land',
+    source: '《第一次世界大戰德軍戰史》；通說整理，非逐字引文，反攻路徑為示意。',
+    points: [
+      P(22.20, 54.58), P(20.13, 53.50),
+    ],
+  },
 ]
 
 export const DE_PRUSSIA_PACK: JapanDeepDivePack = {

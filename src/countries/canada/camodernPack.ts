@@ -119,6 +119,28 @@ const ROUTES: MarchRoute[] = [
       P(-73.57, 45.50), P(-71.25, 46.80),
     ],
   },
+  {
+    id: 'ca4-1971-multiculturalism-spread',
+    name: '多元文化政策自京師外傳示意線（渥太華—多倫多—溫哥華）',
+    year: 1971,
+    faction: F.plural,
+    kind: 'land',
+    source: '《多元文化主義政策》與戰後移民安置政策；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.70, 45.42), P(-79.38, 43.65), P(-123.12, 49.28),
+    ],
+  },
+  {
+    id: 'ca4-1995-referendum-result',
+    name: '公投開票結果傳京師示意線（蒙特婁—渥太華）',
+    year: 1995,
+    faction: F.federal,
+    kind: 'land',
+    source: '一九九五年魁北克獨立公投開票結果與《魁北克公投法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-73.57, 45.50), P(-75.70, 45.42),
+    ],
+  },
 ]
 
 export const CA_MODERN_PACK: JapanDeepDivePack = {

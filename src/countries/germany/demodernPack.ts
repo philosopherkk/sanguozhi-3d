@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(13.39, 52.54), P(13.38, 52.51), P(13.39, 52.51), P(13.44, 52.50),
     ],
   },
+  {
+    id: 'de4-1949-munich-corridor',
+    name: '慕尼黑走廊補給轉運示意（慕尼黑—富爾達—法蘭克福：西德飛航走廊橋接段）',
+    year: 1949,
+    faction: F.west,
+    kind: 'land',
+    source: '《柏林封鎖與空運檔案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(11.57, 48.14), P(9.68, 50.55), P(8.68, 50.11),
+    ],
+  },
+  {
+    id: 'de4-1990-capital-debate',
+    name: '首都之爭商討走廊示意（波昂—科隆—柏林：遷都爭議往來）',
+    year: 1990,
+    faction: F.united,
+    kind: 'land',
+    source: '《兩德統一條約》《二加四條約》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(7.10, 50.73), P(6.95, 50.94), P(13.40, 52.52),
+    ],
+  },
 ]
 
 export const DE_MODERN_PACK: JapanDeepDivePack = {

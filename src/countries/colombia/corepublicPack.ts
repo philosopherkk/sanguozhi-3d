@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-74.07, 4.71), P(-73.36, 5.53), P(-72.75, 5.73), P(-73.12, 7.12),
     ],
   },
+  {
+    id: 'co3-1886-assembly',
+    name: '一八八六年制憲大會各州代表集結首都之示意路線（麥德林—波哥大）',
+    year: 1886,
+    faction: F.conservador,
+    kind: 'land',
+    source: '《一八八六年憲法》與教廷協定大旨；通說整理，非逐字引文。',
+    points: [
+      P(-75.57, 6.24), P(-74.07, 4.71),
+    ],
+  },
+  {
+    id: 'co3-1948-bogotazo',
+    name: '波哥大暴動自首都蔓延西南山谷之示意路線（波哥大—卡利）',
+    year: 1948,
+    faction: F.liberal,
+    kind: 'land',
+    source: '《哥倫比亞共和國史》大旨；通說整理，非逐字引文。',
+    points: [
+      P(-74.07, 4.71), P(-76.53, 3.45),
+    ],
+  },
 ]
 
 export const CO_REPUBLIC_PACK: JapanDeepDivePack = {

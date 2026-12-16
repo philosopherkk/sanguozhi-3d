@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(13.40, 52.52), P(13.06, 52.40),
     ],
   },
+  {
+    id: 'de3-1919-weimar-assembly',
+    name: '威瑪國民議會議員赴憲法起草地路線（柏林—萊比錫—威瑪，示意）',
+    year: 1919,
+    faction: F.weimar,
+    kind: 'land',
+    source: '《威瑪憲法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(13.40, 52.52), P(12.37, 51.34), P(11.33, 50.98),
+    ],
+  },
+  {
+    id: 'de3-1933-reichstag-fire',
+    name: '縱火案現場調動示意（柏林—國會大廈：警備與封鎖調度）',
+    year: 1933,
+    faction: F.nazi,
+    kind: 'land',
+    source: '《第三帝國興亡史》《紐倫堡審判紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(13.40, 52.52), P(13.37, 52.52),
+    ],
+  },
 ]
 
 export const DE_WEIMAR_PACK: JapanDeepDivePack = {

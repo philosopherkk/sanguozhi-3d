@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(37.62, 55.76), P(30.52, 50.45),
     ],
   },
+  {
+    id: 'ru3-1943-oryol',
+    name: '蘇軍沃羅涅日方面軍北上解圍奧廖爾路線（沃羅涅日—奧廖爾，示意）',
+    year: 1943,
+    faction: F.redarmy,
+    kind: 'land',
+    source: '《蘇聯偉國戰爭史》《朱可夫回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(39.20, 51.66), P(36.07, 52.97),
+    ],
+  },
+  {
+    id: 'ru3-1991-brief',
+    name: '獨立國家聯邦成立消息自明斯克傳至莫斯科路線（明斯克—莫斯科，示意）',
+    year: 1991,
+    faction: F.reformist,
+    kind: 'land',
+    source: '《貝洛韋查協定》《蘇聯解體史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(27.56, 53.90), P(37.62, 55.76),
+    ],
+  },
 ]
 
 export const RU_SOVIET_PACK: JapanDeepDivePack = {

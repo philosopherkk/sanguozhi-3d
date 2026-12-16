@@ -212,6 +212,28 @@ const ROUTES: MarchRoute[] = [
       P(40.93, 57.77), P(37.62, 55.76),
     ],
   },
+  {
+    id: 'ru1-862-ladoga',
+    name: '留里克部眾自波羅的海沿岸北上拉多加建庭路線（示意）',
+    year: 862,
+    faction: F.novgorod,
+    kind: 'land',
+    source: '《往年紀事》《諾夫哥羅德第一編年史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.50, 59.70), P(32.30, 60.00),
+    ],
+  },
+  {
+    id: 'ru1-1240-kyiv',
+    name: '蒙古軍自東歐草原西向攻赴基輔路線（蘇茲達爾—基輔，示意）',
+    year: 1240,
+    faction: F.horde,
+    kind: 'land',
+    source: '《全俄編年史全集》《頓河彼岸之歌》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(40.45, 56.42), P(30.52, 50.45),
+    ],
+  },
 ]
 
 export const RU_RUS_PACK: JapanDeepDivePack = {

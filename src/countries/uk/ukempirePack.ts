@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(-2.60, 51.45), P(-1.15, 52.96), P(-0.12, 51.51),
     ],
   },
+  {
+    id: 'uk3-1769-black-country',
+    name: '黑鄉煤鐵工業擴散軸線（伯明罕—伍爾弗漢普頓，示意）',
+    year: 1769,
+    faction: F.industry,
+    kind: 'land',
+    source: '《瓦特蒸汽機專利書》《國富論》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-1.90, 52.49), P(-2.13, 52.58),
+    ],
+  },
+  {
+    id: 'uk3-1832-north-petition',
+    name: '北部工業城鎮請願薈聚倫敦路線（謝菲爾德—約克—倫敦，示意）',
+    year: 1832,
+    faction: F.britain,
+    kind: 'land',
+    source: '《一八三二年改革法案》《英國議會辯論錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-1.47, 53.38), P(-1.08, 53.96), P(-0.12, 51.51),
+    ],
+  },
 ]
 
 export const UK_EMPIRE_PACK: JapanDeepDivePack = {

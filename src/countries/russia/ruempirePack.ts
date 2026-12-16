@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(37.62, 55.76), P(44.01, 56.33),
     ],
   },
+  {
+    id: 'ru2-1861-kazan',
+    name: '廢奴命令自莫斯科續傳喀山路線（莫斯科—喀山，示意）',
+    year: 1861,
+    faction: F.romanov,
+    kind: 'land',
+    source: '《解放農奴宣言》《俄羅斯帝國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(49.11, 55.80),
+    ],
+  },
+  {
+    id: 'ru2-1812-reserve',
+    name: '俄軍後備集群自聖彼得堡開赴西線補給路線（聖彼得堡—斯摩棱斯克，示意）',
+    year: 1812,
+    faction: F.romanov,
+    kind: 'land',
+    source: '《庫圖佐夫軍報》《一八一二年衛國戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.50, 59.90), P(32.04, 54.78),
+    ],
+  },
 ]
 
 export const RU_EMPIRE_PACK: JapanDeepDivePack = {

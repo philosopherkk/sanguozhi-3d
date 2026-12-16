@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-92.63, 16.74), P(-92.10, 16.91),
     ],
   },
+  {
+    id: 'mxm2-1968-tlatelolco',
+    name: '學運自舊城推進至三文化廣場示意線（墨西哥城—特拉特洛爾科）',
+    year: 1968,
+    faction: F.opposition,
+    kind: 'land',
+    source: '《一九六八年特拉特洛爾科事件檔案》與學運通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-99.14, 19.45),
+    ],
+  },
+  {
+    id: 'mxm2-2000-transition-spread',
+    name: '首次和平輪替消息西傳東傳示意線（墨西哥城—瓜達拉哈拉—梅里達）',
+    year: 2000,
+    faction: F.state,
+    kind: 'land',
+    source: '《墨西哥合眾國政治憲法》選舉條款與二〇〇年政權交接通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-103.35, 20.68), P(-89.62, 20.97),
+    ],
+  },
 ]
 
 export const MX_MODERN_PACK: JapanDeepDivePack = {

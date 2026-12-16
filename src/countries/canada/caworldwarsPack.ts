@@ -122,6 +122,28 @@ const ROUTES: MarchRoute[] = [
       P(-123.12, 49.28), P(-114.07, 51.05), P(-104.62, 50.45), P(-97.14, 49.90), P(-89.25, 48.38), P(-79.38, 43.65),
     ],
   },
+  {
+    id: 'ca3-1917-vimy-approach',
+    name: '加拿大兵團向維米嶺攻擊陣地集結行進路線（阿拉斯—維米嶺）',
+    year: 1917,
+    faction: F.expeditionary,
+    kind: 'land',
+    source: '《維米嶺之役戰史檔案》《軍事服務法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.78, 50.29), P(2.77, 50.38),
+    ],
+  },
+  {
+    id: 'ca3-1944-juno-advance',
+    name: '朱諾海灘登陸後第三師內陸推進示意線（朱諾海灘—卡昂—法萊斯）',
+    year: 1944,
+    faction: F.expeditionary,
+    kind: 'land',
+    source: '《諾曼第戰役戰史檔案》《朱諾海灘登陸紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.42, 49.34), P(-0.36, 49.18), P(-0.20, 48.90),
+    ],
+  },
 ]
 
 export const CA_WORLDWARS_PACK: JapanDeepDivePack = {

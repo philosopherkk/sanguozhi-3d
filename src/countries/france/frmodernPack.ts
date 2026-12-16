@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(4.89, 48.22), P(2.35, 48.86),
     ],
   },
+  {
+    id: 'fr4-1916-etapeles',
+    name: '遠征軍後方補給與訓練基地自巴黎北上埃塔普勒路線（示意）',
+    year: 1916,
+    faction: F.republic3,
+    kind: 'land',
+    source: '《凡爾登戰役史》《第一次世界大戰回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(1.64, 50.52),
+    ],
+  },
+  {
+    id: 'fr4-1944-belfort',
+    name: '自由法國軍隊自倫維萊北上貝爾福與萊茵關口路線（倫維萊—貝爾福，示意）',
+    year: 1944,
+    faction: F.freefrance,
+    kind: 'land',
+    source: '《戴高樂戰爭回憶錄》《巴黎解放紀實》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(6.50, 48.59), P(6.85, 47.64),
+    ],
+  },
 ]
 
 export const FR_MODERN_PACK: JapanDeepDivePack = {
