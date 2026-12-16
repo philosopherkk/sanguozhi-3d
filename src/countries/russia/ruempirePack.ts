@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(32.04, 54.78), P(35.82, 55.52), P(37.62, 55.76), P(36.47, 55.01), P(36.26, 54.51),
     ],
   },
+  {
+    id: 'ru2-1861-edict',
+    name: '解放農奴宣言自聖彼得堡向莫斯科宣達路線（示意）',
+    year: 1861,
+    faction: F.romanov,
+    kind: 'land',
+    source: '《解放農奴宣言》《俄羅斯帝國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.50, 59.90), P(37.62, 55.76),
+    ],
+  },
+  {
+    id: 'ru2-1861-volga',
+    name: '廢奴法令自莫斯科向伏爾加流域省份宣達路線（示意）',
+    year: 1861,
+    faction: F.romanov,
+    kind: 'land',
+    source: '《解放農奴宣言》《俄羅斯帝國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(44.01, 56.33),
+    ],
+  },
 ]
 
 export const RU_EMPIRE_PACK: JapanDeepDivePack = {

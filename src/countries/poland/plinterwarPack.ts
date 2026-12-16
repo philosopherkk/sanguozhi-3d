@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(19.94, 50.06), P(20.63, 50.87), P(21.15, 51.40), P(21.01, 52.23),
     ],
   },
+  {
+    id: 'pl3-1918-warsaw',
+    name: '復國消息自克拉科夫傳至華沙路線（示意）',
+    year: 1918,
+    faction: F.republic,
+    kind: 'land',
+    source: '《波蘭第二共和國復國檔案》《波蘭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(19.94, 50.06), P(21.01, 52.23),
+    ],
+  },
+  {
+    id: 'pl3-1920-bug',
+    name: '紅軍北集團軍自明斯克向西推進至布格河一線路線（示意）',
+    year: 1920,
+    faction: F.soviet,
+    kind: 'land',
+    source: '《一九二〇年波蘇戰爭作戰檔案》《里加和約》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(27.56, 53.90), P(23.66, 52.13),
+    ],
+  },
 ]
 
 export const PL_INTERWAR_PACK: JapanDeepDivePack = {

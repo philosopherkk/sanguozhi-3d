@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.70, 42.34), P(-4.02, 39.86), P(-3.93, 38.98), P(-3.55, 38.28),
     ],
   },
+  {
+    id: 'es1-1212-aragon',
+    name: '亞拉岡分隊自薩拉戈薩南下赴納瓦斯德托洛薩會師路線（示意）',
+    year: 1212,
+    faction: F.aragon,
+    kind: 'land',
+    source: '《西班牙史》《拉丁諸王編年史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.88, 41.65), P(-3.55, 38.28),
+    ],
+  },
+  {
+    id: 'es1-1492-granada',
+    name: '天主教雙王王軍自哥多華南下圍困格拉納達路線（示意）',
+    year: 1492,
+    faction: F.castile,
+    kind: 'land',
+    source: '《西班牙史》《拉丁諸王編年史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-4.78, 37.89), P(-3.60, 37.17),
+    ],
+  },
 ]
 
 export const ES_RECONQUISTA_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(19.94, 50.06), P(21.15, 51.40), P(21.01, 52.23), P(23.16, 53.13), P(23.82, 53.67),
     ],
   },
+  {
+    id: 'pl2-1791-vilnius',
+    name: '五三憲法頒布消息自華沙傳至維爾紐斯路線（示意）',
+    year: 1791,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《五三憲法》《波蘭立陶宛聯邦史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(21.01, 52.23), P(25.28, 54.69),
+    ],
+  },
+  {
+    id: 'pl2-1791-krakow',
+    name: '憲政改革詔令自華沙宣達克拉科夫路線（示意）',
+    year: 1791,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《五三憲法》《波蘭立陶宛聯邦史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(21.01, 52.23), P(19.94, 50.06),
+    ],
+  },
 ]
 
 export const PL_COMMONWEALTH_PACK: JapanDeepDivePack = {

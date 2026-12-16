@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(9.19, 45.46), P(11.34, 44.49), P(11.25, 43.77), P(12.39, 43.11), P(12.50, 41.90), P(13.35, 41.64), P(14.28, 40.95),
     ],
   },
+  {
+    id: 'it4-1943-brindisi',
+    name: '王室棄守羅馬南逃布林迪西路線（示意）',
+    year: 1943,
+    faction: F.fascist,
+    kind: 'land',
+    source: '《義大利法西斯史料》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(14.28, 40.95), P(17.93, 40.63),
+    ],
+  },
+  {
+    id: 'it4-1946-referendum',
+    name: '體制公投開票結果自羅馬向南北各大城公布路線（示意）',
+    year: 1946,
+    faction: F.republic,
+    kind: 'land',
+    source: '《義大利共和國統計年鑑》《戰後義大利史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(9.19, 45.46), P(14.28, 40.95),
+    ],
+  },
 ]
 
 export const IT_MODERN_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(50.15, 53.20), P(46.03, 51.53), P(44.51, 48.70), P(39.72, 47.23),
     ],
   },
+  {
+    id: 'ru3-1943-kursk',
+    name: '蘇軍自庫斯克反攻收復別爾哥羅德路線（示意）',
+    year: 1943,
+    faction: F.redarmy,
+    kind: 'land',
+    source: '《蘇聯偉大衛國戰爭史》《朱可夫回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(36.18, 51.72), P(36.60, 50.60),
+    ],
+  },
+  {
+    id: 'ru3-1991-kyiv',
+    name: '獨立國家協定成立消息自莫斯科傳至基輔路線（示意）',
+    year: 1991,
+    faction: F.reformist,
+    kind: 'land',
+    source: '《貝洛韋查協定》《蘇聯解體史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(30.52, 50.45),
+    ],
+  },
 ]
 
 export const RU_SOVIET_PACK: JapanDeepDivePack = {

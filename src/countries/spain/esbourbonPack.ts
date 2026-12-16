@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-6.53, 40.60), P(-5.66, 40.97), P(-4.70, 40.66), P(-3.70, 40.42),
     ],
   },
+  {
+    id: 'es3-1713-barcelona',
+    name: '烏得勒支條約消息自馬德里宣達巴塞隆納路線（示意）',
+    year: 1713,
+    faction: F.bourbon,
+    kind: 'land',
+    source: '《烏得勒支和約》《西班牙王位繼承戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(2.18, 41.38),
+    ],
+  },
+  {
+    id: 'es3-1812-cortes',
+    name: '安達盧西亞各地代表赴加的斯參與憲政會議路線（示意）',
+    year: 1812,
+    faction: F.cortes,
+    kind: 'land',
+    source: '《加的斯憲法》《威靈頓公爵戰報集》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-5.98, 37.39), P(-6.30, 36.53),
+    ],
+  },
 ]
 
 export const ES_BOURBON_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(0.24, 47.17), P(1.33, 47.59), P(1.90, 47.90), P(3.57, 47.80), P(4.08, 48.30), P(4.03, 49.26),
     ],
   },
+  {
+    id: 'fr1-1429-voiture',
+    name: '聖女貞德自故鄉經東疆赴王廷見查理七世路線（示意）',
+    year: 1429,
+    faction: F.royal,
+    kind: 'land',
+    source: '《貞德審判紀錄》《百年戰爭編年史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(5.68, 48.44), P(5.67, 48.60), P(0.24, 47.17),
+    ],
+  },
+  {
+    id: 'fr1-1572-spread',
+    name: '聖巴托羅繆之夜風潮自巴黎蔓延奧爾良與里昂路線（示意）',
+    year: 1572,
+    faction: F.royal,
+    kind: 'land',
+    source: '《聖巴托羅繆大事記》《法蘭西宗教戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(1.33, 47.59), P(4.83, 45.77),
+    ],
+  },
 ]
 
 export const FR_MEDIEVAL_PACK: JapanDeepDivePack = {

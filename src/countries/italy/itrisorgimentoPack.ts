@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(11.25, 43.77), P(11.88, 43.46), P(12.39, 43.11), P(12.64, 42.56), P(12.50, 41.90),
     ],
   },
+  {
+    id: 'it3-1848-turin',
+    name: '皮埃蒙特軍自都靈東進支援米蘭起義路線（示意）',
+    year: 1848,
+    faction: F.sardinia,
+    kind: 'land',
+    source: '《阿爾貝托憲法》《第一次義大利獨立戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(7.69, 45.07), P(9.19, 45.46),
+    ],
+  },
+  {
+    id: 'it3-1861-teano',
+    name: '薩丁尼亞正規軍南下穿越教宗國境與加里波底會師路線（示意）',
+    year: 1861,
+    faction: F.sardinia,
+    kind: 'land',
+    source: '《義大利復興運動史料》《加富爾書信集》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.39, 43.11), P(13.85, 41.70), P(14.07, 41.25),
+    ],
+  },
 ]
 
 export const IT_RISORGIMENTO_PACK: JapanDeepDivePack = {

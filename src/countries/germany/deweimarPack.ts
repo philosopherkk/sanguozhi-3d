@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(6.08, 50.78), P(7.24, 50.58), P(8.68, 50.11), P(11.33, 50.98), P(13.00, 51.56),
     ],
   },
+  {
+    id: 'de3-1919-versailles',
+    name: '德國代表團自柏林赴凡爾賽宮簽署條約路線（示意）',
+    year: 1919,
+    faction: F.weimar,
+    kind: 'land',
+    source: '《凡爾賽條約》《威瑪憲法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(13.40, 52.52), P(8.68, 50.11), P(2.12, 48.80),
+    ],
+  },
+  {
+    id: 'de3-1933-potsdam',
+    name: '波茨坦日行列：國社黨準軍事組織自柏林赴波茨坦路線（示意）',
+    year: 1933,
+    faction: F.nazi,
+    kind: 'land',
+    source: '《第三帝國興亡史》；通說整理，非逐字引文，行列路徑為示意。',
+    points: [
+      P(13.40, 52.52), P(13.06, 52.40),
+    ],
+  },
 ]
 
 export const DE_WEIMAR_PACK: JapanDeepDivePack = {

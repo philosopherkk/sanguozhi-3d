@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.00, 52.06), P(-2.75, 52.71), P(-1.41, 52.59), P(-0.89, 52.24), P(-0.12, 51.51),
     ],
   },
+  {
+    id: 'uk1-1066-london',
+    name: '黑斯廷斯役後威廉自戰地經多佛爾赴倫敦取冠路線（示意）',
+    year: 1066,
+    faction: F.crown,
+    kind: 'land',
+    source: '《盎格魯—撒克遜編年史》《巴約掛毯》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(0.49, 50.91), P(1.31, 51.13), P(-0.12, 51.51),
+    ],
+  },
+  {
+    id: 'uk1-1215-magna',
+    name: '約翰王自倫敦赴蘭尼米德牧場簽《大憲章》路線（示意）',
+    year: 1215,
+    faction: F.crown,
+    kind: 'land',
+    source: '《大憲章》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(-0.57, 51.44),
+    ],
+  },
 ]
 
 export const UK_MEDIEVAL_PACK: JapanDeepDivePack = {

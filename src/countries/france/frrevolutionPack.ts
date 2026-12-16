@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(2.35, 48.86), P(4.36, 48.96), P(6.18, 48.69), P(7.75, 48.58),
     ],
   },
+  {
+    id: 'fr3-1789-versailles',
+    name: '市場婦孺自巴黎徒步赴凡爾賽請願徵糧路線（示意）',
+    year: 1789,
+    faction: F.republic,
+    kind: 'land',
+    source: '《人權和公民權宣言》《法國大革命史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(2.13, 48.80),
+    ],
+  },
+  {
+    id: 'fr3-1848-paris',
+    name: '二月革命消息自巴黎傳里昂路線（示意）',
+    year: 1848,
+    faction: F.republic,
+    kind: 'land',
+    source: '《法蘭西第二共和國史》《二月革命記實》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(4.83, 45.77),
+    ],
+  },
 ]
 
 export const FR_REVOLUTION_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(9.69, 45.05), P(11.34, 44.49), P(11.88, 43.46), P(12.39, 43.11), P(12.50, 41.90),
     ],
   },
+  {
+    id: 'it2-1434-return',
+    name: '科西莫·梅第奇自流放地威尼斯返抵佛羅倫斯路線（示意）',
+    year: 1434,
+    faction: F.citystates,
+    kind: 'land',
+    source: '《義大利史》《佛羅倫斯史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.34, 45.44), P(11.25, 43.77),
+    ],
+  },
+  {
+    id: 'it2-1454-venice',
+    name: '威尼斯代表團自威尼斯赴洛迪參與和談路線（示意）',
+    year: 1454,
+    faction: F.citystates,
+    kind: 'land',
+    source: '《洛迪和約》《義大利史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.34, 45.44), P(9.50, 45.31),
+    ],
+  },
 ]
 
 export const IT_RENAISSANCE_PACK: JapanDeepDivePack = {
