@@ -19,7 +19,7 @@
  *                                         只跑一個國家（korea／thailand／vietnam／malaysia／philippines／indonesia／india／myanmar／cambodia／singapore／mongolia）
  */
 import { execSync } from 'node:child_process'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -86,7 +86,7 @@ const summary = {
     if (!files.length) return '（docs/plans 無日期目錄）'
     return files
       .map((p) => {
-        const c = planCount(p.path)
+        const c = planCount(p)
         const blockedNote = c.blocked > 0 ? `（已封鎖 ${c.blocked} 條）` : ''
         return `${p.track} 剩 ${c.todo}／${c.todo + c.done + c.blocked}${blockedNote}`
       })
@@ -148,7 +148,7 @@ const detail = {
         `計畫目錄：${planDir().replace(ROOT + '/', '')}`,
         '',
         ...files.map((p) => {
-          const c = planCount(p.path)
+          const c = planCount(p)
           const blockedNote = c.blocked > 0 ? `（已封鎖 ${c.blocked} 條）` : ''
           return `  ${p.track.padEnd(11)} 剩 ${String(c.todo).padStart(3)} 條（已做 ${c.done}）${blockedNote}` +
             ` 取單：node scripts/agent-queue.mjs plan --track=${p.track}`
@@ -160,7 +160,7 @@ const detail = {
       return `無此軌道：${PLAN_TRACK}（可用：${files.map((p) => p.track).join('、')}）`
     }
     const rows = planRows(hit.path)
-    const open = rows.filter((r) => isOpenPlanRow(r.text))
+    const open = planOpenRows(hit)
     const blocked = rows.filter((r) => /^\s*☐/.test(r.text) && isBlockedPlanRow(r.text)).length
     const n = Number(PLAN_TODO) || 4
     const lines = [
@@ -294,10 +294,35 @@ const planRows = (path) =>
  */
 const isBlockedPlanRow = (text) => /\bblocked\s*:/i.test(text)
 const isOpenPlanRow = (text) => /^\s*☐/.test(text) && !isBlockedPlanRow(text)
-const planCount = (path) => {
+const AMERICAS_PACK_RE = /\bsrc\/countries\/(?:usa|canada|mexico|brazil|colombia|argentina|peru)\//
+const planRowKey = (text) => String(text || '').replace(/^\s*[☐☑]\s*/, '').trim()
+/**
+ * 2026-12-16 國別分片與排序（避免 enrich／enrich2／march 互相衝突）：
+ * - 若同目錄存在 enrich2.md，enrichment 自動排除已分給 enrich2 之項目，避免雙軌重做。
+ * - enrichment 優先排美洲包（與 march 優先排歐洲包完全隔離），其餘國家接續在後。
+ * --todo 與 --done 共用此函式，確保編號嚴格一致。
+ */
+const planOpenRows = (hit) => {
+  const path = typeof hit === 'string' ? hit : hit.path
+  const track = typeof hit === 'string' ? '' : hit.track
+  let open = planRows(path).filter((r) => isOpenPlanRow(r.text))
+  if (track === 'enrichment') {
+    const sibling = join(path.replace(/\/[^/]+$/, ''), 'enrich2.md')
+    if (existsSync(sibling)) {
+      const ownedByEnrich2 = new Set(planRows(sibling).map((r) => planRowKey(r.text)))
+      open = open.filter((r) => !ownedByEnrich2.has(planRowKey(r.text)))
+    }
+    const americas = open.filter((r) => AMERICAS_PACK_RE.test(r.text))
+    const others = open.filter((r) => !AMERICAS_PACK_RE.test(r.text))
+    open = [...americas, ...others]
+  }
+  return open
+}
+const planCount = (hit) => {
+  const path = typeof hit === 'string' ? hit : hit.path
   const rows = planRows(path)
   return {
-    todo: rows.filter((r) => isOpenPlanRow(r.text)).length,
+    todo: planOpenRows(hit).length,
     done: rows.filter((r) => /^\s*☑/.test(r.text)).length,
     blocked: rows.filter((r) => /^\s*☐/.test(r.text) && isBlockedPlanRow(r.text)).length,
   }
@@ -310,7 +335,7 @@ if (key === 'plan' && PLAN_DONE) {
     process.exit(2)
   }
   const idx = Number(PLAN_DONE)
-  const open = planRows(hit.path).filter((r) => isOpenPlanRow(r.text))
+  const open = planOpenRows(hit)
   const target = open[idx - 1]
   if (!Number.isInteger(idx) || !target) {
     console.error(`第 ${PLAN_DONE} 條唔存在（本軌道未做 ${open.length} 條）`)
@@ -319,7 +344,7 @@ if (key === 'plan' && PLAN_DONE) {
   const src = readFileSync(hit.path, 'utf8').split('\n')
   src[target.no - 1] = target.text.replace('☐', '☑')
   writeFileSync(hit.path, src.join('\n'), 'utf8')
-  const left = planCount(hit.path)
+  const left = planCount(hit)
   console.log(`已標記 ${hit.track} 第 ${idx} 條：${target.text.slice(0, 60)}…`)
   console.log(`${hit.track} 尚餘 ${left.todo} 條（已做 ${left.done}）→ 記得連同改動一齊 commit`)
   process.exit(0)
