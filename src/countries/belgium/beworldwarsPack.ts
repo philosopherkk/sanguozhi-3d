@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(6.13, 50.28), P(5.72, 50.00), P(4.91, 50.26), P(4.87, 50.47),
     ],
   },
+  {
+    id: 'be3-1944-relief',
+    name: '美軍第三軍自盧森堡方向北馳解巴斯托涅包圍之馳援示意線（盧森堡—巴斯托涅）',
+    year: 1944,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《美軍歐洲戰區阿登戰役官史》；通說整理，非逐字引文。',
+    points: [
+      P(6.13, 49.82), P(5.72, 50.00),
+    ],
+  },
+  {
+    id: 'be3-1957-rome',
+    name: '比利時代表團赴羅馬簽署《羅馬條約》創設歐洲共同市場之外交示意線（布魯塞爾—羅馬）',
+    year: 1957,
+    faction: F.europe,
+    kind: 'land',
+    source: '《一九五七年羅馬條約》《斯巴克報告書》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(12.48, 41.89),
+    ],
+  },
 ]
 
 export const BE_WORLDWARS_PACK: JapanDeepDivePack = {

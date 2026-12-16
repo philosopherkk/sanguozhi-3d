@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(5.57, 50.63), P(4.70, 50.88), P(4.35, 50.85), P(4.40, 51.22),
     ],
   },
+  {
+    id: 'be2-1830-dutch-advance',
+    name: '荷蘭軍自北方南進鎮壓比利時革命之軍事調動示意線（布雷达—安特衛普）',
+    year: 1830,
+    faction: F.netherlands,
+    kind: 'land',
+    source: '《比利時革命史》；通說整理，非逐字引文。',
+    points: [
+      P(4.77, 51.59), P(4.40, 51.22),
+    ],
+  },
+  {
+    id: 'be2-1839-london',
+    name: '比利時代表團赴倫敦締結中立條約之外交示意線（布魯塞爾—倫敦）',
+    year: 1839,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《一八三九年倫敦條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(-0.13, 51.51),
+    ],
+  },
 ]
 
 export const BE_REVOLUTION_PACK: JapanDeepDivePack = {

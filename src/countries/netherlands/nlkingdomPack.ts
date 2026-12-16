@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(5.47, 51.44), P(5.85, 51.84), P(5.91, 51.98),
     ],
   },
+  {
+    id: 'nl3-1815-vienna',
+    name: '荷蘭代表團赴維也納會議談判領土整編與王國地位示意線（海牙—維也納）',
+    year: 1815,
+    faction: F.crown,
+    kind: 'land',
+    source: '《維也納會議最終議定書》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.07), P(16.37, 48.21),
+    ],
+  },
+  {
+    id: 'nl3-1848-constitution',
+    name: '一八四八年修憲由王權主導轉入議會內閣制之政治過渡走廊（阿姆斯特丹—海牙）',
+    year: 1848,
+    faction: F.liberal,
+    kind: 'land',
+    source: '《一八四八年荷蘭王國憲法》；通說整理，非逐字引文。',
+    points: [
+      P(4.90, 52.37), P(4.30, 52.07),
+    ],
+  },
 ]
 
 export const NL_KINGDOM_PACK: JapanDeepDivePack = {

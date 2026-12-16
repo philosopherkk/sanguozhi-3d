@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(3.72, 51.05), P(4.35, 50.85), P(4.87, 50.47), P(5.57, 50.63),
     ],
   },
+  {
+    id: 'be4-1958-eec',
+    name: '歐洲機構自盧森堡移駐布魯塞爾與世博外交亮相示意線（盧森堡—布魯塞爾）',
+    year: 1958,
+    faction: F.federal,
+    kind: 'land',
+    source: '《一九五八年布魯塞爾世界博覽會官方紀念誌》；通說整理，非逐字引文。',
+    points: [
+      P(6.13, 49.82), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'be4-1970-leuven',
+    name: '魯汶大學語區設施風潮與首次憲政語區改革推進走廊（布魯塞爾—魯汶）',
+    year: 1970,
+    faction: F.flanders,
+    kind: 'land',
+    source: '《一九七〇年比利時憲法修正案》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(4.70, 50.88),
+    ],
+  },
 ]
 
 export const BE_MODERN_PACK: JapanDeepDivePack = {

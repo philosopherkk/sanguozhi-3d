@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(26.10, 44.43), P(24.87, 44.86), P(24.15, 45.80), P(21.23, 45.75), P(21.32, 46.18),
     ],
   },
+  {
+    id: 'ro4-1947-abdication',
+    name: '國王被迫退位與人民共和國建立之押解進京示意線（錫納亞—普洛耶什蒂—布加勒斯特）',
+    year: 1947,
+    faction: F.communist,
+    kind: 'land',
+    source: '《米哈伊一世退位詔書》；通說整理，非逐字引文。',
+    points: [
+      P(25.55, 45.35), P(26.02, 44.94), P(26.10, 44.43),
+    ],
+  },
+  {
+    id: 'ro4-2007-blacksea',
+    name: '黑海港口連結歐盟海運路線與內陸路網示意線（康斯坦察—切爾納沃達—布加勒斯特）',
+    year: 2007,
+    faction: F.euro_atlantic,
+    kind: 'land',
+    source: '《保加利亞及羅馬尼亞加入歐洲聯盟條約》與泛歐運輸走廊規劃；通說整理，非逐字引文。',
+    points: [
+      P(28.63, 44.17), P(28.03, 44.34), P(26.10, 44.43),
+    ],
+  },
 ]
 
 export const RO_MODERN_PACK: JapanDeepDivePack = {

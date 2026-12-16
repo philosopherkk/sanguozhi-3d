@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(21.01, 52.23), P(19.46, 51.76), P(16.93, 52.41), P(17.04, 51.11), P(15.05, 51.15),
     ],
   },
+  {
+    id: 'pl4-1980-coast-strike',
+    name: '一九八〇年八月格但斯克協議後北部海岸工潮西傳示意線（格但斯克—科沙林—什切青）',
+    year: 1980,
+    faction: F.solidarity,
+    kind: 'land',
+    source: '《一九八〇年格但斯克八月協議》；通說整理，非逐字引文。',
+    points: [
+      P(18.65, 54.35), P(16.19, 54.20), P(14.55, 53.43),
+    ],
+  },
+  {
+    id: 'pl4-1989-sec-east',
+    name: '一九八九年圓桌轉型時期團結工聯東部據點突破示意線（華沙—盧布林—熱舒夫）',
+    year: 1989,
+    faction: F.solidarity,
+    kind: 'land',
+    source: '《一九八九年波蘭圓桌會議協議》；通說整理，非逐字引文。',
+    points: [
+      P(21.01, 52.23), P(22.57, 51.25), P(22.00, 50.04),
+    ],
+  },
 ]
 
 export const PL_MODERN_PACK: JapanDeepDivePack = {
