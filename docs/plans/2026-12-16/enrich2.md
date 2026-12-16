@@ -7,9 +7,9 @@
 2. 數字只沿用條目既有欄位已登記之數；不准編造引文，不確定處加「說者謂」。
 3. 全站文字一律正體中文書面語；引文與史料題名照原形保留。
 ☑ src/countries/netherlands/nlgoldenPack.ts｜荷蘭·荷蘭黃金時代與海上貿易 1780 年｜該關鍵年完全沒有事件卡（政權出現:愛國者派與巴達維亞革命陣營｜新增事件卡並設 critical: true（出處要引原典，深度要過 audit:event-depth））：新增事件卡並設 critical: true（出處引原典，深度需過 audit:event-depth）｜驗收=node scripts/audit_critical.mjs --era 荷蘭·荷蘭黃金時代與海上貿易 --year 1780
-☐ src/countries/belgium/berevolutionPack.ts｜比利時·獨立建國與立憲王國 1789 年｜該關鍵年完全沒有事件卡（政權出現:歐洲列強協調與拿破崙帝國、時代起點｜新增事件卡並設 critical: true（出處要引原典，深度要過 audit:event-depth））：新增事件卡並設 critical: true（出處引原典，深度需過 audit:event-depth）｜驗收=node scripts/audit_critical.mjs --era 比利時·獨立建國與立憲王國 --year 1789
-☐ src/countries/malaysia/mymalaccaPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 8 位補至 ≥10（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/malaysia/mymalaccaPack.ts --no-wiki --min-events=18 --min-people=10
-☐ src/countries/malaysia/mymerdekaPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 8 位補至 ≥10（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/malaysia/mymerdekaPack.ts --no-wiki --min-events=18 --min-people=10
+☑ src/countries/belgium/berevolutionPack.ts｜比利時·獨立建國與立憲王國 1789 年｜該關鍵年完全沒有事件卡（政權出現:歐洲列強協調與拿破崙帝國、時代起點｜新增事件卡並設 critical: true（出處要引原典，深度要過 audit:event-depth））：新增事件卡並設 critical: true（出處引原典，深度需過 audit:event-depth）｜驗收=node scripts/audit_critical.mjs --era 比利時·獨立建國與立憲王國 --year 1789
+☑ src/countries/malaysia/mymalaccaPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 8 位補至 ≥10（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/malaysia/mymalaccaPack.ts --no-wiki --min-events=18 --min-people=10
+☑ src/countries/malaysia/mymerdekaPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 8 位補至 ≥10（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/malaysia/mymerdekaPack.ts --no-wiki --min-events=18 --min-people=10
 ☐ src/countries/malaysia/mymodernPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 8 位補至 ≥10（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/malaysia/mymodernPack.ts --no-wiki --min-events=18 --min-people=10
 ☐ src/countries/vietnam/vnnguyenPack.ts｜國家包深化第 3 階：事件由 15 張補至 ≥18、人物由 12 位補至 ≥12（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/vietnam/vnnguyenPack.ts --no-wiki --min-events=18 --min-people=12
 ☐ src/countries/ukraine/uacossackPack.ts｜國家包深化第 1 階：事件由 3 張補至 ≥7、人物由 4 位補至 ≥7（僅用該國既有領域鍵與既有史料口徑；每一筆新增都要有出處與三層閱讀筆記，不准灌水湊數）｜驗收=node scripts/country_check.mjs src/countries/ukraine/uacossackPack.ts --no-wiki --min-events=7 --min-people=7
