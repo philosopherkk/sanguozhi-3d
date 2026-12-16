@@ -369,6 +369,14 @@ for (const f of files) {
     romania: 'ROMANIA_ERA_SLOTS',
     netherlands: 'NETHERLANDS_ERA_SLOTS',
     belgium: 'BELGIUM_ERA_SLOTS',
+    usa: 'USA_ERA_SLOTS',
+    canada: 'CANADA_ERA_SLOTS',
+    mexico: 'MEXICO_ERA_SLOTS',
+    brazil: 'BRAZIL_ERA_SLOTS',
+    colombia: 'COLOMBIA_ERA_SLOTS',
+    argentina: 'ARGENTINA_ERA_SLOTS',
+    peru: 'PERU_ERA_SLOTS',
+    venezuela: 'VENEZUELA_ERA_SLOTS',
   }
   const slotsByTopic: Record<string, { id: string; from: number | null; to: number | null }[]> = {}
   for (const [topic, name] of Object.entries(SLOT_SETS)) {

@@ -358,6 +358,86 @@ export const ERA_CATALOG: CatalogCountry[] = [
       { id: 'bemodern', label: '聯邦轉型與歐盟中樞', range: '1958–2005' },
     ],
   },
+  {
+    id: 'usa',
+    label: '美國',
+    eras: [
+      { id: 'uscolonial', label: '殖民地與獨立建國', range: '1607–1789' },
+      { id: 'uscivilwar', label: '西進運動與南北戰爭', range: '1789–1877' },
+      { id: 'usworldwars', label: '鍍金時代與兩次大戰', range: '1877–1945' },
+      { id: 'usmodern', label: '冷戰超級大國與當代美國', range: '1945–2008' },
+    ],
+  },
+  {
+    id: 'canada',
+    label: '加拿大',
+    eras: [
+      { id: 'cacolonial', label: '新法蘭西與英屬北美', range: '1608–1867' },
+      { id: 'caconfed', label: '聯邦成立與橫貫鐵路', range: '1867–1914' },
+      { id: 'caworldwars', label: '兩次大戰與主權獨立', range: '1914–1945' },
+      { id: 'camodern', label: '多元文化憲政與現代加拿大', range: '1945–2005' },
+    ],
+  },
+  {
+    id: 'mexico',
+    label: '墨西哥',
+    eras: [
+      { id: 'mxmesoamerica', label: '馬雅、阿茲特克與中美洲文明', range: '250–1521' },
+      { id: 'mxnewspain', label: '西班牙征服與新西班牙', range: '1521–1821' },
+      { id: 'mxrevolution', label: '獨立戰爭、改革與墨西哥革命', range: '1821–1920' },
+      { id: 'mxmodern', label: '二十世紀建制與現代墨西哥', range: '1920–2006' },
+    ],
+  },
+  {
+    id: 'brazil',
+    label: '巴西',
+    eras: [
+      { id: 'brcolonial', label: '葡屬殖民與甘蔗黃金經濟', range: '1500–1822' },
+      { id: 'brempire', label: '獨立與巴西帝國', range: '1822–1889' },
+      { id: 'brrepublic', label: '舊共和國與瓦加斯時代', range: '1889–1964' },
+      { id: 'brmodern', label: '軍政轉型與現代巴西', range: '1964–2005' },
+    ],
+  },
+  {
+    id: 'colombia',
+    label: '哥倫比亞',
+    eras: [
+      { id: 'cocolonial', label: '穆伊斯卡與新格拉納達', range: '1538–1810' },
+      { id: 'cograncolombia', label: '獨立與大哥倫比亞', range: '1810–1831' },
+      { id: 'corepublic', label: '兩黨衝突與咖啡經濟', range: '1831–1958' },
+      { id: 'comodern', label: '現代憲政與和平進程', range: '1958–2005' },
+    ],
+  },
+  {
+    id: 'argentina',
+    label: '阿根廷',
+    eras: [
+      { id: 'arindependence', label: '拉普拉塔總督轄區與獨立', range: '1776–1853' },
+      { id: 'arbuilding', label: '聯邦統一與農牧黃金期', range: '1853–1930' },
+      { id: 'arperon', label: '庇隆主義與二十世紀政局', range: '1930–1983' },
+      { id: 'armodern', label: '民主重建與現代阿根廷', range: '1983–2005' },
+    ],
+  },
+  {
+    id: 'peru',
+    label: '秘魯',
+    eras: [
+      { id: 'peinca', label: '安第斯古文明與印加帝國', range: '1200–1533' },
+      { id: 'peviceroyalty', label: '西班牙征服與秘魯總督區', range: '1533–1824' },
+      { id: 'perepublic', label: '獨立建國與硝石戰爭', range: '1824–1968' },
+      { id: 'pemodern', label: '現代改革與民主轉型', range: '1968–2005' },
+    ],
+  },
+  {
+    id: 'venezuela',
+    label: '委內瑞拉',
+    eras: [
+      { id: 'vecolonial', label: '殖民時期與加拉加斯都督府', range: '1527–1810' },
+      { id: 'vebolivar', label: '玻利瓦爾獨立戰爭', range: '1810–1830' },
+      { id: 'veoil', label: '石油經濟與威權變局', range: '1830–1958' },
+      { id: 'vemodern', label: '民主公約與當代委內瑞拉', range: '1958–2005' },
+    ],
+  },
 ]
 
 /** 依時代 id 反查所屬國家與時代資料；查不到回 null。 */

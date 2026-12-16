@@ -213,6 +213,14 @@ const COUNTRIES = [
   'romania',
   'netherlands',
   'belgium',
+  'usa',
+  'canada',
+  'mexico',
+  'brazil',
+  'colombia',
+  'argentina',
+  'peru',
+  'venezuela',
 ]
 function countryPacks() {
   const out = []

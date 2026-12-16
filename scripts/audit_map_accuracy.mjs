@@ -169,6 +169,8 @@ const WAR_THEATRE = /^src\/japanEras\/packs\/(modernJapanPack|imjinWar)\.ts$/
 const COUNTRY_THEATRE = /^src\/countries\/.+\.ts$/
 const MENA_THEATRE = /^src\/countries\/(egypt|iran|iraq|turkey)\/.+\.ts$/
 const EUROPE_THEATRE = /^src\/countries\/(germany|uk|france|italy|spain|russia|poland|ukraine|romania|netherlands|belgium)\/.+\.ts$/
+const NORTH_AMERICA_THEATRE = /^src\/countries\/(usa|canada|mexico)\/.+\.ts$/
+const SOUTH_AMERICA_THEATRE = /^src\/countries\/(brazil|colombia|argentina|peru|venezuela)\/.+\.ts$/
 
 /**
  * 存量債帳本：海路畫在陸上的路線，座標要改（內容工作，由排程代理照計畫逐條修）。
@@ -229,6 +231,8 @@ addFrom('src/geo/imjinTerritory.ts', ID_Q, warGeoIds)
 addFrom('src/geo/asiaCountryDomains.ts', ID_Q, warGeoIds)
 addFrom('src/geo/menaCountryDomains.ts', ID_Q, warGeoIds)
 addFrom('src/geo/europeCountryDomains.ts', ID_Q, warGeoIds)
+addFrom('src/geo/northAmericaCountryDomains.ts', ID_Q, warGeoIds)
+addFrom('src/geo/southAmericaCountryDomains.ts', ID_Q, warGeoIds)
 // 環檔嘅鍵係雙引號（`"matsumae": [[[`），正則唔認引號就一個都食唔到——
 // 呢條線斷咗嗰陣 matsumae／hokkaido／ryukyu 三個 id 對閘門完全消失。
 addFrom('src/geo/japanEraRings.ts', /"([a-z_0-9]+)"\s*:\s*\[/g)
@@ -501,6 +505,50 @@ if (EUROPE.polys.length === 0) {
   console.error('audit:map — 載入 EUROPE_LAND 失敗，歐洲海陸規則無法執行（拒絕當成通過）')
   process.exit(1)
 }
+const loadRegionBase = (relPath, prefix) => {
+  const base = read(join(ROOT, relPath))
+  const num = (name) => {
+    const m = base.match(new RegExp(`export const ${prefix}_${name} = (-?[\\d.]+)`))
+    return m ? Number(m[1]) : null
+  }
+  const c = {
+    ww: num('WAR_W'),
+    wh: num('WAR_H'),
+    lo0: num('LON0'),
+    lo1: num('LON1'),
+    la0: num('LAT0'),
+    la1: num('LAT1'),
+  }
+  c.polys = []
+  const body = base.match(new RegExp(`export const ${prefix}_LAND: string\\[\\] = \\[([\\s\\S]*?)\\n\\]`))
+  if (body && [c.ww, c.wh, c.lo0, c.lo1, c.la0, c.la1].every((v) => v != null)) {
+    for (const s of body[1].matchAll(/'([^']{60,})'/g)) {
+      const subRings = []
+      for (const part of s[1].split('Z')) {
+        if (!part.trim()) continue
+        const ring = []
+        for (const seg of part.matchAll(/([ML])(-?[\d.]+)\s+(-?[\d.]+)/g)) {
+          const wx = Number(seg[2])
+          const wy = Number(seg[3])
+          ring.push([c.lo0 + (wx / c.ww) * (c.lo1 - c.lo0), c.la1 - (wy / c.wh) * (c.la1 - c.la0)])
+        }
+        if (ring.length >= 4) subRings.push(ring)
+      }
+      if (subRings.length) c.polys.push(subRings)
+    }
+  }
+  return c
+}
+const NORTH_AMERICA = loadRegionBase('src/geo/northAmericaWarBase.ts', 'NORTH_AMERICA')
+if (NORTH_AMERICA.polys.length === 0) {
+  console.error('audit:map — 載入 NORTH_AMERICA_LAND 失敗，北美海陸規則無法執行（拒絕當成通過）')
+  process.exit(1)
+}
+const SOUTH_AMERICA = loadRegionBase('src/geo/southAmericaWarBase.ts', 'SOUTH_AMERICA')
+if (SOUTH_AMERICA.polys.length === 0) {
+  console.error('audit:map — 載入 SOUTH_AMERICA_LAND 失敗，南美海陸規則無法執行（拒絕當成通過）')
+  process.exit(1)
+}
 /**
  * 日本戰區底圖：japan_relief 等距圓柱（東漢—明治的日本圖都畫在呢度）。畫布尺寸讀
  * src/sengoku/data/regions.ts，投影邊界讀 scripts/tighten_land_borders.py 的 JP_N/S/W/E，
@@ -668,6 +716,32 @@ const ANCHORS = {
     ['華沙', 21.01, 52.23, true],
     ['莫斯科', 37.62, 55.76, true],
   ],
+  northAmerica: [
+    ['墨西哥灣中央', -90.0, 25.0, false],
+    ['哈德遜灣中央', -85.0, 60.0, false],
+    ['大西洋西岸外海', -65.0, 35.0, false],
+    ['東太平洋外海', -125.0, 30.0, false],
+    ['華盛頓', -77.04, 38.91, true],
+    ['芝加哥', -87.65, 41.88, true],
+    ['丹佛', -104.99, 39.74, true],
+    ['渥太華', -75.7, 45.42, true],
+    ['溫尼伯', -97.14, 49.9, true],
+    ['墨西哥城', -99.13, 19.43, true],
+    ['蒙特雷', -100.32, 25.69, true],
+  ],
+  southAmerica: [
+    ['南大西洋外海', -40.0, -35.0, false],
+    ['東南太平洋外海', -80.0, -25.0, false],
+    ['加勒比海南部', -72.0, 13.0, false],
+    ['巴西利亞', -47.88, -15.79, true],
+    ['聖保羅', -46.63, -23.55, true],
+    ['瑪瑙斯', -60.02, -3.12, true],
+    ['波哥大', -74.07, 4.71, true],
+    ['哥多華', -64.18, -31.42, true],
+    ['門多薩', -68.84, -32.89, true],
+    ['庫斯科', -71.97, -13.53, true],
+    ['玻利瓦爾城', -63.55, 8.12, true],
+  ],
 }
 /** 四個畫布各自把對應底圖投過去；容差按各畫布 1° 經度的 px 數量算，不可共用一個常數。 */
 const CANVASES = {
@@ -705,6 +779,24 @@ const CANVASES = {
       ((EUROPE.la1 - lat) / (EUROPE.la1 - EUROPE.la0)) * EUROPE.wh,
     ],
   },
+  northAmerica: {
+    label: '北美洲',
+    w: NORTH_AMERICA.ww,
+    h: NORTH_AMERICA.wh,
+    px: (lat, lon) => [
+      ((lon - NORTH_AMERICA.lo0) / (NORTH_AMERICA.lo1 - NORTH_AMERICA.lo0)) * NORTH_AMERICA.ww,
+      ((NORTH_AMERICA.la1 - lat) / (NORTH_AMERICA.la1 - NORTH_AMERICA.la0)) * NORTH_AMERICA.wh,
+    ],
+  },
+  southAmerica: {
+    label: '南美洲',
+    w: SOUTH_AMERICA.ww,
+    h: SOUTH_AMERICA.wh,
+    px: (lat, lon) => [
+      ((lon - SOUTH_AMERICA.lo0) / (SOUTH_AMERICA.lo1 - SOUTH_AMERICA.lo0)) * SOUTH_AMERICA.ww,
+      ((SOUTH_AMERICA.la1 - lat) / (SOUTH_AMERICA.la1 - SOUTH_AMERICA.la0)) * SOUTH_AMERICA.wh,
+    ],
+  },
 }
 const selfCheck = []
 for (const [key, c] of Object.entries(CANVASES)) {
@@ -715,8 +807,15 @@ for (const [key, c] of Object.entries(CANVASES)) {
     )
     process.exit(1)
   }
-  if (key === 'mena' || key === 'europe') {
-    const srcPolys = key === 'mena' ? MENA.polys : EUROPE.polys
+  if (key === 'mena' || key === 'europe' || key === 'northAmerica' || key === 'southAmerica') {
+    const srcPolys =
+      key === 'mena'
+        ? MENA.polys
+        : key === 'europe'
+          ? EUROPE.polys
+          : key === 'northAmerica'
+            ? NORTH_AMERICA.polys
+            : SOUTH_AMERICA.polys
     const multiPolys = srcPolys.map((subRings) => subRings.map((r) => r.map(([lon, lat]) => c.px(lat, lon))))
     c.polys = multiPolys.flat()
     c.isLand = (p) =>
@@ -729,7 +828,8 @@ for (const [key, c] of Object.entries(CANVASES)) {
     c.polys = ASIA.rings.map((r) => r.map(([lon, lat]) => c.px(lat, lon)))
     c.isLand = (p) => c.polys.some((ring) => inRing(p, ring))
   }
-  const refLon = key === 'mena' ? 35 : key === 'europe' ? 10 : 120
+  const refLon =
+    key === 'mena' ? 35 : key === 'europe' ? 10 : key === 'northAmerica' ? -95 : key === 'southAmerica' ? -60 : 120
   const [deg1] = c.px(35, refLon + 1)
   const [deg0] = c.px(35, refLon)
   c.tolPx = Math.abs(deg1 - deg0) * COAST_TOL_DEG
@@ -783,6 +883,8 @@ const JAPAN_THEATRE = /^src\/(sengoku|bakumatsu|heian|japanEras)\//
 /** points 係 prop 名而非資料的檔案（渲染元件），唔在海陸判定範圍。 */
 const NON_DATA = /^src\/(components|lib)\//
 const canvasOf = (relPath) => {
+  if (NORTH_AMERICA_THEATRE.test(relPath)) return CANVASES.northAmerica
+  if (SOUTH_AMERICA_THEATRE.test(relPath)) return CANVASES.southAmerica
   if (EUROPE_THEATRE.test(relPath)) return CANVASES.europe
   if (MENA_THEATRE.test(relPath)) return CANVASES.mena
   if (WAR_THEATRE.test(relPath) || COUNTRY_THEATRE.test(relPath)) return CANVASES.war

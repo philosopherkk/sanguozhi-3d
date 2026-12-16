@@ -262,5 +262,29 @@
     "char": "夸",
     "context": "法夸爾與之",
     "reason": "法夸爾乃英員 Farquhar 之譯音，夸係正體本字（opencc 夸→誇 乃誤映）；錨喺該行先至豁免。錨「法夸爾與之」"
+  },
+  {
+    "file": "src/countries/mexico/mxnewspainPack.ts",
+    "char": "夸",
+    "context": "末代君主夸烏特莫克死守近三個月",
+    "reason": "夸烏特莫克乃阿茲特克末代君主 Cuauhtémoc 之譯音，夸係正體本字（opencc 夸→誇 乃譯音誤映，同新加坡法夸爾先例）；錨喺該行先至豁免。錨「末代君主夸烏特莫克死守近三個月」"
+  },
+  {
+    "file": "src/countries/mexico/mxnewspainPack.ts",
+    "char": "夸",
+    "context": "夸烏特莫克', role: '阿茲特克末代君主，率領守軍",
+    "reason": "夸烏特莫克乃阿茲特克末代君主 Cuauhtémoc 之譯音，夸係正體本字（opencc 夸→誇 乃譯音誤映，同新加坡法夸爾先例）；錨喺該行先至豁免。錨「夸烏特莫克', role: '阿茲特克末代君主，率領守軍」"
+  },
+  {
+    "file": "src/countries/mexico/mxnewspainPack.ts",
+    "char": "夸",
+    "context": "末代君主夸烏特莫克仍率軍死守",
+    "reason": "夸烏特莫克乃阿茲特克末代君主 Cuauhtémoc 之譯音，夸係正體本字（opencc 夸→誇 乃譯音誤映，同新加坡法夸爾先例）；錨喺該行先至豁免。錨「末代君主夸烏特莫克仍率軍死守」"
+  },
+  {
+    "file": "src/countries/mexico/mxnewspainPack.ts",
+    "char": "夸",
+    "context": "夸烏特莫克', role: '阿茲特克末代君主，領導守軍",
+    "reason": "夸烏特莫克乃阿茲特克末代君主 Cuauhtémoc 之譯音，夸係正體本字（opencc 夸→誇 乃譯音誤映，同新加坡法夸爾先例）；錨喺該行先至豁免。錨「夸烏特莫克', role: '阿茲特克末代君主，領導守軍」"
   }
 ]

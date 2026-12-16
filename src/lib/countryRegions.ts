@@ -51,6 +51,14 @@ const COUNTRY_REGION_MAP: Record<string, CountryRegion> = {
   romania: '歐洲',
   netherlands: '歐洲',
   belgium: '歐洲',
+  usa: '美洲',
+  canada: '美洲',
+  mexico: '美洲',
+  brazil: '美洲',
+  colombia: '美洲',
+  argentina: '美洲',
+  peru: '美洲',
+  venezuela: '美洲',
 }
 
 export function regionForCountry(topicId: AppTopic | string): CountryRegion {
