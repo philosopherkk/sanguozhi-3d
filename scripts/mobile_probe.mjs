@@ -264,6 +264,14 @@ function eraList() {
     ...grab('ROMANIA_ERA_SLOTS').map((e) => [e, 'romania']),
     ...grab('NETHERLANDS_ERA_SLOTS').map((e) => [e, 'netherlands']),
     ...grab('BELGIUM_ERA_SLOTS').map((e) => [e, 'belgium']),
+    ...grab('USA_ERA_SLOTS').map((e) => [e, 'usa']),
+    ...grab('CANADA_ERA_SLOTS').map((e) => [e, 'canada']),
+    ...grab('MEXICO_ERA_SLOTS').map((e) => [e, 'mexico']),
+    ...grab('BRAZIL_ERA_SLOTS').map((e) => [e, 'brazil']),
+    ...grab('COLOMBIA_ERA_SLOTS').map((e) => [e, 'colombia']),
+    ...grab('ARGENTINA_ERA_SLOTS').map((e) => [e, 'argentina']),
+    ...grab('PERU_ERA_SLOTS').map((e) => [e, 'peru']),
+    ...grab('VENEZUELA_ERA_SLOTS').map((e) => [e, 'venezuela']),
   ]
 }
 

@@ -287,6 +287,54 @@ const BELGIUM_SLOTS: Slot[] = [
   { id: 'beworldwars', from: 1914, to: 1957 },
   { id: 'bemodern', from: 1958, to: 2005 },
 ]
+const USA_SLOTS: Slot[] = [
+  { id: 'uscolonial', from: 1607, to: 1789 },
+  { id: 'uscivilwar', from: 1789, to: 1877 },
+  { id: 'usworldwars', from: 1877, to: 1945 },
+  { id: 'usmodern', from: 1945, to: 2008 },
+]
+const CANADA_SLOTS: Slot[] = [
+  { id: 'cacolonial', from: 1608, to: 1867 },
+  { id: 'caconfed', from: 1867, to: 1914 },
+  { id: 'caworldwars', from: 1914, to: 1945 },
+  { id: 'camodern', from: 1945, to: 2005 },
+]
+const MEXICO_SLOTS: Slot[] = [
+  { id: 'mxmesoamerica', from: 250, to: 1521 },
+  { id: 'mxnewspain', from: 1521, to: 1821 },
+  { id: 'mxrevolution', from: 1821, to: 1920 },
+  { id: 'mxmodern', from: 1920, to: 2006 },
+]
+const BRAZIL_SLOTS: Slot[] = [
+  { id: 'brcolonial', from: 1500, to: 1822 },
+  { id: 'brempire', from: 1822, to: 1889 },
+  { id: 'brrepublic', from: 1889, to: 1964 },
+  { id: 'brmodern', from: 1964, to: 2005 },
+]
+const COLOMBIA_SLOTS: Slot[] = [
+  { id: 'cocolonial', from: 1538, to: 1810 },
+  { id: 'cograncolombia', from: 1810, to: 1831 },
+  { id: 'corepublic', from: 1831, to: 1958 },
+  { id: 'comodern', from: 1958, to: 2005 },
+]
+const ARGENTINA_SLOTS: Slot[] = [
+  { id: 'arindependence', from: 1776, to: 1853 },
+  { id: 'arbuilding', from: 1853, to: 1930 },
+  { id: 'arperon', from: 1930, to: 1983 },
+  { id: 'armodern', from: 1983, to: 2005 },
+]
+const PERU_SLOTS: Slot[] = [
+  { id: 'peinca', from: 1200, to: 1533 },
+  { id: 'peviceroyalty', from: 1533, to: 1824 },
+  { id: 'perepublic', from: 1824, to: 1968 },
+  { id: 'pemodern', from: 1968, to: 2005 },
+]
+const VENEZUELA_SLOTS: Slot[] = [
+  { id: 'vecolonial', from: 1527, to: 1810 },
+  { id: 'vebolivar', from: 1810, to: 1830 },
+  { id: 'veoil', from: 1830, to: 1958 },
+  { id: 'vemodern', from: 1958, to: 2005 },
+]
 
 const ALL_SLOTS = new Map<string, Slot>()
 for (const slot of [
@@ -318,6 +366,14 @@ for (const slot of [
   ...ROMANIA_SLOTS,
   ...NETHERLANDS_SLOTS,
   ...BELGIUM_SLOTS,
+  ...USA_SLOTS,
+  ...CANADA_SLOTS,
+  ...MEXICO_SLOTS,
+  ...BRAZIL_SLOTS,
+  ...COLOMBIA_SLOTS,
+  ...ARGENTINA_SLOTS,
+  ...PERU_SLOTS,
+  ...VENEZUELA_SLOTS,
 ]) {
   ALL_SLOTS.set(slot.id, slot)
 }
@@ -352,6 +408,14 @@ const COUNTRY_SLOT_IDS: Record<string, string[]> = {
   romania: ROMANIA_SLOTS.map((s) => s.id),
   netherlands: NETHERLANDS_SLOTS.map((s) => s.id),
   belgium: BELGIUM_SLOTS.map((s) => s.id),
+  usa: USA_SLOTS.map((s) => s.id),
+  canada: CANADA_SLOTS.map((s) => s.id),
+  mexico: MEXICO_SLOTS.map((s) => s.id),
+  brazil: BRAZIL_SLOTS.map((s) => s.id),
+  colombia: COLOMBIA_SLOTS.map((s) => s.id),
+  argentina: ARGENTINA_SLOTS.map((s) => s.id),
+  peru: PERU_SLOTS.map((s) => s.id),
+  venezuela: VENEZUELA_SLOTS.map((s) => s.id),
 }
 
 /**
@@ -707,6 +771,38 @@ const TS_IMPORTS: [string, string][] = [
   ['BE_REVOLUTION_PACK', 'countries/belgium/berevolutionPack.ts'],
   ['BE_WORLDWARS_PACK', 'countries/belgium/beworldwarsPack.ts'],
   ['BE_MODERN_PACK', 'countries/belgium/bemodernPack.ts'],
+  ['US_COLONIAL_PACK', 'countries/usa/uscolonialPack.ts'],
+  ['US_CIVILWAR_PACK', 'countries/usa/uscivilwarPack.ts'],
+  ['US_WORLDWARS_PACK', 'countries/usa/usworldwarsPack.ts'],
+  ['US_MODERN_PACK', 'countries/usa/usmodernPack.ts'],
+  ['CA_COLONIAL_PACK', 'countries/canada/cacolonialPack.ts'],
+  ['CA_CONFED_PACK', 'countries/canada/caconfedPack.ts'],
+  ['CA_WORLDWARS_PACK', 'countries/canada/caworldwarsPack.ts'],
+  ['CA_MODERN_PACK', 'countries/canada/camodernPack.ts'],
+  ['MX_MESOAMERICA_PACK', 'countries/mexico/mxmesoamericaPack.ts'],
+  ['MX_NEWSPAIN_PACK', 'countries/mexico/mxnewspainPack.ts'],
+  ['MX_REVOLUTION_PACK', 'countries/mexico/mxrevolutionPack.ts'],
+  ['MX_MODERN_PACK', 'countries/mexico/mxmodernPack.ts'],
+  ['BR_COLONIAL_PACK', 'countries/brazil/brcolonialPack.ts'],
+  ['BR_EMPIRE_PACK', 'countries/brazil/brempirePack.ts'],
+  ['BR_REPUBLIC_PACK', 'countries/brazil/brrepublicPack.ts'],
+  ['BR_MODERN_PACK', 'countries/brazil/brmodernPack.ts'],
+  ['CO_COLONIAL_PACK', 'countries/colombia/cocolonialPack.ts'],
+  ['CO_GRANCOLOMBIA_PACK', 'countries/colombia/cograncolombiaPack.ts'],
+  ['CO_REPUBLIC_PACK', 'countries/colombia/corepublicPack.ts'],
+  ['CO_MODERN_PACK', 'countries/colombia/comodernPack.ts'],
+  ['AR_INDEPENDENCE_PACK', 'countries/argentina/arindependencePack.ts'],
+  ['AR_BUILDING_PACK', 'countries/argentina/arbuildingPack.ts'],
+  ['AR_PERON_PACK', 'countries/argentina/arperonPack.ts'],
+  ['AR_MODERN_PACK', 'countries/argentina/armodernPack.ts'],
+  ['PE_INCA_PACK', 'countries/peru/peincaPack.ts'],
+  ['PE_VICEROYALTY_PACK', 'countries/peru/peviceroyaltyPack.ts'],
+  ['PE_REPUBLIC_PACK', 'countries/peru/perepublicPack.ts'],
+  ['PE_MODERN_PACK', 'countries/peru/pemodernPack.ts'],
+  ['VE_COLONIAL_PACK', 'countries/venezuela/vecolonialPack.ts'],
+  ['VE_BOLIVAR_PACK', 'countries/venezuela/vebolivarPack.ts'],
+  ['VE_OIL_PACK', 'countries/venezuela/veoilPack.ts'],
+  ['VE_MODERN_PACK', 'countries/venezuela/vemodernPack.ts'],
 ]
 
 async function loadTsData(): Promise<Record<string, unknown>> {

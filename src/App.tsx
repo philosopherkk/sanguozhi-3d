@@ -13,8 +13,12 @@ import {
   eraSlotsForTopic,
   TopicProvider,
   useTopic,
+  type ArgentinaEraSlot,
   type BelgiumEraSlot,
+  type BrazilEraSlot,
   type CambodiaEraSlot,
+  type CanadaEraSlot,
+  type ColombiaEraSlot,
   type EgyptEraSlot,
   type FranceEraSlot,
   type GermanyEraSlot,
@@ -25,9 +29,11 @@ import {
   type ItalyEraSlot,
   type KoreaEraSlot,
   type MalaysiaEraSlot,
+  type MexicoEraSlot,
   type MongoliaEraSlot,
   type MyanmarEraSlot,
   type NetherlandsEraSlot,
+  type PeruEraSlot,
   type PhilippinesEraSlot,
   type PolandEraSlot,
   type RomaniaEraSlot,
@@ -38,6 +44,8 @@ import {
   type TurkeyEraSlot,
   type UkEraSlot,
   type UkraineEraSlot,
+  type UsaEraSlot,
+  type VenezuelaEraSlot,
   type VietnamEraSlot,
 } from './state/TopicContext'
 import type { JapanDeepDivePack } from './japanEras/deepDiveTypes'
@@ -242,7 +250,15 @@ const COUNTRY_WIKI_URL: Record<
   | 'ukraine'
   | 'romania'
   | 'netherlands'
-  | 'belgium',
+  | 'belgium'
+  | 'usa'
+  | 'canada'
+  | 'mexico'
+  | 'brazil'
+  | 'colombia'
+  | 'argentina'
+  | 'peru'
+  | 'venezuela',
   string
 > = {
   korea: 'https://zh.wikipedia.org/wiki/韓國歷史',
@@ -271,6 +287,14 @@ const COUNTRY_WIKI_URL: Record<
   romania: 'https://zh.wikipedia.org/wiki/羅馬尼亞歷史',
   netherlands: 'https://zh.wikipedia.org/wiki/荷蘭歷史',
   belgium: 'https://zh.wikipedia.org/wiki/比利時',
+  usa: 'https://zh.wikipedia.org/wiki/美國歷史',
+  canada: 'https://zh.wikipedia.org/wiki/加拿大歷史',
+  mexico: 'https://zh.wikipedia.org/wiki/墨西哥',
+  brazil: 'https://zh.wikipedia.org/wiki/巴西歷史',
+  colombia: 'https://zh.wikipedia.org/wiki/哥倫比亞',
+  argentina: 'https://zh.wikipedia.org/wiki/阿根廷歷史',
+  peru: 'https://zh.wikipedia.org/wiki/秘魯歷史',
+  venezuela: 'https://zh.wikipedia.org/wiki/委內瑞拉',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
@@ -1359,6 +1383,326 @@ const BeModernApp = lazyPack(() =>
     },
   })),
 )
+const UsColonialApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/usa/uscolonialPack'),
+  ]).then(([app, data]) => ({
+    default: function UsColonialEra() {
+      return <app.DeepDiveApp pack={countryPack(data.US_COLONIAL_PACK, 'usa')} />
+    },
+  })),
+)
+const UsCivilwarApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/usa/uscivilwarPack'),
+  ]).then(([app, data]) => ({
+    default: function UsCivilwarEra() {
+      return <app.DeepDiveApp pack={countryPack(data.US_CIVILWAR_PACK, 'usa')} />
+    },
+  })),
+)
+const UsWorldwarsApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/usa/usworldwarsPack'),
+  ]).then(([app, data]) => ({
+    default: function UsWorldwarsEra() {
+      return <app.DeepDiveApp pack={countryPack(data.US_WORLDWARS_PACK, 'usa')} />
+    },
+  })),
+)
+const UsModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/usa/usmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function UsModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.US_MODERN_PACK, 'usa')} />
+    },
+  })),
+)
+const CaColonialApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/canada/cacolonialPack'),
+  ]).then(([app, data]) => ({
+    default: function CaColonialEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CA_COLONIAL_PACK, 'canada')} />
+    },
+  })),
+)
+const CaConfedApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/canada/caconfedPack'),
+  ]).then(([app, data]) => ({
+    default: function CaConfedEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CA_CONFED_PACK, 'canada')} />
+    },
+  })),
+)
+const CaWorldwarsApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/canada/caworldwarsPack'),
+  ]).then(([app, data]) => ({
+    default: function CaWorldwarsEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CA_WORLDWARS_PACK, 'canada')} />
+    },
+  })),
+)
+const CaModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/canada/camodernPack'),
+  ]).then(([app, data]) => ({
+    default: function CaModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CA_MODERN_PACK, 'canada')} />
+    },
+  })),
+)
+const MxMesoamericaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mexico/mxmesoamericaPack'),
+  ]).then(([app, data]) => ({
+    default: function MxMesoamericaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MX_MESOAMERICA_PACK, 'mexico')} />
+    },
+  })),
+)
+const MxNewspainApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mexico/mxnewspainPack'),
+  ]).then(([app, data]) => ({
+    default: function MxNewspainEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MX_NEWSPAIN_PACK, 'mexico')} />
+    },
+  })),
+)
+const MxRevolutionApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mexico/mxrevolutionPack'),
+  ]).then(([app, data]) => ({
+    default: function MxRevolutionEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MX_REVOLUTION_PACK, 'mexico')} />
+    },
+  })),
+)
+const MxModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/mexico/mxmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function MxModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.MX_MODERN_PACK, 'mexico')} />
+    },
+  })),
+)
+const BrColonialApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/brazil/brcolonialPack'),
+  ]).then(([app, data]) => ({
+    default: function BrColonialEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BR_COLONIAL_PACK, 'brazil')} />
+    },
+  })),
+)
+const BrEmpireApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/brazil/brempirePack'),
+  ]).then(([app, data]) => ({
+    default: function BrEmpireEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BR_EMPIRE_PACK, 'brazil')} />
+    },
+  })),
+)
+const BrRepublicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/brazil/brrepublicPack'),
+  ]).then(([app, data]) => ({
+    default: function BrRepublicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BR_REPUBLIC_PACK, 'brazil')} />
+    },
+  })),
+)
+const BrModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/brazil/brmodernPack'),
+  ]).then(([app, data]) => ({
+    default: function BrModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.BR_MODERN_PACK, 'brazil')} />
+    },
+  })),
+)
+const CoColonialApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/colombia/cocolonialPack'),
+  ]).then(([app, data]) => ({
+    default: function CoColonialEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CO_COLONIAL_PACK, 'colombia')} />
+    },
+  })),
+)
+const CoGrancolombiaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/colombia/cograncolombiaPack'),
+  ]).then(([app, data]) => ({
+    default: function CoGrancolombiaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CO_GRANCOLOMBIA_PACK, 'colombia')} />
+    },
+  })),
+)
+const CoRepublicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/colombia/corepublicPack'),
+  ]).then(([app, data]) => ({
+    default: function CoRepublicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CO_REPUBLIC_PACK, 'colombia')} />
+    },
+  })),
+)
+const CoModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/colombia/comodernPack'),
+  ]).then(([app, data]) => ({
+    default: function CoModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.CO_MODERN_PACK, 'colombia')} />
+    },
+  })),
+)
+const ArIndependenceApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/argentina/arindependencePack'),
+  ]).then(([app, data]) => ({
+    default: function ArIndependenceEra() {
+      return <app.DeepDiveApp pack={countryPack(data.AR_INDEPENDENCE_PACK, 'argentina')} />
+    },
+  })),
+)
+const ArBuildingApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/argentina/arbuildingPack'),
+  ]).then(([app, data]) => ({
+    default: function ArBuildingEra() {
+      return <app.DeepDiveApp pack={countryPack(data.AR_BUILDING_PACK, 'argentina')} />
+    },
+  })),
+)
+const ArPeronApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/argentina/arperonPack'),
+  ]).then(([app, data]) => ({
+    default: function ArPeronEra() {
+      return <app.DeepDiveApp pack={countryPack(data.AR_PERON_PACK, 'argentina')} />
+    },
+  })),
+)
+const ArModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/argentina/armodernPack'),
+  ]).then(([app, data]) => ({
+    default: function ArModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.AR_MODERN_PACK, 'argentina')} />
+    },
+  })),
+)
+const PeIncaApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/peru/peincaPack'),
+  ]).then(([app, data]) => ({
+    default: function PeIncaEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PE_INCA_PACK, 'peru')} />
+    },
+  })),
+)
+const PeViceroyaltyApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/peru/peviceroyaltyPack'),
+  ]).then(([app, data]) => ({
+    default: function PeViceroyaltyEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PE_VICEROYALTY_PACK, 'peru')} />
+    },
+  })),
+)
+const PeRepublicApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/peru/perepublicPack'),
+  ]).then(([app, data]) => ({
+    default: function PeRepublicEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PE_REPUBLIC_PACK, 'peru')} />
+    },
+  })),
+)
+const PeModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/peru/pemodernPack'),
+  ]).then(([app, data]) => ({
+    default: function PeModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.PE_MODERN_PACK, 'peru')} />
+    },
+  })),
+)
+const VeColonialApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/venezuela/vecolonialPack'),
+  ]).then(([app, data]) => ({
+    default: function VeColonialEra() {
+      return <app.DeepDiveApp pack={countryPack(data.VE_COLONIAL_PACK, 'venezuela')} />
+    },
+  })),
+)
+const VeBolivarApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/venezuela/vebolivarPack'),
+  ]).then(([app, data]) => ({
+    default: function VeBolivarEra() {
+      return <app.DeepDiveApp pack={countryPack(data.VE_BOLIVAR_PACK, 'venezuela')} />
+    },
+  })),
+)
+const VeOilApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/venezuela/veoilPack'),
+  ]).then(([app, data]) => ({
+    default: function VeOilEra() {
+      return <app.DeepDiveApp pack={countryPack(data.VE_OIL_PACK, 'venezuela')} />
+    },
+  })),
+)
+const VeModernApp = lazyPack(() =>
+  Promise.all([
+    import('./japanEras/DeepDiveApp'),
+    import('./countries/venezuela/vemodernPack'),
+  ]).then(([app, data]) => ({
+    default: function VeModernEra() {
+      return <app.DeepDiveApp pack={countryPack(data.VE_MODERN_PACK, 'venezuela')} />
+    },
+  })),
+)
 
 function TopicRoot() {
   const { topic, chinaEra, japanEra, activeEra } = useTopic()
@@ -2096,6 +2440,182 @@ function TopicRoot() {
             break
           case 'bemodern':
             screen = <BeModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'usa': {
+        const era = activeEra as UsaEraSlot
+        switch (era) {
+          case 'uscolonial':
+            screen = <UsColonialApp />
+            break
+          case 'uscivilwar':
+            screen = <UsCivilwarApp />
+            break
+          case 'usworldwars':
+            screen = <UsWorldwarsApp />
+            break
+          case 'usmodern':
+            screen = <UsModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'canada': {
+        const era = activeEra as CanadaEraSlot
+        switch (era) {
+          case 'cacolonial':
+            screen = <CaColonialApp />
+            break
+          case 'caconfed':
+            screen = <CaConfedApp />
+            break
+          case 'caworldwars':
+            screen = <CaWorldwarsApp />
+            break
+          case 'camodern':
+            screen = <CaModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'mexico': {
+        const era = activeEra as MexicoEraSlot
+        switch (era) {
+          case 'mxmesoamerica':
+            screen = <MxMesoamericaApp />
+            break
+          case 'mxnewspain':
+            screen = <MxNewspainApp />
+            break
+          case 'mxrevolution':
+            screen = <MxRevolutionApp />
+            break
+          case 'mxmodern':
+            screen = <MxModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'brazil': {
+        const era = activeEra as BrazilEraSlot
+        switch (era) {
+          case 'brcolonial':
+            screen = <BrColonialApp />
+            break
+          case 'brempire':
+            screen = <BrEmpireApp />
+            break
+          case 'brrepublic':
+            screen = <BrRepublicApp />
+            break
+          case 'brmodern':
+            screen = <BrModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'colombia': {
+        const era = activeEra as ColombiaEraSlot
+        switch (era) {
+          case 'cocolonial':
+            screen = <CoColonialApp />
+            break
+          case 'cograncolombia':
+            screen = <CoGrancolombiaApp />
+            break
+          case 'corepublic':
+            screen = <CoRepublicApp />
+            break
+          case 'comodern':
+            screen = <CoModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'argentina': {
+        const era = activeEra as ArgentinaEraSlot
+        switch (era) {
+          case 'arindependence':
+            screen = <ArIndependenceApp />
+            break
+          case 'arbuilding':
+            screen = <ArBuildingApp />
+            break
+          case 'arperon':
+            screen = <ArPeronApp />
+            break
+          case 'armodern':
+            screen = <ArModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'peru': {
+        const era = activeEra as PeruEraSlot
+        switch (era) {
+          case 'peinca':
+            screen = <PeIncaApp />
+            break
+          case 'peviceroyalty':
+            screen = <PeViceroyaltyApp />
+            break
+          case 'perepublic':
+            screen = <PeRepublicApp />
+            break
+          case 'pemodern':
+            screen = <PeModernApp />
+            break
+          default: {
+            const _exhaustive: never = era
+            screen = _exhaustive
+          }
+        }
+        break
+      }
+      case 'venezuela': {
+        const era = activeEra as VenezuelaEraSlot
+        switch (era) {
+          case 'vecolonial':
+            screen = <VeColonialApp />
+            break
+          case 'vebolivar':
+            screen = <VeBolivarApp />
+            break
+          case 'veoil':
+            screen = <VeOilApp />
+            break
+          case 'vemodern':
+            screen = <VeModernApp />
             break
           default: {
             const _exhaustive: never = era
