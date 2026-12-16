@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(-118.14, 34.15), P(-106.65, 35.08), P(-95.37, 29.76), P(-86.59, 34.73), P(-77.04, 38.91),
     ],
   },
+  {
+    id: 'us4-1964-mfdp-atlantic-city',
+    name: '密西西比自由民主黨代表團赴黨大會路線（傑克遜—大西洋城）',
+    year: 1964,
+    faction: F.civil,
+    kind: 'land',
+    source: '《民權運動檔案》《一九六四年民主黨大會紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-90.18, 32.30), P(-74.42, 39.36),
+    ],
+  },
+  {
+    id: 'us4-1964-freedom-summer',
+    name: '自由之夏志願者密西西比內陸示意線（傑克遜—牛津）',
+    year: 1964,
+    faction: F.civil,
+    kind: 'land',
+    source: '《民權運動檔案》《自由之夏紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-90.18, 32.30), P(-89.51, 34.37),
+    ],
+  },
 ]
 
 export const US_MODERN_PACK: JapanDeepDivePack = {

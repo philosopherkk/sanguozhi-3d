@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(-5.98, 37.39), P(-6.30, 36.53),
     ],
   },
+  {
+    id: 'es3-1808-french-madrid',
+    name: '法軍自巴約訥南下佔領馬德里路線（巴約訥—馬德里，示意）',
+    year: 1808,
+    faction: F.napoleon,
+    kind: 'land',
+    source: '《楓丹白露條約》《西班牙獨立戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-1.48, 43.49), P(-3.70, 40.42),
+    ],
+  },
+  {
+    id: 'es3-1812-seville',
+    name: '西英聯軍自加的斯北上收復塞維亞路線（示意）',
+    year: 1812,
+    faction: F.cortes,
+    kind: 'land',
+    source: '《威靈頓公爵戰報集》《西班牙獨立戰爭史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-6.30, 36.53), P(-5.98, 37.39),
+    ],
+  },
 ]
 
 export const ES_BOURBON_PACK: JapanDeepDivePack = {

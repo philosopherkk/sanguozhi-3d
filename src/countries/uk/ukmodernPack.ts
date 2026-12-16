@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(-0.12, 51.51), P(4.35, 50.85),
     ],
   },
+  {
+    id: 'uk4-1940-dunkirk',
+    name: '敦克爾克撤退橫渡海峽撤離海線（多佛爾—敦克爾克）',
+    year: 1940,
+    faction: F.wartime,
+    kind: 'sea',
+    source: '《邱吉爾二戰回憶錄》《不列顛戰役官方戰史》；通說整理，非逐字引文。',
+    points: [
+      P(1.31, 51.13), P(1.80, 51.10), P(2.38, 51.04),
+    ],
+  },
+  {
+    id: 'uk4-1973-paris',
+    name: '入歐談判外交往來：倫敦—巴黎路線（示意）',
+    year: 1973,
+    faction: F.europe,
+    kind: 'land',
+    source: '《一九七二年歐洲共同體法案》《羅馬條約》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(2.35, 48.86),
+    ],
+  },
 ]
 
 export const UK_MODERN_PACK: JapanDeepDivePack = {

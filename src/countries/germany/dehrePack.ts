@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(12.64, 51.87), P(12.38, 51.34), P(8.68, 50.11),
     ],
   },
+  {
+    id: 'de1-962-saxon-core',
+    name: '鄂圖一世薩克森—圖林根核心領地強化與整軍走廊（馬格德堡—埃爾福特）',
+    year: 962,
+    faction: F.imperial,
+    kind: 'land',
+    source: '《薩克森史》；通說整理，非逐字引文。',
+    points: [
+      P(11.63, 52.13), P(11.03, 50.98),
+    ],
+  },
+  {
+    id: 'de1-1648-twocities',
+    name: '威斯特伐利亞和約明斯特與奧斯納布魯克雙城同步談判走廊（明斯特—奧斯納布魯克）',
+    year: 1648,
+    faction: F.catholic,
+    kind: 'land',
+    source: '《西發里亞和約》《三十年戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(7.63, 51.96), P(8.05, 52.28),
+    ],
+  },
 ]
 
 export const DE_HRE_PACK: JapanDeepDivePack = {

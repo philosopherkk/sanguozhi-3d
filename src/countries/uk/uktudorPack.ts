@@ -154,6 +154,28 @@ const ROUTES: MarchRoute[] = [
       P(-0.12, 51.51), P(1.08, 51.28),
     ],
   },
+  {
+    id: 'uk2-1688-torbay',
+    name: '威廉三世登陸托貝海灣與挺進埃克塞特路線（托貝—埃克塞特，示意）',
+    year: 1688,
+    faction: F.parliament,
+    kind: 'land',
+    source: '《權利法案》《當代英國史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-3.56, 50.45), P(-3.53, 50.72),
+    ],
+  },
+  {
+    id: 'uk2-1642-hull',
+    name: '查理一世北上赫爾圖謀武裝路線（倫敦—赫爾，示意）',
+    year: 1642,
+    faction: F.crown,
+    kind: 'land',
+    source: '《克拉倫登大叛亂史》《長期國會紀錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-0.12, 51.51), P(-0.33, 53.74),
+    ],
+  },
 ]
 
 export const UK_TUDOR_PACK: JapanDeepDivePack = {

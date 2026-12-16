@@ -154,6 +154,28 @@ const ROUTES: MarchRoute[] = [
       P(-0.12, 51.51), P(-0.57, 51.44),
     ],
   },
+  {
+    id: 'uk1-1066-winchester',
+    name: '諾曼軍登陸後赴溫徹斯特取冠路線（佩文西—溫徹斯特，示意）',
+    year: 1066,
+    faction: F.crown,
+    kind: 'land',
+    source: '《盎格魯—撒克遜編年史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(0.33, 50.82), P(-1.31, 51.06),
+    ],
+  },
+  {
+    id: 'uk1-1215-barons',
+    name: '貴族軍自肯特逼進倫敦路線（坎特伯雷—倫敦，示意）',
+    year: 1215,
+    faction: F.crown,
+    kind: 'land',
+    source: '《大憲章》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(1.08, 51.28), P(-0.12, 51.51),
+    ],
+  },
 ]
 
 export const UK_MEDIEVAL_PACK: JapanDeepDivePack = {

@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(2.35, 48.86), P(4.83, 45.77),
     ],
   },
+  {
+    id: 'fr3-1789-lyon-news',
+    name: '巴士底獄消息自巴黎傳至里昂路線（示意）',
+    year: 1789,
+    faction: F.republic,
+    kind: 'land',
+    source: '《人權和公民權宣言》《法國大革命史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(4.83, 45.77),
+    ],
+  },
+  {
+    id: 'fr3-1804-boulogne',
+    name: '拿破崙巡視英格蘭營集軍路線（巴黎—布洛涅，示意）',
+    year: 1804,
+    faction: F.empire,
+    kind: 'land',
+    source: '《聖赫勒拿回憶錄》《拿破崙戰史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(1.61, 50.73),
+    ],
+  },
 ]
 
 export const FR_REVOLUTION_PACK: JapanDeepDivePack = {

@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(12.50, 41.90), P(9.19, 45.46), P(14.28, 40.95),
     ],
   },
+  {
+    id: 'it4-1957-brussels',
+    name: '義大利代表團赴布魯塞爾磋商條約路線（羅馬—布魯塞爾，示意）',
+    year: 1957,
+    faction: F.republic,
+    kind: 'land',
+    source: '《羅馬條約》《義大利共和國憲法》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'it4-1946-venice',
+    name: '公投結果自羅馬傳至威尼托各大城路線（示意）',
+    year: 1946,
+    faction: F.republic,
+    kind: 'land',
+    source: '《戰後義大利史》《全國解放委員會文獻》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(12.50, 41.90), P(12.34, 45.44),
+    ],
+  },
 ]
 
 export const IT_MODERN_PACK: JapanDeepDivePack = {

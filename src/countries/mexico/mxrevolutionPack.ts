@@ -122,6 +122,28 @@ const ROUTES: MarchRoute[] = [
       P(-96.93, 19.53), P(-96.13, 19.19),
     ],
   },
+  {
+    id: 'mxr2-1914-convention-move',
+    name: '立憲會議自京師移設阿瓜斯卡連特斯路線（墨西哥城—克雷塔羅—阿瓜斯卡連特斯）',
+    year: 1914,
+    faction: F.reform,
+    kind: 'land',
+    source: '《墨西哥革命史》阿瓜斯卡連特斯會議記述；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-100.39, 20.59), P(-102.30, 21.88),
+    ],
+  },
+  {
+    id: 'mxr2-1917-constitution-return',
+    name: '新憲訂定後還京路線（克雷塔羅—墨西哥城）',
+    year: 1917,
+    faction: F.reform,
+    kind: 'land',
+    source: '《墨西哥合眾國政治憲法》一九一七年頒布文暨革命史通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-100.39, 20.59), P(-99.13, 19.43),
+    ],
+  },
 ]
 
 export const MX_REVOLUTION_PACK: JapanDeepDivePack = {

@@ -153,6 +153,28 @@ const ROUTES: MarchRoute[] = [
       P(2.35, 48.86), P(4.03, 49.26), P(4.83, 45.77),
     ],
   },
+  {
+    id: 'fr2-1598-huguenot',
+    name: '胡格諾代表赴南特領受敕令路線（巴黎—奧爾良—南特，示意）',
+    year: 1598,
+    faction: F.huguenot,
+    kind: 'land',
+    source: '《南特敕令》《敘利回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.35, 48.86), P(1.90, 47.90), P(-1.55, 47.22),
+    ],
+  },
+  {
+    id: 'fr2-1682-north-fort',
+    name: '太陽王巡閱北疆要塞線路線（凡爾賽—里爾，示意）',
+    year: 1682,
+    faction: F.bourbon,
+    kind: 'land',
+    source: '《路易十四時代》《聖西門回憶錄》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.13, 48.80), P(3.06, 50.63),
+    ],
+  },
 ]
 
 export const FR_BOURBON_PACK: JapanDeepDivePack = {

@@ -153,6 +153,28 @@ const ROUTES: MarchRoute[] = [
       P(21.01, 52.23), P(19.94, 50.06),
     ],
   },
+  {
+    id: 'pl2-1683-return',
+    name: '維也納之圍解後聯邦軍自維也納班師北上路線（維也納—克拉科夫—華沙，示意）',
+    year: 1683,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《揚三世・索別斯基戰史與書簡》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(16.37, 48.21), P(19.94, 50.06), P(21.01, 52.23),
+    ],
+  },
+  {
+    id: 'pl2-1795-vilnius',
+    name: '第三次瓜分消息自華沙傳至維爾紐斯路線（華沙—維爾紐斯，示意）',
+    year: 1795,
+    faction: F.partitioners,
+    kind: 'land',
+    source: '《第三次瓜分波蘭條約》《波蘭立陶宛聯邦史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(21.01, 52.23), P(25.28, 54.69),
+    ],
+  },
 ]
 
 export const PL_COMMONWEALTH_PACK: JapanDeepDivePack = {

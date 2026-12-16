@@ -154,6 +154,28 @@ const ROUTES: MarchRoute[] = [
       P(-4.78, 37.89), P(-3.60, 37.17),
     ],
   },
+  {
+    id: 'es1-1492-palos',
+    name: '哥倫布船隊自帕洛斯港啟航出洋航線（示意，海線口徑）',
+    year: 1492,
+    faction: F.castile,
+    kind: 'sea',
+    source: '《西班牙史》《哥倫布航行日記》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-6.89, 37.23), P(-7.80, 36.40),
+    ],
+  },
+  {
+    id: 'es1-1212-almohad',
+    name: '穆瓦希德主力自哥多華北上援救托雷多路線（示意）',
+    year: 1212,
+    faction: F.umayyad,
+    kind: 'land',
+    source: '《征服安達盧斯史》《西班牙史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-4.78, 37.89), P(-4.02, 39.86),
+    ],
+  },
 ]
 
 export const ES_RECONQUISTA_PACK: JapanDeepDivePack = {

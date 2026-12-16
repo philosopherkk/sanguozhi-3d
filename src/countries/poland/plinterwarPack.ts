@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(27.56, 53.90), P(23.66, 52.13),
     ],
   },
+  {
+    id: 'pl3-1920-pursuit',
+    name: '波軍自華沙追擊東進至布格河一線路線（華沙—弗沃達瓦，示意）',
+    year: 1920,
+    faction: F.republic,
+    kind: 'land',
+    source: '《一九二〇年波蘇戰爭作戰檔案》《里加和約》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(21.01, 52.23), P(23.55, 51.55),
+    ],
+  },
+  {
+    id: 'pl3-1944-london',
+    name: '華沙起義消息自華沙傳至倫敦流亡政府路線（華沙—倫敦，示意）',
+    year: 1944,
+    faction: F.republic,
+    kind: 'land',
+    source: '《波蘭地下國與家鄉軍華沙起義檔案》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(21.01, 52.23), P(-0.13, 51.51),
+    ],
+  },
 ]
 
 export const PL_INTERWAR_PACK: JapanDeepDivePack = {

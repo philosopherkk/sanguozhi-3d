@@ -133,6 +133,28 @@ const ROUTES: MarchRoute[] = [
       P(12.39, 43.11), P(13.85, 41.70), P(14.07, 41.25),
     ],
   },
+  {
+    id: 'it3-1861-parliament',
+    name: '王國首屆國會議員自佛羅倫斯赴都靈路線（示意）',
+    year: 1861,
+    faction: F.sardinia,
+    kind: 'land',
+    source: '《阿爾貝托憲法》《義大利王國國會紀要》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(11.25, 43.77), P(7.69, 45.07),
+    ],
+  },
+  {
+    id: 'it3-1870-civitavecchia',
+    name: '法軍護教宗分隊自奇維塔韋基亞登陸赴羅馬路線（示意）',
+    year: 1870,
+    faction: F.papal,
+    kind: 'land',
+    source: '《保障法》《義大利王國陸軍戰史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(11.80, 42.10), P(12.50, 41.90),
+    ],
+  },
 ]
 
 export const IT_RISORGIMENTO_PACK: JapanDeepDivePack = {
