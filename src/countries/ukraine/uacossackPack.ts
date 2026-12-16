@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(32.88, 51.34), P(33.48, 50.74), P(34.55, 49.59),
     ],
   },
+  {
+    id: 'ua2-1654-envoy',
+    name: '哥薩克使團赴莫斯科與條約使者東來佩列亞斯拉夫示意線（莫斯科—圖拉—佩列亞斯拉夫）',
+    year: 1654,
+    faction: F.hetmanate,
+    kind: 'land',
+    source: '《佩列亞斯拉夫協議》《三月條款》；通說整理，非逐字引文。',
+    points: [
+      P(37.62, 55.75), P(37.62, 54.20), P(31.45, 50.06),
+    ],
+  },
+  {
+    id: 'ua2-1648-commonwealth',
+    name: '波蘭—立陶宛聯邦鎮壓軍東南向集結示意線（克拉科夫—盧布林—扎莫希奇）',
+    year: 1648,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《目擊者編年史》《烏克蘭史》；通說整理，非逐字引文。',
+    points: [
+      P(19.94, 50.06), P(22.57, 51.25), P(23.25, 50.72),
+    ],
+  },
 ]
 
 export const UA_COSSACK_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(4.30, 52.07), P(5.12, 52.09), P(5.91, 51.98), P(6.89, 52.22), P(7.63, 51.96),
     ],
   },
+  {
+    id: 'nl1-1579-utrecht',
+    name: '《烏特勒支同盟》簽訂與北方諸省軍事協定走廊（萊頓—海牙—烏特勒支）',
+    year: 1579,
+    faction: F.republic,
+    kind: 'land',
+    source: '《烏特勒支同盟條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.49, 52.16), P(4.30, 52.07), P(5.12, 52.09),
+    ],
+  },
+  {
+    id: 'nl1-1568-spain',
+    name: '西班牙軍北上鎮壓低地諸省之軍事調動示意線（布魯塞爾—安特衛普）',
+    year: 1568,
+    faction: F.spain,
+    kind: 'land',
+    source: '《八十年戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(4.40, 51.22),
+    ],
+  },
 ]
 
 export const NL_REVOLT_PACK: JapanDeepDivePack = {

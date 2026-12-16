@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(25.46, 44.93), P(25.60, 45.65), P(24.15, 45.80), P(23.57, 46.07), P(26.26, 47.65), P(27.59, 47.16),
     ],
   },
+  {
+    id: 'ro2-1475-ottoman-advance',
+    name: '奧斯曼魯米利亞軍自多瑙河北進摩爾達維亞示意線（魯塞—富爾恰尼—瓦斯盧伊）',
+    year: 1475,
+    faction: F.ottoman,
+    kind: 'land',
+    source: '《摩爾達維亞編年史》；通說整理，非逐字引文。',
+    points: [
+      P(25.95, 43.82), P(27.18, 45.70), P(27.73, 46.64),
+    ],
+  },
+  {
+    id: 'ro2-1848-wallachia',
+    name: '一八四八年瓦拉幾亞革命軍北上趨京示意線（坎普隆—普洛耶什蒂—布加勒斯特）',
+    year: 1848,
+    faction: F.principalities,
+    kind: 'land',
+    source: '《伊斯勞茲宣言》；通說整理，非逐字引文。',
+    points: [
+      P(25.05, 45.27), P(26.02, 44.94), P(26.10, 44.43),
+    ],
+  },
 ]
 
 export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {

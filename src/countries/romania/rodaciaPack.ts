@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(21.23, 45.75), P(22.66, 44.63), P(24.67, 45.14), P(25.05, 45.27), P(24.15, 45.80),
     ],
   },
+  {
+    id: 'ro1-106-dacian-deployment',
+    name: '達契亞軍自王城北上邊塞要塞迎擊羅馬軍團示意線（薩爾米澤蓋圖薩—奧拉什蒂）',
+    year: 106,
+    faction: F.dacia,
+    kind: 'land',
+    source: '《羅馬史》；通說整理，非逐字引文。',
+    points: [
+      P(23.31, 45.62), P(23.20, 45.85),
+    ],
+  },
+  {
+    id: 'ro1-271-aurelian-retreat',
+    name: '羅馬大軍自達契亞內陸撤離轉入多瑙河南岸防線示意線（阿普盧姆—薩爾米澤蓋圖薩—德羅貝塔—維丁）',
+    year: 271,
+    faction: F.roman,
+    kind: 'land',
+    source: '《羅馬史概要》；通說整理，非逐字引文。',
+    points: [
+      P(23.57, 46.07), P(23.31, 45.62), P(22.66, 44.63), P(22.87, 43.99),
+    ],
+  },
 ]
 
 export const RO_DACIA_PACK: JapanDeepDivePack = {

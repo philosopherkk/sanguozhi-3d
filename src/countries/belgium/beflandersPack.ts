@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(4.87, 50.47), P(4.70, 50.88), P(4.48, 51.03), P(4.40, 51.22),
     ],
   },
+  {
+    id: 'be1-1425-leuven',
+    name: '魯汶大學創設與布拉邦公國文教統合走廊（布魯塞爾—魯汶）',
+    year: 1425,
+    faction: F.burgundy,
+    kind: 'land',
+    source: '《勃艮第編年史》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(4.70, 50.88),
+    ],
+  },
+  {
+    id: 'be1-1585-reconquest',
+    name: '安特衛普陷戰後西軍收復佛蘭德斯諸城之進程示意線（根特—布魯日—科特賴克）',
+    year: 1585,
+    faction: F.burgundy,
+    kind: 'land',
+    source: '《安特衛普圍城紀事》《八十年戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(3.73, 51.05), P(3.22, 51.21), P(3.26, 50.83),
+    ],
+  },
 ]
 
 export const BE_FLANDERS_PACK: JapanDeepDivePack = {

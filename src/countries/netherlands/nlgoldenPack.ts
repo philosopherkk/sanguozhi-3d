@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(5.30, 51.69), P(5.12, 52.09), P(4.90, 52.37),
     ],
   },
+  {
+    id: 'nl2-1602-charter',
+    name: '荷蘭東印度公司特許狀頒布與聯合商館船隊集結示意線（海牙—阿姆斯特丹）',
+    year: 1602,
+    faction: F.regents,
+    kind: 'land',
+    source: '《荷蘭東印度公司特許狀》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.08), P(4.90, 52.37),
+    ],
+  },
+  {
+    id: 'nl2-1672-leiden',
+    name: '災難年萊頓圍城解圍與輸糧防線示意線（海牙—萊頓）',
+    year: 1672,
+    faction: F.regents,
+    kind: 'land',
+    source: '《荷蘭共和國史》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.08), P(4.49, 52.16),
+    ],
+  },
 ]
 
 export const NL_GOLDEN_PACK: JapanDeepDivePack = {

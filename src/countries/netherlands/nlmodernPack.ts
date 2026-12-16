@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(4.30, 52.07), P(5.12, 52.09), P(5.47, 51.44), P(5.69, 50.85),
     ],
   },
+  {
+    id: 'nl4-1957-rome',
+    name: '荷蘭代表團赴羅馬簽署《羅馬條約》創設歐洲共同市場示意線（海牙—羅馬）',
+    year: 1957,
+    faction: F.eu,
+    kind: 'land',
+    source: '《羅馬條約》《比荷盧備忘錄》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.07), P(12.48, 41.89),
+    ],
+  },
+  {
+    id: 'nl4-1992-ratification',
+    name: '《馬斯垂克條約》條約生效前的批准程序與政治總動員示意線（馬斯垂克—阿姆斯特丹—海牙）',
+    year: 1992,
+    faction: F.eu,
+    kind: 'land',
+    source: '《馬斯垂克條約》《荷蘭戰後政治史》；通說整理，非逐字引文。',
+    points: [
+      P(5.68, 50.85), P(4.90, 52.37), P(4.30, 52.07),
+    ],
+  },
 ]
 
 export const NL_MODERN_PACK: JapanDeepDivePack = {

@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(30.52, 50.45), P(34.55, 49.59), P(36.23, 49.99), P(35.05, 48.46), P(37.80, 48.02),
     ],
   },
+  {
+    id: 'ua4-1991-independence',
+    name: '一九九一年獨立公投結果整合與政權轉移示意線（基輔—文尼察—伊萬諾—弗蘭科夫斯克）',
+    year: 1991,
+    faction: F.centrist,
+    kind: 'land',
+    source: '《烏克蘭獨立宣言法案》《別洛韋日協議》；通說整理，非逐字引文。',
+    points: [
+      P(30.52, 50.45), P(28.47, 49.23), P(24.71, 48.92),
+    ],
+  },
+  {
+    id: 'ua4-2014-crimea',
+    name: '二〇一四年克里米亞現狀改變與兵力部署示意線（塞瓦斯托波爾—辛菲羅波爾）',
+    year: 2014,
+    faction: F.proru,
+    kind: 'land',
+    source: '《烏克蘭史》；通說整理，非逐字引文。',
+    points: [
+      P(33.52, 44.60), P(34.10, 44.95),
+    ],
+  },
 ]
 
 export const UA_MODERN_PACK: JapanDeepDivePack = {

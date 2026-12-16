@@ -111,6 +111,28 @@ const ROUTES: MarchRoute[] = [
       P(30.06, 51.40), P(30.52, 50.45), P(28.66, 50.25), P(28.47, 49.23),
     ],
   },
+  {
+    id: 'ua3-1918-red-army',
+    name: '紅軍自東烏克蘭進圖基輔示意線（哈爾科夫—波爾塔瓦—基輔）',
+    year: 1918,
+    faction: F.soviet,
+    kind: 'land',
+    source: '《烏克蘭史》；通說整理，非逐字引文。',
+    points: [
+      P(36.23, 49.99), P(34.55, 49.59), P(30.52, 50.45),
+    ],
+  },
+  {
+    id: 'ua3-1933-grain',
+    name: '一九三三年強制徵糧與封村執行之主要產糧區示意線（敖德薩—文尼察—切爾卡瑟—第聶伯羅）',
+    year: 1933,
+    faction: F.soviet,
+    kind: 'land',
+    source: '《烏克蘭大饑荒檔案彙編》；通說整理，非逐字引文。',
+    points: [
+      P(30.73, 46.48), P(28.47, 49.23), P(32.06, 49.44), P(35.05, 48.46),
+    ],
+  },
 ]
 
 export const UA_SOVIET_PACK: JapanDeepDivePack = {
