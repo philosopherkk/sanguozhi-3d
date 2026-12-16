@@ -270,7 +270,7 @@ const COUNTRY_WIKI_URL: Record<
   ukraine: 'https://zh.wikipedia.org/wiki/烏克蘭歷史',
   romania: 'https://zh.wikipedia.org/wiki/羅馬尼亞歷史',
   netherlands: 'https://zh.wikipedia.org/wiki/荷蘭歷史',
-  belgium: 'https://zh.wikipedia.org/wiki/比利時歷史',
+  belgium: 'https://zh.wikipedia.org/wiki/比利時',
 }
 
 const COUNTRY_TERRITORY_NOTE_ZH =
