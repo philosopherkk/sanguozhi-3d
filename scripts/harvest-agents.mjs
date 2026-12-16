@@ -622,7 +622,7 @@ function endpointAllowed(base) {
   return !/11434|ollama/i.test(s)
 }
 
-/** 模型鎖登記的型號短名（strata/qwen4-35b-a3b → qwen4-35b-a3b）；讀不到回 null */
+/** 模型鎖登記的型號短名（strata/qwen4-35b-a3b-gsq-rco-q4_k_s → qwen4-35b-a3b-gsq-rco-q4_k_s）；讀不到回 null */
 function modelIdFromLock(lock) {
   const m = String((lock || {}).model || '')
   if (!m) return null
@@ -663,7 +663,7 @@ async function probeModel() {
     return { ok: null, note: `讀不到 ${file}` }
   }
   const st = ((cfg.providers || {}).strata || {}).settings || {}
-  const base = st.baseURL || 'http://127.0.0.1:47831/v1'
+  const base = st.baseURL || 'http://127.0.0.1:8080/v1'
   if (!endpointAllowed(base)) return { ok: false, note: `模型鎖拒絕非 strata 端點（${base}）` }
   try {
     const res = await fetch(`${base.replace(/\/$/, '')}/models`, {
@@ -1251,21 +1251,22 @@ function selftest() {
   // 模型鎖型號核對：probeModel 由鎖讀型號（2026-12-06 前寫死 'unsloth'，換 qwen4 後補跑永久誤判）
   ok(
     '模型鎖型號：短名抽取',
-    modelIdFromLock({ model: 'strata/qwen4-35b-a3b' }) === 'qwen4-35b-a3b' &&
-      modelIdFromLock({ model: 'qwen4-35b-a3b' }) === 'qwen4-35b-a3b' &&
+    modelIdFromLock({ model: 'strata/qwen4-35b-a3b-gsq-rco-q4_k_s' }) === 'qwen4-35b-a3b-gsq-rco-q4_k_s' &&
+      modelIdFromLock({ model: 'qwen4-35b-a3b-gsq-rco-q4_k_s' }) === 'qwen4-35b-a3b-gsq-rco-q4_k_s' &&
       modelIdFromLock({}) === null &&
       modelIdFromLock(null) === null,
-    [modelIdFromLock({ model: 'strata/qwen4-35b-a3b' }), modelIdFromLock(null)]
+    [modelIdFromLock({ model: 'strata/qwen4-35b-a3b-gsq-rco-q4_k_s' }), modelIdFromLock(null)]
   )
   ok(
     '模型鎖型號：端點清單核對（含退役模型反向牙）',
-    servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b') === true &&
-      servesLockedModel(['unsloth-ud-iq4_xs-v31'], 'qwen4-35b-a3b') === false &&
-      servesLockedModel([], 'qwen4-35b-a3b') === false &&
+    servesLockedModel(['qwen4-35b-a3b-gsq-rco-q4_k_s'], 'qwen4-35b-a3b-gsq-rco-q4_k_s') === true &&
+      servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b-gsq-rco-q4_k_s') === false &&
+      servesLockedModel(['unsloth-ud-iq4_xs-v31'], 'qwen4-35b-a3b-gsq-rco-q4_k_s') === false &&
+      servesLockedModel([], 'qwen4-35b-a3b-gsq-rco-q4_k_s') === false &&
       servesLockedModel(['x'], null) === false,
     [
-      servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b'),
-      servesLockedModel(['unsloth-ud-iq4_xs-v31'], 'qwen4-35b-a3b'),
+      servesLockedModel(['qwen4-35b-a3b-gsq-rco-q4_k_s'], 'qwen4-35b-a3b-gsq-rco-q4_k_s'),
+      servesLockedModel(['qwen4-35b-a3b-ud-q4_k_xl'], 'qwen4-35b-a3b-gsq-rco-q4_k_s'),
     ]
   )
   const at = (iso) => new Date(iso).getTime()

@@ -1,7 +1,7 @@
 # 排程 Agent 規章（2026-11-11 立，OpenCode 原生排程）
 
 > 本檔為五支排程 agent 的共同鐵律。各 agent 每輪開工前必讀本檔與 `AGENTS.md`。
-> 執行環境：OpenCode 背景服務（桌面 app），本機模型 `strata/unsloth-ud-iq4_xs-v31`。
+> 執行環境：OpenCode 背景服務（桌面 app），本機模型 `strata/qwen4-35b-a3b-gsq-rco-q4_k_s`。
 > 併發上限：**任何時刻最多一支** agent 執行（本機模型一次只載一個；由 `scripts/agent-run.sh` 互斥鎖把關）。
 > 每支 agent 的逐步手冊在 `docs/agents/`（README.md 加各自的 `<key>.md`），排程提示只負責開工 bootstrap。
 
@@ -23,18 +23,18 @@
 
 ## 0.5 模型鐵律（與真確性同級）
 
-**本專案所有排程 agent 只准由本機模型 `strata/unsloth-ud-iq4_xs-v31`（Unsloth UD IQ4 XS v31）執行。**
+**本專案所有排程 agent 只准由本機模型 `strata/qwen4-35b-a3b-gsq-rco-q4_k_s` 執行。**
 不得改用、回退或借用任何雲端模型（poe／xai／openai／anthropic 等一律禁止）。理由：內容查證屬本機
 資料，且本機模型可 24 小時輪值。
 
 機制（已生效，實測過）：
 - 每個排程 worktree 根目錄有 `.opencode/opencode.json`（已列入 `.gitignore`，各 worktree 一份），內容為
   1. `model` 與 `agents.build/plan/general/explore/title/summary/compaction` 全部 pin 在
-     `strata/unsloth-ud-iq4_xs-v31`；**尤其 `explore`／`general` 等 subagent 與 `title`／`summary`／
+     `strata/qwen4-35b-a3b-gsq-rco-q4_k_s`；**尤其 `explore`／`general` 等 subagent 與 `title`／`summary`／
      `compaction` 等輔助 agent 不會自動繼承工作階段的模型**，未 pin 就會偷偷用雲端模型（實測過會漏）。
   2. `policies`：先 `provider.use * deny`，再 `provider.use strata allow`——其他 provider 從目錄中消失，
      選了會直接報 `Model unavailable`，不是提示而是硬擋。
-- 排程工作階段（session）本身亦已存 `model=strata/unsloth-ud-iq4_xs-v31`。
+- 排程工作階段（session）本身亦已存 `model=strata/qwen4-35b-a3b-gsq-rco-q4_k_s`。
 - 該鎖定檔由 **root 擁有、444、並設 `schg`（系統不可變旗標）**：連檔案擁有者都無法修改或刪除
   （`chmod`／`rm`／`git clean` 對它會報 `Operation not permitted`）。有一支 root LaunchDaemon
   （`com.historyfirst.model-watchdog`，每 15 分鐘）負責驗證內容、把被改動的排程與會話模型改回來，

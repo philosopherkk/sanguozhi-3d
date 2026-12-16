@@ -24,9 +24,7 @@ import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const REG = '/Library/Application Support/historyfirst/schedule-registry.json'
-const FALLBACK = join(
-  homedir(), 'Documents', 'my-project', '.agent-runtime', 'v2', 'schedule-registry.json',
-)
+const FALLBACK = join(homedir(), '.agent-runtime', 'v2', 'schedule-registry.json')
 
 // 同 scripts/agent-run.sh 讀同一份鎖、同一套活性規則；改一邊就要改另一邊。
 const LOCK = process.env.HF_AGENT_LOCK || join(homedir(), '.historyfirst-agent.lock')

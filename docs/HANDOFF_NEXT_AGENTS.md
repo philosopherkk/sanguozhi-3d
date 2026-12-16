@@ -54,7 +54,7 @@
 ## 三、本機代理運作鐵律與環境護欄
 
 1. **模型鎖與單線互斥**：
-   - 工作區內本機模型鎖定為 `strata/unsloth-ud-iq4_xs-v31`，開工必驗 `node scripts/agent-model-check.mjs`；**絕不**在代理工作區改用雲端模型。
+   - 工作區內本機模型鎖定為 `strata/qwen4-35b-a3b-gsq-rco-q4_k_s`，開工必驗 `node scripts/agent-model-check.mjs`；**絕不**在代理工作區改用雲端模型。
    - 互斥鎖 `$HOME/.historyfirst-agent.lock`（`scripts/agent-run.sh`）由 `historyfirst` 四軌與 `WW2` 共用，任何時刻最多僅有一支跑動。
 2. **只本地 commit、每日 08:00 統一推送一次**：
    - 四支代理只在本機 `agent/<key>` commit，**絕不執行 `git push`**（已更新 `QUICK.md`、`hf-gate-commit`、`v2/prompts/common.txt`；`vercel.json` 已封鎖 `agent/*` 與 `harvest/*` 自動預覽建置）。

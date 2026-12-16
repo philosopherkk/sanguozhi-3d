@@ -271,12 +271,27 @@ function endpointAllowed(base) {
   return !/11434|ollama/i.test(s)
 }
 
+function lockedModelId() {
+  for (const p of [
+    '/Library/Application Support/historyfirst/model-lock.json',
+    join(homedir(), '.agent-runtime/v2/model-lock.json'),
+  ]) {
+    try {
+      const m = String(JSON.parse(readFileSync(p, 'utf8')).model || '')
+      if (m) return m.includes('/') ? m.slice(m.lastIndexOf('/') + 1) : m
+    } catch {
+      /* try next */
+    }
+  }
+  return 'qwen4-35b-a3b-gsq-rco-q4_k_s'
+}
+
 async function probeModel() {
   const file = process.env.HF_OPENCODE_CONFIG || join(homedir(), '.config/opencode/opencode.json')
   try {
     const cfg = JSON.parse(readFileSync(file, 'utf8'))
     const st = ((cfg.providers || {}).strata || {}).settings || {}
-    const base = (st.baseURL || 'http://127.0.0.1:47831/v1').replace(/\/$/, '')
+    const base = (st.baseURL || 'http://127.0.0.1:8080/v1').replace(/\/$/, '')
     if (!endpointAllowed(base)) return false
     const res = await fetch(`${base}/models`, {
       headers: { Authorization: `Bearer ${st.apiKey || ''}` },
@@ -284,7 +299,8 @@ async function probeModel() {
     })
     if (!res.ok) return false
     const body = await res.json()
-    return (body.data || []).some((m) => String(m.id || '').includes('unsloth'))
+    const want = lockedModelId()
+    return (body.data || []).some((m) => String(m.id || '').includes(want))
   } catch {
     return false
   }
