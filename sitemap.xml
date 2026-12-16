@@ -135,6 +135,38 @@
   <url><loc>https://historyfirst.vercel.app/era/berevolution/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/beworldwars/</loc></url>
   <url><loc>https://historyfirst.vercel.app/era/bemodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uscolonial/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/uscivilwar/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/usworldwars/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/usmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/cacolonial/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/caconfed/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/caworldwars/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/camodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mxmesoamerica/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mxnewspain/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mxrevolution/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/mxmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/brcolonial/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/brempire/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/brrepublic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/brmodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/cocolonial/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/cograncolombia/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/corepublic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/comodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/arindependence/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/arbuilding/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/arperon/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/armodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/peinca/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/peviceroyalty/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/perepublic/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/pemodern/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/vecolonial/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/vebolivar/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/veoil/</loc></url>
+  <url><loc>https://historyfirst.vercel.app/era/vemodern/</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xia</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=shang</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=china&amp;e=xizhou</loc></url>
@@ -268,4 +300,36 @@
   <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=berevolution</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=beworldwars</loc></url>
   <url><loc>https://historyfirst.vercel.app/?c=belgium&amp;e=bemodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=usa&amp;e=uscolonial</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=usa&amp;e=uscivilwar</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=usa&amp;e=usworldwars</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=usa&amp;e=usmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=canada&amp;e=cacolonial</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=canada&amp;e=caconfed</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=canada&amp;e=caworldwars</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=canada&amp;e=camodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mexico&amp;e=mxmesoamerica</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mexico&amp;e=mxnewspain</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mexico&amp;e=mxrevolution</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=mexico&amp;e=mxmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=brazil&amp;e=brcolonial</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=brazil&amp;e=brempire</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=brazil&amp;e=brrepublic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=brazil&amp;e=brmodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=colombia&amp;e=cocolonial</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=colombia&amp;e=cograncolombia</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=colombia&amp;e=corepublic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=colombia&amp;e=comodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=argentina&amp;e=arindependence</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=argentina&amp;e=arbuilding</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=argentina&amp;e=arperon</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=argentina&amp;e=armodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=peru&amp;e=peinca</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=peru&amp;e=peviceroyalty</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=peru&amp;e=perepublic</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=peru&amp;e=pemodern</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=venezuela&amp;e=vecolonial</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=venezuela&amp;e=vebolivar</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=venezuela&amp;e=veoil</loc></url>
+  <url><loc>https://historyfirst.vercel.app/?c=venezuela&amp;e=vemodern</loc></url>
 </urlset>
