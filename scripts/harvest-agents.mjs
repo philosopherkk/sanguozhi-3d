@@ -299,6 +299,28 @@ function releaseLock() {
   if (cur && cur.key === LOCK_KEY && Math.round(cur.at) === lockAt) rmSync(lockPath(), { force: true })
   lockAt = null
 }
+const HARVEST_PENDING_PATH = process.env.HF_HARVEST_PENDING || join(homedir(), '.historyfirst-harvest-pending.json')
+let harvestPendingOwned = false
+/** 寫入「等雲端 CI 期間暫停派工嘅本次收割軌道」旗標，等 unified-relay 可即刻改派其餘軌道食滿本機 GPU。 */
+function writeHarvestPending(prNum, trackKeys, file = HARVEST_PENDING_PATH, nowMs = Date.now()) {
+  const cleanKeys = [...new Set((trackKeys || []).map((k) => String(k || '').trim()).filter(Boolean))]
+  if (!cleanKeys.length) return false
+  writeFileSync(file, JSON.stringify({ pr: String(prNum || ''), keys: cleanKeys, atMs: nowMs, pid: process.pid }) + '\n')
+  if (file === HARVEST_PENDING_PATH) {
+    harvestPendingOwned = true
+    process.on('exit', clearHarvestPending)
+  }
+  return true
+}
+function clearHarvestPending(file = HARVEST_PENDING_PATH) {
+  if (file === HARVEST_PENDING_PATH && !harvestPendingOwned) return
+  try {
+    rmSync(file, { force: true })
+  } catch {
+    /* ignore */
+  }
+  if (file === HARVEST_PENDING_PATH) harvestPendingOwned = false
+}
 /** 取得鎖；他人持有時依 --wait 決定放棄或等待（等待超時 exit 6，與 agent-run.sh 的 WAIT 同碼） */
 function acquireLock(mode) {
   const deadline = Date.now() + WAIT_MIN * 60000
@@ -1557,6 +1579,15 @@ function selftest() {
     const r4 = mergePlanCheckboxes(headPlan, proseDiff)
     ok('計畫勾選合併：含非勾選文字改動時保守拒絕', !r4.ok, r4)
   }
+  // 12-16 CI 等候期間放鎖＋暫標本次收割軌道自檢
+  {
+    const tmpPending = join(tmpdir(), `harvest-pending-selftest-${process.pid}.json`)
+    const wrote = writeHarvestPending('999', ['march', 'march'], tmpPending, 1_700_000_000_000)
+    const parsed = wrote ? JSON.parse(readFileSync(tmpPending, 'utf8')) : null
+    ok('harvest-pending：寫入去重軌道與時間戳', wrote && parsed?.pr === '999' && parsed?.keys?.length === 1 && parsed.keys[0] === 'march', parsed)
+    clearHarvestPending(tmpPending)
+    ok('harvest-pending：清理後檔案移除', !existsSync(tmpPending))
+  }
   console.log(bad ? `✗ selftest 失敗 ${bad} 項` : 'selftest 全過')
   return bad === 0
 }
@@ -1907,7 +1938,8 @@ function rebuildAll(list) {
     const r = rebuildOne(k, mainTree)
     ;(r.ok ? done : skipped).push(r)
   }
-  const wts = list.map(wtOf).filter(existsSync)
+  // 絕不觸碰正在持鎖跑本機模型的工作區（連 git worktree repair 都略過）
+  const wts = list.filter((k) => !holder || holder.key !== k).map(wtOf).filter(existsSync)
   if (wts.length) console.log(sh(['worktree', 'repair', ...wts]) || '工作區指針正常')
   for (const r of done) console.log(`  ✓ ${r.why}`)
   for (const r of skipped) console.log(`  ⚠ ${branchOf(r.k)}：${r.why}`)
@@ -2042,8 +2074,14 @@ function landPullRequest(num, { alreadyCheckedCi = false } = {}) {
     if (!keysOfBody(info.body).length) die(`PR #${num} 內文沒有「收割分支：」一行，不敢重建 agent/*`)
     if (!alreadyCheckedCi && shouldPollCiBeforeLand(info.state, NO_WAIT_CI)) {
       const headShort = (info.headRefOid || '').slice(0, 8)
-      console.log(`\n併入 PR #${num}（head ${headShort || '未知'}）前先輪詢 head check-runs`)
-      if (!waitForCi(num)) process.exit(4)
+      const pendingKeys = keysOfBody(info.body)
+      writeHarvestPending(num, pendingKeys)
+      releaseLock()
+      console.log(`\n併入 PR #${num}（head ${headShort || '未知'}）前先輪詢 head check-runs（已釋放 GPU 鎖，僅暫標 ${pendingKeys.join('、')} 等待 CI）`)
+      if (!waitForCi(num)) {
+        clearHarvestPending()
+        process.exit(4)
+      }
     }
     console.log(`\n併入 PR #${num}（rebase）`)
     let mergeOut = ''
@@ -2066,6 +2104,7 @@ function landPullRequest(num, { alreadyCheckedCi = false } = {}) {
   // 逐行包含證明，未就緒的軌道只跳過列原因，多核對安全。
   const listed = keysOfBody(info.body)
   const { done } = rebuildAll([...new Set([...listed, ...keys])])
+  clearHarvestPending()
   // PR 已併入，收割分支就可以刪：被跳過的分支要留的是它自己的 agent/*，不是 harvest 分支
   if (done.length) {
     try {
@@ -2077,7 +2116,7 @@ function landPullRequest(num, { alreadyCheckedCi = false } = {}) {
 }
 
 if (LAND) {
-  acquireLock('--land')
+  // --land 等 CI 期間不需霸佔 GPU 鎖；rebuildAll 內部會逐軌檢查 lockHolder()，絕不碰正在跑的工作區。
   landPullRequest(LAND)
   process.exit(0)
 }
@@ -2230,8 +2269,15 @@ if (existing.length > 0) {
 if (!AND_LAND) {
   console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
   console.log('⚠ 本進程一退出就放手，到 --land 之間排程可能插隊開工；一次做完請加 --and-land')
-} else if (waitForCi(num)) {
-  landPullRequest(num, { alreadyCheckedCi: true })
 } else {
-  process.exit(4)
+  const pendingKeys = merged.map((r) => r.key)
+  writeHarvestPending(num, pendingKeys)
+  releaseLock()
+  console.log(`\n已釋放 GPU 鎖（改由雲端跑 CI；僅暫停本次收割軌道 ${pendingKeys.join('、')} 避免分叉，其餘軌道可立即跑本機 Qwen4）。`)
+  if (waitForCi(num)) {
+    landPullRequest(num, { alreadyCheckedCi: true })
+  } else {
+    clearHarvestPending()
+    process.exit(4)
+  }
 }
