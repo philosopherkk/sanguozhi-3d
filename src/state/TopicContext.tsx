@@ -518,7 +518,7 @@ export const UKRAINE_ERA_SLOTS: EraSlotMeta<UkraineEraSlot>[] = [
 
 /** 羅馬尼亞四期：年界與 src/countries/romania/*Pack.ts 的 yearMin／yearMax 一致。 */
 export const ROMANIA_ERA_SLOTS: EraSlotMeta<RomaniaEraSlot>[] = [
-  { id: 'rodacia', label: '達契亞與羅馬行省', range: '106–1330' },
+  { id: 'rodacia', label: '達契亞與羅馬行省', range: '101–1330' },
   { id: 'roprincipalities', label: '瓦拉幾亞與摩爾達維亞公國', range: '1330–1859' },
   { id: 'rokingdom', label: '統一獨立與羅馬尼亞王國', range: '1859–1947' },
   { id: 'romodern', label: '戰後體制與現代羅馬尼亞', range: '1947–2007' },
