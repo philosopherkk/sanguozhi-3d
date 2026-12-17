@@ -161,7 +161,7 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
   id: 'rumodern',
   title: '俄羅斯 · 蘇聯解體與現代俄羅斯',
   tag: '憲政危機 · 金融風暴 · 聯邦集權',
-  footer: '色塊為其時克里姆林宮行政中樞、議會與地方自治主體及能源財團區域影響之示意，非現代行政區界。自憲政立制至能源榮景，現代俄羅斯完成由轉軌失序向中央集權的劇烈轉向。',
+  footer: '色塊為其時克里姆林宮聯邦行政中樞之示意：俄羅斯維持統一主權，憲政危機與金融危機並未造成歐俄疆域分裂，色塊非現代行政區界。自憲政立制至能源榮景，現代俄羅斯完成由轉軌失序向中央集權的劇烈轉向。',
   yearMin: 1991,
   yearMax: 2008,
   initialYear: 2000,
@@ -179,8 +179,8 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1993, 1998, 2000],
   territoryByYear: {
-    [1993]: { ru_northwest: F.kremlin, ru_moscow: F.kremlin, ru_south: F.parliament, ru_volga_ural: F.parliament },
-    [1998]: { ru_northwest: F.oligarch, ru_moscow: F.oligarch, ru_south: F.parliament, ru_volga_ural: F.parliament },
+    [1993]: { ru_northwest: F.kremlin, ru_moscow: F.kremlin, ru_south: F.kremlin, ru_volga_ural: F.kremlin },
+    [1998]: { ru_northwest: F.kremlin, ru_moscow: F.kremlin, ru_south: F.kremlin, ru_volga_ural: F.kremlin },
     [2000]: { ru_northwest: F.kremlin, ru_moscow: F.kremlin, ru_south: F.kremlin, ru_volga_ural: F.kremlin },
   } as Record<number, Record<string, string>>,
   places: [
@@ -304,8 +304,8 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1993]: '西北與莫斯科作克里姆林宮總統府之色，南部農業帶與伏爾加自治共和國作議會與地方主體之色，示意憲政危機與新憲公投時雙都親改革民意與南方、伏爾加自治訴求分庭抗禮之格局。所本為《一九九三年俄羅斯聯邦憲法》；通說整理，非逐字引文。',
-    [1998]: '西北與莫斯科作金融財團與技術官僚重災核心之色，南部與伏爾加烏拉爾作議會反對派與地方州區之色，示意八月盧布違約重創雙都金融圈並迫使中央向議會妥協組閣之情勢。所本為《一九九八年八月十七日俄羅斯政府與央行聯合聲明》；通說整理，非逐字引文。',
+    [1993]: '歐俄四大區域一律作克里姆林宮聯邦行政之色，示意俄羅斯維持統一主權：一九九三年憲政危機與新憲公投屬全國性憲政衝突，雙都對立與地方訴求並未造成歐俄疆域分裂。所本為《一九九三年俄羅斯聯邦憲法》；通說整理，非逐字引文。',
+    [1998]: '歐俄四大區域一律作克里姆林宮聯邦行政之色，示意俄羅斯維持統一主權：八月盧布違約為全國性金融危機，中央與議會之妥協組閣屬政壇變局而非疆域分裂。所本為《一九九八年八月十七日俄羅斯政府與央行聯合聲明》；通說整理，非逐字引文。',
     [2000]: '歐俄四大區域全面歸入克里姆林宮聯邦行政之色，示意普丁就任總統後設立七大聯邦管區、統一地方憲法並收束寡頭干政，重塑中央權力垂直統轄之格局。所本為《二〇〇〇年第八四九號總統令》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九九三年憲政危機與新憲法、一九九八年俄羅斯金融危機、二〇〇〇年普丁就任總統與聯邦集權，讀者可沿時間軸切換閱覽。',

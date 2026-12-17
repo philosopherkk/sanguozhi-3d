@@ -90,6 +90,17 @@ const READINGS: Record<string, EraReading> = {
 
 const ROUTES: MarchRoute[] = [
   {
+    id: 've2-1811-congreso',
+    name: '庫馬納代表前往加拉加斯與會國民議會路線',
+    year: 1811,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《委內瑞拉獨立戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(-64.17, 10.46), P(-65.20, 10.35), P(-66.10, 10.45), P(-66.90, 10.48),
+    ],
+  },
+  {
     id: 've2-1819-angostura',
     name: '玻利瓦爾自安哥斯圖拉沿奧里諾科草原西進阿普雷會師路線',
     year: 1819,
@@ -109,6 +120,17 @@ const ROUTES: MarchRoute[] = [
     source: '《玻利瓦爾致哥倫比亞國會戰報》《委內瑞拉獨立戰爭史》；通說整理，非逐字引文。',
     points: [
       P(-70.21, 8.62), P(-69.74, 9.04), P(-68.59, 9.66), P(-68.16, 10.00), P(-68.01, 10.16), P(-67.59, 10.24), P(-66.90, 10.38),
+    ],
+  },
+  {
+    id: 've2-1821-cabello-retreat',
+    name: '王室軍自卡拉沃沃戰場退守沿海要塞卡貝略港路線',
+    year: 1821,
+    faction: F.royalist,
+    kind: 'land',
+    source: '《玻利瓦爾致哥倫比亞國會戰報》《委內瑞拉獨立戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(-68.17, 10.00), P(-68.12, 10.22), P(-68.02, 10.47),
     ],
   },
 ]

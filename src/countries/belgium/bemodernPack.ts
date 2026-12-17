@@ -139,7 +139,7 @@ export const BE_MODERN_PACK: JapanDeepDivePack = {
   id: 'bemodern',
   title: '比利時 · 聯邦轉型與歐盟中樞',
   tag: '布魯塞爾世博 · 語區憲改 · 聯邦王國',
-  footer: '色塊為其時聯邦中央與荷語法蘭德斯、法語瓦隆分權架構之示意，非單純行政邊界。自一九五八年至二〇〇五年，比利時在成為歐洲政治中樞之同時，以和平修憲完成聯邦轉型。',
+  footer: '色塊為比利時聯邦中央與歐洲機構樞紐之示意：比利時為統一之主權王國，語區修憲屬聯邦王國內部和平分權，並非疆域分裂，色塊亦非單純行政邊界。自一九五八年至二〇〇五年，比利時在成為歐洲政治中樞之同時，以和平修憲完成聯邦轉型。',
   yearMin: 1958,
   yearMax: 2005,
   initialYear: 1993,
@@ -158,8 +158,8 @@ export const BE_MODERN_PACK: JapanDeepDivePack = {
   keyYears: [1958, 1970, 1993],
   territoryByYear: {
     [1958]: { be_flanders_west: F.federal, be_brabant: F.federal, be_hainaut: F.federal, be_liege_ardennes: F.federal },
-    [1970]: { be_flanders_west: F.flanders, be_brabant: F.federal, be_hainaut: F.wallonia, be_liege_ardennes: F.wallonia },
-    [1993]: { be_flanders_west: F.flanders, be_brabant: F.federal, be_hainaut: F.wallonia, be_liege_ardennes: F.wallonia },
+    [1970]: { be_flanders_west: F.federal, be_brabant: F.federal, be_hainaut: F.federal, be_liege_ardennes: F.federal },
+    [1993]: { be_flanders_west: F.federal, be_brabant: F.federal, be_hainaut: F.federal, be_liege_ardennes: F.federal },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '布魯塞爾（聯邦首都與歐盟中樞）', x: PX(4.35, 50.85), y: PY(4.35, 50.85) },
@@ -283,8 +283,8 @@ export const BE_MODERN_PACK: JapanDeepDivePack = {
   },
   shadeNotes: {
     [1958]: '全境四區皆作聯邦中央與歐洲機構樞紐之色，示意一九五八年世博會與歐共體進駐時期比利時仍屬單一制王國並以布魯塞爾為對外窗口。所本為《一九五八年布魯塞爾世界博覽會官方紀念誌》；通說整理，非逐字引文。',
-    [1970]: '西東法蘭德斯作荷語法蘭德斯之色，布魯塞爾與布拉邦作聯邦中央與雙語樞紐之色，埃諾與列日阿登作法語瓦隆與德語社群之色，示意首次國家改革確立語言分區與文化自治格局。所本為《一九七〇年比利時憲法修正案》；通說整理，非逐字引文。',
-    [1993]: '北、中、南分作弗拉芒、聯邦首都樞紐與瓦隆大區之色，示意第四次國家改革正式完成聯邦轉型並以大區與社群平行共治（實際布拉邦分屬荷語、法語及雙語首都三塊，此處作區域示意）。所本為《一九九四年比利時協調憲法》；通說整理，非逐字引文。',
+    [1970]: '全境四區一律作聯邦中央之色，示意比利時維持統一王國主權：首次國家改革所立四大語區與文化社群屬憲政內部和平分權，並非疆域分裂。所本為《一九七〇年比利時憲法修正案》；通說整理，非逐字引文。',
+    [1993]: '全境四區一律作聯邦中央之色，示意比利時維持統一王國主權：第四次國家改革完成聯邦轉型，大區與社群平行共治屬統一聯邦王國內部之分權，並非疆域割據。所本為《一九九四年比利時協調憲法》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九五八年布魯塞爾世博與歐共體進駐、一九七〇年首次憲政語區改革、一九九三年聯邦化修憲，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],

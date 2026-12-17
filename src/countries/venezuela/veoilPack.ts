@@ -135,9 +135,9 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1830, 1922, 1945],
   territoryByYear: {
-    [1830]: { ve_west: F.oligarchy, ve_central: F.oligarchy, ve_llanos: F.caudillo, ve_guayana: F.caudillo },
+    [1830]: { ve_west: F.oligarchy, ve_central: F.oligarchy, ve_llanos: F.oligarchy, ve_guayana: F.oligarchy },
     [1922]: { ve_west: F.caudillo, ve_central: F.caudillo, ve_llanos: F.caudillo, ve_guayana: F.caudillo },
-    [1945]: { ve_west: F.reform, ve_central: F.reform, ve_llanos: F.reform, ve_guayana: F.caudillo },
+    [1945]: { ve_west: F.reform, ve_central: F.reform, ve_llanos: F.reform, ve_guayana: F.reform },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '加拉加斯（聯邦首都）', x: PX(-66.90, 10.48), y: PY(-66.90, 10.48) },
@@ -260,9 +260,9 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1830]: '西部與中央海岸作保守派莊園主之色，奧里諾科草原與圭亞那作考迪羅武裝勢力之色，示意獨立建國初期加拉加斯商紳與內陸軍將共治之局面。所本為《一八三〇年委內瑞拉憲法》；通說整理，非逐字引文。',
+    [1830]: '全國四區一律作保守派莊園主之色，示意委內瑞拉一八三〇年建國後維持統一主權：加拉加斯商紳與內陸軍將共治屬建國初期之政治格局，並非疆域分裂。所本為《一八三〇年委內瑞拉憲法》；通說整理，非逐字引文。',
     [1922]: '全境四區皆作安第斯軍政集團之色，示意戈麥斯憑藉馬拉開波石油財賦與現代化國軍消滅地方割據，實現史無前例之中央威權統一。所本為《委內瑞拉石油史》；通說整理，非逐字引文。',
-    [1945]: '西部油區、中央都會與東部草原皆作民主行動黨改革陣營之色，圭亞那邊區仍作軍政影響之色，示意十月政變後全民普選與群眾政黨席捲全國。所本為《一九四七年委內瑞拉憲法》；通說整理，非逐字引文。',
+    [1945]: '全國四區一律作民主行動黨改革陣營之色，示意委內瑞拉維持統一主權：一九四五年十月政變促成普及選舉與群眾政黨崛起，屬全國性政治變局，圭亞那邊區亦隸屬中央政權，並非另有政權。所本為《一九四七年委內瑞拉憲法》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一八三〇年派斯建國、一九二二年馬拉開波湖油井噴發、一九四五年十月政變與普及選舉，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],

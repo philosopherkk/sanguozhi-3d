@@ -480,7 +480,7 @@ export const IR_MODERN_PACK: JapanDeepDivePack = {
   keyYears: [1925, 1951, 1979],
   territoryByYear: {
     [1925]: { ir_northwest: F.pahlavi, ir_fars: F.pahlavi, ir_khorasan: F.pahlavi, ir_central: F.pahlavi },
-    [1951]: { ir_northwest: F.pahlavi, ir_fars: F.national_front, ir_khorasan: F.pahlavi, ir_central: F.national_front },
+    [1951]: { ir_northwest: F.national_front, ir_fars: F.national_front, ir_khorasan: F.national_front, ir_central: F.national_front },
     [1979]: { ir_northwest: F.islamic_republic, ir_fars: F.islamic_republic, ir_khorasan: F.islamic_republic, ir_central: F.islamic_republic },
   } as Record<number, Record<string, string>>,
   places: [
@@ -831,7 +831,7 @@ export const IR_MODERN_PACK: JapanDeepDivePack = {
 
   shadeNotes: {
     [1925]: '四域皆著巴列維王朝色，示意禮薩汗在稱王前已先後平定吉蘭、呼羅珊與胡齊斯坦地方勢力，使全國重新統一於德黑蘭中央軍政之下。所本為《伊朗議會會議錄》《現代伊朗史》；通說整理，非逐字引文。',
-    [1951]: '中部高原與西南法爾斯（含胡齊斯坦油田）著民族陣線色、西北與呼羅珊暫著巴列維王朝色，示意一九五一年摩薩台民選內閣主導德黑蘭議會與阿巴丹石油國有化，而巴列維王室仍於全國維持君主與軍權制衡。所本為《石油國有化法案》《摩薩台回憶錄》；通說整理，非逐字引文。',
+    [1951]: '四域皆著民族陣線色，示意伊朗維持統一主權：一九五一年摩薩台民選立憲內閣主政全國並推動阿巴丹石油國有化，全國並無疆域分裂，色塊不表區域割據。所本為《石油國有化法案》《摩薩台回憶錄》；通說整理，非逐字引文。',
     [1979]: '四域皆著伊朗伊斯蘭共和國色，示意一九七九年二月巴列維政權瓦解後，革命委員會與臨時政府在全國公投支持下全面接管政權並頒行新憲法。所本為《伊朗伊斯蘭共和國憲法》；通說整理，非逐字引文。',
   },
 

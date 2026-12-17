@@ -139,7 +139,7 @@ export const MX_MODERN_PACK: JapanDeepDivePack = {
   id: 'mxmodern',
   title: '墨西哥 · 二十世紀建制與現代墨西哥',
   tag: '石油徵收 · 特拉特洛爾科 · 和平輪替',
-  footer: '色塊為建國體制、石油國有化勢力與反對公民社會在一九二〇至二〇〇六年間的分布之示意，非現代國界。一黨體制在徵收、鎮壓與輪替三次考驗中，終於學會以選票交接權力。',
+  footer: '色塊為其時建國體制與反對黨勢力之示意：墨西哥維持統一主權，石油徵收與政黨輪替皆於統一合眾國下完成，不以區域或政見為由將國土拆色，色塊亦非現代國界。一黨體制在徵收、鎮壓與輪替三次考驗中，終於學會以選票交接權力。',
   yearMin: 1920,
   yearMax: 2006,
   initialYear: 1968,
@@ -157,9 +157,9 @@ export const MX_MODERN_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1938, 1968, 2000],
   territoryByYear: {
-    [1938]: { mx_central: F.state, mx_south: F.state, mx_north_east: F.oil, mx_north_west: F.state },
+    [1938]: { mx_central: F.state, mx_south: F.state, mx_north_east: F.state, mx_north_west: F.state },
     [1968]: { mx_central: F.state, mx_south: F.state, mx_north_east: F.state, mx_north_west: F.state },
-    [2000]: { mx_central: F.opposition, mx_south: F.state, mx_north_east: F.opposition, mx_north_west: F.opposition },
+    [2000]: { mx_central: F.opposition, mx_south: F.opposition, mx_north_east: F.opposition, mx_north_west: F.opposition },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '墨西哥城（政治中心）', x: PX(-99.13, 19.43), y: PY(-99.13, 19.43) },
@@ -281,9 +281,9 @@ export const MX_MODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1938]: '四區多作建國體制之色，東北部灣岸油田作石油國有化勢力之色，示意徵收自灣岸油田始、而體制掌控全局的格局。所本為《石油產業徵收法令》；通說整理，非逐字引文。',
+    [1938]: '四區一律作建國體制之色，示意墨西哥維持統一主權：石油徵收為全國性政策，徵收後之國營事業隸屬全國政府而非地方割據。所本為《石油產業徵收法令》；通說整理，非逐字引文。',
     [1968]: '四區一律作建國體制之色，示意事件爆發於首都而國家機器仍布滿全國；色塊不表鎮壓範圍，僅表體制控制的輪廓。所本為特拉特洛爾科事件諸方記述；通說整理，非逐字引文。',
-    [2000]: '中部、東北與西北作反對黨之色，南方作建國體制之色，示意二〇〇〇年選舉版圖與國民黨在北部、中部的優勢及革命制度黨在南方鞏固的選區。所本為二〇〇〇年墨西哥聯邦選舉；通說整理，非逐字引文。',
+    [2000]: '四區一律作反對黨之色，示意墨西哥維持統一主權：二〇〇〇年政黨和平輪替屬全國性選舉結果，選舉版圖差異不構成疆域分裂。所本為二〇〇〇年墨西哥聯邦選舉；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九三八年石油徵收、一九六八年特拉特洛爾科事件、二〇〇〇年首次和平政黨輪替，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],
