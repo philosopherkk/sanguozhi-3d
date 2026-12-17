@@ -139,7 +139,7 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
   id: 'romodern',
   title: '羅馬尼亞 · 戰後體制與現代羅馬尼亞',
   tag: '廢除君主制 · 1989年革命 · 加入歐盟',
-  footer: '色塊為戰後社會主義一黨體制、一九八九年革命民主轉型與二〇〇七年歐洲一體化進程之示意。歷經四十餘載極權歲月，羅馬尼亞以浴血革命重歸歐洲民主大家庭。',
+  footer: '色塊為羅馬尼亞歷年政權之示意：全國維持統一主權，一九八九年革命席捲全國而無一地割據，色塊不表區域分裂。歷經四十餘載極權歲月，羅馬尼亞以浴血革命重歸歐洲民主大家庭。',
   yearMin: 1947,
   yearMax: 2007,
   initialYear: 1989,
@@ -158,7 +158,7 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
   keyYears: [1947, 1989, 2007],
   territoryByYear: {
     [1947]: { ro_wallachia: F.communist, ro_moldavia: F.communist, ro_transylvania: F.communist, ro_banat: F.communist },
-    [1989]: { ro_banat: F.democratic, ro_transylvania: F.democratic, ro_wallachia: F.democratic, ro_moldavia: F.communist },
+    [1989]: { ro_wallachia: F.democratic, ro_moldavia: F.democratic, ro_transylvania: F.democratic, ro_banat: F.democratic },
     [2007]: { ro_wallachia: F.euro_atlantic, ro_moldavia: F.euro_atlantic, ro_transylvania: F.euro_atlantic, ro_banat: F.euro_atlantic },
   } as Record<number, Record<string, string>>,
   places: [
@@ -283,7 +283,7 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
   },
   shadeNotes: {
     [1947]: '全國四區統一作羅馬尼亞共產黨人民共和國之色，示意一九四七年底廢除君主制後一黨計畫經濟體制全面建立。所本為《一九四八年羅馬尼亞人民共和國憲法》；通說整理，非逐字引文。',
-    [1989]: '巴納特、特蘭西瓦尼亞與瓦拉幾亞作民主革命起義浪潮之色，東北摩爾達維亞作十二月中旬舊體制最後退潮之過渡示意，反映一九八九年革命自蒂米什瓦拉向全國席捲之進程。所本為《救國陣線對全國公報》；通說整理，非逐字引文。',
+    [1989]: '全國四區一律作民主轉型之色，示意羅馬尼亞維持統一主權：一九八九年革命自蒂米什瓦拉向全國席捲，齊奧塞斯庫政權垮台後全國皆歸新體制節制，並無摩爾達維亞或其他地區割據。所本為《救國陣線對全國公報》；通說整理，非逐字引文。',
     [2007]: '全境四區統一作歐洲聯盟與北大西洋合作框架之色，示意羅馬尼亞於二〇〇七年元旦正式成為歐盟成員國，完成冷戰後歐洲一體化轉型。所本為《保加利亞及羅馬尼亞加入歐洲聯盟條約》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九四七年廢除君主制、一九八九年羅馬尼亞革命、二〇〇七年正式加入歐洲聯盟，讀者可沿時間軸切換閱覽。',

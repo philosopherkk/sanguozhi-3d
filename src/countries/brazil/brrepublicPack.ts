@@ -139,7 +139,7 @@ export const BR_REPUBLIC_PACK: JapanDeepDivePack = {
   id: 'brrepublic',
   title: '巴西 · 舊共和國與瓦加斯時代',
   tag: '咖啡牛奶政治 · 瓦加斯革命 · 巴西利亞建都',
-  footer: '色塊為其時咖啡寡頭、瓦加斯民族主義與戰後發展主義勢力分布之示意，非現代政黨版圖。一八八九至一九六四年間，巴西邁向工業化與內陸整合。',
+  footer: '色塊為其時巴西政權與改革路線之示意：巴西維持統一主權，舊共和國與建都年之政經變局皆屬全國性進程，不以區域或政見拆色，色塊亦非現代政黨版圖。一八八九至一九六四年間，巴西邁向工業化與內陸整合。',
   yearMin: 1889,
   yearMax: 1964,
   initialYear: 1930,
@@ -157,9 +157,9 @@ export const BR_REPUBLIC_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1889, 1930, 1960],
   territoryByYear: {
-    [1889]: { br_northeast: F.oligarchy, br_southeast: F.oligarchy, br_south: F.vargas, br_amazon_west: F.oligarchy },
+    [1889]: { br_northeast: F.oligarchy, br_southeast: F.oligarchy, br_south: F.oligarchy, br_amazon_west: F.oligarchy },
     [1930]: { br_northeast: F.vargas, br_southeast: F.oligarchy, br_south: F.vargas, br_amazon_west: F.vargas },
-    [1960]: { br_northeast: F.developmental, br_southeast: F.developmental, br_south: F.vargas, br_amazon_west: F.developmental },
+    [1960]: { br_northeast: F.developmental, br_southeast: F.developmental, br_south: F.developmental, br_amazon_west: F.developmental },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '巴西利亞（聯邦新都）', x: PX(-47.88, -15.79), y: PY(-47.88, -15.79) },
@@ -282,9 +282,9 @@ export const BR_REPUBLIC_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1889]: '東南、東北與內陸皆作咖啡牛奶寡頭聯盟之色，南方草原以南里奧格蘭德為軸作改革在野派之色，示意舊共和國聯邦分權下東南寡頭獨大之勢。所本為《一八九一年巴西共和國憲法》《巴西簡史》；通說整理，非逐字引文。',
+    [1889]: '東南、東北、南方與內陸四區一律作咖啡牛奶寡頭聯盟之色，示意巴西維持統一主權：舊共和國之建國屬全國性政體更迭，聯邦分權下東南寡頭獨大係政治格局而非疆域分裂。所本為《一八九一年巴西共和國憲法》《巴西簡史》；通說整理，非逐字引文。',
     [1930]: '南方、東北與內陸均轉作瓦加斯聯盟之色，東南咖啡核心作舊寡頭退守之色，示意一九三〇年自由聯盟包圍並終結聖保羅咖啡政權的政治翻轉。所本為《一九三七年巴西憲法》《巴西簡史》；通說整理，非逐字引文。',
-    [1960]: '中西部高原、東南與東北作戰後發展主義之色，南方維持工黨與瓦加斯派傳統陣地之色，示意巴西利亞建都串聯國土內陸與工業核心之新格局。所本為《領航計畫》《巴西簡史》；通說整理，非逐字引文。',
+    [1960]: '東南、東北、南方與中西部四區一律作戰後發展主義之色，示意巴西維持統一主權：巴西利亞建都串聯內陸與工業核心屬全國性建設，不以區域或政見拆色。所本為《領航計畫》《巴西簡史》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一八八九年巴西共和國成立、一九三〇年瓦加斯革命、一九六〇年新首都巴西利亞落成，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],

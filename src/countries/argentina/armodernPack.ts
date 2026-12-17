@@ -139,7 +139,7 @@ export const AR_MODERN_PACK: JapanDeepDivePack = {
   id: 'armodern',
   title: '阿根廷 · 民主重建與現代阿根廷',
   tag: '憲政民主恢復 · 南方共同市場 · 債務危機重組',
-  footer: '色塊為其時激進公民聯盟、正義黨與公民改革力量政治分布之示意，非現代國界。自一九八三年民主重建至二〇〇五年債務重組，阿根廷走過轉型正義、區域整合與金融巨震。',
+  footer: '色塊為其時執政黨派之示意：阿根廷維持統一主權，民主時期全國憲政統一，不以政黨票倉或抗議為由將國土拆色，色塊亦非現代國界。自一九八三年民主重建至二〇〇五年債務重組，阿根廷走過轉型正義、區域整合與金融巨震。',
   yearMin: 1983,
   yearMax: 2005,
   initialYear: 1983,
@@ -157,9 +157,9 @@ export const AR_MODERN_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1983, 1991, 2001],
   territoryByYear: {
-    [1983]: { ar_pampas: F.ucr, ar_north: F.peronist, ar_cuyo: F.ucr, ar_patagonia: F.ucr },
+    [1983]: { ar_pampas: F.ucr, ar_north: F.ucr, ar_cuyo: F.ucr, ar_patagonia: F.ucr },
     [1991]: { ar_pampas: F.peronist, ar_north: F.peronist, ar_cuyo: F.peronist, ar_patagonia: F.peronist },
-    [2001]: { ar_pampas: F.civic, ar_north: F.peronist, ar_cuyo: F.civic, ar_patagonia: F.peronist },
+    [2001]: { ar_pampas: F.peronist, ar_north: F.peronist, ar_cuyo: F.peronist, ar_patagonia: F.peronist },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '布宜諾斯艾利斯（國會與五月廣場）', x: PX(-58.55, -34.62), y: PY(-58.55, -34.62) },
@@ -282,9 +282,9 @@ export const AR_MODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1983]: '彭巴草原、庫約與巴塔哥尼亞作激進公民聯盟勝選之色，北方維持正義黨傳統票倉之色，示意一九八三年大選阿方辛勝出開啟民主重建格局。所本為《絕不重演報告》；通說整理，非逐字引文。',
-    [1991]: '全國四大區域作正義黨執政之色，示意梅內姆時期南方共同市場成立與兌換制改革在全國推行之政經版圖。所本為《亞松森條約》《兌換法》；通說整理，非逐字引文。',
-    [2001]: '彭巴草原與庫約作公民社會抗議與政治重組之色，北方與巴塔哥尼亞作正義黨地方根基之色，示意二〇〇一年危機顛覆舊政黨版圖並孕育南方出身之基什內爾崛起。所本為《阿根廷主權債務重組白皮書》；通說整理，非逐字引文。',
+    [1983]: '全國四大區域一律作激進公民聯盟之色，示意阿根廷維持統一主權：一九八三年大選阿方辛勝出開啟民主重建，政黨版圖屬全國性選舉結果，不以票倉為由拆色。所本為《絕不重演報告》；通說整理，非逐字引文。',
+    [1991]: '全國四大區域作正義黨執政之色，示意梅內姆時期南方共同市場成立與兌換制改革在全國推行，國家維持統一主權而無疆域分裂。所本為《亞松森條約》《兌換法》；通說整理，非逐字引文。',
+    [2001]: '全國四大區域一律作正義黨之色，示意阿根廷維持統一主權：二〇〇一年危機引發的全國性抗議與政黨重組屬憲政體制內之政治變局，並未造成疆域割據。所本為《阿根廷主權債務重組白皮書》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九八三年阿方辛恢復民主、一九九一年南方共同市場與兌換制、二〇〇一年債務危機與重組，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],

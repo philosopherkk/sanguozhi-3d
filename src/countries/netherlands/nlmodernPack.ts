@@ -139,7 +139,7 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
   id: 'nlmodern',
   title: '荷蘭 · 二戰重建與歐洲整合',
   tag: '三角洲工程 · 歐洲共同市場 · 馬斯垂克條約',
-  footer: '色塊為二戰後荷蘭重建內閣、波爾德共識改革與歐洲一體化倡議分布之示意，非行政區界。自三角洲水利奇蹟至馬斯垂克締約，荷蘭以開放貿易與多元協商立足當代歐洲。',
+  footer: '色塊為荷蘭統一王國在不同時期之執政共識陣營示意：荷蘭全國維持單一主權，不以區域或政策為由將國土拆色，色塊亦非行政區界。自三角洲水利奇蹟至馬斯垂克締約，荷蘭以開放貿易與多元協商立足當代歐洲。',
   yearMin: 1945,
   yearMax: 2005,
   initialYear: 1957,
@@ -158,8 +158,8 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
   keyYears: [1953, 1957, 1992],
   territoryByYear: {
     [1953]: { nl_holland: F.coalition, nl_north: F.coalition, nl_east: F.coalition, nl_south: F.coalition },
-    [1957]: { nl_holland: F.eu, nl_north: F.coalition, nl_east: F.coalition, nl_south: F.eu },
-    [1992]: { nl_holland: F.polder, nl_north: F.polder, nl_east: F.polder, nl_south: F.eu },
+    [1957]: { nl_holland: F.eu, nl_north: F.eu, nl_east: F.eu, nl_south: F.eu },
+    [1992]: { nl_holland: F.polder, nl_north: F.polder, nl_east: F.polder, nl_south: F.polder },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '海牙（中央政府）', x: PX(4.30, 52.07), y: PY(4.30, 52.07) },
@@ -280,8 +280,8 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
   },
   shadeNotes: {
     [1953]: '四區均作戰後重建內閣之色，示意北海大洪災震動全國後，舉國以跨黨派福利與安全共識支援西南部救災並啟動三角洲工程。所本為《三角洲法》《荷蘭水利防洪史》；通說整理，非逐字引文。',
-    [1957]: '荷蘭省港口核心與南部比荷盧門戶作歐洲一體化倡議陣營之色，北部與東部作戰後重建內閣之色，示意《羅馬條約》將荷蘭商貿動脈與西歐共同市場緊密接軌。所本為《羅馬條約》；通說整理，非逐字引文。',
-    [1992]: '荷蘭、北部與東部作波爾德模式改革陣營之色，南部林堡與馬斯垂克作歐洲一體化核心之色，示意荷蘭以穩健財政改革促成《馬斯垂克條約》歐盟誕生。所本為《馬斯垂克條約》《瓦瑟納爾協議》；通說整理，非逐字引文。',
+    [1957]: '四區一律作歐洲一體化倡議陣營之色，示意荷蘭維持統一王國主權：《羅馬條約》締約屬全國性外交政策，荷蘭全境接軌西歐共同市場，地圖不以區域為由拆色。所本為《羅馬條約》；通說整理，非逐字引文。',
+    [1992]: '四區一律作波爾德模式改革陣營之色，示意荷蘭維持統一王國主權：《馬斯垂克條約》由荷蘭以輪值主席國身分促成，締約屬全國性外交成就，南部林堡與馬斯垂克乃條約簽署之地，並非疆域割據。所本為《馬斯垂克條約》《瓦瑟納爾協議》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九五三年北海大洪災與三角洲工程、一九五七年締造歐洲共同市場、一九九二年《馬斯垂克條約》歐盟成立，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],

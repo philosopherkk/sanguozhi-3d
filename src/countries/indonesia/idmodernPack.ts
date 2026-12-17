@@ -672,6 +672,11 @@ export const IDMODERN_PACK: JapanDeepDivePack = {
   territoryByYear: {
     1955: {
       id_java: F.gov,
+      id_sumatra: F.gov,
+      id_kalimantan: F.gov,
+      id_sulawesi: F.gov,
+      id_nusa_tenggara: F.gov,
+      id_maluku: F.gov,
     },
     1963: {
       id_java: F.gov,
@@ -684,10 +689,21 @@ export const IDMODERN_PACK: JapanDeepDivePack = {
     },
     1965: {
       id_java: F.gov,
+      id_sumatra: F.gov,
+      id_kalimantan: F.gov,
+      id_sulawesi: F.gov,
+      id_nusa_tenggara: F.gov,
+      id_maluku: F.gov,
+      id_papua: F.gov,
     },
     1998: {
       id_java: F.reform,
       id_sumatra: F.reform,
+      id_kalimantan: F.reform,
+      id_sulawesi: F.reform,
+      id_nusa_tenggara: F.reform,
+      id_maluku: F.reform,
+      id_papua: F.reform,
     },
   } as Record<number, Record<string, string>>,
   places: [
@@ -1078,14 +1094,14 @@ export const IDMODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    1955: '一九五五年，共和國政府方立未久，其色所示為爪哇一域之治所；萬隆之會，其聲被於域外，然其色之存，特政令所及之域而已，故其色之存，一域之色也。',
+    1955: '一九五五年，共和國政府方立未久，爪哇、蘇門答臘、加里曼丹、蘇拉威西、努沙登加拉與馬魯六域俱作共和國之色，示群島政令之所及而版圖未裂；西新幾內亞是時未入版圖，故其色闕如（一九六三年方還）。萬隆之會，其聲被於域外。所本之檔為《印度尼西亞共和國臨時憲法》；通說整理，非逐字引文。',
     1963:
       '一九六三年，西新幾內亞經聯合國過渡，五月由臨時行政權移交印尼管轄，' +
       '巴布亞西部遂入共和國行政版圖；七域俱作共和國之色，示群島政令之所及。' +
       '其地之改名「西伊里安」，乃一九六九年之事，本圖不於本年預書。' +
       '所本之檔為《印度尼西亞共和國臨時憲法》；通說整理，非逐字引文。',
-    1965: '一九六五年，其色仍為共和國政府之色；九三〇事件之後，政權之變在來年，本包不於本年另繪新色，故其色之存，舊色之存也。',
-    1998: '一九九八年，蘇哈托下台，其色為改革時代之色，所示為爪哇與蘇門答臘兩域之治所；東帝汶之議，其色所不及，故其色之存，更始之初色也。',
+    1965: '一九六五年，七域俱作共和國政府之色，示群島版圖統一於中央；九三〇事件之後，政權之變在來年，本包不於本年另繪新色，故其色之存，舊色之存也。',
+    1998: '一九九八年，蘇哈托下台，七域俱作改革時代之色，示群島版圖統屬新機；東帝汶之議乃來年之事，本圖不於本年預書。',
   },
   emptyHint:
     '本包所志，在獨立時代以降之跡：自一九五零年單一制之立，至二〇二六年改革之世，其間萬隆之會、九三〇之變、金融之風，略見於此；其間之細目與夫地方之亂、民族之爭，本包未之能備，讀者其參於史乘之書。',

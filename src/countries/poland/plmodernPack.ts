@@ -139,7 +139,7 @@ export const PL_MODERN_PACK: JapanDeepDivePack = {
   id: 'plmodern',
   title: '波蘭 · 團結工聯與現代波蘭',
   tag: '團結工聯 · 圓桌會議 · 加入歐盟',
-  footer: '色塊為團結工聯工潮興起、一九八九年圓桌民主轉型與二〇〇四年全面加入歐盟之歷史進程示意，非行政選區細界。自格但斯克船廠至布魯塞爾，現代波蘭完成和平重生。',
+  footer: '色塊為其時波蘭政權與社會運動形勢之示意：波蘭維持統一主權，團結工聯與圓桌轉型屬和平社會與憲政變革，並非疆域割據，色塊亦非行政選區細界。自格但斯克船廠至布魯塞爾，現代波蘭完成和平重生。',
   yearMin: 1945,
   yearMax: 2004,
   initialYear: 1989,
@@ -157,8 +157,8 @@ export const PL_MODERN_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1980, 1989, 2004],
   territoryByYear: {
-    [1980]: { pl_pomorze: F.solidarity, pl_greater: F.pzpr, pl_mazovia: F.pzpr, pl_lesser: F.solidarity },
-    [1989]: { pl_pomorze: F.solidarity, pl_greater: F.solidarity, pl_mazovia: F.thirdrep, pl_lesser: F.solidarity },
+    [1980]: { pl_pomorze: F.pzpr, pl_greater: F.pzpr, pl_mazovia: F.pzpr, pl_lesser: F.pzpr },
+    [1989]: { pl_pomorze: F.thirdrep, pl_greater: F.thirdrep, pl_mazovia: F.thirdrep, pl_lesser: F.thirdrep },
     [2004]: { pl_pomorze: F.thirdrep, pl_greater: F.thirdrep, pl_mazovia: F.thirdrep, pl_lesser: F.thirdrep },
   } as Record<number, Record<string, string>>,
   places: [
@@ -281,8 +281,8 @@ export const PL_MODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1980]: '波美拉尼亞（格但斯克・什切青）與小波蘭（克拉科夫・上西里西亞鄰帶）作團結工聯工潮之色，馬佐夫舍與大波蘭作人民共和國執政當局之色，示意一九八〇年八月獨立工會運動自波羅的海港市與南方工業帶席捲全國之格局。所本為《一九八〇年格但斯克八月協議》；通說整理，非逐字引文。',
-    [1989]: '馬佐夫舍（華沙圓桌會場與民主新政府中樞）作波蘭第三共和國之色，波美拉尼亞、大波蘭與小波蘭作團結工聯壓倒性勝選之色，示意一九八九年六月選舉民意全面倒向民主轉型並和平終結一黨體制。所本為《一九八九年波蘭圓桌會議協議》；通說整理，非逐字引文。',
+    [1980]: '波蘭四大區域一律作人民共和國政府之色，示意波蘭維持統一主權：一九八〇年八月獨立工會運動席捲全國屬社會運動範疇，並非疆域割據。所本為《一九八〇年格但斯克八月協議》；通說整理，非逐字引文。',
+    [1989]: '波蘭四大區域一律作波蘭第三共和國之色，示意波蘭維持統一主權：圓桌會議與六月選舉屬和平憲政變革，一黨體制之終結係全國性轉型而非疆域分裂。所本為《一九八九年波蘭圓桌會議協議》；通說整理，非逐字引文。',
     [2004]: '波蘭四大區域全作波蘭第三共和國之色，示意歷經十五年憲政民主鞏固與市場改革，統一且自由的現代波蘭於二〇〇四年五月一日正式加入歐洲聯盟。所本為《二〇〇三年雅典入盟條約》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九八〇年格但斯克罷工與團結工聯成立、一九八九年圓桌會議與民主轉型、二〇〇四年波蘭加入歐盟，讀者可沿時間軸切換閱覽。',

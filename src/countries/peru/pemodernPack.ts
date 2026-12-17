@@ -139,7 +139,7 @@ export const PE_MODERN_PACK: JapanDeepDivePack = {
   id: 'pemodern',
   title: '秘魯 · 現代改革與民主轉型',
   tag: '貝拉斯科土改 · 憲政衝突 · 民主和解',
-  footer: '色塊為其時軍政改革、憲政轉型與國內緊急戒嚴區域分布之示意，非現代國界。近四十年秘魯歷經土地改制、反恐止亂與真相和解，步入現代多黨民主時期。',
+  footer: '色塊為其時秘魯政權之示意：秘魯維持統一主權，一九八〇年全國恢復文人憲政，安第斯局部游擊戒嚴另記於事件正文，地圖不以之割裂國土，色塊亦非現代國界。近四十年秘魯歷經土地改制、反恐止亂與真相和解，步入現代多黨民主時期。',
   yearMin: 1968,
   yearMax: 2005,
   initialYear: 1980,
@@ -158,7 +158,7 @@ export const PE_MODERN_PACK: JapanDeepDivePack = {
   keyYears: [1968, 1980, 2000],
   territoryByYear: {
     [1968]: { pe_andes_south: F.military, pe_coast: F.military, pe_andes_central: F.military, pe_amazon: F.military },
-    [1980]: { pe_andes_south: F.insurgency, pe_coast: F.constitutional, pe_andes_central: F.insurgency, pe_amazon: F.constitutional },
+    [1980]: { pe_andes_south: F.constitutional, pe_coast: F.constitutional, pe_andes_central: F.constitutional, pe_amazon: F.constitutional },
     [2000]: { pe_andes_south: F.constitutional, pe_coast: F.constitutional, pe_andes_central: F.constitutional, pe_amazon: F.constitutional },
   } as Record<number, Record<string, string>>,
   places: [
@@ -281,7 +281,7 @@ export const PE_MODERN_PACK: JapanDeepDivePack = {
   },
   shadeNotes: {
     [1968]: '秘魯四區俱作革新軍政府之色，示意貝拉斯科政權統一掌控全國行政、推行大規模土地改革與資源國有化之格局。所本為《第一七七一六號土地改革法令》《秘魯現代史》；通說整理，非逐字引文。',
-    [1980]: '太平洋沿岸與亞馬遜作憲政民選政府之色，中部與南部安第斯山區作國內衝突與緊急戒嚴區之色，示意一九八〇年恢復文人憲政之際，阿亞庫喬至高原廣大地區深陷內戰衝擊之態勢。所本為《秘魯真相與和解委員會最終報告》；通說整理，非逐字引文。',
+    [1980]: '秘魯四區俱作憲政民選政府之色，示意秘魯維持統一主權：一九八〇年全國恢復文人憲政，阿亞庫喬至高原之游擊衝突與局部戒嚴載於事件正文，不構成疆域割據。所本為《秘魯真相與和解委員會最終報告》；通說整理，非逐字引文。',
     [2000]: '秘魯四區俱作憲政民選與民主轉型陣營之色，示意藤森政權瓦解後，帕尼亞瓜過渡政府與繼任民選當局在全國恢復法治、和平大選與真相和解進程之新局。所本為《秘魯真相與和解委員會最終報告》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九六八年貝拉斯科軍政府與土地改革、一九八〇年恢復憲政選舉與國內衝突挑戰、二〇〇〇年民主轉型與真委會和解進程，讀者可沿時間軸切換閱覽。',

@@ -117,7 +117,7 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
   id: 'vemodern',
   title: '委內瑞拉 · 民主公約與當代委內瑞拉',
   tag: '固定點公約 · 石油國有化 · 玻利瓦爾新憲',
-  footer: '色塊為其時固定點兩黨體制、國營油企工業帶與玻利瓦爾運動政治勢力之示意，非現代國界。自一九五八年民主化至當代轉折，委內瑞拉歷經油元盛衰與憲政重構。',
+  footer: '色塊為其時委內瑞拉中央政權之示意：全國維持統一主權，國營油企隸屬全國政府而非獨立割據區，色塊亦非現代國界。自一九五八年民主化至當代轉折，委內瑞拉歷經油元盛衰與憲政重構。',
   yearMin: 1958,
   yearMax: 2005,
   initialYear: 1976,
@@ -135,8 +135,8 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
   ],
   keyYears: [1958, 1976, 1999],
   territoryByYear: {
-    [1958]: { ve_west: F.puntofijo, ve_central: F.puntofijo, ve_llanos: F.puntofijo, ve_guayana: F.stateoil },
-    [1976]: { ve_west: F.stateoil, ve_central: F.puntofijo, ve_llanos: F.stateoil, ve_guayana: F.stateoil },
+    [1958]: { ve_west: F.puntofijo, ve_central: F.puntofijo, ve_llanos: F.puntofijo, ve_guayana: F.puntofijo },
+    [1976]: { ve_west: F.puntofijo, ve_central: F.puntofijo, ve_llanos: F.puntofijo, ve_guayana: F.puntofijo },
     [1999]: { ve_west: F.bolivarian, ve_central: F.bolivarian, ve_llanos: F.bolivarian, ve_guayana: F.bolivarian },
   } as Record<number, Record<string, string>>,
   places: [
@@ -260,8 +260,8 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
-    [1958]: '西部、中央都會與東部草原皆作固定點兩黨體制之色，圭亞那作國營工業開發區之色，示意《固定點公約》確立全國文人憲政並同步啟動圭亞那重工業建設計畫。所本為《固定點公約》；通說整理，非逐字引文。',
-    [1976]: '西部馬拉開波、東部奧里諾科油帶與圭亞那工業基地作國營油企與現代化官僚之色，中央都會作固定點體制之色，示意石油國有化後能源與重工體系成為國家支柱。所本為《一九七五年碳氫化合物國有化法》；通說整理，非逐字引文。',
+    [1958]: '全國四區一律作固定點兩黨體制之色，示意委內瑞拉維持統一主權：《固定點公約》確立全國文人憲政，圭亞那重工業建設計畫屬國家建設而非地方割據。所本為《固定點公約》；通說整理，非逐字引文。',
+    [1976]: '全國四區一律作固定點兩黨體制之色，示意委內瑞拉維持統一主權：石油國有化後之能源與重工體系隸屬全國政府，馬拉開波與奧里諾科油帶並非獨立政權範圍。所本為《一九七五年碳氫化合物國有化法》；通說整理，非逐字引文。',
     [1999]: '全境四區皆作玻利瓦爾運動與第五共和國陣營之色，示意查維茲勝選與《一九九九年憲法》高票通過後，第五共和國全面取代運作四十載之固定點兩黨格局。所本為《一九九九年委內瑞拉玻利瓦爾共和國憲法》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九五八年《固定點公約》、一九七六年石油工業國有化、一九九九年查維茲就任與玻利瓦爾新憲，讀者可沿時間軸切換閱覽。',

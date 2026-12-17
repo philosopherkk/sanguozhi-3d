@@ -139,7 +139,7 @@ export const AR_PERON_PACK: JapanDeepDivePack = {
   id: 'arperon',
   title: '阿根廷 · 庇隆主義與二十世紀政局',
   tag: '庇隆勞工改革 · 軍事政變 · 福克蘭戰爭',
-  footer: '色塊為其時正義黨工運聯盟、武裝部隊軍政府與憲政反對派勢力分布之示意，非現代國界。自一九三〇年政變至一九八三年民主前夕，阿根廷歷經庇隆改革與獨裁動盪。',
+  footer: '色塊為其時阿根廷政權之示意：阿根廷維持統一主權，福克蘭戰敗前軍政府仍統轄全國，並無疆域分裂，色塊亦非現代國界。自一九三〇年政變至一九八三年民主前夕，阿根廷歷經庇隆改革與獨裁動盪。',
   yearMin: 1930,
   yearMax: 1983,
   initialYear: 1946,
@@ -159,7 +159,7 @@ export const AR_PERON_PACK: JapanDeepDivePack = {
   territoryByYear: {
     [1946]: { ar_pampas: F.peronist, ar_north: F.peronist, ar_cuyo: F.peronist, ar_patagonia: F.peronist },
     [1976]: { ar_pampas: F.junta, ar_north: F.junta, ar_cuyo: F.junta, ar_patagonia: F.junta },
-    [1982]: { ar_pampas: F.civic, ar_north: F.peronist, ar_cuyo: F.junta, ar_patagonia: F.junta },
+    [1982]: { ar_pampas: F.junta, ar_north: F.junta, ar_cuyo: F.junta, ar_patagonia: F.junta },
   } as Record<number, Record<string, string>>,
   places: [
     { name: '布宜諾斯艾利斯（五月廣場）', x: PX(-58.55, -34.62), y: PY(-58.55, -34.62) },
@@ -284,7 +284,7 @@ export const AR_PERON_PACK: JapanDeepDivePack = {
   shadeNotes: {
     [1946]: '全國四大區域作正義黨與庇隆主義聯盟之色，示意一九四六年大選庇隆憑藉工運與內地基層壓倒性勝出，開啟勞工改革時代。所本為《正義黨黨綱》；通說整理，非逐字引文。',
     [1976]: '全國四大區域作武裝部隊軍政府之色，示意一九七六年三月政變後三軍執政委員會全面廢憲戒嚴並接管全國各省政權。所本為《絕不重演報告》；通說整理，非逐字引文。',
-    [1982]: '巴塔哥尼亞與庫約維持軍方戰時戒嚴之色，彭巴與北方作憲政反對派與正義黨民意復甦之色，示意福克蘭戰敗後軍政府權威瓦解、全國民主呼聲高漲。所本為《拉滕巴赫報告》；通說整理，非逐字引文。',
+    [1982]: '全國四大區域一律作武裝部隊軍政府之色，示意阿根廷維持統一主權：福克蘭戰敗前軍政府仍統轄全國各省，民主呼聲高漲屬全國性政治變局，並非疆域分裂。所本為《拉滕巴赫報告》；通說整理，非逐字引文。',
   },
   emptyHint: '此年無登錄專條。本包以三大轉折為綱：一九四六年庇隆當選與勞工改革、一九七六年軍事政變、一九八二年福克蘭（馬爾維納斯）戰爭，讀者可沿時間軸切換閱覽。',
   detailFor: (id) => DETAILS[id],
