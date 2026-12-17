@@ -332,7 +332,7 @@ export const ERA_CATALOG: CatalogCountry[] = [
     id: 'romania',
     label: '羅馬尼亞',
     eras: [
-      { id: 'rodacia', label: '達契亞與羅馬行省', range: '106–1330' },
+      { id: 'rodacia', label: '達契亞與羅馬行省', range: '101–1330' },
       { id: 'roprincipalities', label: '瓦拉幾亞與摩爾達維亞公國', range: '1330–1859' },
       { id: 'rokingdom', label: '統一獨立與羅馬尼亞王國', range: '1859–1947' },
       { id: 'romodern', label: '戰後體制與現代羅馬尼亞', range: '1947–2007' },

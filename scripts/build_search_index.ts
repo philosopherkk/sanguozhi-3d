@@ -268,7 +268,7 @@ const UKRAINE_SLOTS: Slot[] = [
 ]
 
 const ROMANIA_SLOTS: Slot[] = [
-  { id: 'rodacia', from: 106, to: 1330 },
+  { id: 'rodacia', from: 101, to: 1330 },
   { id: 'roprincipalities', from: 1330, to: 1859 },
   { id: 'rokingdom', from: 1859, to: 1947 },
   { id: 'romodern', from: 1947, to: 2007 },
