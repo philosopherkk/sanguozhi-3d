@@ -250,9 +250,11 @@ export function QinHanMap() {
                       <path
                         d={d}
                         fill={color}
-                        fillOpacity={active ? 0.78 : 0.62}
-                        stroke={active ? '#f5edd8' : darken(color, 0.15)}
-                        strokeWidth={active ? 2.2 : 1.4}
+                        fillRule="evenodd"
+                        fillOpacity={active ? 0.74 : 0.56}
+                        stroke="#191610"
+                        strokeOpacity={active ? 0.88 : 0.62}
+                        strokeWidth={active ? 3.8 : 2.4}
                         strokeLinejoin="round"
                         vectorEffect="non-scaling-stroke"
                         className="map-2d__province"
@@ -270,6 +272,16 @@ export function QinHanMap() {
                           {snapshot.label}
                         </title>
                       </path>
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={active ? '#fff8ea' : darken(color, 0.2)}
+                        strokeOpacity={active ? 0.98 : 0.92}
+                        strokeWidth={active ? 1.8 : 1.2}
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                        pointerEvents="none"
+                      />
                       <text
                         x={lx}
                         y={ly}

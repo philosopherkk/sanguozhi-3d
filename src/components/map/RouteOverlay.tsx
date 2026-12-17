@@ -1,5 +1,10 @@
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { MarchRoute } from '../../data/marchRoutes'
+import {
+  barbedArrowPoints,
+  buildSmoothedRoute,
+  chevronPath,
+} from '../../lib/routeGeometry'
 
 /**
  * 預設由該年起再留十五年。
@@ -16,56 +21,20 @@ export function isMarchRouteVisible(
   return selectedYear >= routeYear && selectedYear <= routeYear + extraYears
 }
 
-function pointsToPath(points: [number, number][]): string {
-  return points
-    .map(([x, y], i) => `${i === 0 ? 'M' : 'L'}${x},${y}`)
-    .join(' ')
-}
-
 /**
- * 箭咀螢幕尺寸。闊度係深色邊的三倍：平常 7×3＝21，近本年 9×3＝27。
- * 長度平常 16、近本年 18。短段最多縮到約六成。不隨地圖縮放變大。
+ * 軍圖箭頭螢幕尺寸：精巧俐落，尖端精準落於目標城邑／戰場座標，不再越界吞沒地名。
+ * 不隨地圖縮放變大。
  */
-const ARROW_LENGTH_PX = { hot: 18, rest: 16 }
-const ARROW_WIDTH_PX = { hot: 27, rest: 21 }
-const ARROW_MIN_SCALE = 0.62
-
-/**
- * 三角形尖端伸出折線終點之外。
- * userOverhang 是螢幕像素換算後的突出長度，避免粗線把尖端吞進線身。
- */
-function arrowHead(
-  points: [number, number][],
-  userLength: number,
-  userWidth: number,
-  userOverhang: number,
-): string | null {
-  if (points.length < 2) return null
-  const [x1, y1] = points[points.length - 2]
-  const [x2, y2] = points[points.length - 1]
-  const dx = x2 - x1
-  const dy = y2 - y1
-  const len = Math.hypot(dx, dy)
-  if (len < 0.001 || userLength <= 0) return null
-  const ux = dx / len
-  const uy = dy / len
-  const px = -uy
-  const py = ux
-  const length = Math.min(userLength, Math.max(userLength * ARROW_MIN_SCALE, len * 0.45))
-  const half = (userWidth * (length / userLength)) / 2
-  const tipX = x2 + ux * userOverhang
-  const tipY = y2 + uy * userOverhang
-  const bx = tipX - ux * length
-  const by = tipY - uy * length
-  const left: [number, number] = [bx + px * half, by + py * half]
-  const right: [number, number] = [bx - px * half, by - py * half]
-  return `${tipX},${tipY} ${left[0]},${left[1]} ${right[0]},${right[1]}`
-}
+const ARROW_LENGTH_PX = { hot: 15, rest: 12.5 }
+const ARROW_WIDTH_PX = { hot: 14, rest: 11.5 }
+const CHEVRON_SPACING_PX = 135
 
 interface LabelAnchor {
   x: number
   y: number
   anchor: 'start' | 'end'
+  tipX: number
+  tipY: number
 }
 
 interface LabelShift {
@@ -87,6 +56,7 @@ function labelAnchors(routes: MarchRoute[], markerScale: number): Map<string, La
   const out = new Map<string, LabelAnchor>()
   for (const route of routes) {
     const pts = route.points
+    if (pts.length === 0) continue
     const last = pts[pts.length - 1]
     const prev = pts[pts.length - 2] ?? last
     const dx = last[0] - prev[0]
@@ -104,9 +74,11 @@ function labelAnchors(routes: MarchRoute[], markerScale: number): Map<string, La
     const side = slot % 2 === 0 ? 1 : -1
     const ring = Math.floor(slot / 2)
     out.set(route.id, {
-      x: last[0] + ux * (22 * markerScale) + px * side * (28 * markerScale),
-      y: last[1] + uy * (8 * markerScale) + py * side * ((36 + ring * 40) * markerScale),
+      x: last[0] + ux * (18 * markerScale) + px * side * (24 * markerScale),
+      y: last[1] + uy * (8 * markerScale) + py * side * ((30 + ring * 38) * markerScale),
       anchor: side > 0 ? 'start' : 'end',
+      tipX: last[0],
+      tipY: last[1],
     })
   }
   return out
@@ -191,7 +163,7 @@ function RouteOverlayInner({
   colorFor: (faction: string) => string
   /** 預設直接顯示數字。春秋戰國傳入「前632」這類標示，不改三國既有呼叫。 */
   formatYear?: (year: number) => string
-  /** 底圖像素變大時放大箭咀與地名偏移，筆畫仍用 non-scaling-stroke。 */
+  /** 底圖像素變大時放大箭頭與地名偏移，筆畫仍用 non-scaling-stroke。 */
   markerScale?: number
   /** 向後再顯示幾年。0 表示只顯示路線標示的那一年。 */
   visibleYears?: number
@@ -205,6 +177,7 @@ function RouteOverlayInner({
   )
   const [shifts, setShifts] = useState<Record<string, LabelShift>>({})
   const [pxPerUnit, setPxPerUnit] = useState(0.45)
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
   const groupRef = useRef<SVGGElement>(null)
   const textRefs = useRef(new Map<string, SVGTextElement>())
   const signature = visible.map((route) => route.id).join('|')
@@ -230,8 +203,8 @@ function RouteOverlayInner({
         return
       }
       const ctm = nodes[0].el.getScreenCTM()
-      const pxPerUnit = ctm ? Math.hypot(ctm.a, ctm.b) || 1 : 1
-      const pad = 10 / pxPerUnit
+      const currentPx = ctm ? Math.hypot(ctm.a, ctm.b) || 1 : 1
+      const pad = 10 / currentPx
       const boxes: LabelBox[] = nodes.map(({ id, el }) => {
         const box = el.getBBox()
         return { id, x: box.x, y: box.y, w: box.width, h: box.height }
@@ -239,7 +212,7 @@ function RouteOverlayInner({
       const view = svg?.viewBox.baseVal
       const bounds =
         view && view.width > 0 && view.height > 0
-          ? { width: view.width, height: view.height, margin: 12 / pxPerUnit }
+          ? { width: view.width, height: view.height, margin: 12 / currentPx }
           : undefined
       const next = separateLabels(boxes, pad, bounds)
       setShifts((prev) => (sameShifts(prev, next) ? prev : next))
@@ -258,63 +231,212 @@ function RouteOverlayInner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [signature])
 
+  // 懸停之路線置頂繪製，避免被相鄰路線遮擋
+  const ordered = useMemo(() => {
+    if (!hoveredId) return visible
+    const rest = visible.filter((r) => r.id !== hoveredId)
+    const focused = visible.find((r) => r.id === hoveredId)
+    return focused ? [...rest, focused] : visible
+  }, [visible, hoveredId])
+
   return (
     <g className="map-routes" ref={groupRef} pointerEvents="none">
-      {visible.map((r) => {
+      {ordered.map((r) => {
         const hot = Math.abs(r.year - year) <= 8
-        const d = pointsToPath(r.points)
-        const head = arrowHead(
-          r.points,
-          (hot ? ARROW_LENGTH_PX.hot : ARROW_LENGTH_PX.rest) / pxPerUnit,
-          (hot ? ARROW_WIDTH_PX.hot : ARROW_WIDTH_PX.rest) / pxPerUnit,
-          (hot ? 16 : 14) / pxPerUnit,
-        )
+        const isSea = r.kind === 'sea'
+        const isHovered = hoveredId === r.id
+        const dimmed = hoveredId !== null && !isHovered
+
+        const arrowLenPx = isHovered
+          ? ARROW_LENGTH_PX.hot + 2
+          : hot
+            ? ARROW_LENGTH_PX.hot
+            : ARROW_LENGTH_PX.rest
+        const arrowWidPx = isHovered
+          ? ARROW_WIDTH_PX.hot + 2
+          : hot
+            ? ARROW_WIDTH_PX.hot
+            : ARROW_WIDTH_PX.rest
+        const safePx = Math.max(pxPerUnit, 0.08)
+        const arrowLen = arrowLenPx / safePx
+        const arrowWid = arrowWidPx / safePx
+        const trimEnd = arrowLen * 0.68
+        const chevronSpacing = CHEVRON_SPACING_PX / safePx
+
+        const geom = buildSmoothedRoute(r.points, trimEnd, chevronSpacing)
+        if (!geom) return null
+
+        const head = barbedArrowPoints(geom.end, geom.endDir, arrowLen, arrowWid)
+        const originRadius = (isHovered ? 4.8 : hot ? 4.1 : 3.4) / safePx
+        const originInnerRadius = originRadius * 0.44
+        const waypointRadius = (isHovered ? 2.4 : 1.9) / safePx
+        const targetRingRadius = (isHovered ? 4.6 : 3.5) / safePx
+        const chevronSize = (isHovered ? 8.5 : 7.0) / safePx
+
         const anchor = anchors.get(r.id)
         const shift = shifts[r.id] ?? { dx: 0, dy: 0 }
         const color = colorFor(r.faction)
-        const label = `${formatYear(r.year)} ${r.name}${r.kind === 'sea' ? '（海路）' : ''}`
+        const label = `${formatYear(r.year)} ${r.name}${isSea ? '（海路）' : ''}`
+
+        const labelX = anchor ? anchor.x + shift.dx : 0
+        const labelY = anchor ? anchor.y + shift.dy : 0
+        const labelDistPx = anchor
+          ? Math.hypot(labelX - anchor.tipX, labelY - anchor.tipY) * safePx
+          : 0
+        const showLeader = anchor && (isHovered || labelDistPx > 46)
+
+        const haloW = isHovered ? 9.2 : hot ? 7.4 : 5.6
+        const casingW = isHovered ? 6.0 : hot ? 4.8 : 3.6
+        const coreW = isHovered ? 3.5 : hot ? 2.8 : 2.1
+        const seaDash = hot ? '10 6' : '8 5'
+
         return (
-          <g key={r.id}>
+          <g
+            key={r.id}
+            style={{
+              opacity: dimmed ? 0.28 : 1,
+              transition: 'opacity 0.16s ease',
+            }}
+          >
+            {/* 柔和羊皮紙底暈：提升地形底圖上的可讀性，同時避免過寬遮蔽河谷與海岸 */}
             <path
-              d={d}
+              d={geom.d}
               fill="none"
-              stroke="#fff6df"
+              stroke={isSea ? '#e8f4fa' : '#fff6df'}
+              strokeOpacity={isHovered ? 0.88 : 0.72}
+              strokeWidth={haloW}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray={isSea ? seaDash : undefined}
+              vectorEffect="non-scaling-stroke"
+            />
+            {/* 深墨外廓：在亮暗地形上皆維持銳利邊界 */}
+            <path
+              d={geom.d}
+              fill="none"
+              stroke="#18150f"
               strokeOpacity={0.92}
-              strokeWidth={hot ? 14 : 11}
-              strokeLinecap="butt"
+              strokeWidth={casingW}
+              strokeLinecap="round"
               strokeLinejoin="round"
+              strokeDasharray={isSea ? seaDash : undefined}
               vectorEffect="non-scaling-stroke"
             />
+            {/* 勢力主色線身 */}
             <path
-              d={d}
-              fill="none"
-              stroke="#1a1810"
-              strokeOpacity={0.95}
-              strokeWidth={hot ? 9 : 7}
-              strokeLinecap="butt"
-              strokeLinejoin="round"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d={d}
+              d={geom.d}
               fill="none"
               stroke={color}
               strokeOpacity={1}
-              strokeWidth={hot ? 5.5 : 4.2}
-              strokeLinecap="butt"
+              strokeWidth={coreW}
+              strokeLinecap="round"
               strokeLinejoin="round"
-              strokeDasharray={r.kind === 'sea' ? '16 9' : undefined}
+              strokeDasharray={isSea ? seaDash : undefined}
               vectorEffect="non-scaling-stroke"
             />
-            {head ? (
-              <polygon
-                points={head}
-                fill={color}
-                fillOpacity={0.95}
-                stroke="#1a1810"
-                strokeWidth={0.6}
+            {/* 沿途方向小箭號（長距離進軍一目了然） */}
+            {geom.chevrons.map((c, idx) => (
+              <g key={`ch-${idx}`}>
+                <path
+                  d={chevronPath(c, chevronSize)}
+                  fill="none"
+                  stroke="#18150f"
+                  strokeWidth={isHovered ? 3.4 : 2.8}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <path
+                  d={chevronPath(c, chevronSize)}
+                  fill="none"
+                  stroke="#fff8e8"
+                  strokeWidth={isHovered ? 1.8 : 1.4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
+            ))}
+            {/* 歷史途經城邑／關隘節點 */}
+            {geom.waypoints.map((wp, idx) => (
+              <circle
+                key={`wp-${idx}`}
+                cx={wp[0]}
+                cy={wp[1]}
+                r={waypointRadius}
+                fill="#fff6df"
+                stroke="#18150f"
+                strokeWidth={1.1}
                 vectorEffect="non-scaling-stroke"
-                strokeLinejoin="miter"
+              />
+            ))}
+            {/* 起點集結環（精準落於出發地） */}
+            <circle
+              cx={geom.start[0]}
+              cy={geom.start[1]}
+              r={originRadius}
+              fill={color}
+              stroke="#18150f"
+              strokeWidth={1.4}
+              vectorEffect="non-scaling-stroke"
+            />
+            <circle
+              cx={geom.start[0]}
+              cy={geom.start[1]}
+              r={originInnerRadius}
+              fill="#fff8e8"
+            />
+            {/* 目標定位細環（於懸停或重點年份標明精準落點） */}
+            {isHovered ? (
+              <circle
+                cx={geom.end[0]}
+                cy={geom.end[1]}
+                r={targetRingRadius}
+                fill="none"
+                stroke="#fff6df"
+                strokeWidth={1.6}
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : null}
+            {/* 倒鉤箭頭（尖端精準錨定於終點座標） */}
+            <polygon
+              points={head}
+              fill={color}
+              fillOpacity={0.98}
+              stroke="#18150f"
+              strokeWidth={1.2}
+              vectorEffect="non-scaling-stroke"
+              strokeLinejoin="round"
+            />
+            {/* 透明寬觸控熱區：支援游標懸停聚焦單一路線而不干擾地圖拖曳 */}
+            <path
+              d={geom.d}
+              fill="none"
+              stroke="transparent"
+              strokeWidth={14}
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              pointerEvents="stroke"
+              style={{ cursor: 'pointer' }}
+              onPointerEnter={() => setHoveredId(r.id)}
+              onPointerLeave={() => setHoveredId((cur) => (cur === r.id ? null : cur))}
+            >
+              <title>
+                {r.name}（{formatYear(r.year)}）· {r.source}
+              </title>
+            </path>
+            {/* 推開過遠或懸停時以細引線連回終點，避免多路交會時誤判歸屬 */}
+            {showLeader ? (
+              <line
+                x1={anchor.tipX}
+                y1={anchor.tipY}
+                x2={labelX}
+                y2={labelY}
+                stroke={isHovered ? '#fff6df' : '#d8ccb0'}
+                strokeOpacity={isHovered ? 0.85 : 0.45}
+                strokeWidth={isHovered ? 1.2 : 0.8}
+                strokeDasharray="3 3"
+                vectorEffect="non-scaling-stroke"
               />
             ) : null}
             {anchor ? (
@@ -328,11 +450,17 @@ function RouteOverlayInner({
                 transform={`translate(${shift.dx} ${shift.dy})`}
                 textAnchor={anchor.anchor}
                 className="map-route-label"
-                fill="#f7edd6"
-                stroke="#1a1810"
+                fill={isHovered ? '#ffffff' : '#f7edd6'}
+                stroke="#18150f"
                 strokeWidth={3}
-                style={{ strokeWidth: 'var(--map-label-stroke, 3)' }}
+                style={{
+                  strokeWidth: 'var(--map-label-stroke, 3)',
+                  cursor: 'pointer',
+                }}
                 paintOrder="stroke"
+                pointerEvents="visiblePainted"
+                onPointerEnter={() => setHoveredId(r.id)}
+                onPointerLeave={() => setHoveredId((cur) => (cur === r.id ? null : cur))}
               >
                 {label}
                 <title>

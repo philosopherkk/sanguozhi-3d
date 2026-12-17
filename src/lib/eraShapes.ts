@@ -48,9 +48,11 @@ function uniteRings(rings: RingPt[][]): RingPt[][] {
     if (!acc) return rings
     const outer: RingPt[][] = []
     for (const polygon of acc) {
-      const shell = polygon[0]
-      if (!shell || shell.length < 4) continue
-      outer.push(shell.map((pt) => [pt[0], pt[1]]))
+      // 保留外環與內孔（搭配 fillRule="evenodd" 呈現內陸飛地）
+      for (const part of polygon) {
+        if (!part || part.length < 4) continue
+        outer.push(part.map((pt) => [pt[0], pt[1]]))
+      }
     }
     return outer.length > 0 ? outer : rings
   } catch {

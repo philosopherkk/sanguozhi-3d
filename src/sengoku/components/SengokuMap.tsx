@@ -15,6 +15,7 @@ import {
 } from '../data/territoryControl'
 import { shadesFromZoneControl } from '../data/japanKokugunPaint'
 import { formatGeometryProvenance } from '../../components/TerritoryGeometryProvenanceNote'
+import { dissolveDomainsByFaction } from '../../lib/factionDissolve'
 import { sengokuFactionColor } from '../lib/factionColors'
 import { useSengokuSelection } from '../state/SengokuSelectionContext'
 import { useSengokuYear } from '../state/SengokuYearContext'
@@ -66,6 +67,10 @@ export function SengokuMap() {
         faction: d.faction,
       })),
     [control],
+  )
+  const dissolvedFactions = useMemo(
+    () => dissolveDomainsByFaction(domains),
+    [domains],
   )
   const daimyoLabels =
     showPlaces || showTerritory
@@ -120,10 +125,14 @@ export function SengokuMap() {
                           key={index}
                           d={ringPath(ring)}
                           fill={color}
-                          fillOpacity={active ? 0.78 : 0.62}
-                          stroke={active ? '#fff8ea' : darken(color, 0.45)}
-                          strokeWidth={active ? 2.6 : 1.35}
+                          fillRule="evenodd"
+                          fillOpacity={active ? 0.74 : 0.58}
+                          stroke={darken(color, 0.35)}
+                          strokeOpacity={0.28}
+                          strokeWidth={0.6}
+                          strokeDasharray="3 3"
                           strokeLinejoin="round"
+                          vectorEffect="non-scaling-stroke"
                           className="map-2d__province"
                           onClick={() => {
                             if (view.suppressClickRef.current) {
@@ -137,6 +146,34 @@ export function SengokuMap() {
                         </path>
                       ),
                     )}
+                  </g>
+                )
+              })
+            : null}
+          {showTerritory
+            ? dissolvedFactions.map((f) => {
+                const active = selectedFaction === f.faction
+                const color = sengokuFactionColor(f.faction as SengokuFactionId)
+                return (
+                  <g key={`frontier-${f.faction}`} pointerEvents="none">
+                    <path
+                      d={f.outerPath}
+                      fill="none"
+                      stroke="#1b1710"
+                      strokeOpacity={active ? 0.88 : 0.62}
+                      strokeWidth={active ? 3.8 : 2.3}
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <path
+                      d={f.outerPath}
+                      fill="none"
+                      stroke={active ? '#fff8ea' : darken(color, 0.22)}
+                      strokeOpacity={active ? 0.98 : 0.92}
+                      strokeWidth={active ? 1.8 : 1.15}
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
                   </g>
                 )
               })

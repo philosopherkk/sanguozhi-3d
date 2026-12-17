@@ -230,16 +230,19 @@ export function ImperialMap() {
                   const color = colorFor(faction)
                   const tributary = String(faction) === '新羅'
                   const [lx, ly] = labelAt
+                  const d = ringsToPath(rings)
                   return (
                     <g key={faction} className="map-2d__faction">
                       <path
-                        d={ringsToPath(rings)}
+                        d={d}
                         fill={color}
+                        fillRule="evenodd"
                         fillOpacity={
-                          tributary ? (active ? 0.45 : 0.28) : active ? 0.78 : 0.62
+                          tributary ? (active ? 0.45 : 0.28) : active ? 0.74 : 0.56
                         }
-                        stroke={active ? '#f5edd8' : darken(color, 0.15)}
-                        strokeWidth={active ? 2.2 : 1.4}
+                        stroke="#191610"
+                        strokeOpacity={tributary ? 0.45 : active ? 0.88 : 0.62}
+                        strokeWidth={active ? 3.8 : 2.4}
                         strokeDasharray={tributary ? '8 6' : undefined}
                         strokeLinejoin="round"
                         vectorEffect="non-scaling-stroke"
@@ -259,6 +262,17 @@ export function ImperialMap() {
                           {nameFor(faction)} · {territoryYear} · {snapshot.label}
                         </title>
                       </path>
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={active ? '#fff8ea' : darken(color, 0.2)}
+                        strokeOpacity={active ? 0.98 : 0.92}
+                        strokeWidth={active ? 1.8 : 1.2}
+                        strokeDasharray={tributary ? '8 6' : undefined}
+                        strokeLinejoin="round"
+                        vectorEffect="non-scaling-stroke"
+                        pointerEvents="none"
+                      />
                       <text
                         x={lx}
                         y={ly}

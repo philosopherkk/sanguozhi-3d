@@ -28,6 +28,7 @@ import { BakumatsuFringeOverlays } from './JapanEraRingOverlays'
 import { SENGOKU_BASEMAP } from '../sengoku/data/basemaps'
 import { SENGOKU_MAP_H, SENGOKU_MAP_W } from '../sengoku/data/regions'
 import type { DeepDiveVectorBasemap } from './deepDiveTypes'
+import { dissolveDomainsByFaction } from '../lib/factionDissolve'
 
 export interface EraDomainShade {
   id: string
@@ -196,6 +197,10 @@ export function EraMapView({
     () => domains.map((d) => ({ ...d, at: d.ring ? centroid(d.ring) : undefined })),
     [domains],
   )
+  const dissolvedFactions = useMemo(
+    () => dissolveDomainsByFaction(domains),
+    [domains],
+  )
 
   const fringeFootnote = useMemo(() => {
     if (japanFringe !== 'bakumatsu') return ''
@@ -271,10 +276,14 @@ export function EraMapView({
                     <path
                       d={d.d ?? domainPath(d.ring ?? [], d.extraRings)}
                       fill={color}
-                      fillOpacity={active ? 0.78 : 0.62}
-                      stroke={active ? '#fff8ea' : darken(color, 0.45)}
-                      strokeWidth={active ? 2.6 : 1.35}
+                      fillRule="evenodd"
+                      fillOpacity={active ? 0.74 : 0.58}
+                      stroke={darken(color, 0.35)}
+                      strokeOpacity={0.28}
+                      strokeWidth={0.6}
+                      strokeDasharray="3 3"
                       strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
                       className="map-2d__province"
                       onClick={() => {
                         if (view.suppressClickRef.current) {
@@ -288,24 +297,58 @@ export function EraMapView({
                         {d.name} · {nameFor(d.faction)}
                       </title>
                     </path>
-                    {d.labelAt ? (
-                      <text
-                        x={d.labelAt[0]}
-                        y={d.labelAt[1]}
-                        className="map-2d__region-label"
-                        fill="#fffaf0"
-                        stroke="#1a1610"
-                        strokeWidth={labelU ? +(labelU * 0.21).toFixed(1) : 3.2}
-                        paintOrder="stroke"
-                        textAnchor="middle"
-                        pointerEvents="none"
-                      >
-                        {d.name}
-                      </text>
-                    ) : null}
                   </g>
                 )
               })
+            : null}
+          {/* 同勢力融合後之外疆界：雙層圖集邊界線（深墨外廓＋主色內線），消除同國內部生硬直線接縫 */}
+          {showTerritory
+            ? dissolvedFactions.map((f) => {
+                const active = selectedFaction === f.faction
+                const color = colorFor(f.faction)
+                return (
+                  <g key={`frontier-${f.faction}`} pointerEvents="none">
+                    <path
+                      d={f.outerPath}
+                      fill="none"
+                      stroke={active ? '#18140e' : '#1b1710'}
+                      strokeOpacity={active ? 0.88 : 0.62}
+                      strokeWidth={active ? 3.8 : 2.3}
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <path
+                      d={f.outerPath}
+                      fill="none"
+                      stroke={active ? '#fff8ea' : darken(color, 0.22)}
+                      strokeOpacity={active ? 0.98 : 0.92}
+                      strokeWidth={active ? 1.8 : 1.15}
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </g>
+                )
+              })
+            : null}
+          {showTerritory
+            ? labeled.map((d) =>
+                d.faction && d.labelAt ? (
+                  <text
+                    key={`lbl-${d.id}`}
+                    x={d.labelAt[0]}
+                    y={d.labelAt[1]}
+                    className="map-2d__region-label"
+                    fill="#fffaf0"
+                    stroke="#1a1610"
+                    strokeWidth={labelU ? +(labelU * 0.21).toFixed(1) : 3.2}
+                    paintOrder="stroke"
+                    textAnchor="middle"
+                    pointerEvents="none"
+                  >
+                    {d.name}
+                  </text>
+                ) : null,
+              )
             : null}
           {showTerritory && japanFringe === 'bakumatsu' ? (
             <BakumatsuFringeOverlays

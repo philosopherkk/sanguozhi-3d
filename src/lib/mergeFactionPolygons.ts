@@ -65,14 +65,16 @@ function geomArea(geom: polygonClipping.Geom): number {
 function geomToRings(geom: polygonClipping.Geom): RingPt[][] {
   const rings: RingPt[][] = []
   for (const polygon of geom) {
-    const outer = polygon[0]
-    if (!outer || outer.length < 3) continue
-    const ring: RingPt[] = []
-    for (const pt of outer) {
-      if (!Array.isArray(pt) || pt.length < 2) continue
-      ring.push([Number(pt[0]), Number(pt[1])])
+    // 同時保留外環與內孔（配合 SVG fillRule="evenodd"，避免包圍飛地遭誤塗）
+    for (const part of polygon) {
+      if (!part || part.length < 3) continue
+      const ring: RingPt[] = []
+      for (const pt of part) {
+        if (!Array.isArray(pt) || pt.length < 2) continue
+        ring.push([Number(pt[0]), Number(pt[1])])
+      }
+      if (ring.length >= 3) rings.push(ring)
     }
-    if (ring.length >= 3) rings.push(ring)
   }
   return rings
 }
