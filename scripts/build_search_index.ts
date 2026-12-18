@@ -312,14 +312,14 @@ const BRAZIL_SLOTS: Slot[] = [
   { id: 'brmodern', from: 1964, to: 2005 },
 ]
 const COLOMBIA_SLOTS: Slot[] = [
-  { id: 'cocolonial', from: 1538, to: 1810 },
+  { id: 'cocolonial', from: 1536, to: 1810 },
   { id: 'cograncolombia', from: 1810, to: 1831 },
   { id: 'corepublic', from: 1831, to: 1958 },
-  { id: 'comodern', from: 1958, to: 2005 },
+  { id: 'comodern', from: 1953, to: 2005 },
 ]
 const ARGENTINA_SLOTS: Slot[] = [
   { id: 'arindependence', from: 1776, to: 1853 },
-  { id: 'arbuilding', from: 1853, to: 1930 },
+  { id: 'arbuilding', from: 1852, to: 1930 },
   { id: 'arperon', from: 1930, to: 1983 },
   { id: 'armodern', from: 1983, to: 2005 },
 ]

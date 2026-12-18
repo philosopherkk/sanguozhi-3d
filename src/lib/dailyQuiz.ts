@@ -402,10 +402,10 @@ export const ERA_CATALOG: CatalogCountry[] = [
     id: 'colombia',
     label: '哥倫比亞',
     eras: [
-      { id: 'cocolonial', label: '穆伊斯卡與新格拉納達', range: '1538–1810' },
+      { id: 'cocolonial', label: '穆伊斯卡與新格拉納達', range: '1536–1810' },
       { id: 'cograncolombia', label: '獨立與大哥倫比亞', range: '1810–1831' },
       { id: 'corepublic', label: '兩黨衝突與咖啡經濟', range: '1831–1958' },
-      { id: 'comodern', label: '現代憲政與和平進程', range: '1958–2005' },
+      { id: 'comodern', label: '現代憲政與和平進程', range: '1953–2005' },
     ],
   },
   {
@@ -413,7 +413,7 @@ export const ERA_CATALOG: CatalogCountry[] = [
     label: '阿根廷',
     eras: [
       { id: 'arindependence', label: '拉普拉塔總督轄區與獨立', range: '1776–1853' },
-      { id: 'arbuilding', label: '聯邦統一與農牧黃金期', range: '1853–1930' },
+      { id: 'arbuilding', label: '聯邦統一與農牧黃金期', range: '1852–1930' },
       { id: 'arperon', label: '庇隆主義與二十世紀政局', range: '1930–1983' },
       { id: 'armodern', label: '民主重建與現代阿根廷', range: '1983–2005' },
     ],
