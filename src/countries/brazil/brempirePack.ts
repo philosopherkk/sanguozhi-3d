@@ -351,6 +351,8 @@ export const BR_EMPIRE_PACK: JapanDeepDivePack = {
       location: '里約熱內盧（帝國京師）',
       type: 'politics',
       source: '《黃金法》《巴西簡史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '帝制既終：本包 F.imperial、F.planters、F.abolition 之 activeTo 皆係 1889，三政權同時退出，本年亦為本包時代終點，政權興亡之變成立，故標 critical。',
     },
     {
       id: 'br-1864',

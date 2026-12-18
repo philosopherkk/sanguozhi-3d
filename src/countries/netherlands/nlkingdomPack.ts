@@ -400,6 +400,8 @@ export const NL_KINGDOM_PACK: JapanDeepDivePack = {
       location: '鹿特丹與倫敦',
       type: 'war',
       source: '《荷蘭王國二戰史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '本土既淪，流亡政府在倫敦組立：本包 F.allied（荷蘭抵抗運動與盟軍解放陣線）之 activeFrom 係 1940，抵抗勢力於是年出現於地圖，政權出現之變成立，故標 critical。',
     },
     {
       id: 'nl-1941',
@@ -431,6 +433,8 @@ export const NL_KINGDOM_PACK: JapanDeepDivePack = {
       location: '瓦赫寧恩',
       type: 'war',
       source: '《荷蘭王國二戰史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '全境既復：本包 F.crown、F.liberal、F.allied 之 activeTo 皆係 1945，三政權同時退出，政權退出之變成立，故標 critical。',
     },
   ],
   people: [

@@ -313,7 +313,7 @@ export const ERA_CATALOG: CatalogCountry[] = [
     label: '波蘭',
     eras: [
       { id: 'plpiast', label: '皮雅斯特與雅蓋隆王朝', range: '966–1569' },
-      { id: 'plcommonwealth', label: '波蘭立陶宛聯邦與瓜分', range: '1569–1795' },
+      { id: 'plcommonwealth', label: '波蘭立陶宛聯邦與瓜分', range: '1569–1797' },
       { id: 'plinterwar', label: '復國與二戰抗爭', range: '1918–1945' },
       { id: 'plmodern', label: '團結工聯與現代波蘭', range: '1945–2004' },
     ],

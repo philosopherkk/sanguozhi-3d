@@ -361,6 +361,8 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       location: '布加勒斯特與喀爾巴阡山戰線',
       type: 'war',
       source: '《布加勒斯特密約》；通說整理，非逐字引文。',
+      critical: true,
+      note: '本包 F.axis_soviet（歐戰強權與戰時極權勢力）之 activeFrom 係 1916，是新政權於是年出現於地圖，政權出現之變成立，故標 critical。',
     },
     {
       id: 'ro-1918',
@@ -432,6 +434,8 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       location: '巴黎和會',
       type: 'politics',
       source: '《一九四七年巴黎和約》；通說整理，非逐字引文。',
+      critical: true,
+      note: '本包 F.kingdom 與 F.axis_soviet 之 activeTo 皆係 1947，兩政權之紀年至是而終，本年亦為本包時代終點；本卡為本年唯一事件卡，故標 critical。',
     },
   ],
   people: [

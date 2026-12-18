@@ -343,6 +343,7 @@ export const CO_COLONIAL_PACK: JapanDeepDivePack = {
       location: '聖瑪爾塔與馬格達萊納河谷',
       type: 'war',
       source: '《新格拉納達征服史》；通說整理，非逐字引文。',
+      note: '本年為本包時代起點，遠征雖為征服之始，然本包色塊諸政權（西班牙王室與穆伊斯卡聯盟等）activeFrom 皆在 1538 或之後，1536 年於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'co-1537',

@@ -472,6 +472,8 @@ export const CA_WORLDWARS_PACK: JapanDeepDivePack = {
       location: '渥太華（加拿大議會）・歐洲西線',
       type: 'war',
       source: '遠征軍組建與《戰時措施法》大旨；通說整理，非逐字引文。',
+      critical: true,
+      note: '本包 F.wartimeOttawa、F.expeditionary、F.atlanticNavy 之 activeFrom 皆係 1914，三政權於是年出現於地圖，本年亦為本包時代起點，政權興亡之變成立，故標 critical。',
     },
     {
       id: 'ca3-1918',
@@ -542,6 +544,8 @@ export const CA_WORLDWARS_PACK: JapanDeepDivePack = {
       location: '荷蘭（萊茵河下游）',
       type: 'war',
       source: '《第二次世界大戰中的荷蘭》條與加拿大第一集團軍戰史大旨；通說整理，非逐字引文。',
+      critical: true,
+      note: '大戰既終：本包 F.wartimeOttawa、F.expeditionary、F.atlanticNavy 之 activeTo 皆係 1945，三政權同時退出，本年亦為本包時代終點；本卡為本年唯一事件卡，故標 critical。',
     },
     {
       id: 'ca3-1917-halifax',

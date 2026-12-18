@@ -477,6 +477,8 @@ export const FR_REVOLUTION_PACK: JapanDeepDivePack = {
       location: '巴黎',
       type: 'politics',
       source: '《法蘭西內戰》；通說整理，非逐字引文。',
+      critical: true,
+      note: '公社既敗，本包 F.republic 之 activeTo 係 1871，法蘭西共和派與革命陣營之紀年至是而終，本年亦為本包時代終點，政權退出之變成立，故標 critical。',
     },
   ],
   people: [

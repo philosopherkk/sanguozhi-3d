@@ -355,6 +355,8 @@ export const IT_MODERN_PACK: JapanDeepDivePack = {
       location: '西西里與羅馬',
       type: 'war',
       source: '《戰後義大利史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '軸心既崩，抵抗勢力因興：本包 F.resistance（反法西斯抵抗與共和派）之 activeFrom 係 1943，政權出現之變成立，本卡為本年唯一事件卡，故標 critical。',
     },
     {
       id: 'it-1945',
@@ -365,6 +367,8 @@ export const IT_MODERN_PACK: JapanDeepDivePack = {
       location: '米蘭與科莫湖',
       type: 'war',
       source: '《全國解放委員會文獻》；通說整理，非逐字引文。',
+      critical: true,
+      note: '法西斯政權既亡：本包 F.fascist 之 activeTo 係 1945，墨索里尼處決即其政權終結之象，政權退出之變成立，故標 critical。',
     },
     {
       id: 'it-1992',

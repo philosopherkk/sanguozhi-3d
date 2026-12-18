@@ -466,6 +466,8 @@ export const DE_PRUSSIA_PACK: JapanDeepDivePack = {
       location: '基爾、柏林與全國諸城',
       type: 'politics',
       source: '《第一次世界大戰德軍戰史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '帝制既終：本包 F.prussia 之 activeTo 係 1918，普魯士王國與德意志帝國之紀年至是而終，本年亦為本包時代終點，政權退出之變成立，故標 critical。',
     },
   ],
   people: [

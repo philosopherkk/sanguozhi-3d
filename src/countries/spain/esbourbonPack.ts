@@ -594,6 +594,8 @@ export const ES_BOURBON_PACK: JapanDeepDivePack = {
       location: '馬德里與全國',
       type: 'politics',
       source: '《西班牙第二共和國》；通說整理，非逐字引文。',
+      critical: true,
+      note: '王政既覆：本包 F.bourbon 與 F.cortes 之 activeTo 皆係 1931，兩政權同時退出，本年亦為本包時代終點，政權興亡之變成立，故標 critical。',
     },
   ],
   people: [

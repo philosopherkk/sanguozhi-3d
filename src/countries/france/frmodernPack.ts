@@ -367,6 +367,8 @@ export const FR_MODERN_PACK: JapanDeepDivePack = {
       location: '巴黎與盧瓦爾河',
       type: 'war',
       source: '《戴高樂戰爭回憶錄》《巴黎解放紀實》；通說整理，非逐字引文。',
+      critical: true,
+      note: '戰敗與停戰協定：本包 F.republic3 之 activeTo 係 1940，第三共和之紀年至是而終；F.freefrance 之 activeFrom 亦係 1940，抵抗勢力於是年出現於地圖，政權興亡之變成立，故標 critical。',
     },
     {
       id: 'fr-1950',
@@ -457,6 +459,8 @@ export const FR_MODERN_PACK: JapanDeepDivePack = {
       location: '巴黎',
       type: 'politics',
       source: '《法蘭西第五共和史》《希望回憶錄》；通說整理，非逐字引文。',
+      critical: true,
+      note: '第四共和既立：本包 F.republic5 之 activeFrom 係 1946，新政權於是年出現於地圖；F.freefrance 之 activeTo 亦係 1946，抵抗勢力於是年退出，政權興亡之變成立，故標 critical。',
     },
     {
       id: 'fr-2005',

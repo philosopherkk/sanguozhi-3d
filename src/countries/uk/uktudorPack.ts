@@ -389,6 +389,8 @@ export const UK_TUDOR_PACK: JapanDeepDivePack = {
       location: '倫敦西敏國會與愛丁堡',
       type: 'politics',
       source: '《一七〇七年聯合法案》；通說整理，非逐字引文。',
+      critical: true,
+      note: '兩國既併，本包 F.parliament 與 F.scotland 之 activeTo 皆係 1707，兩政權同時退出，大不列顛王國由此成形，政權興亡之變成立，故標 critical；本年亦為本包時代終點。',
     },
     {
       id: 'uk-1603',
