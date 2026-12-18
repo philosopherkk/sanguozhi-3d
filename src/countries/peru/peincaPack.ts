@@ -524,6 +524,8 @@ export const PE_INCA_PACK: JapanDeepDivePack = {
       location: '卡哈馬卡',
       type: 'politics',
       source: '《秘魯征服實錄》；通說整理，非逐字引文。',
+      critical: true,
+      note: '末代獨立在位之印加君主死，塔萬廷蘇尤中樞遂斷：本包 F.inca 之 activeTo 係 1533，政權退出之變成立，故標 critical。',
     },
     {
       id: 'pe-1533-cusco',

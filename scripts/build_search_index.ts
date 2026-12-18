@@ -255,7 +255,7 @@ const RUSSIA_SLOTS: Slot[] = [
 
 const POLAND_SLOTS: Slot[] = [
   { id: 'plpiast', from: 966, to: 1569 },
-  { id: 'plcommonwealth', from: 1569, to: 1795 },
+  { id: 'plcommonwealth', from: 1569, to: 1797 },
   { id: 'plinterwar', from: 1918, to: 1945 },
   { id: 'plmodern', from: 1945, to: 2004 },
 ]

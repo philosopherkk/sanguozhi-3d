@@ -444,6 +444,7 @@ export const BE_REVOLUTION_PACK: JapanDeepDivePack = {
       location: '柏林與剛果',
       type: 'politics',
       source: '《一八八五年柏林會議總議定書》；通說整理，非逐字引文。',
+      note: '本年為本包時代終點（yearMax 1885），F.belgium 之 activeTo 屬時代終點之登記，非因本年之事變而退出；柏林會議乃列強承認剛果自由邦之國際會議，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
   ],
   people: [

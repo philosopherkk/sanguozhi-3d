@@ -275,6 +275,7 @@ export const CO_MODERN_PACK: JapanDeepDivePack = {
       location: '波哥大',
       type: 'politics',
       source: '《哥倫比亞共和國史》；通說整理，非逐字引文。',
+      note: '本年為本包時代起點，本包色塊諸政權（國家陣線共治集團等）activeFrom 皆係 1958，1953 年於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'co4-1957',

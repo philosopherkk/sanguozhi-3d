@@ -503,8 +503,8 @@ export const MX_MESOAMERICA_PACK: JapanDeepDivePack = {
       location: '特諾奇蒂特蘭',
       type: 'war',
       source: '《征服新西班牙信史》；通說整理，非逐字引文。',
-      critical: false,
-      note: '中文維基無陷落專條，以末代君主夸烏特莫克傳為替代條目。',
+      critical: true,
+      note: '王都既陷，阿茲特克帝國由此而亡：本包色塊 F.central 之 activeTo 係 1521，政權出現／退出之變成立，故標 critical。中文維基無陷落專條，以末代君主夸烏特莫克傳為替代條目。',
     },
     {
       id: 'mx-900',

@@ -876,8 +876,9 @@ export const KOJOSEON_PACK: JapanDeepDivePack = {
       location: '漢陽',
       type: 'politics',
       source: '《明史》《清太宗實錄》；通說整理，非逐字引文。',
+      critical: true,
       note:
-        '京師之變與清軍入關之本末，非本包之事，此條但記其及於半島者。明色至是年而訖，清色起於1636年，是本年無色塊之改，故不標 critical。',
+        '京師之變與清軍入關之本末，非本包之事，此條但記其及於半島者。本包 F.ming 之 activeTo 係 1644，明色至是年而訖，政權退出之變成立，故改標 critical。',
     },
     {
       id: 'ko-1876',

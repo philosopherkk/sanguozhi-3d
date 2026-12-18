@@ -421,6 +421,8 @@ export const BR_REPUBLIC_PACK: JapanDeepDivePack = {
       location: '里約熱內盧',
       type: 'politics',
       source: '《巴西史》《巴西簡史》；通說整理，非逐字引文。',
+      critical: true,
+      note: '獨裁既終，新政權於是年立：本包 F.developmental（戰後發展主義與民主憲政派）之 activeFrom 係 1945，政權出現之變成立，故標 critical。',
     },
     {
       id: 'br-1951',

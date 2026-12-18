@@ -491,7 +491,8 @@ export const UA_COSSACK_PACK: JapanDeepDivePack = {
       location: '札波羅熱新謝契（第聶伯下游）',
       type: 'war',
       source: '《烏克蘭史》；通說整理，非逐字引文。',
-      critical: false,
+      critical: true,
+      note: '謝契既毀，本包 F.hetmanate、F.commonwealth、F.tsardom 之 activeTo 皆係 1775，三政權同時退出，為本包時代終點，政權興亡之變成立，故改標 critical。',
     },
   ],
   people: [

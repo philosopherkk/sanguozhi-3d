@@ -466,6 +466,8 @@ export const ES_MODERN_PACK: JapanDeepDivePack = {
       location: '馬德里與各地市政府',
       type: 'politics',
       source: '《西班牙一九三一年憲法》；通說整理，非逐字引文。',
+      critical: true,
+      note: '本包 F.republic（西班牙第二共和國）之 activeFrom 係 1931，新政權於是年出現於地圖，本年亦為本包時代起點，政權出現之變成立，故標 critical。',
     },
     {
       id: 'es-1939',
@@ -476,6 +478,8 @@ export const ES_MODERN_PACK: JapanDeepDivePack = {
       location: '巴塞隆納、馬德里與全國戰線',
       type: 'war',
       source: '《西班牙內戰史》《國民軍作戰日誌》；通說整理，非逐字引文。',
+      critical: true,
+      note: '本包 F.republic（西班牙第二共和國）之 activeTo 係 1939，政權於是年退出地圖，desc 所記「第二共和國退出」即其變，故標 critical。',
     },
     {
       id: 'es-1978',
