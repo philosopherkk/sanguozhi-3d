@@ -10,6 +10,10 @@
  * 用法：
  *   node scripts/harvest-agents.mjs            唯讀報告（不寫入任何地方）
  *   node scripts/harvest-agents.mjs --apply    推 harvest 分支並開 PR（不自動併入）
+ *     若最新 docs/plans 的 enrichment、march、map 已無未封鎖的 ☐，
+ *     先在收割樹上執行 gen_work_orders.mjs --write，再跑閘門。
+ *     五支分支都不領先時，只要補發產生了新的 ☐，仍會提交並開 PR，
+ *     提交說明為 chore(plans): 補發 <日期> 工作單。
  *   node scripts/harvest-agents.mjs --land=231 等 CI 綠燈後併入 PR #231，再把 agent/* 重建到 main
  *                                             （加 --no-wait-ci 可跳過 CI 輪詢；--ci-wait=N 調整上限，預設 35 分鐘）
  *
@@ -67,7 +71,7 @@
  * 合併之後又跑了新一輪的分支會被跳過，並在報告裡給出補跑指令。
  */
 import { execFileSync, spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, readFileSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
+import { appendFileSync, existsSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, writeSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -1223,6 +1227,110 @@ function catchHistory(track) {
   return Array.isArray(track.history) ? track.history.filter((n) => Number.isFinite(n)) : []
 }
 
+/**
+ * 工作單是否還有可領的 ☐。口徑與 agent-queue 的 isOpenPlanRow 相同：
+ * 只認行首 ☐，驗收後掛 blocked: 的行不計。
+ * 只看 enrichment、march、map；citations 與 portraits 是承襲單，不觸發補發。
+ */
+const PLAN_QUEUE_TRACKS = ['enrichment', 'march', 'map']
+function isOpenPlanLine(text) {
+  return /^\s*☐/.test(text) && !/\bblocked\s*:/i.test(text)
+}
+function countOpenPlanText(text) {
+  return String(text || '').split('\n').filter(isOpenPlanLine).length
+}
+function latestPlanDate(names) {
+  const dirs = names.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
+  return dirs.length ? dirs[dirs.length - 1] : null
+}
+function hkPlanDate() {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Hong_Kong',
+  }).format(new Date())
+}
+function openPlanCountInDir(dir) {
+  if (!dir || !existsSync(dir)) return 0
+  let open = 0
+  for (const track of PLAN_QUEUE_TRACKS) {
+    const p = join(dir, `${track}.md`)
+    if (!existsSync(p)) continue
+    open += countOpenPlanText(readFileSync(p, 'utf8'))
+  }
+  return open
+}
+function latestPlanDir(root) {
+  const base = join(root, 'docs', 'plans')
+  if (!existsSync(base)) return null
+  let names = []
+  try {
+    names = readdirSync(base)
+  } catch {
+    return null
+  }
+  const date = latestPlanDate(names)
+  return date ? join(base, date) : null
+}
+function openPlanCountAtRev(rev) {
+  const listed = shOrEmpty(['ls-tree', '--name-only', `${rev}:docs/plans`])
+  const date = latestPlanDate(listed.split('\n'))
+  if (!date) return 0
+  let open = 0
+  for (const track of PLAN_QUEUE_TRACKS) {
+    const text = shOrEmpty(['show', `${rev}:docs/plans/${date}/${track}.md`])
+    open += countOpenPlanText(text)
+  }
+  return open
+}
+function restorePlanDir(cwd) {
+  shOrEmpty(['checkout', '-q', '--', 'docs/plans'], cwd)
+  shOrEmpty(['clean', '-fd', '--', 'docs/plans'], cwd)
+}
+/**
+ * 三軌見底才補發。產生了新的未封鎖 ☐ 就提交；否則還原，不留髒工作區。
+ * @returns {{ wrote: boolean, open: number, iso: string }}
+ */
+function replenishWorkOrders(cwd) {
+  const before = openPlanCountInDir(latestPlanDir(cwd))
+  if (before > 0) {
+    console.log(`工作單仍有 ${before} 條未封鎖 ☐，不補發。`)
+    return { wrote: false, open: before, iso: '' }
+  }
+  console.log('enrichment、march、map 已無未封鎖 ☐，補發工作單…')
+  beat()
+  const r = spawnSync(
+    process.execPath,
+    ['scripts/gen_work_orders.mjs', '--write'],
+    { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+  )
+  beat()
+  const log = `${r.stdout || ''}${r.stderr || ''}`
+  if (r.status !== 0) {
+    restorePlanDir(cwd)
+    console.error(log.split('\n').filter(Boolean).slice(-30).join('\n'))
+    die('gen_work_orders --write 失敗，中止收割')
+  }
+  const iso = (latestPlanDir(cwd) || '').split('/').pop() || hkPlanDate()
+  const after = openPlanCountInDir(latestPlanDir(cwd))
+  const dirty = shOrEmpty(['status', '--porcelain', '--', 'docs/plans'], cwd)
+  const brief = log
+    .split('\n')
+    .filter((l) => l.startsWith('gen_work_orders') || l.startsWith('  '))
+    .slice(0, 12)
+  if (brief.length) console.log(brief.join('\n'))
+  if (after <= 0 || !dirty) {
+    restorePlanDir(cwd)
+    console.log('補發後仍無新的未封鎖 ☐，不另開提交。')
+    return { wrote: false, open: after, iso }
+  }
+  sh([...IDENT, 'add', '--', 'docs/plans'], cwd)
+  sh(
+    [...IDENT, 'commit', '-q', '-m', `chore(plans): 補發 ${iso} 工作單`],
+    cwd,
+  )
+  console.log(`已提交 chore(plans): 補發 ${iso} 工作單（未封鎖 ☐ ${after} 條）`)
+  return { wrote: true, open: after, iso }
+}
+
 /** 哨兵新邏輯的自檢：全部是純函式，不需網路與倉庫狀態 */
 function selftest() {
   let bad = 0
@@ -1235,6 +1343,13 @@ function selftest() {
   }
   const cs = cronParse('10 0,3,7,11,14,18,21 * * *')
   ok('cron 解析：列表時段', cs && cs.hour.size === 7 && cs.hour.has(0) && cs.hour.has(21) && !cs.hour.has(1), cs && [...cs.hour])
+  ok(
+    '工作單：只計未封鎖的行首 ☐',
+    countOpenPlanText(
+      '☐ 待辦\n☐ 封鎖｜ blocked: 理由\n☑ 已做\n正文提到 ☐ 不算\n',
+    ) === 1,
+    countOpenPlanText('☐ 待辦\n☐ 封鎖｜ blocked: 理由\n☑ 已做\n正文提到 ☐ 不算\n'),
+  )
   ok('cron 解析：星期星號＝萬用', cs && cs.dowStar === true)
   ok('cron 解析：範圍與步長', !!cronParse('*/15 9-17/2 1,15 1 */2'))
   ok('cron 解析：越界要拒絕', cronParse('60 0 * * *') === null && cronParse('* 24 * * *') === null && cronParse('a 0 * * *') === null)
@@ -2134,16 +2249,26 @@ if (REBUILD) {
 
 if (APPLY) acquireLock('--apply')
 const todo = rows.filter((r) => r.sha && r.ahead > 0).sort((a, b) => a.files - b.files)
-if (!todo.length) {
+if (!todo.length && !APPLY) {
   console.log('\n五支分支皆不比主線領先，無需收割。')
   process.exit(0)
 }
-console.log(`\n合併順序（改檔少者先，衝突面最小）：${todo.map((r) => r.key).join(' → ')}`)
+const replenishOnly = todo.length === 0
+if (replenishOnly && openPlanCountAtRev('origin/main') > 0) {
+  console.log('\n五支分支皆不比主線領先，無需收割。')
+  process.exit(0)
+}
+if (replenishOnly) {
+  console.log('\n五支分支皆不比主線領先，工作單已見底，改為補發。')
+} else {
+  console.log(`\n合併順序（改檔少者先，衝突面最小）：${todo.map((r) => r.key).join(' → ')}`)
+}
 
 const merged = []
 const conflicted = []
 let head = mainSha
-for (const r of todo) {
+let tree = null
+if (!replenishOnly) for (const r of todo) {
   const res = mergeTree(head, r.sha)
   if (res.fatal) die(`${r.branch} 合併失敗：${res.fatal}`)
   let nextTree = res.tree
@@ -2159,17 +2284,18 @@ for (const r of todo) {
   head = sh([...IDENT, 'commit-tree', nextTree, '-p', head, '-m', `合併 ${r.branch}`])
   merged.push(r)
 }
-if (conflicted.length) {
-  console.log('\n有衝突，本輪跳過（留待人工或下一輪）：')
-  for (const c of conflicted) console.log(`  ${c.branch}：${c.files.length} 檔，例如 ${c.files.slice(0, 4).join('、')}`)
-}
-if (!merged.length) die('沒有可乾淨合併的分支')
-
-const tree = sh(['rev-parse', `${head}^{tree}`])
-console.log(`\n合併樹 ${tree.slice(0, 12)}（含 ${merged.map((r) => r.key).join('、')}）`)
-if (!APPLY) {
-  console.log('唯讀模式：未推分支、未開 PR。確認以上報告後加 --apply。')
-  process.exit(0)
+if (!replenishOnly) {
+  if (conflicted.length) {
+    console.log('\n有衝突，本輪跳過（留待人工或下一輪）：')
+    for (const c of conflicted) console.log(`  ${c.branch}：${c.files.length} 檔，例如 ${c.files.slice(0, 4).join('、')}`)
+  }
+  if (!merged.length) die('沒有可乾淨合併的分支')
+  tree = sh(['rev-parse', `${head}^{tree}`])
+  console.log(`\n合併樹 ${tree.slice(0, 12)}（含 ${merged.map((r) => r.key).join('、')}）`)
+  if (!APPLY) {
+    console.log('唯讀模式：未推分支、未開 PR。確認以上報告後加 --apply。')
+    process.exit(0)
+  }
 }
 
 /* ---------------- 4. 落地：單 commit → 閘門 → PR ---------------- */
@@ -2181,11 +2307,18 @@ if (!existsSync(HARVEST)) sh(['worktree', 'add', '--detach', HARVEST, mainSha])
 if (sh(['status', '--porcelain'], HARVEST)) die(`${HARVEST} 有未提交改動，先去清`)
 sh(['fetch', 'origin'], HARVEST)
 sh(['checkout', '-q', '-B', prBranch, 'origin/main'], HARVEST)
-sh(['read-tree', '-u', '--reset', tree], HARVEST)
-sh([...IDENT, 'commit', '-q', '-m', `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`, '-m', `由 scripts/harvest-agents.mjs 依合併樹 ${tree.slice(0, 12)} 產生。`], HARVEST)
-if (sh(['diff', tree, 'HEAD', '--'], HARVEST)) die('單 commit 與合併樹不一致（diff 非 0 行），中止')
-const markers = shOrEmpty(['grep', '-I', '-n', '-E', '^<{7}|^>{7}', 'HEAD', '--'], HARVEST)
-if (markers) die('合併樹殘留衝突標記：\n' + markers.slice(0, 2000))
+if (!replenishOnly) {
+  sh(['read-tree', '-u', '--reset', tree], HARVEST)
+  sh([...IDENT, 'commit', '-q', '-m', `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`, '-m', `由 scripts/harvest-agents.mjs 依合併樹 ${tree.slice(0, 12)} 產生。`], HARVEST)
+  if (sh(['diff', tree, 'HEAD', '--'], HARVEST)) die('單 commit 與合併樹不一致（diff 非 0 行），中止')
+  const markers = shOrEmpty(['grep', '-I', '-n', '-E', '^<{7}|^>{7}', 'HEAD', '--'], HARVEST)
+  if (markers) die('合併樹殘留衝突標記：\n' + markers.slice(0, 2000))
+}
+const replenished = replenishWorkOrders(HARVEST)
+if (replenishOnly && !replenished.wrote) {
+  console.log('\n五支分支皆不比主線領先，無需收割。')
+  process.exit(0)
+}
 
 if (!existsSync(join(HARVEST, 'node_modules'))) symlinkSync(join(MAIN, 'node_modules'), join(HARVEST, 'node_modules'), 'dir')
 console.log('跑型別檢查 npx tsc -b…')
@@ -2211,38 +2344,67 @@ if (g.status !== 0) {
 }
 console.log('閘門結果：' + (out.match(/gates — .*/) || ['（無摘要行）'])[0])
 
-const body = [
-  '## 每日收割（由腳本產生）',
-  '',
-  `合併樹 \`${tree.slice(0, 12)}\`，已驗證三件事：合併樹與本 commit 的 diff 為 0 行、全樹無衝突標記、在合併樹工作區跑完整 \`npm run gates\` 通過。`,
-  '',
-  '收割分支：' + merged.map((r) => r.key).join(','),
-  '',
-  '| 軌道 | 領先 commit | 改檔數 |',
-  '|---|---|---|',
-  ...merged.map((r) => `| \`${r.branch}\` | ${r.ahead} | ${r.files} |`),
-  ...(conflicted.length ? ['', `本輪因衝突跳過：${conflicted.map((c) => `\`${c.branch}\``).join(' ')}`] : []),
-  '',
-  '```',
-  (out.split('\n').filter((l) => /=/.test(l)).slice(-22).join('\n') || '（閘門輸出無摘要行）'),
-  '```',
-  '',
-  '## 併入之後必跑',
-  '',
-  '```',
-  'node scripts/harvest-agents.mjs --land={{PR}}',
-  '```',
-  '',
-  '它會把遠端 `agent/*` 重建到 main 並 `git worktree repair`；漏跑令下一輪 cron 由舊基線 rebase。',
-  '',
-  '下次想一次做完（鎖從頭握到尾、不給 `:10` 的排程插隊）：`node scripts/harvest-agents.mjs --apply --and-land`。',
-].join('\n')
+const gateTail = out.split('\n').filter((l) => /=/.test(l)).slice(-22).join('\n') || '（閘門輸出無摘要行）'
+const landKeys = (merged.length ? merged.map((r) => r.key) : keys).join(',') || 'enrich'
+const planNote = replenished.wrote
+  ? [`另補發 ${replenished.iso} 工作單（未封鎖 ☐ ${replenished.open} 條）。`, '']
+  : []
+const body = (merged.length
+  ? [
+      '## 每日收割（由腳本產生）',
+      '',
+      `合併樹 \`${tree.slice(0, 12)}\`，已驗證三件事：合併樹與本 commit 的 diff 為 0 行、全樹無衝突標記、在合併樹工作區跑完整 \`npm run gates\` 通過。`,
+      '',
+      ...planNote,
+      '收割分支：' + landKeys,
+      '',
+      '| 軌道 | 領先 commit | 改檔數 |',
+      '|---|---|---|',
+      ...merged.map((r) => `| \`${r.branch}\` | ${r.ahead} | ${r.files} |`),
+      ...(conflicted.length ? ['', `本輪因衝突跳過：${conflicted.map((c) => `\`${c.branch}\``).join(' ')}`] : []),
+      '',
+      '```',
+      gateTail,
+      '```',
+      '',
+      '## 併入之後必跑',
+      '',
+      '```',
+      'node scripts/harvest-agents.mjs --land={{PR}}',
+      '```',
+      '',
+      '它會把遠端 `agent/*` 重建到 main 並 `git worktree repair`；漏跑令下一輪 cron 由舊基線 rebase。',
+      '',
+      '下次想一次做完（鎖從頭握到尾、不給 `:10` 的排程插隊）：`node scripts/harvest-agents.mjs --apply --and-land`。',
+    ]
+  : [
+      '## 每日收割（由腳本產生）',
+      '',
+      `工作單見底，已補發 \`${replenished.iso}\`（未封鎖 ☐ ${replenished.open} 條）。`,
+      '已在收割工作區跑完整 `npm run gates`。',
+      '',
+      '收割分支：' + landKeys,
+      '',
+      '```',
+      gateTail,
+      '```',
+      '',
+      '## 併入之後必跑',
+      '',
+      '```',
+      'node scripts/harvest-agents.mjs --land={{PR}}',
+      '```',
+      '',
+    ]
+).join('\n')
 
 // 同日重建重跑時遠端 harvest/<date> 已有舊分支：用 --force-with-lease 安全覆寫，免被 non-fast-forward 擋下。
 sh(['push', '-q', '--force-with-lease', '-u', 'origin', prBranch], HARVEST)
 const file = join(tmpdir(), `harvest-${date}.md`)
 writeFileSync(file, body.replace('{{PR}}', '（開好 PR 後以 --land 編號取代）'))
-const title = `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`
+const title = merged.length
+  ? `合併 ${merged.map((r) => r.key).join('、')} 分支成果（${date}）`
+  : `chore(plans): 補發 ${replenished.iso} 工作單`
 // 若同日 PR 尚開，直接更新標題與內文而非重開失敗；否則新建 PR。
 let existing = []
 try {
@@ -2271,7 +2433,7 @@ if (!AND_LAND) {
   console.log(`本地閘門已綠；確認 CI 後跑：node scripts/harvest-agents.mjs --land=${num}`)
   console.log('⚠ 本進程一退出就放手，到 --land 之間排程可能插隊開工；一次做完請加 --and-land')
 } else {
-  const pendingKeys = merged.map((r) => r.key)
+  const pendingKeys = merged.length ? merged.map((r) => r.key) : keys
   writeHarvestPending(num, pendingKeys)
   releaseLock()
   console.log(`\n已釋放 GPU 鎖（改由雲端跑 CI；僅暫停本次收割軌道 ${pendingKeys.join('、')} 避免分叉，其餘軌道可立即跑本機 Qwen4）。`)
