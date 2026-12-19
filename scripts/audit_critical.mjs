@@ -14,7 +14,13 @@
  *   界線標記 = 時代終點年；以及落在最後一個換圖年（含）之後嘅「政權退出」——
  *              例如古墳 537、飛鳥 709、奈良 793、明治 2026，屬時代界線，唔算缺口。
  *   缺口 = 連事件卡都冇，而且唔淨係界線原因。
- *   未標 = 有卡但冇一張係 critical: true（周／秦漢嘅舊 interface 冇呢個欄，跳過）。
+ *   未標 = 有卡，但沒有一張是 critical: true，而且尚未裁定
+ *          （周、秦漢的舊型別沒有此欄，略過）。
+ *   已裁 = 該年任一卡寫了 critical: false，或 note 含明確裁定
+ *          （不標 critical、不另標 critical、不標關鍵、非關鍵事變、
+ *          不設 critical、已裁…不標）。note 若以加號串接多段字串，
+ *          各段一併計入。已裁不進 --todo，也不計入摘要的未標數。
+ *          --era --year 仍只認 critical: true，已裁而未標 true 的年照舊未達標。
  * 手法同其他 scripts/audit_*.mjs：淨掃字串（跳過字串與註解），唔 import TS。
  *
  * 用法：node scripts/audit_critical.mjs [--md 輸出.md] [--era 關鍵字] [--strict]
@@ -373,6 +379,46 @@ function rangeFactions(refs, depth = 0) {
 
 /* ---------- 事件卡 ---------- */
 /**
+ * note 裡的裁定句。只認明確決定，避免正文裡的「未標」二字誤傷。
+ * 已對 74 條舊待辦抽樣：各卡不是 critical: false，就是 note 含下列句式。
+ */
+const CRITICAL_NOTE_RE =
+  /不(?:另|必)?標\s*critical|不標關鍵|非關鍵事變|不設\s*critical|已裁[^\n]*不標/
+function noteAdjudicates(note) {
+  return typeof note === 'string' && CRITICAL_NOTE_RE.test(note)
+}
+/** 跳過空白與註解，停在下一個實字 */
+function skipGap(body, k) {
+  for (;;) {
+    while (k < body.length && /\s/.test(body[k])) k++
+    if (body[k] === '/' && (body[k + 1] === '/' || body[k + 1] === '*')) {
+      k = nextCode(body, k)
+      continue
+    }
+    return k
+  }
+}
+/**
+ * 取出 note 的全文。許多卡把裁定句放在 `'…' + '不標 critical'` 的後段，
+ * 只讀第一段會把已裁的年誤報為未標。
+ */
+function noteText(body) {
+  const j = rhsStart(body, 'note')
+  if (j < 0) return ''
+  let k = skipGap(body, j)
+  const parts = []
+  for (;;) {
+    const c = body[k]
+    if (c !== '"' && c !== "'" && c !== '`') break
+    const end = skipString(body, k)
+    parts.push(body.slice(k + 1, end - 1))
+    k = skipGap(body, end)
+    if (body[k] !== '+') break
+    k = skipGap(body, k + 1)
+  }
+  return parts.join('')
+}
+/**
  * 掃一個陣列體入面嘅事件卡：要有 year: 同 title:（快照／幾何／路線體冇 title）。
  * 去重靠 year＋title。flagged=false 俾冇 critical 欄嘅舊 interface（周／秦漢）用。
  */
@@ -390,11 +436,17 @@ function scanEvents(body, flagged = true) {
     seen.add(key)
     // 一併取出 id：packSlot 以 events 的 id 與 depthEvents() 去重，此前未寫
     // 本欄，該集合恆為 {undefined}，去重等於無效，重複條目會被重計。
+    const critLit = literal(b, 'critical')
+    const note = noteText(b)
+    const critState =
+      critLit === 'true' ? 'true' : critLit === 'false' ? 'false' : 'absent'
     out.push({
       year,
       id: literal(b, 'id'),
       title,
-      critical: literal(b, 'critical') === 'true',
+      critical: critState === 'true',
+      note,
+      adjudicated: critState === 'false' || noteAdjudicates(note),
       flagged,
     })
   }
@@ -410,7 +462,17 @@ function jsonEvents(arr) {
     const key = `${it.year}|${it.title}`
     if (seen.has(key)) continue
     seen.add(key)
-    out.push({ year: it.year, id: it.id, title: it.title, critical: it.critical === true })
+    const critState =
+      it.critical === true ? 'true' : it.critical === false ? 'false' : 'absent'
+    const note = typeof it.note === 'string' ? it.note : ''
+    out.push({
+      year: it.year,
+      id: it.id,
+      title: it.title,
+      critical: critState === 'true',
+      note,
+      adjudicated: critState === 'false' || noteAdjudicates(note),
+    })
   }
   return out
 }
@@ -484,8 +546,15 @@ function depthEvents(packId) {
       for (const m of body.matchAll(/^  ([A-Za-z]+): \[/gm)) {
         const arr = balance(body, m.index + m[0].length - 1).body
         const list = []
-        for (const e of arr.matchAll(/\bev\(\s*'([^']+)'\s*,\s*(-?\d+)/g))
-          list.push({ id: e[1], year: Number(e[2]), critical: false })
+        for (const e of arr.matchAll(/\bev\(\s*'([^']+)'\s*,\s*(-?\d+)/g)) {
+          // 補深條目沒有 critical 欄，不可把寫死的 false 當成已裁定。
+          list.push({
+            id: e[1],
+            year: Number(e[2]),
+            critical: false,
+            adjudicated: false,
+          })
+        }
         depthByPack.set(m[1], list)
       }
     }
@@ -1038,11 +1107,18 @@ for (const s of slots) {
       year === s.yearMax ||
       (r.startsWith('政權退出') && s.lastMapYear !== null && year >= s.lastMapYear)
     const boundaryOnly = [...reasons].every(isBoundary)
+    const hasTrue = cards.some((c) => c.critical)
+    const decided =
+      cards.length > 0 && !hasTrue && cards.some((c) => c.adjudicated)
     rows.push({
       year,
       reasons,
       cardCount: cards.length,
-      unflagged: cards.length > 0 && !cards.some((c) => c.critical),
+      // 未標只計尚未裁定者。已裁（critical: false 或 note 寫明不標）不計。
+      unflagged: cards.length > 0 && !hasTrue && !decided,
+      // --year 驗收語意不變：沒有 critical: true 就未達標，已裁也不放行。
+      missingTrue: cards.length > 0 && !hasTrue,
+      adjudicated: decided,
       boundaryOnly,
       gap: cards.length === 0 && !boundaryOnly,
       titles: cards.map((c) => c.title),
@@ -1105,7 +1181,8 @@ for (const s of slots) {
     for (const g of withCards) {
       md.push(
         `- ${g.year} — ${[...g.reasons].join('、')} → ${g.titles.join('；')}` +
-          (g.unflagged && !s.noCriticalField ? '（未標 critical）' : '')
+          (g.unflagged && !s.noCriticalField ? '（未標 critical）' : '') +
+          (g.adjudicated ? '（已裁）' : '')
       )
     }
     md.push('')
@@ -1136,12 +1213,12 @@ if (yearFilter !== null) {
     if (row.gap) {
       bad += 1
       console.log(`✗ ${v.name} ${y}：該關鍵年完全沒有事件卡（${[...row.reasons].join('、')}）→ ${v.file}`)
-    } else if (row.unflagged && v.noCriticalField) {
+    } else if (row.missingTrue && v.noCriticalField) {
       bad += 1
       console.log(
         `✗ ${v.name} ${y}：有卡但未標 critical，而該槽的事件 interface 沒有 critical 欄位 → 要先在 ${v.file} 的型別補欄`,
       )
-    } else if (row.unflagged) {
+    } else if (row.missingTrue) {
       bad += 1
       console.log(`✗ ${v.name} ${y}：有 ${row.cardCount} 張卡但冇一張標 critical: true → ${v.file}`)
     } else {
@@ -1191,9 +1268,12 @@ if (argAfter('--todo') !== null) {
   )
   const nGap = items.filter((x) => x.kind === '缺口').length
   const slice = items.slice(start, start + n)
+  const span = slice.length
+    ? `本次列第 ${start + 1}–${start + slice.length} 項`
+    : '本次無待辦'
   console.log(
     `audit:critical --todo — 待辦 ${items.length}（缺口 ${nGap}｜未標 ${items.length - nGap}）` +
-      `｜本次列第 ${start + 1}–${start + slice.length} 項`
+      `｜${span}`
   )
   console.log(
     '準則：關鍵事變＝改變時代，或令地圖上的政權出現／消失；時代界線年豁免（見報告第一節）。'
