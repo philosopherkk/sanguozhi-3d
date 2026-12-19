@@ -263,6 +263,28 @@ const ROUTES: MarchRoute[] = [
       P(25.05, 45.27), P(26.02, 44.94), P(26.10, 44.43),
     ],
   },
+  {
+    id: 'ro2-1848-iasi',
+    name: '一八四八年革命波及摩爾達維亞雅西示意線（布加勒斯特—雅西）',
+    year: 1848,
+    faction: F.principalities,
+    kind: 'land',
+    source: '《伊斯勞茲宣言》《我們的原則》；通說整理，非逐字引文，路徑為示意。一八四八年革命波及摩爾達維亞雅西；革命波及之路線為示意。',
+    points: [
+      P(26.10, 44.43), P(27.59, 47.16),
+    ],
+  },
+  {
+    id: 'ro2-1848-blaj',
+    name: '一八四八年革命入特蘭西瓦尼亞布拉日示意線（阿爾巴尤利亞—布拉日）',
+    year: 1848,
+    faction: F.principalities,
+    kind: 'land',
+    source: '《伊斯勞茲宣言》《我們的原則》；通說整理，非逐字引文，路徑為示意。一八四八年布拉日宣言出，革命入特蘭西瓦尼亞；入布拉日之路線為示意。',
+    points: [
+      P(23.57, 46.07), P(23.91, 46.18),
+    ],
+  },
 ]
 
 export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {

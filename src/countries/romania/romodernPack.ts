@@ -250,6 +250,28 @@ const ROUTES: MarchRoute[] = [
       P(28.63, 44.17), P(28.03, 44.34), P(26.10, 44.43),
     ],
   },
+  {
+    id: 'ro4-2004-prague',
+    name: '羅馬尼亞代表團西行布拉格路線（布加勒斯特—布拉格，示意）',
+    year: 2004,
+    faction: F.euro_atlantic,
+    kind: 'land',
+    source: '《北大西洋公約》；通說整理，非逐字引文，路徑為示意。二〇〇四年羅馬尼亞加入北大西洋公約組織；代表團西行布拉格之路線為示意。',
+    points: [
+      P(26.10, 44.43), P(14.42, 50.09),
+    ],
+  },
+  {
+    id: 'ro4-1993-brussels',
+    name: '羅馬尼亞代表團西行布魯塞爾簽署歐洲協定路線（布加勒斯特—布魯塞爾，示意）',
+    year: 1993,
+    faction: F.euro_atlantic,
+    kind: 'land',
+    source: '《歐洲協定》；通說整理，非逐字引文，路徑為示意。一九九三年羅馬尼亞與歐洲共同體簽署歐洲協定；代表團西行布魯塞爾之路線為示意。',
+    points: [
+      P(26.10, 44.43), P(4.35, 50.85),
+    ],
+  },
 ]
 
 export const RO_MODERN_PACK: JapanDeepDivePack = {

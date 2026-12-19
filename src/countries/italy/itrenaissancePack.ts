@@ -274,6 +274,28 @@ const ROUTES: MarchRoute[] = [
       P(11.62, 44.84), P(10.79, 45.16), P(10.02, 45.13), P(9.50, 45.31),
     ],
   },
+  {
+    id: 'it2-1503-cerignola',
+    name: '切里尼奧拉之役戰場往來路線（那不勒斯—切里尼奧拉，示意）',
+    year: 1503,
+    faction: F.foreign,
+    kind: 'land',
+    source: '《義大利史》；通說整理，非逐字引文，路徑為示意。一五〇三年切里尼奧拉之役，火器與塹壘戰術初顯於會戰；戰場往來路線為示意。',
+    points: [
+      P(14.28, 40.95), P(15.90, 41.27),
+    ],
+  },
+  {
+    id: 'it2-1512-ravenna',
+    name: '法軍自米蘭東進拉文納戰場路線（米蘭—拉文納，示意）',
+    year: 1512,
+    faction: F.foreign,
+    kind: 'land',
+    source: '《義大利史》；通說整理，非逐字引文，路徑為示意。一五一二年拉文納之役，法軍大破神聖同盟，名將加斯東陣歿；行軍路徑為示意。',
+    points: [
+      P(9.19, 45.46), P(12.20, 44.42),
+    ],
+  },
 ]
 
 export const IT_RENAISSANCE_PACK: JapanDeepDivePack = {

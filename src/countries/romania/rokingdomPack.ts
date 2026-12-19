@@ -242,6 +242,28 @@ const ROUTES: MarchRoute[] = [
       P(26.10, 44.43), P(16.37, 48.21), P(13.40, 52.52),
     ],
   },
+  {
+    id: 'ro3-1947-paris',
+    name: '羅馬尼亞代表團自布加勒斯特西行赴巴黎和會路線（布加勒斯特—巴黎，示意）',
+    year: 1947,
+    faction: F.kingdom,
+    kind: 'land',
+    source: '《一九四七年巴黎和約》；通說整理，非逐字引文，路徑為示意。一九四七年巴黎和約定戰後疆界與賠款；代表團西行赴和會之路線為示意。',
+    points: [
+      P(26.10, 44.43), P(2.35, 48.86),
+    ],
+  },
+  {
+    id: 'ro3-1907-peasants',
+    name: '一九〇七年農民起義自瓦拉幾亞波及摩爾達維亞路線（布加勒斯特—雅西，示意）',
+    year: 1907,
+    faction: F.kingdom,
+    kind: 'land',
+    source: '羅馬尼亞官方公報《Monitorul Oficial》所記與各方報章之起義記事；通說整理，非逐字引文，路徑為示意。一九〇七年全國農民起義波及兩公國各地農村；起義波及其路徑為示意。',
+    points: [
+      P(26.10, 44.43), P(27.59, 47.16),
+    ],
+  },
 ]
 
 export const RO_KINGDOM_PACK: JapanDeepDivePack = {

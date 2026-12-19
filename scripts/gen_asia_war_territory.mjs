@@ -326,6 +326,41 @@ for (const [id, name, rects, note] of EXTENTS) {
           if (s.length >= 12 && areaOk(s) && !selfInters(s)) { use = s; break }
         }
       }
+      // 共線修剪（2026-12-19 moluccas_n 工作單實測）：源環 >=12 點但最長共線段超閾。
+      // 東經128.12–128.19／北緯2.29–2.41 嘅小島源環 15 點，西岸喺 1:10m 數據入面
+      // 真係直線（連續四段方向差 0.053／0.047／0.014 弧度、全部 <0.08，共線比 4/14=0.286>0.25）；
+      // 容差掃描實測冇任何組合可以同時滿足 >=12 點同共線 <=0.25（11 點時共線 0.100 但點數唔夠、
+      // 14 點時共線 0.308 超標）。唯一合法修法係剔冗點：喺最長共線段入面剔除弦偏差最細嘅頂點
+      // （實測 0.002px，低於像素量化，純屬冗點），重複至比率入閾或點數跌破 12；
+      // 其餘頂點全部來自源環，不憑空造點。全庫實測：僅此環 >=12 點而共線超閾，
+      // 其餘示意環係點數不足（<12 點），本規則唔觸發、唔會波及。
+      for (let guard = 0; guard < 20; guard++) {
+        if (use.length < 12) break
+        const dirs = []
+        for (let i = 0; i < use.length - 1; i++) {
+          dirs.push(Math.atan2(use[i + 1][1] - use[i][1], use[i + 1][0] - use[i][0]))
+        }
+        let best = 1, cur = 1, bestStart = 0, start = 0
+        for (let i = 1; i < dirs.length; i++) {
+          if (Math.abs(dirs[i] - dirs[i - 1]) < 0.08) { if (cur === 1) start = i - 1; cur++ }
+          else { if (cur > best) { best = cur; bestStart = start } cur = 1 }
+        }
+        if (cur > best) { best = cur; bestStart = start }
+        if (best / dirs.length <= 0.25) break
+        // 段 bestStart..bestStart+best（dirs 索引）對應頂點 bestStart..bestStart+best+1；
+        // 剔段內弦偏差最細嘅頂點（弦＝段兩端頂點嘅連接線）
+        const a = use[bestStart], b = use[bestStart + best + 1]
+        let drop = -1, minDev = Infinity
+        for (let i = bestStart + 1; i <= bestStart + best; i++) {
+          const p = use[i]
+          const dx = b[0] - a[0], dy = b[1] - a[1]
+          const len2 = dx * dx + dy * dy
+          const t = len2 === 0 ? 0 : ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len2
+          const dev = Math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
+          if (dev < minDev) { minDev = dev; drop = i }
+        }
+        use = use.filter((_, i) => i !== drop)
+      }
       // 面積守門攔唔住簡化引入嘅自我相交：交叉環先遞減容差重簡，
       // 再退回原環，最後手段 figure-8 拆細圈兜底。
       if (selfInters(use)) {
