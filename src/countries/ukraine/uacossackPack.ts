@@ -289,6 +289,28 @@ const ROUTES: MarchRoute[] = [
       P(19.94, 50.06), P(22.57, 51.25), P(23.25, 50.72),
     ],
   },
+  {
+    id: 'ua2-1649-zboriv',
+    name: '哥薩克軍自奇吉林西開赴茲博羅夫路線（奇吉林—茲博羅夫，示意）',
+    year: 1649,
+    faction: F.hetmanate,
+    kind: 'land',
+    source: '《茲博里夫》《烏克蘭史》；通說整理，非逐字引文，路徑為示意。一六四九年哥薩克軍大敗波蘭軍於茲博羅夫，因有茲博羅夫和約；大軍西開之路線為示意。',
+    points: [
+      P(32.65, 49.08), P(25.15, 49.67),
+    ],
+  },
+  {
+    id: 'ua2-1659-konotop',
+    name: '哥薩克軍自奇吉林北上科諾托普路線（奇吉林—科諾托普，示意）',
+    year: 1659,
+    faction: F.hetmanate,
+    kind: 'land',
+    source: '《烏克蘭史》；通說整理，非逐字引文，路徑為示意。一六五九年科諾托普戰役後酋長國陷入危機；大軍北上之路線為示意。',
+    points: [
+      P(32.65, 49.08), P(33.20, 51.22),
+    ],
+  },
 ]
 
 export const UA_COSSACK_PACK: JapanDeepDivePack = {

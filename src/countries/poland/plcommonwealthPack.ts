@@ -386,6 +386,28 @@ const ROUTES: MarchRoute[] = [
       P(21.01, 52.23), P(25.28, 54.69),
     ],
   },
+  {
+    id: 'pl2-1569-lublin',
+    name: '聯邦代表自克拉科夫東行赴盧布林議聯邦路線（克拉科夫—盧布林，示意）',
+    year: 1569,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《波蘭聯邦議會史》；通說整理，非逐字引文，路徑為示意。一五六九年盧布林之議成，波蘭立陶宛聯邦因以成立；代表東行匯聚盧布林之路線為示意。',
+    points: [
+      P(19.94, 50.06), P(22.57, 51.25),
+    ],
+  },
+  {
+    id: 'pl2-1673-khotin',
+    name: '波蘭立陶宛軍自利沃夫東開赴霍京戰線路線（利沃夫—霍京，示意）',
+    year: 1673,
+    faction: F.commonwealth,
+    kind: 'land',
+    source: '《揚三世・索別斯基書簡》；通說整理，非逐字引文，路徑為示意。一六七三年索別斯基大敗奧斯曼軍於霍京；波蘭立陶宛軍東開赴戰線之路線為示意。',
+    points: [
+      P(24.03, 49.84), P(26.49, 48.51),
+    ],
+  },
 ]
 
 export const PL_COMMONWEALTH_PACK: JapanDeepDivePack = {

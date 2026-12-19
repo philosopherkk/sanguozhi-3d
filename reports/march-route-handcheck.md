@@ -1938,3 +1938,49 @@ U+613F 改願、U+5170 改蘭、U+4E9A 改亞。
 快閘照例全鏈串接：`node scripts/agent-selfcheck.mjs origin/main`、`node scripts/agent-selfcheck.mjs --commits origin/main`、`npm run audit:chars`，每次提交前全綠。收工前 `npx tsc -b` exit 零。
 
 checker 現況：一千七百二十六條端點斷言，在冊路線九百九十三條，失敗零條。計畫軌道尚餘四項，留下輪。錯形掃描照例：本輪全部提交前掃描零命中（其間一處「大選」誤寫簡體、一處口語虛詞混入來源檔，俱即時修正）。模型鎖照舊。
+
+## 2026-12-19 輪（16:50—17:50 HKT）德英法十二包補線，計畫佇列尚餘六十四項
+
+本輪照新計畫檔做十二條計畫行，每包補兩條代表路線（德國四包、英國四包、法國四包），
+合計新增行軍線二十四條、端點斷言四十六條；全量覆核一千七百八十八條斷言，
+在冊路線一千零二十五條，失敗零條。
+
+新線年份一律錨定各包既有事件年份；代表往來、請願、親征與加冕各線均標示意，
+三點以上之線只斷言端點，中途示意點註明不另作斷言。海線一條（一五八八年無敵艦隊
+海線）依海線口徑，source 載明口徑，只斷言海岸端點加萊，開闊海面起點不斷言。
+
+### 新錨（英文維基座標欄，容差十公里除非另註）
+
+- 德國：Peenemünde 13.77,54.13｜Worms 8.37,49.63｜Eisenach 10.32,50.98｜Wittenberg 12.65,51.87｜Hamburg 10.00,53.55｜Moscow 37.62,55.76｜Warsaw 21.01,52.23｜Rendsburg 9.67,54.30｜Danevirke 9.45,54.47｜Flensburg 9.44,54.78｜Jičín 15.35,50.44（中文條伊欽核對同位）｜Hradec Králové 15.83,50.21｜Bürgerbräukeller 11.59,48.13｜Feldherrnhalle 11.58,48.14｜Wolf's Lair 21.49,54.08（中文條狼穴核對同位）
+- 英國：Windsor -0.61,51.48｜Bannockburn -3.91,56.09｜Stirling -3.94,56.12｜Shrewsbury -2.75,52.71｜Calais 1.86,50.95｜Naseby -0.99,52.40｜Agincourt（Battle of Agincourt 條）2.14,50.46｜Harfleur 0.20,49.51｜Bordeaux -0.58,44.84｜Castillon-la-Bataille -0.04,44.85
+- 法國：Alès 4.08,44.13｜Sedan（Sedan, Ardennes 條）4.94,49.70｜Waterloo（Waterloo, Belgium 條）4.40,50.72
+
+### 教訓與基線
+
+- 提交前自掃咬出兩處錯字，俱即時修正：U+53D1（發之簡體）混入來源文一處、U+67A2（樞之簡體日本形）混入斷言註文一處；錯形集本輪補入此兩碼位。
+- 路線 id 不准變音符號：de2-1866-königgrätz 改作 de2-1866-koniggratz（庫內無變音符號 id 先例）。
+- 英國一八四六事件卡 desc 之既有筆誤（一九四六年）不屬本輪範圍，未動。
+- 倫敦—布魯塞爾線照 uk4-1973-brussels 先例（橫渡海峽而標陸路示意）。
+- 收工前 `npx tsc -b` exit 零；快閘（`node scripts/agent-selfcheck.mjs origin/main`、`--commits`、`npm run audit:chars`）每次提交前全綠；`sh scripts/agent-probe-if-ui.sh` 報 no-ui-diff 跳過；模型鎖照舊。
+- 計畫佇列尚餘六十四項，留下輪。
+
+## 2026-12-19 輪（18:15—19:15 HKT）意西俄波烏羅二十四包補線，計畫佇列尚餘四十項
+
+本輪照新計畫檔做二十四條計畫行（義大利四包、西班牙四包、俄國四包、波蘭四包、烏克蘭四包、羅馬尼亞四包），每包補兩條代表路線，合計新增行軍線四十八條、端點斷言九十五條（海線一條之一八〇五年特拉法加線依海線口徑只斷言海岸端點，故二十三包各四斷言加一包三斷言）。全量覆核一千八百八十三條斷言，在冊路線一千零七十三條，失敗零條。
+
+新線年份一律錨定各包既有事件年份；代表往來、親征、請願、簽字出使與革命波及各線均標示意，三點以上之線只斷言端點，中途示意點註明不另作斷言。海線俱依海線口徑，開闊海面起點不斷言。
+
+### 新錨（英文維基座標欄，容差十公里除非另註）
+
+- 本輪前段（意西俄波烏）：Perpignan 2.90,42.70｜Seville -6.00,37.39（節點 -5.98 偏約二公里）｜Barcelona 2.18,41.38｜Madrid -3.70,40.42｜Poltava 34.55,49.59｜Sevastopol 33.52,44.60｜Tskhinvali 43.97,42.23｜Grozny 45.70,43.31｜Vladikavkaz 44.68,43.04｜Veliky Novgorod 31.27,58.55｜Chersonesus 33.49,44.61｜Saint Petersburg 30.31,59.94（容差十五公里，節點偏約十一公里）｜Moscow 37.62,55.76｜Brest, Belarus 23.66,52.13｜Warsaw 21.01,52.23｜Berlin 13.40,52.52｜Khotin→Khotyn 26.49,48.51｜Lviv 24.03,49.84｜Lublin 22.57,51.25｜Riga 24.11,56.95｜Katowice 19.02,50.26｜Gdańsk 18.65,54.35｜Szczecin 14.55,53.43｜Kaliningrad 20.45,54.70｜Kraków 19.94,50.06｜Vilnius 25.28,54.69｜Chyhyryn 32.65,49.08｜Zboriv 25.15,49.67｜Konotop 33.20,51.22｜Kyiv 30.52,50.45｜Volodymyr-Volynskyi（條目 Volodymyr, Ukraine）24.32,50.85｜Halych 24.73,49.12
+- 本輪後段（烏羅）：Pervomaisk, Mykolaiv Oblast 30.85,48.04｜Bucharest 26.10,44.43｜Sofia 23.33,42.70｜Razgrad（阿布里圖斯）26.52,43.53｜Sirmium 19.61,44.97｜Niš（那伊蘇斯）21.90,43.32｜Iași 27.59,47.16｜Prague 14.42,50.09｜Paris 2.35,48.86｜Brussels 4.35,50.85｜Alba Iulia 23.57,46.07｜Blaj 23.91,46.18
+
+### 教訓與基線
+
+- 提交前自掃與 commit 訊息覆核咬出多處錯字，俱即時修正或以 amend 改寫：錯形三處——U+5179（茲之簡體）混入 uacossack 訊息、U+4E26（併之誤形）混入 uakyivan 訊息、U+7EBF（線之簡體）混入 rodacia 來源檔；年份與措辭數處——「一九九年」漏 U+3007、「大偉」實係「大捷」之誤、「之敘」實係「之敗」之誤、「一九零年」實係「一九〇年」之誤；錯形集本輪補入 U+5179 同 U+4E26 兩碼位。
+- 年份數字慣用 U+3007（〇），「一九九年」（漏 U+3007）一類漏字錯形掃描咬不到，寫後必以碼位覆核年份字串；commit 訊息一律以 python 碼位構造再 git commit -F，免手打混入垃圾字串。
+- 消歧頁同跨國座標之取捨：Nystad 英文條係消歧頁，且聖彼得堡至 Nystad 直線穿越芬蘭灣，故 ruempire 改畫莫斯科至塞瓦斯托波爾（克里米亞戰爭）；Călugăreni 英文條係消歧頁無座標；基利亞（Izmail）同切塔泰亞阿爾巴（Bilhorod-Dnistrovskyi）今屬烏克蘭 Odesa 州，超出 romania mapBase 範圍，故 roprincipalities 一九四八改畫雅西同布拉日兩線。
+- uakyivan 之 Lyubech 英文查座標會指到切爾尼希夫州一處鄉村（非欲畫之柳別奇），故改用諾夫哥羅德至基輔同沃里尼亞至加利奇兩線；plpiast 既有 pl1-1569-lublin（克拉科夫—布列斯特），故 pl2-1569-lublin（克拉科夫—盧布林）不衝突；pl-1525 線方向係柯尼斯堡至克拉科夫（阿爾布雷希特效忠之行）。
+- kogoryeoPack 同 mycolonialPack 入面既有「兼併」誤寫做 U+4E26 形者屬上游內容，非本輪範圍，未動。
+- 收工前 `npx tsc -b` exit 零；快閘（`node scripts/agent-selfcheck.mjs origin/main`、`--commits`、`npm run audit:chars`）每次提交前全綠；`sh scripts/agent-probe-if-ui.sh` 報 no-ui-diff 跳過；模型鎖照舊。
+- 計畫佇列尚餘四十項，留下輪。

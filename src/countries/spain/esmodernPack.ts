@@ -383,6 +383,28 @@ const ROUTES: MarchRoute[] = [
       P(-3.70, 40.42), P(6.13, 49.82),
     ],
   },
+  {
+    id: 'es4-1939-retirada',
+    name: '共和政府與難民自巴塞隆納越庇里牛斯山出境路線（巴塞隆納—佩皮尼昂，示意）',
+    year: 1939,
+    faction: F.republic,
+    kind: 'land',
+    source: '《西班牙內戰史》；通說整理，非逐字引文，路徑為示意。一九三九年內戰結束，第二共和國退出，共和政府與難民自巴塞隆納越庇里牛斯山入法；出境路徑為示意。',
+    points: [
+      P(2.18, 41.38), P(2.90, 42.70),
+    ],
+  },
+  {
+    id: 'es4-1978-referendum',
+    name: '憲法公投結果自馬德里向各大城公布路線（馬德里—塞維亞，示意）',
+    year: 1978,
+    faction: F.democracy,
+    kind: 'land',
+    source: '《西班牙一九七八年憲法》；通說整理，非逐字引文，路徑為示意。一九七八年公民投票通過新憲，結果自馬德里向全國各大城公布；公布路徑為示意。',
+    points: [
+      P(-3.70, 40.42), P(-5.98, 37.39),
+    ],
+  },
 ]
 
 export const ES_MODERN_PACK: JapanDeepDivePack = {
