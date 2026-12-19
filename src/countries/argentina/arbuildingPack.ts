@@ -371,6 +371,7 @@ export const AR_BUILDING_PACK: JapanDeepDivePack = {
       location: '聖尼古拉斯',
       type: 'politics',
       source: '《阿根廷國家憲法》《聖尼古拉斯協定》；通說整理，非逐字引文。',
+      note: '本年為本包時代起點，色塊諸政權（國家自治黨與布宜諾斯艾利斯自由派等）activeFrom 皆在1853或之後，色塊之立見1853年幀；聖尼古拉斯協定為制憲進程之轉折，1852年於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'ar-1879-conquest',

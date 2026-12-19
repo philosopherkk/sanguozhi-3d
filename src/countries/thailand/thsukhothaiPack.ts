@@ -811,7 +811,7 @@ export const THSUKHOTHAI_PACK: JapanDeepDivePack = {
       location: '素可泰、濱河平原',
       type: 'politics',
       source: '《蘭甘亨碑銘》言城中人眾與市易之盛；通說整理，非逐字引文。',
-      note: '所記之年無明文，本條依碑銘之年1292年附之。戶口斛數終無載籍，本條不作定數。',
+      note: '所記之年無明文，本條依碑銘之年1292年附之。戶口斛數終無載籍，本條不作定數。本條言上游河谷之農作與戶口之無載籍，屬碑年所附之經濟背景；F.sukhothai 之 activeFrom 係 1238，非本年新出之政權，地圖1292年框已以素可泰統括地峽，色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'th-1296-alliance',

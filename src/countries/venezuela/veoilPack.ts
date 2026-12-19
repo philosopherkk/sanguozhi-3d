@@ -360,6 +360,7 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
       location: '加拉加斯與全國主要城市',
       type: 'politics',
       source: '《委內瑞拉近代政治史》；通說整理，非逐字引文。',
+      note: '本年為本槽時代終點，本槽色塊之末幀猶係1945年幀，1958年無新幀；F.caudillo 與 F.reform 之 activeTo 係1958，乃時代終點之記帳。本卡所述軍事獨裁之終結與《固定點公約》之簽為政體之轉折，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 've-1902',

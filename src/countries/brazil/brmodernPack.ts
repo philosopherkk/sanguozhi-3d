@@ -331,6 +331,7 @@ export const BR_MODERN_PACK: JapanDeepDivePack = {
       location: '巴西利亞（選舉人團投票）',
       type: 'politics',
       source: '《一九八八年巴西聯邦憲法》《巴西簡史》；通說整理，非逐字引文。',
+      note: '本槽色塊自軍政府移入民主轉型陣營之變見1988年幀；F.military 之 activeTo 係1985，然色塊不因此改。本卡所述為政權過渡之轉折，1985年於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'br-1989',

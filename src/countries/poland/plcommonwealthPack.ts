@@ -578,6 +578,7 @@ export const PL_COMMONWEALTH_PACK: JapanDeepDivePack = {
       location: '聖彼得堡與義大利',
       type: 'politics',
       source: '《第三次瓜分波蘭條約》；通說整理，非逐字引文。',
+      note: '聯邦政權之亡已見1795年第三次瓜分，其年卡已標 critical，色塊亦於1795年幀盡屬三強瓜分陣營；本槽諸政權 activeTo 皆係1795，1797年僅為時代終點，本年於地圖無政權進退、色塊不改，非關鍵事變，不標 critical。',
     },
   ],
   people: [

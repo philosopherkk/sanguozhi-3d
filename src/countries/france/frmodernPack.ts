@@ -471,6 +471,7 @@ export const FR_MODERN_PACK: JapanDeepDivePack = {
       location: '巴黎與歐洲諸國',
       type: 'politics',
       source: '《法蘭西第五共和史》；通說整理，非逐字引文。',
+      note: '本年為本槽時代終點，本槽色塊猶依1958年幀；F.republic5 之 activeTo 係2005，乃時代終點之記帳。公投否決歐洲憲法為歐洲一體化進程之波折，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
   ],
   people: [
