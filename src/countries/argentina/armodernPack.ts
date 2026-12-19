@@ -560,6 +560,7 @@ export const AR_MODERN_PACK: JapanDeepDivePack = {
       location: '布宜諾斯艾利斯',
       type: 'politics',
       source: '《阿根廷主權債務重組白皮書》《阿根廷經濟史》；通說整理，非逐字引文。',
+      note: '本年為本槽時代終點，本槽色塊猶依2001年幀；本槽諸政權 activeTo 係2005，乃時代終點之記帳。主權債務重組與清償國際貨幣基金為財政債務政策之轉折，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
   ],
   people: [

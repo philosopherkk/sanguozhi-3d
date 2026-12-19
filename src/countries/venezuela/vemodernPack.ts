@@ -444,6 +444,7 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
       location: '巴格達',
       type: 'politics',
       source: '《委內瑞拉當代政治史》；通說整理，非逐字引文。',
+      note: '石油輸出國組織之創立為產油國協同定價之始，屬國際組織之事；本槽色塊猶依1958年幀，F.stateoil 之 activeFrom 係1960，然色塊不因此改，1960年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 've-1992',
@@ -454,6 +455,7 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
       location: '加拉加斯',
       type: 'politics',
       source: '《委內瑞拉當代政治史》；通說整理，非逐字引文。',
+      note: '兩度政變皆軍事行動而未能奪權；本槽色塊自固定點體制移入玻利瓦爾運動之變見1999年幀，其年卡已標 critical。F.bolivarian 之 activeFrom 係1992，然色塊不因此改，1992年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 've-1998',
@@ -464,6 +466,7 @@ export const VE_MODERN_PACK: JapanDeepDivePack = {
       location: '加拉加斯',
       type: 'politics',
       source: '《委內瑞拉當代政治史》；通說整理，非逐字引文。',
+      note: '查維茲當選為政權更替之始，本槽色塊之移見1999年幀，其年卡已標 critical；F.puntofijo 之 activeTo 係1998，然色塊不因此改，1998年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 've-2002',

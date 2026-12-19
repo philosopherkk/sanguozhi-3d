@@ -448,6 +448,7 @@ export const PL_MODERN_PACK: JapanDeepDivePack = {
       location: '華沙與波蘭全國',
       type: 'politics',
       source: '《巴爾采羅維奇經濟轉型法案》；通說整理，非逐字引文。',
+      note: '本槽色塊自人民共和國移入第三共和之變見1989年幀，其年卡已標 critical；F.pzpr 與 F.solidarity 之 activeTo 係1990，然色塊不因此改。巴爾采羅維奇計畫為經濟政策之轉折，1990年於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'pl-1999',
@@ -500,6 +501,7 @@ export const PL_MODERN_PACK: JapanDeepDivePack = {
       location: '華沙、柏林與奧得—尼斯河一線',
       type: 'politics',
       source: '《波德邊界條約》；通說整理，非逐字引文。',
+      note: '波德條約以法律定奧得—尼斯河為國界；本槽色塊猶依1989年幀，四域之地不改，1990年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 'pl-1997',

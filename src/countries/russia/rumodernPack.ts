@@ -467,6 +467,8 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
       location: '別洛韋日',
       type: 'politics',
       source: '《蘇聯解體》；通說整理，非逐字引文。',
+      critical: true,
+      note: '蘇聯解體為政權興亡之變：蘇聯由此而終，俄羅斯聯邦承接其位，本槽 F.kremlin 與 F.parliament 之 activeFrom 皆係1991，色塊之立見1993年幀；蘇聯時代槽之同年卡已標 critical。本卡為本槽記此格局之變，故標 critical。',
     },
     {
       id: 'ru-1994',
@@ -497,6 +499,7 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
       location: '南奧塞提亞',
       type: 'war',
       source: '《俄格戰爭》；通說整理，非逐字引文。',
+      note: '本年為本槽時代終點，本槽色塊猶依2000年幀；俄格戰爭為周邊安全格局之變，南奧塞提亞不在本槽色塊域內。本槽諸政權 activeTo 係2008，乃時代終點之記帳。於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'ru-1992',
@@ -507,6 +510,7 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
       location: '莫斯科',
       type: 'politics',
       source: '《休克療法》；通說整理，非逐字引文。',
+      note: '價格自由化與休克療法為經濟政策之轉折；本槽色塊之立見1993年幀，1992年無新幀，F.oligarch 之 activeFrom 係1992，然色塊不因此改。於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 'ru-1999-2',
@@ -547,6 +551,7 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
       location: '莫斯科',
       type: 'politics',
       source: '《現代俄羅斯史》；通說整理，非逐字引文。',
+      note: '葉爾欽當選為俄羅斯首位民選總統，屬同年蘇聯解體卡（已標 critical）所記政權承接之始末；本槽色塊之立見1993年幀，1991年無新幀，故不另標 critical。',
     },
     {
       id: 'ru-2004-2',
@@ -577,6 +582,7 @@ export const RU_MODERN_PACK: JapanDeepDivePack = {
       location: '莫斯科',
       type: 'politics',
       source: '《現代俄羅斯史》；通說整理，非逐字引文。',
+      note: '梅德韋傑夫當選與普丁禪代為權力交接之變；本年為本槽時代終點，本槽色塊猶依2000年幀，於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
   ],
   people: [

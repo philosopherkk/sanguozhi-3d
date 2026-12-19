@@ -526,6 +526,7 @@ export const RU_SOVIET_PACK: JapanDeepDivePack = {
       location: '莫斯科',
       type: 'politics',
       source: '《改革與新思維》《蘇聯史》；通說整理，非逐字引文。',
+      note: '戈巴契夫執政與重建開放之議為政治路線之轉折；本槽色塊猶依1943年幀，F.reformist 之 activeFrom 係1985，然色塊不因此改，其色見1991年幀，本槽1991年卡已標 critical。蘇聯之存立未因是年而改，1985年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 'ru-1990',

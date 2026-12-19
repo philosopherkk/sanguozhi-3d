@@ -369,6 +369,7 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
       location: '瓦瑟納爾',
       type: 'politics',
       source: '《瓦瑟納爾協議》《荷蘭戰後政治史》；通說整理，非逐字引文。',
+      note: '《瓦瑟納爾協議》之簽為勞資政共識經濟之轉折；本槽色塊猶依1957年幀，F.polder 之 activeFrom 係1982，然色塊不因此改，其色見1992年幀。1982年於地圖無政權出現或退出，非關鍵事變，不標 critical。',
     },
     {
       id: 'nl-1992',
@@ -440,6 +441,7 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
       location: '荷蘭全國',
       type: 'politics',
       source: '《歐盟憲法條約》《荷蘭戰後政治史》；通說整理，非逐字引文。',
+      note: '本年為本槽時代終點，本槽色塊猶依1992年幀；公投否決《歐盟憲法條約》為歐洲一體化進程之波折，本槽諸政權 activeTo 係2005，乃時代終點之記帳。於地圖無政權出現或退出、色塊不改，非關鍵事變，不標 critical。',
     },
     {
       id: 'nl-1945',
