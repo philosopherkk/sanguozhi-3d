@@ -10,6 +10,7 @@
  *   enrichment.md  小學生層缺口（imperial pack 逐檔）＋關鍵事變缺口／未標
  *                  （audit_critical --todo）＋國家包深化（事件／人物下限）
  *                  ＋故事導覽四支（verify_tours --require）
+ *                  ＋三層字數缺口（audit_event_depth --gaps-json，不含系列註記）
  *   map.md         示意框色塊逐 key 一單（audit_war_shape --json 去重）
  *   march.md       行軍線不足六條的國家包（country_check --min-routes）
  *   citations.md   自最新舊計畫目錄原樣承襲未完成 ☐ 行（含 blocked 標記）
@@ -418,7 +419,7 @@ const CHENGYU_EVENT_TARGETS = [
 
 function buildEnrichment() {
   const lines = []
-  const counts = { elem: 0, critical: 0, country: 0, tour: 0, chengyu: 0 }
+  const counts = { elem: 0, critical: 0, country: 0, tour: 0, chengyu: 0, depth: 0 }
 
   // A. 小學生層缺口：imperial pack 依 +10 步進拆批（每批約 10–15 分鐘可完成並提交），
   //    避免單張大檔一次補 40 餘張而在 TIMEUP 前未能達標。
@@ -534,6 +535,32 @@ function buildEnrichment() {
           `驗收=node scripts/audit_chengyu_coverage.mjs --require=${target.id} && node scripts/audit_chengyu.mjs`,
       )
       counts.chengyu++
+    }
+  }
+
+  // F. 三層字數缺口：audit_event_depth 的非系列註記項。系列級共用句不列入，
+  //    避免逼代理湊字灌水。驗收用 --require，開工應為紅、補達門檻後轉綠。
+  const depth = nodeScript('scripts/audit_event_depth.mjs', ['--gaps-json'])
+  if (depth.status === 0) {
+    try {
+      const payload = JSON.parse(depth.stdout || '{}')
+      const seen = new Set()
+      for (const g of payload.gaps || []) {
+        if (!g.file || !g.id || !g.layerKey || !g.min) continue
+        const key = `${g.file}#${g.id}:${g.layerKey}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        const cmd = `node scripts/audit_event_depth.mjs --require=${key}`
+        const probe = bash(cmd)
+        if (probe.status === 0) continue
+        lines.push(
+          `☐ ${g.file}#${g.id}｜補${g.layer}層至 ≥${g.min} 字（現 ${g.chars} 字；` +
+            `以同一史實加厚，不准灌水、不准改寫成另一件事）｜驗收=${cmd}`,
+        )
+        counts.depth++
+      }
+    } catch {
+      console.log('gen_work_orders  audit_event_depth --gaps-json 解析失敗，三層缺口略過')
     }
   }
 
@@ -768,7 +795,8 @@ for (const f of files) {
   if (f.track === 'enrichment') {
     console.log(
       `  enrichment.md  ☐ ${f.lines.length} 條（小學生層 ${f.counts.elem}＋關鍵事變 ${f.counts.critical}` +
-        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}＋成語連結 ${f.counts.chengyu}${bNote}）`,
+        `＋國家深化 ${f.counts.country}＋故事導覽 ${f.counts.tour}＋成語連結 ${f.counts.chengyu}` +
+        `＋三層字數 ${f.counts.depth}${bNote}）`,
     )
   } else if (f.track === 'map') {
     console.log(`  map.md         ☐ ${f.lines.length} 條（示意框色塊 ${f.counts.schematic} key${bNote}）`)

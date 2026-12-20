@@ -950,6 +950,8 @@ export const KOGORYEO_PACK: JapanDeepDivePack = {
     {
       id: 'ko-p-wanggeon',
       name: '王建',
+      portrait: '/portraits/kogoryeo/ko-p-wanggeon.jpg',
+      portrait_note: '依 Wikimedia Commons「File:Portrait Of King Taejo Of Goryeo at Gaetaesa Temple.jpg」改畫（CC BY-SA 4.0，Ebadollah）；須署名：Ebadollah／Wikimedia Commons，https://commons.wikimedia.org/wiki/File:Portrait_Of_King_Taejo_Of_Goryeo_at_Gaetaesa_Temple.jpg',
       aka: '高麗太祖',
       birth: 877,
       death: 943,

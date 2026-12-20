@@ -1,5 +1,14 @@
 {
   "note": "本檔由 scripts/portrait_credits.mjs 依 public/portraits/manifest.json 產生，勿手改。凡 CC BY／CC BY-SA 頭像都要在此出現一次。",
-  "count": 0,
-  "credits": []
+  "count": 1,
+  "credits": [
+    {
+      "era": "kogoryeo",
+      "id": "ko-p-wanggeon",
+      "name": "王建",
+      "file": "kogoryeo/ko-p-wanggeon.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Ebadollah／Wikimedia Commons，https://commons.wikimedia.org/wiki/File:Portrait_Of_King_Taejo_Of_Goryeo_at_Gaetaesa_Temple.jpg"
+    }
+  ]
 }

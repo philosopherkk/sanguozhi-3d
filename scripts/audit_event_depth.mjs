@@ -11,6 +11,9 @@
  *   node scripts/audit_event_depth.mjs --only src/zhou # 只審某個模組
  *   node scripts/audit_event_depth.mjs --top 40        # 列最短 40 條
  *   node scripts/audit_event_depth.mjs --fail-on-gap   # 有缺口即 exit 1（供 CI）
+ *   node scripts/audit_event_depth.mjs --gaps-json     # 非系列註記之三層缺口（工作單用）
+ *   node scripts/audit_event_depth.mjs --require=<檔>#<id>:<層>
+ *     # 唯讀逐條斷言：該 id 的該層須達門檻；未達即 exit 1。不寫報告。
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -87,6 +90,38 @@ function nearestId(text, index) {
   const back = text.slice(Math.max(0, index - 2000), index)
   const matches = [...back.matchAll(/\bid\s*:\s*(['"`])([^'"`\n]{1,80})\1/g)]
   return matches.length ? matches[matches.length - 1][2] : '(未識別 id)'
+}
+
+const SKIP_ANCHOR = new Set([
+  'elementary',
+  'secondary',
+  'university',
+  'layers',
+  'quote',
+  'source',
+  'causes',
+  'course',
+  'outcome',
+  'note',
+  'desc',
+])
+
+/**
+ * 工作單錨點：事件卡多用 `id:`，READINGS 則用 `'ko-1392': {`。
+ * 取距離最近且不是層名／欄名的那個，避免 --require 對錯塊。
+ */
+function anchorAt(text, index) {
+  const from = Math.max(0, index - 2500)
+  const back = text.slice(from, index)
+  let best = null
+  for (const m of back.matchAll(/\bid\s*:\s*(['"`])([^'"`\n]{1,80})\1/g)) {
+    best = { at: m.index, id: m[2] }
+  }
+  for (const m of back.matchAll(/(?:^|[\n,{])\s*(['"`])([\w.-]{1,80})\1\s*:\s*\{/g)) {
+    if (SKIP_ANCHOR.has(m[2])) continue
+    if (!best || m.index >= best.at) best = { at: m.index, id: m[2] }
+  }
+  return best ? best.id : nearestId(text, index)
 }
 
 const rows = []
@@ -355,7 +390,9 @@ for (const key of Object.keys(LAYERS)) {
       layerTargets.push({
         file: rel,
         line: lineOf(offs, pos),
+        id: anchorAt(text, pos),
         layer: cfg.label,
+        layerKey: key,
         min: cfg.min,
         chars: n,
         text: value.replace(/\s+/g, ''),
@@ -384,7 +421,9 @@ for (const key of Object.keys(LAYERS)) {
           layerTargets.push({
             file: rel,
             line: site === undefined ? 0 : lineOf(offs, site),
+            id: site === undefined ? '(未識別 id)' : anchorAt(text, site),
             layer: cfg.label,
+            layerKey: key,
             min: cfg.min,
             chars: hl[g],
             preview: '',
@@ -434,6 +473,90 @@ for (let i = layerTargets.length - 1; i >= 0; i--) {
 }
 const seriesGroups = new Set(layerSeries.map((t) => `${t.file}|${t.layer}|${t.text}`))
 const SERIES_NOTE = `共用方法註記 ${seriesGroups.size} 組／${layerSeries.length} 條`
+
+const LAYER_BY_KEY = {
+  elementary: LAYERS.elementary,
+  secondary: LAYERS.secondary,
+  university: LAYERS.university,
+}
+
+function measureLayer(file, id, layerKey) {
+  const cfg = LAYER_BY_KEY[layerKey]
+  if (!cfg) return { ok: false, msg: `層名錯：${layerKey}（得 elementary／secondary／university）` }
+  const abs = join(ROOT, file)
+  let text
+  try {
+    text = readFileSync(abs, 'utf8')
+  } catch {
+    return { ok: false, msg: `${file} 不存在` }
+  }
+  const hits = []
+  for (const m of text.matchAll(new RegExp(`(?:^|[{,\\s])${layerKey}\\s*:\\s*`, 'g'))) {
+    const lit = readLiteral(text, m.index + m[0].length)
+    if (!lit) continue
+    if (anchorAt(text, m.index) !== id) continue
+    hits.push(lit.value.replace(/\s+/g, '').length)
+  }
+  if (/\blayers\s*:\s*layers\s*\(/.test(text)) {
+    const idx = { elementary: 0, secondary: 1, university: 2 }[layerKey]
+    const lens = layersHelperCall(readLiteral)(text)
+    const sites = [...text.matchAll(/\blayers\s*\(\s*['"`]/g)].map((m) => m.index)
+    for (let g = idx; g < lens.length; g += 3) {
+      const site = sites[Math.floor(g / 3)]
+      if (site === undefined) continue
+      if (anchorAt(text, site) !== id) continue
+      hits.push(lens[g])
+    }
+  }
+  if (!hits.length) return { ok: false, msg: `${file}#${id} 找不到 ${layerKey} 層` }
+  const short = hits.filter((n) => n < cfg.min)
+  if (short.length) {
+    return {
+      ok: false,
+      msg: `${file}#${id} ${cfg.label}層 ${Math.min(...hits)} 字（門檻 ${cfg.min}）`,
+    }
+  }
+  return { ok: true, msg: `${file}#${id} ${cfg.label}層已達 ${cfg.min} 字` }
+}
+
+if (has('--gaps-json')) {
+  const gaps = layerTargets
+    .filter((t) => t.id && t.id !== '(未識別 id)')
+    .map((t) => ({
+      file: t.file,
+      id: t.id,
+      line: t.line,
+      layer: t.layer,
+      layerKey: t.layerKey,
+      chars: t.chars,
+      min: t.min,
+    }))
+  console.log(JSON.stringify({ gaps, series: layerSeries.length, total: layerTargets.length }))
+  process.exit(0)
+}
+
+const requireSpecs = argv.filter((a) => a.startsWith('--require='))
+if (requireSpecs.length) {
+  let bad = 0
+  for (const raw of requireSpecs) {
+    const spec = raw.slice('--require='.length)
+    const hash = spec.indexOf('#')
+    const colon = spec.lastIndexOf(':')
+    if (hash < 0 || colon < hash) {
+      console.log(`  ✗ 規格錯：${spec}（要 <檔>#<id>:<層>）`)
+      bad++
+      continue
+    }
+    const file = spec.slice(0, hash)
+    const id = spec.slice(hash + 1, colon)
+    const layerKey = spec.slice(colon + 1)
+    const r = measureLayer(file, id, layerKey)
+    console.log(`  ${r.ok ? '✓' : '✗'} ${r.msg}`)
+    if (!r.ok) bad++
+  }
+  console.log(`audit:event-depth --require — 斷言 ${requireSpecs.length} 條／失敗 ${bad}`)
+  process.exit(bad ? 1 : 0)
+}
 
 const layerMissing = {
   小學生: layerStats.university.entries - layerStats.elementary.entries,

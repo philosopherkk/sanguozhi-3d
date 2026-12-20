@@ -169,9 +169,23 @@ const detail = {
         `（檔 ${hit.path.replace(ROOT + '/', '')}）`,
       '',
     ]
-    if (!open.length) return lines.join('\n') + `\n本軌道見底，改跑 plan 看其他軌道或回主佇列。`
+    if (!open.length) {
+      const portraits = findPlan('portraits')
+      const portraitOpen = portraits ? planOpenRows(portraits) : []
+      const extra = portraitOpen.length
+        ? `\n本軌道見底。頭像軌道尚餘 ${portraitOpen.length} 條，改跑：` +
+          `\n  node scripts/agent-queue.mjs plan --track=portraits --todo=${n}`
+        : `\n本軌道見底，改跑 plan 看其他軌道或回主佇列。`
+      return lines.join('\n') + extra
+    }
     open.slice(0, n).forEach((r, i) => lines.push(`第 ${i + 1} 條（檔內第 ${r.no} 行）｜${r.text.slice(2).trim()}`))
-    return [lines.join('\n'), '', `做完一項就標記（編號係上面「第 N 條」，指未做的第幾條）：`,
+    const portraits = hit.track === 'enrichment' ? findPlan('portraits') : null
+    const portraitOpen = portraits ? planOpenRows(portraits) : []
+    const portraitHint = portraitOpen.length
+      ? ['', `頭像軌道另有 ${portraitOpen.length} 條可領（不混入本軌編號）：`,
+        '  node scripts/agent-queue.mjs plan --track=portraits']
+      : []
+    return [lines.join('\n'), ...portraitHint, '', `做完一項就標記（編號係上面「第 N 條」，指未做的第幾條）：`,
       `  node scripts/agent-queue.mjs plan --track=${hit.track} --done=<N>`, '', PLAN_NOTE].join('\n')
   },
   country: () => {

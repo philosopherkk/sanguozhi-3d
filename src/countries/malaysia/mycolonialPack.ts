@@ -1082,7 +1082,7 @@ export const MYCOLONIAL_PACK: JapanDeepDivePack = {
       note: '約文之譯寫與歲銀之數，英檔與吉打之傳互異；中文維基條目「弗朗西斯·萊特」。',
     },
     {
-      id: 'myp2-raffles', name: '萊佛士', aka: '新加坡之開港者', birth: 1781, death: 1826, faction: F.british,
+      id: 'myp2-raffles', name: '萊佛士', portrait: '/portraits/mycolonial/myp2-raffles.jpg', portrait_note: '依 Wikimedia Commons「File:George Francis Joseph - Sir Thomas Stamford Bingley Raffles.jpg」改畫（Public domain，George Francis Joseph，1817）', aka: '新加坡之開港者', birth: 1781, death: 1826, faction: F.british,
       role: '立港於海峽南口，定三港之樞',
       summary:
         '主英國在東南之利害者。1819年擇柔佛之河口立市，以其地當海峽南口，船必停之；' +
