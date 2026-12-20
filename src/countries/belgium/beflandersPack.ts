@@ -253,6 +253,28 @@ const ROUTES: MarchRoute[] = [
       P(3.73, 51.05), P(3.22, 51.21), P(3.26, 50.83),
     ],
   },
+  {
+    id: 'be1-1477-nancy-rout',
+    name: '勇敢查理戰歿南錫後勃艮第軍殘部敗退示意線（南錫城外戰場所—梅斯）',
+    year: 1477,
+    faction: F.burgundy,
+    kind: 'land',
+    source: '《勃艮第編年史》；通說整理，非逐字引文。',
+    points: [
+      P(6.20, 48.68), P(6.18, 49.12),
+    ],
+  },
+  {
+    id: 'be1-1567-alba',
+    name: '阿爾瓦公爵率西班牙意大利聯軍經西班牙路北上鎮壓低地示意線（蒂翁維爾—布魯塞爾）',
+    year: 1567,
+    faction: F.burgundy,
+    kind: 'land',
+    source: '《八十年戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(6.17, 49.36), P(4.35, 50.85),
+    ],
+  },
 ]
 
 export const BE_FLANDERS_PACK: JapanDeepDivePack = {

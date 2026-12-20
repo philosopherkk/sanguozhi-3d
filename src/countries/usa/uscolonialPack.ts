@@ -418,6 +418,28 @@ const ROUTES: MarchRoute[] = [
       P(-75.16, 39.95), P(-76.62, 39.29),
     ],
   },
+  {
+    id: 'us1-1775-lexington',
+    name: '英軍自波士頓進赴列星頓與康科德行軍路線（波士頓—列星頓—康科德，示意）',
+    year: 1775,
+    faction: F.crown,
+    kind: 'land',
+    source: '《列星頓與康科德戰役史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.06, 42.36), P(-71.23, 42.45), P(-71.35, 42.46),
+    ],
+  },
+  {
+    id: 'us1-1777-saratoga',
+    name: '伯戈因軍自提康德羅加堡南進薩拉托加戰場路線（提康德羅加堡—薩拉托加，示意）',
+    year: 1777,
+    faction: F.crown,
+    kind: 'land',
+    source: '《薩拉托加戰役史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-73.39, 43.84), P(-73.64, 43.00),
+    ],
+  },
 ]
 
 export const US_COLONIAL_PACK: JapanDeepDivePack = {

@@ -250,6 +250,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(12.48, 41.89),
     ],
   },
+  {
+    id: 'be3-1919-versailles',
+    name: '比利時代表團赴凡爾賽簽署《凡爾賽條約》之外交示意線（布魯塞爾—凡爾賽）',
+    year: 1919,
+    faction: F.europe,
+    kind: 'land',
+    source: '《凡爾賽條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(2.12, 48.80),
+    ],
+  },
+  {
+    id: 'be3-1951-paris',
+    name: '比利時代表團赴巴黎簽署《巴黎條約》創設歐洲煤鋼共同體之外交示意線（布魯塞爾—巴黎）',
+    year: 1951,
+    faction: F.europe,
+    kind: 'land',
+    source: '《巴黎條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(2.35, 48.86),
+    ],
+  },
 ]
 
 export const BE_WORLDWARS_PACK: JapanDeepDivePack = {

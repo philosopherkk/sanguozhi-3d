@@ -253,6 +253,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(-0.13, 51.51),
     ],
   },
+  {
+    id: 'be2-1789-brabant',
+    name: '布拉班特革命流亡義軍越境連克諸城入布魯塞爾示意線（布雷達—霍赫斯特拉滕—蒂爾努特—根特—布魯塞爾）',
+    year: 1789,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《布拉班特人民宣言》《比利時合眾國聯合條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.78, 51.59), P(4.76, 51.40), P(4.95, 51.32), P(3.73, 51.05), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'be2-1815-prussia',
+    name: '普魯士軍自瓦夫爾馳援滑鐵盧會師示意線（瓦夫爾—滑鐵盧戰場）',
+    year: 1815,
+    faction: F.coalition,
+    kind: 'land',
+    source: '《威靈頓滑鐵盧戰報》；通說整理，非逐字引文。',
+    points: [
+      P(4.60, 50.72), P(4.41, 50.68),
+    ],
+  },
 ]
 
 export const BE_REVOLUTION_PACK: JapanDeepDivePack = {

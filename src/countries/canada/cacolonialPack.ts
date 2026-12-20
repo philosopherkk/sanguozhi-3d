@@ -417,6 +417,28 @@ const ROUTES: MarchRoute[] = [
       P(-73.55, 45.51), P(-72.54, 46.34), P(-71.35, 47.05),
     ],
   },
+  {
+    id: 'ca1-1864-charlottetown',
+    name: '查洛頓會議代表自魁北克城出行示意線（魁北克城—查洛頓）',
+    year: 1864,
+    faction: F.britishNA,
+    kind: 'land',
+    source: '《查洛頓會議檔案》與加拿大殖民史事大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.21, 46.81), P(-63.13, 46.24),
+    ],
+  },
+  {
+    id: 'ca1-1837-st-eustache',
+    name: '下加拿大起義官軍進討聖厄斯塔什義軍行軍示意線（蒙特婁—聖厄斯塔什）',
+    year: 1837,
+    faction: F.britishNA,
+    kind: 'land',
+    source: '《下加拿大起義檔案》與加拿大殖民史事大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-73.55, 45.51), P(-73.90, 45.57),
+    ],
+  },
 ]
 
 export const CA_COLONIAL_PACK: JapanDeepDivePack = {

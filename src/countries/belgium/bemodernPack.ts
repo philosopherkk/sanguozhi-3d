@@ -241,6 +241,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(4.70, 50.88),
     ],
   },
+  {
+    id: 'be4-1967-nato',
+    name: '北大西洋公約組織總部自巴黎遷布魯塞爾示意線（巴黎—布魯塞爾）',
+    year: 1967,
+    faction: F.federal,
+    kind: 'land',
+    source: '《比利時現代史》；通說整理，非逐字引文。',
+    points: [
+      P(2.35, 48.86), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'be4-1992-maastricht',
+    name: '比利時代表團赴馬斯垂克簽署《馬斯垂克條約》示意線（布魯塞爾—馬斯垂克）',
+    year: 1992,
+    faction: F.federal,
+    kind: 'land',
+    source: '《馬斯垂克條約》；通說整理，非逐字引文。',
+    points: [
+      P(4.35, 50.85), P(5.68, 50.85),
+    ],
+  },
 ]
 
 export const BE_MODERN_PACK: JapanDeepDivePack = {

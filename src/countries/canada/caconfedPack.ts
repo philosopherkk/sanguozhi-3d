@@ -428,6 +428,28 @@ const ROUTES: MarchRoute[] = [
       P(-97.14, 49.90), P(-106.69, 52.14), P(-106.12, 52.76),
     ],
   },
+  {
+    id: 'ca2-1896-klondike',
+    name: '克朗代克淘金者北上遷移示意線（聖邁克爾—道森城）',
+    year: 1896,
+    faction: F.dominion,
+    kind: 'land',
+    source: '《加拿大殖民史事大旨》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-162.05, 63.47), P(-139.43, 64.06),
+    ],
+  },
+  {
+    id: 'ca2-1873-nwp',
+    name: '西北騎警自溫尼伯西行設站至落磯山麓示意線（溫尼伯—沃爾什堡）',
+    year: 1873,
+    faction: F.dominion,
+    kind: 'land',
+    source: '《西北騎警條例》《加拿大殖民史事大旨》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-97.14, 49.90), P(-109.88, 49.57),
+    ],
+  },
 ]
 
 export const CA_CONFED_PACK: JapanDeepDivePack = {

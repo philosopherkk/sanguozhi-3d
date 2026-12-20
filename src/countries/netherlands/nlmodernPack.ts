@@ -250,6 +250,28 @@ const ROUTES: MarchRoute[] = [
       P(5.68, 50.85), P(4.90, 52.37), P(4.30, 52.07),
     ],
   },
+  {
+    id: 'nl4-1967-brussels',
+    name: '荷蘭代表團赴布魯塞爾簽署《布魯塞爾條約》示意線（海牙—布魯塞爾）',
+    year: 1967,
+    faction: F.eu,
+    kind: 'land',
+    source: '《布魯塞爾條約》《荷蘭戰後政治史》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.07), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'nl4-2004-rome',
+    name: '荷蘭代表團赴羅馬簽署《歐盟憲法條約》示意線（海牙—羅馬）',
+    year: 2004,
+    faction: F.eu,
+    kind: 'land',
+    source: '《歐盟憲法條約》《荷蘭戰後政治史》；通說整理，非逐字引文。',
+    points: [
+      P(4.30, 52.07), P(12.48, 41.89),
+    ],
+  },
 ]
 
 export const NL_MODERN_PACK: JapanDeepDivePack = {

@@ -371,6 +371,28 @@ const ROUTES: MarchRoute[] = [
       P(-66.90, 10.38), P(-66.20, 10.42), P(-65.30, 10.45), P(-64.60, 10.46), P(-64.18, 10.46),
     ],
   },
+  {
+    id: 've1-1777-west',
+    name: '委內瑞拉總督府西路行政幹道之示意路線（加拉加斯—馬開波）',
+    year: 1777,
+    faction: F.crown,
+    kind: 'land',
+    source: '《一七七七年西班牙皇家敕令》《委內瑞拉制度史》；通說整理，非逐字引文。',
+    points: [
+      P(-66.90, 10.38), P(-71.63, 10.63),
+    ],
+  },
+  {
+    id: 've1-1728-cocoa-aragua',
+    name: '阿拉瓜可可河谷至拉瓜伊拉出口港可可運輸之示意路線（馬拉凱—拉瓜伊拉）',
+    year: 1728,
+    faction: F.creole,
+    kind: 'land',
+    source: '《一七二八年西班牙皇家敕令》《委內瑞拉制度史》；通說整理，非逐字引文。',
+    points: [
+      P(-67.60, 10.25), P(-66.93, 10.60),
+    ],
+  },
 ]
 
 export const VE_COLONIAL_PACK: JapanDeepDivePack = {

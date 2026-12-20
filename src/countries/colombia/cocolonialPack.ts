@@ -223,6 +223,28 @@ const ROUTES: MarchRoute[] = [
       P(-74.07, 4.71), P(-73.30, 7.20), P(-75.50, 10.40),
     ],
   },
+  {
+    id: 'co1-1536-magdalena',
+    name: '希門內斯遠征自聖瑪爾塔溯馬格達萊納河路線（聖瑪爾塔—河谷示意點—蒙波斯）',
+    year: 1536,
+    faction: F.crown,
+    kind: 'land',
+    source: '《新格拉納達征服史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.21, 11.24), P(-74.30, 10.30), P(-74.43, 9.24),
+    ],
+  },
+  {
+    id: 'co1-1539-federmann',
+    name: '費德曼支隊自委內瑞拉西進與聯軍會師路線（科羅—東麓示意點—聖菲波哥大）',
+    year: 1539,
+    faction: F.crown,
+    kind: 'land',
+    source: '《新格拉納達征服史》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-69.67, 11.42), P(-71.50, 9.00), P(-73.20, 6.80), P(-74.07, 4.71),
+    ],
+  },
 ]
 
 export const CO_COLONIAL_PACK: JapanDeepDivePack = {
