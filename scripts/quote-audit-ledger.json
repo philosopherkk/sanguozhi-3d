@@ -2323,5 +2323,25 @@
     "stamp": "483b8cf",
     "page": "資治通鑑/卷178",
     "at": "2026-12-15"
+  },
+  "src/qinhan/data/chengyuBridge.ts#huoguang-m68": {
+    "stamp": "be6bc108",
+    "page": "漢書 (維基文庫點校本)/卷068",
+    "at": "2026-12-20"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qutu-m66": {
+    "stamp": "b2abe384",
+    "page": "漢書 (維基文庫點校本)/卷068",
+    "at": "2026-12-20"
+  },
+  "src/qinhan/data/chengyuBridge.ts#delong-32": {
+    "stamp": "98c584f1",
+    "page": "後漢書 (維基文庫點校本)/卷17",
+    "at": "2026-12-20"
+  },
+  "src/zhou/data/chengyuBridge.ts#guanbao": {
+    "stamp": "9cfbd852",
+    "page": "史記 (維基文庫點校本)/卷062",
+    "at": "2026-12-20"
   }
 }
