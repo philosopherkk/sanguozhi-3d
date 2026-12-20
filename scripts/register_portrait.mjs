@@ -12,7 +12,9 @@
  * credits.json。任一步失敗就把動過的檔案回滾。
  *
  * --verify 唯讀：該國每個有 chosen 的人物都要有庫圖、兩級縮圖、manifest 列與
- * pack 掛載，而且庫圖 md5 必須不同於 ~/.historyfirst-portrait-refs 裡的原圖。
+ * pack 掛載。倉外原圖目錄存在時，庫圖 md5 必須不同於該目錄裡的原圖；目錄不存在
+ * （例如 CI runner）時只略過這項倉外 md5 核對，庫內條件仍全部要過。
+ * 倉外目錄可用 HF_PORTRAIT_REF_DIR 覆寫，預設 ~/.historyfirst-portrait-refs。
  */
 import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -27,10 +29,20 @@ import {
 } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, isAbsolute, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { attributionOk, basisCreditIssue, licenseCheck } from './portrait_license.mjs'
 
 const ROOT = join(import.meta.dirname, '..')
-const REFS = join(homedir(), '.historyfirst-portrait-refs')
+
+function repoRoot() {
+  const override = String(process.env.HF_PORTRAIT_ROOT ?? '').trim()
+  return override || ROOT
+}
+
+function refsRoot() {
+  const override = String(process.env.HF_PORTRAIT_REF_DIR ?? '').trim()
+  return override || join(homedir(), '.historyfirst-portrait-refs')
+}
 
 /** 四國盤點用到的時代槽。與 audit-portraits.mjs 的 ERA_FILES 對應。 */
 const PACK_BY_ERA = {
@@ -311,31 +323,39 @@ export function registerPortrait(opts) {
   }
 }
 
-function refFile(era, id) {
-  const folder = join(REFS, era)
+function refFile(refs, era, id) {
+  const folder = join(refs, era)
   if (!existsSync(folder)) return null
   const hit = readdirSync(folder).find((name) => name.startsWith(`${id}.`))
   return hit ? join(folder, hit) : null
 }
 
 function verifyCountry(country) {
-  const reportPath = join(ROOT, 'reports', `portraits-pd-${country}.json`)
+  const root = repoRoot()
+  const refs = refsRoot()
+  const refsPresent = existsSync(refs)
+  const reportPath = join(root, 'reports', `portraits-pd-${country}.json`)
   if (!existsSync(reportPath)) throw new Error(`找不到 ${reportPath}`)
   const report = JSON.parse(readFileSync(reportPath, 'utf8'))
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'public', 'portraits', 'manifest.json'), 'utf8'))
+  const manifest = JSON.parse(readFileSync(join(root, 'public', 'portraits', 'manifest.json'), 'utf8'))
   const issues = []
+  if (!refsPresent) {
+    console.log(
+      `register_portrait --verify：倉外原圖目錄不存在（${refs}），略過倉外原圖與 md5 核對；仍核對庫圖、縮圖、manifest 與 pack 掛載`,
+    )
+  }
   for (const person of report.people ?? []) {
     if (!person.chosen) continue
     const { era, id } = person
     const rel = `${era}/${id}.jpg`
-    const image = join(ROOT, 'public', 'portraits', rel)
+    const image = join(root, 'public', 'portraits', rel)
     const where = `${era}:${id}`
     if (!existsSync(image)) {
       issues.push(`${where} 缺庫圖`)
       continue
     }
     for (const width of [80, 192]) {
-      const thumb = join(ROOT, 'public', 'portraits', '_thumb', era, `${id}-${width}.jpg`)
+      const thumb = join(root, 'public', 'portraits', '_thumb', era, `${id}-${width}.jpg`)
       if (!existsSync(thumb)) issues.push(`${where} 缺 ${width} 縮圖`)
     }
     const row = (manifest.portraits ?? []).find((item) => item.era === era && item.id === id)
@@ -344,10 +364,11 @@ function verifyCountry(country) {
     if (!packRel) {
       issues.push(`${where} 未知 era`)
     } else {
-      const text = readFileSync(join(ROOT, packRel), 'utf8')
+      const text = readFileSync(join(root, packRel), 'utf8')
       if (!packWired(text, id, `/portraits/${rel}`)) issues.push(`${where} pack 未在 22 行視窗內掛載`)
     }
-    const original = refFile(era, id)
+    if (!refsPresent) continue
+    const original = refFile(refs, era, id)
     if (!original) {
       issues.push(`${where} 缺少倉外原圖，無法核對 md5`)
     } else if (md5File(image) === md5File(original)) {
@@ -505,11 +526,92 @@ function selftest() {
       failed++
       console.error(`  入庫成功 — ${error.message}`)
     }
+
+    failed += verifySelftest(base)
   } finally {
     rmSync(base, { recursive: true, force: true })
   }
   console.log(`register_portrait --selftest — 失敗 ${failed} 項`)
   process.exit(failed ? 1 : 0)
+}
+
+function writeVerifyFixture(root, { thumb = true, manifest = true } = {}) {
+  const era = 'kojoseon'
+  const id = 'ci-person'
+  const packRel = PACK_BY_ERA[era]
+  mkdirSync(join(root, 'reports'), { recursive: true })
+  mkdirSync(join(root, 'src', 'countries', 'korea'), { recursive: true })
+  mkdirSync(join(root, 'public', 'portraits', era), { recursive: true })
+  writeFileSync(
+    join(root, 'reports', 'portraits-pd-korea.json'),
+    JSON.stringify({ country: 'korea', people: [{ era, id, chosen: { commons_file: 'File:x.jpg' } }] }, null, 2) +
+      '\n',
+  )
+  writeJpeg(join(root, 'public', 'portraits', era, `${id}.jpg`), 32, 32)
+  if (thumb) {
+    writeJpeg(join(root, 'public', 'portraits', '_thumb', era, `${id}-80.jpg`), 8, 8)
+    writeJpeg(join(root, 'public', 'portraits', '_thumb', era, `${id}-192.jpg`), 8, 8)
+  }
+  writeFileSync(
+    join(root, 'public', 'portraits', 'manifest.json'),
+    JSON.stringify(
+      {
+        count: manifest ? 1 : 0,
+        portraits: manifest ? [{ era, id, name: '測例', file: `${era}/${id}.jpg`, basis: '測試' }] : [],
+      },
+      null,
+      2,
+    ) + '\n',
+  )
+  writeFileSync(
+    join(root, packRel),
+    `export const people = [\n  {\n    id: '${id}',\n    name: '測例',\n    portrait: '/portraits/${era}/${id}.jpg',\n  },\n]\n`,
+  )
+}
+
+function runVerifyCli(root, refs) {
+  return spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--verify', '--country=korea'], {
+    encoding: 'utf8',
+    env: {
+      ...process.env,
+      HF_PORTRAIT_ROOT: root,
+      HF_PORTRAIT_REF_DIR: refs,
+    },
+  })
+}
+
+function verifySelftest(base) {
+  let failed = 0
+  const expect = (label, result, code) => {
+    if (result.status === code) console.log(`  ${label} — 通過`)
+    else {
+      failed++
+      console.error(`  ${label} — 期望結束碼 ${code}，實得 ${result.status}`)
+      if (result.stdout) console.error(result.stdout.trim())
+      if (result.stderr) console.error(result.stderr.trim())
+    }
+  }
+
+  const presentRoot = join(base, 'verify-refs-present')
+  const presentRefs = join(base, 'verify-refs-present-dir')
+  writeVerifyFixture(presentRoot)
+  mkdirSync(presentRefs, { recursive: true })
+  expect('倉外目錄存在但缺原圖時 --verify 失敗', runVerifyCli(presentRoot, presentRefs), 1)
+
+  const absentRoot = join(base, 'verify-refs-absent')
+  const absentRefs = join(base, 'verify-refs-absent-missing')
+  writeVerifyFixture(absentRoot)
+  expect('倉外目錄不存在且庫內資產齊全時 --verify 通過', runVerifyCli(absentRoot, absentRefs), 0)
+
+  const absentThumbRoot = join(base, 'verify-refs-absent-no-thumb')
+  writeVerifyFixture(absentThumbRoot, { thumb: false })
+  expect('倉外目錄不存在但缺縮圖時 --verify 失敗', runVerifyCli(absentThumbRoot, absentRefs), 1)
+
+  const absentManifestRoot = join(base, 'verify-refs-absent-no-manifest')
+  writeVerifyFixture(absentManifestRoot, { manifest: false })
+  expect('倉外目錄不存在但缺 manifest 時 --verify 失敗', runVerifyCli(absentManifestRoot, absentRefs), 1)
+
+  return failed
 }
 
 if (hasFlag('selftest')) {
