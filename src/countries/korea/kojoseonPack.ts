@@ -947,6 +947,8 @@ export const KOJOSEON_PACK: JapanDeepDivePack = {
     {
       id: 'ko-p-sejong',
       name: '李祹',
+      portrait: '/portraits/kojoseon/ko-p-sejong.jpg',
+      portrait_note: '依 Wikimedia Commons「File:Portrait of King Sejong 1965.jpg」改畫（Public domain，Unknown author；十九世紀以前作品之摹本）',
       aka: '世宗大王',
       birth: 1397,
       death: 1450,

@@ -1230,9 +1230,10 @@ function catchHistory(track) {
 /**
  * 工作單是否還有可領的 ☐。口徑與 agent-queue 的 isOpenPlanRow 相同：
  * 只認行首 ☐，驗收後掛 blocked: 的行不計。
- * 只看 enrichment、march、map；citations 與 portraits 是承襲單，不觸發補發。
+ * 只看 enrichment、march、map、portraits；citations 多為封鎖承襲單，不觸發補發。
+ * portraits 雖是承襲單，未完成 ☐ 仍算未見底，避免頭像票無人領取時被當成佇列清空。
  */
-const PLAN_QUEUE_TRACKS = ['enrichment', 'march', 'map']
+const PLAN_QUEUE_TRACKS = ['enrichment', 'march', 'map', 'portraits']
 function isOpenPlanLine(text) {
   return /^\s*☐/.test(text) && !/\bblocked\s*:/i.test(text)
 }

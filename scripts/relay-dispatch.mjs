@@ -145,7 +145,7 @@ function computeWindow(nowMs) {
 function planTodoCounts() {
   const base = join(ROOT, 'docs', 'plans')
   const out = {}
-  const BRANCH_FOR_TRACK = { march: 'agent/march', map: 'agent/map', enrichment: 'agent/enrich', citations: 'agent/accuracy' }
+  const BRANCH_FOR_TRACK = { march: 'agent/march', map: 'agent/map', enrichment: 'agent/enrich', citations: 'agent/accuracy', portraits: 'agent/enrich' }
   try {
     const dirs = readdirSync(base).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
     if (!dirs.length) return out
@@ -177,7 +177,7 @@ function planTodoCounts() {
 
 function eligibleKeys(todo) {
   return {
-    enrich: true, // 有計畫行＋289 三層＋122 關鍵事變
+    enrich: true, // 有計畫行＋三層缺口＋關鍵事變；enrichment 見底後可領 portraits
     accuracy: true, // 有 1,020+ 出處具名無原文
     march: (todo.march ?? 0) > 0, // 現有 20 條 P0/P1/日本路線
     map: (todo.map ?? 0) > 0, // map P1

@@ -1121,7 +1121,7 @@ export const VNMODERN_PACK: JapanDeepDivePack = {
       source: '《法方遠東檔案》、納瓦爾之自記；通說整理，非逐字引文。',
     },
     {
-      id: 'vnp4-baodai', name: '保大', aka: '阮福晪', birth: 1913, death: 1997, faction: F.sviet,
+      id: 'vnp4-baodai', name: '保大', portrait: '/portraits/vnmodern/vnp4-baodai.jpg', portrait_note: '依 Wikimedia Commons「File:1927 Portrait of Emperor Bao Daï.jpg」改畫（Public domain，Auguste Léon，1927，Musée Albert-Kahn）', aka: '阮福晪', birth: 1913, death: 1997, faction: F.sviet,
       role: '末代之王，立「越南國」而不成',
       summary: '阮朝之末主，1945年八月革命之中交其寶劍寶璽，阮氏之統遂絕。明年法人扶之為「越南國」之國長，' +
         '1949年換約而得名義之統，然兵與財皆出於法。吳廷琰以公民投票代其位，' +

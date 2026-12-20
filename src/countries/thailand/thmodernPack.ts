@@ -999,6 +999,8 @@ export const THMODERN_PACK: JapanDeepDivePack = {
     {
       id: 'th-p-phibun',
       name: '鑾披汶',
+      portrait: '/portraits/thmodern/th-p-phibun.jpg',
+      portrait_note: '依 Wikimedia Commons「File:Prime Minister Plaek Phibunsongkhram.jpg」改畫（Public domain，National Archives and Records Administration，1955）',
       birth: 1897,
       death: 1964,
       faction: F.military,
