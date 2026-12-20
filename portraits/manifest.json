@@ -3,7 +3,7 @@
   "style": "統一的歷史書卡通胸像：均勻墨線、石青朱紅赭石松綠的平塗、暖紙底、三分面、無文字。每張都從同一張風格稿改畫，避免各畫各的。",
   "convention": "檔名即資料 id。同一人若在多個時代各有 id，各存一份。各圖已按 id 與時代資料夾掛回人物記錄，並由 audit:portraits 核對姓名與檔案。",
   "limits": "正史寫了形貌的，按那幾句畫。沒寫的，不發明紅臉、疤、眼罩或戲曲冠。近現代有公開照片者，依照片改畫服裝，仍屬想像圖而非照片或史料。",
-  "count": 366,
+  "count": 371,
   "portraits": [
     {
       "era": "bakumatsu",
@@ -1280,6 +1280,23 @@
       "basis": "奈良天皇。朝服與冠。無可靠的寫生。"
     },
     {
+      "era": "kogoryeo",
+      "id": "ko-p-wanggeon",
+      "name": "王建",
+      "file": "kogoryeo/ko-p-wanggeon.jpg",
+      "basis": "依 Wikimedia Commons「File:Portrait Of King Taejo Of Goryeo at Gaetaesa Temple.jpg」改畫（CC BY-SA 4.0，Ebadollah）；須署名：Ebadollah／Wikimedia Commons，https://commons.wikimedia.org/wiki/File:Portrait_Of_King_Taejo_Of_Goryeo_at_Gaetaesa_Temple.jpg",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Ebadollah／Wikimedia Commons，https://commons.wikimedia.org/wiki/File:Portrait_Of_King_Taejo_Of_Goryeo_at_Gaetaesa_Temple.jpg"
+    },
+    {
+      "era": "kojoseon",
+      "id": "ko-p-sejong",
+      "name": "李祹",
+      "file": "kojoseon/ko-p-sejong.jpg",
+      "basis": "依 Wikimedia Commons「File:Portrait of King Sejong 1965.jpg」改畫（Public domain，Unknown author；十九世紀以前作品之摹本）",
+      "license": "Public domain"
+    },
+    {
       "era": "kojoseon",
       "id": "ko-p-taejo",
       "name": "李成桂",
@@ -1317,6 +1334,14 @@
       "name": "萊特",
       "file": "mycolonial/myp2-light.jpg",
       "basis": "Wikimedia Commons「File:Colonel William Light - Self portrait - Google Art Project.jpg」（Public domain，Colonel William LIGHT (1786 - 1839)  (Australia) Born in Kuala Kedah, Malaya. Died in Adelaide. Details on Google Art Project）",
+      "license": "Public domain"
+    },
+    {
+      "era": "mycolonial",
+      "id": "myp2-raffles",
+      "name": "萊佛士",
+      "file": "mycolonial/myp2-raffles.jpg",
+      "basis": "依 Wikimedia Commons「File:George Francis Joseph - Sir Thomas Stamford Bingley Raffles.jpg」改畫（Public domain，George Francis Joseph，1817）",
       "license": "Public domain"
     },
     {
@@ -2061,6 +2086,14 @@
     },
     {
       "era": "thmodern",
+      "id": "th-p-phibun",
+      "name": "鑾披汶",
+      "file": "thmodern/th-p-phibun.jpg",
+      "basis": "依 Wikimedia Commons「File:Prime Minister Plaek Phibunsongkhram.jpg」改畫（Public domain，National Archives and Records Administration，1955）",
+      "license": "Public domain"
+    },
+    {
+      "era": "thmodern",
       "id": "th-p-rama7",
       "name": "巴尼差約蘇安",
       "file": "thmodern/th-p-rama7.jpg",
@@ -2074,6 +2107,14 @@
       "file": "vndynasty/vnp2-lythuongkiet.jpg",
       "basis": "Wikimedia Commons「File:Ly Thuong Kiet (1019-1105) Defeated Song China Invasion of 1077 (9732106811).jpg」（CC0，Gary Todd from Xinzheng, China）",
       "license": "CC0"
+    },
+    {
+      "era": "vnmodern",
+      "id": "vnp4-baodai",
+      "name": "保大",
+      "file": "vnmodern/vnp4-baodai.jpg",
+      "basis": "依 Wikimedia Commons「File:1927 Portrait of Emperor Bao Daï.jpg」改畫（Public domain，Auguste Léon，1927，Musée Albert-Kahn）",
+      "license": "Public domain"
     },
     {
       "era": "vnmodern",
