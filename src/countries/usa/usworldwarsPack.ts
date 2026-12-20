@@ -423,6 +423,28 @@ const ROUTES: MarchRoute[] = [
       P(-122.33, 47.60), P(-122.42, 37.77), P(-118.24, 34.05), P(-117.16, 32.72),
     ],
   },
+  {
+    id: 'us3-1944-bretton-woods',
+    name: '美國代表團赴新罕布夏州布雷頓森林與會之陸路外交示意線（華盛頓—布雷頓森林）',
+    year: 1944,
+    faction: F.federal,
+    kind: 'land',
+    source: '《布雷頓森林協定》與戰後金融史大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, 38.91), P(-71.44, 44.26),
+    ],
+  },
+  {
+    id: 'us3-1945-manhattan',
+    name: '曼哈頓計畫原子彈核心材料運送示意線（橡樹嶺—洛斯阿拉莫斯）',
+    year: 1945,
+    faction: F.federal,
+    kind: 'land',
+    source: '《原子彈爆炸紀實》與第二次世界大戰史事大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-84.27, 36.01), P(-106.30, 35.88),
+    ],
+  },
 ]
 
 export const US_WORLDWARS_PACK: JapanDeepDivePack = {

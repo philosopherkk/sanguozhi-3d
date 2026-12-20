@@ -241,6 +241,28 @@ const ROUTES: MarchRoute[] = [
       P(4.90, 52.37), P(4.30, 52.07),
     ],
   },
+  {
+    id: 'nl3-1831-ten-days',
+    name: '十日戰役荷蘭軍南下越境進軍示意路線（波佩爾越境點—蒂爾努特—伯特瑟姆—魯汶）',
+    year: 1831,
+    faction: F.crown,
+    kind: 'land',
+    source: '《荷蘭王國史》；通說整理，非逐字引文。',
+    points: [
+      P(4.98, 51.33), P(4.95, 51.32), P(4.83, 50.85), P(4.70, 50.88),
+    ],
+  },
+  {
+    id: 'nl3-1944-meuse',
+    name: '南境解放美軍第30步兵師越境沿默茲河北上示意路線（維塞以北—馬斯垂克）',
+    year: 1944,
+    faction: F.allied,
+    kind: 'land',
+    source: '《荷蘭王國二戰史》；通說整理，非逐字引文。',
+    points: [
+      P(5.71, 50.76), P(5.70, 50.80), P(5.68, 50.85),
+    ],
+  },
 ]
 
 export const NL_KINGDOM_PACK: JapanDeepDivePack = {

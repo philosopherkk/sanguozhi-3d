@@ -369,6 +369,28 @@ const ROUTES: MarchRoute[] = [
       P(-68.17, 10.00), P(-68.12, 10.22), P(-68.02, 10.47),
     ],
   },
+  {
+    id: 've2-1812-monteverde',
+    name: '王室軍蒙特維德自科羅輾東進取加拉加斯路線',
+    year: 1812,
+    faction: F.royalist,
+    kind: 'land',
+    source: '《委內瑞拉獨立戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(-69.67, 11.42), P(-66.90, 10.48),
+    ],
+  },
+  {
+    id: 've2-1812-miranda-flight',
+    name: '米蘭達自地震重創之加拉加斯退往瓦倫西亞受阻路線',
+    year: 1812,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《委內瑞拉獨立戰爭史》；通說整理，非逐字引文。',
+    points: [
+      P(-66.90, 10.48), P(-68.00, 10.18),
+    ],
+  },
 ]
 
 export const VE_BOLIVAR_PACK: JapanDeepDivePack = {

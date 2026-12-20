@@ -252,6 +252,28 @@ const ROUTES: MarchRoute[] = [
       P(4.30, 52.08), P(4.49, 52.16),
     ],
   },
+  {
+    id: 'nl2-1672-solebay',
+    name: '災難年聯省艦隊出海迎戰示意海路線（荷蘭近海—索爾貝海域）',
+    year: 1672,
+    faction: F.regents,
+    kind: 'sea',
+    source: '《荷蘭共和國史》記災難年索爾貝海戰之事；海線各點取海面；通說整理，非逐字引文。',
+    points: [
+      P(4.20, 52.55), P(3.00, 52.45), P(1.80, 52.33),
+    ],
+  },
+  {
+    id: 'nl2-1688-crossing',
+    name: '威廉三世率艦隊渡海入英格蘭示意海路線（泰瑟爾島外海—托貝灣）',
+    year: 1688,
+    faction: F.orangists,
+    kind: 'sea',
+    source: '《荷蘭共和國史》記光榮革命艦隊渡海之事；海線各點取海面；通說整理，非逐字引文。',
+    points: [
+      P(4.50, 52.90), P(2.80, 52.00), P(0.20, 51.20), P(-1.80, 50.30), P(-3.56, 50.45),
+    ],
+  },
 ]
 
 export const NL_GOLDEN_PACK: JapanDeepDivePack = {

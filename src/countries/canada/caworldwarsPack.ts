@@ -418,6 +418,28 @@ const ROUTES: MarchRoute[] = [
       P(-0.42, 49.34), P(-0.36, 49.18), P(-0.20, 48.90),
     ],
   },
+  {
+    id: 'ca3-1942-internment-removal',
+    name: '日裔加拿大人自海岸遷移入內陸拘禁營示意線（溫哥華—陽光谷拘禁營）',
+    year: 1942,
+    faction: F.wartimeOttawa,
+    kind: 'land',
+    source: '《日本裔加拿大人》條所載二戰拘禁史；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-123.12, 49.28), P(-121.25, 49.27),
+    ],
+  },
+  {
+    id: 'ca3-1914-cef-valcartier',
+    name: '一九一四年遠征軍集結組建示意線（渥太華—魁北克城外訓練營）',
+    year: 1914,
+    faction: F.expeditionary,
+    kind: 'land',
+    source: '遠征軍組建與《戰時措施法》大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.70, 45.42), P(-71.50, 46.90),
+    ],
+  },
 ]
 
 export const CA_WORLDWARS_PACK: JapanDeepDivePack = {

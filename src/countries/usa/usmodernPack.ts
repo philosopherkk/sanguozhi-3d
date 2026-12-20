@@ -424,6 +424,28 @@ const ROUTES: MarchRoute[] = [
       P(-90.18, 32.30), P(-89.51, 34.37),
     ],
   },
+  {
+    id: 'us4-1945-un-charter',
+    name: '美國代表團赴舊金山簽署《聯合國憲章》陸路外交示意線（華盛頓—舊金山）',
+    year: 1945,
+    faction: F.federal,
+    kind: 'land',
+    source: '《聯合國憲章》與舊金山會議紀事；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, 38.91), P(-122.42, 37.78),
+    ],
+  },
+  {
+    id: 'us4-1954-brown',
+    name: '布朗訴托皮卡教育局案自托皮卡上訴至最高法院路線（托皮卡—華盛頓，示意）',
+    year: 1954,
+    faction: F.civil,
+    kind: 'land',
+    source: '《布朗訴托皮卡教育局案裁決》；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-95.70, 39.03), P(-77.04, 38.91),
+    ],
+  },
 ]
 
 export const US_MODERN_PACK: JapanDeepDivePack = {

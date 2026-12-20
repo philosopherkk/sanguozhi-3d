@@ -241,6 +241,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(4.40, 51.22),
     ],
   },
+  {
+    id: 'nl1-1572-brielle',
+    name: '海上乞丐艦隊入默茲河口奪布里勒示意海路線（北海—布里勒外海）',
+    year: 1572,
+    faction: F.republic,
+    kind: 'sea',
+    source: '《八十年戰爭史》《荷蘭共和國史》記海上乞丐奪布里勒之事；海線各點取海面；通說整理，非逐字引文。',
+    points: [
+      P(3.00, 52.20), P(3.60, 51.95), P(4.15, 51.88),
+    ],
+  },
+  {
+    id: 'nl1-1639-downs',
+    name: '共和國艦隊出海攔截西班牙寶船艦隊唐斯海戰示意海路線（荷蘭近海—唐斯水域）',
+    year: 1639,
+    faction: F.republic,
+    kind: 'sea',
+    source: '《八十年戰爭史》《荷蘭共和國史》記唐斯海戰攔截寶船艦隊之事；海線各點取海面；通說整理，非逐字引文。',
+    points: [
+      P(3.90, 52.30), P(2.70, 51.70), P(1.50, 51.20),
+    ],
+  },
 ]
 
 export const NL_REVOLT_PACK: JapanDeepDivePack = {

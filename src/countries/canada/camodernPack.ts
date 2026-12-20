@@ -430,6 +430,28 @@ const ROUTES: MarchRoute[] = [
       P(-73.57, 45.50), P(-75.70, 45.42),
     ],
   },
+  {
+    id: 'ca4-1970-october-crisis',
+    name: '十月危機聯邦緊急部署示意線（渥太華—蒙特婁）',
+    year: 1970,
+    faction: F.federal,
+    kind: 'land',
+    source: '《戰時措施法》大旨與十月危機檔案；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.70, 45.42), P(-73.57, 45.50),
+    ],
+  },
+  {
+    id: 'ca4-1992-charlottetown',
+    name: '夏洛特敦協議付全國表決示意線（夏洛特敦—渥太華）',
+    year: 1992,
+    faction: F.federal,
+    kind: 'land',
+    source: '《夏洛特敦協議》大旨與戰後憲政談判史；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-63.13, 46.24), P(-75.70, 45.42),
+    ],
+  },
 ]
 
 export const CA_MODERN_PACK: JapanDeepDivePack = {
