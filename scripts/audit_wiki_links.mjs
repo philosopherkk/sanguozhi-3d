@@ -29,10 +29,22 @@ const UA = 'sanguozhi3d-wiki-link-audit/1.0 (repo CI)'
 
 /** 傳輸層：用 curl（node 原生 fetch 的 UA 實測會被 Wikimedia 擋）。抽出來先可以喺 selftest 注入失敗。 */
 function curlFetch(api) {
-  return execFileSync('curl', ['-s', '--max-time', '25', '-A', UA, api], {
+  // 把 HTTP 狀態碼附在正文後：429 有時只回空正文或 HTML，單靠 JSON 解析會變成
+  // 「Unexpected end of JSON input」，舊邏輯就不把它當限流、也不做單條加長退避。
+  const raw = execFileSync('curl', ['-sS', '--max-time', '25', '-A', UA, '-w', '\n%{http_code}', api], {
     encoding: 'utf8',
     maxBuffer: 8 * 1024 * 1024,
   })
+  const nl = raw.lastIndexOf('\n')
+  const body = nl === -1 ? raw : raw.slice(0, nl)
+  const status = Number(nl === -1 ? NaN : raw.slice(nl + 1).trim())
+  if (status === 429 || status === 503 || looksRateLimited(body)) {
+    throw new Error('You are making too many requests')
+  }
+  if (!Number.isFinite(status) || status >= 400) {
+    throw new Error(`HTTP ${Number.isFinite(status) ? status : 'unknown'}`)
+  }
+  return body
 }
 
 function looksRateLimited(text) {
@@ -41,6 +53,7 @@ function looksRateLimited(text) {
 
 function parseApiPayload(raw) {
   const text = String(raw ?? '')
+  if (!text.trim()) throw new Error('empty API response')
   if (looksRateLimited(text)) throw new Error('You are making too many requests')
   const data = JSON.parse(text)
   if (data?.error && looksRateLimited(JSON.stringify(data.error))) {
@@ -117,19 +130,18 @@ function resolveChunk(host, titles, fetchImpl, nap = defaultNap) {
     }
   }
   if (titles.length === 1) {
-    // 單條仍撞上限流時再做短退避：共用 CI IP 常回非 JSON 的
-    // 「You are making too many requests」，三次之後立刻放棄會把活鏈算成未驗。
-    if (looksRateLimited(last)) {
-      for (const wait of [1.5, 3]) {
-        nap(wait)
-        try {
-          return attemptFetch()
-        } catch (e) {
-          last = String(e instanceof Error ? e.message : e).slice(0, 70)
-        }
+    // 單條失敗一律再做加長退避：最後一截 zh 批次剛好只剩 1 條（2026-12-20
+    // main CI：unvalidated 0→1）。共用 IP 的限流、空正文、逾時都不該在三次
+    // 之後立刻放棄。持續失敗仍回 null，由呼叫端計為未驗，不准扮綠。
+    for (const wait of [4, 8, 16]) {
+      nap(wait)
+      try {
+        return attemptFetch()
+      } catch (e) {
+        last = String(e instanceof Error ? e.message : e).slice(0, 70)
       }
     }
-    console.log(`  ! ${host} 單條「${titles[0]}」三次仍失敗：${last}`)
+    console.log(`  ! ${host} 單條「${titles[0]}」重試仍失敗：${last}`)
     return null
   }
   const mid = Math.ceil(titles.length / 2)
@@ -146,10 +158,48 @@ function resolveChunk(host, titles, fetchImpl, nap = defaultNap) {
   }
 }
 
+function collectMissing(data) {
+  const pages = data?.query?.pages ?? {}
+  // 只有明確 missing 的才判死；兩側標題統一轉底線形式（API 會把 _ 正規化成空格）
+  const missingTitles = new Set()
+  for (const node of Object.values(pages)) {
+    if ('missing' in node) missingTitles.add(node.title.replace(/ /g, '_'))
+  }
+  for (const n of data?.query?.normalized ?? []) {
+    if (missingTitles.has(n.from.replace(/ /g, '_'))) missingTitles.add(n.to.replace(/ /g, '_'))
+    // zh API 常把請求標題轉成簡體再查；missing 落在 to 時要把 from 補回去，
+    // 否則請求用的繁體標題對不上，死鏈會被當成活鏈。
+    if (missingTitles.has(n.to.replace(/ /g, '_'))) missingTitles.add(n.from.replace(/ /g, '_'))
+  }
+  return missingTitles
+}
+
+function markDead(chunk, data, dead) {
+  const missingTitles = collectMissing(data)
+  for (const l of chunk) {
+    if (missingTitles.has(l.title.replace(/ /g, '_'))) dead.push(l)
+  }
+}
+
+function retryIndividually(host, chunk, fetchImpl, nap, dead) {
+  let still = 0
+  for (const link of chunk) {
+    nap(1.2)
+    const data = resolveChunk(host, [link.title], fetchImpl, nap)
+    if (!data) {
+      still += 1
+      continue
+    }
+    markDead([link], data, dead)
+  }
+  return still
+}
+
 /** 批量查存在性；回傳 { dead, unvalidated }。網路失敗保守計為未驗，唔當死鏈。 */
 export function findDead(links, fetchImpl = curlFetch, nap = defaultNap) {
   const dead = []
   let unvalidated = 0
+  const pending = []
   const byHost = {}
   for (const l of links) (byHost[l.host] ||= []).push(l)
   for (const [host, list] of Object.entries(byHost)) {
@@ -160,23 +210,27 @@ export function findDead(links, fetchImpl = curlFetch, nap = defaultNap) {
       nap(1.5)
       const data = resolveChunk(host, chunk.map((l) => l.title), fetchImpl, nap)
       if (!data) {
-        console.log(`  ! ${host} 批次 ${Math.floor(i / 50) + 1} 拆到單條仍失敗（${chunk.length} 條計為未驗）`)
-        unvalidated += chunk.length
+        console.log(`  ! ${host} 批次 ${Math.floor(i / 50) + 1} 拆到單條仍失敗（${chunk.length} 條暫記未驗，之後再試）`)
+        pending.push({ host, chunk })
         continue
       }
-      const pages = data?.query?.pages ?? {}
-      // 只有明確 missing 的才判死；兩側標題統一轉底線形式（API 會把 _ 正規化成空格）
-      const missingTitles = new Set()
-      for (const node of Object.values(pages)) {
-        if ('missing' in node) missingTitles.add(node.title.replace(/ /g, '_'))
-      }
-      for (const n of data?.query?.normalized ?? []) {
-        if (missingTitles.has(n.from.replace(/ /g, '_'))) missingTitles.add(n.to.replace(/ /g, '_'))
-      }
-      for (const l of chunk) {
-        if (missingTitles.has(l.title.replace(/ /g, '_'))) dead.push(l)
-      }
+      markDead(chunk, data, dead)
       nap(1.2)
+    }
+  }
+  if (pending.length) {
+    // 全庫掃尾最容易撞上限流。冷卻後把暫記未驗的批次再跑一次；仍失敗才逐條重試，
+    // 避免一條失敗把整批 50 條都算成未驗。持續失敗仍計未驗，不准扮綠。
+    nap(10)
+    for (const { host, chunk } of pending) {
+      nap(2)
+      const data = resolveChunk(host, chunk.map((l) => l.title), fetchImpl, nap)
+      if (!data) {
+        console.log(`  ! ${host} 冷卻後仍未驗，改逐條重試（${chunk.length} 條）`)
+        unvalidated += retryIndividually(host, chunk, fetchImpl, nap, dead)
+        continue
+      }
+      markDead(chunk, data, dead)
     }
   }
   return { dead, unvalidated }
@@ -254,6 +308,67 @@ function main() {
     )
     chk('持續限流時要保守計為未驗，唔准當死鏈或通過',
       stillLimited.unvalidated === 4 && stillLimited.dead.length === 0)
+
+    // 空正文／非限流字樣的失敗也要重試：舊邏輯只在錯誤訊息像限流時才加長退避，
+    // 429 空回應會被當成普通 JSON 失敗，最後一截單條批次就變成 unvalidated=1。
+    const emptyAttempts = new Map()
+    const emptyThenOk = (api) => {
+      const titles = decodeURIComponent(api.slice(api.indexOf('titles=') + 7)).split('|')
+      if (titles.length > 1) return ''
+      const title = titles[0]
+      const n = (emptyAttempts.get(title) || 0) + 1
+      emptyAttempts.set(title, n)
+      if (n <= 4) return ''
+      const pages = {}
+      for (const item of titles) {
+        const pageid = String([...item].reduce((a, c) => a + c.charCodeAt(0), 0) + 31)
+        pages[pageid] = item.includes('xxx_9f3a') || item === '大內政弘'
+          ? { title: item, missing: '' }
+          : { title: item, pageid: 1 }
+      }
+      return JSON.stringify({ query: { pages } })
+    }
+    const emptyRecovered = findDead(offline, emptyThenOk, noNap)
+    chk('單條空回應恢復後無一條被當未驗', emptyRecovered.unvalidated === 0)
+    chk('單條空回應恢復後真死鏈照樣偵測到',
+      emptyRecovered.dead.length === 2 &&
+      emptyRecovered.dead.every((d) => d.title.includes('xxx_9f3a') || d.title === '大內政弘'))
+
+    // 一批裡只有一條持續失敗：冷卻後逐條重試，其餘活鏈／死鏈仍要驗完。
+    const oneStuck = (api) => {
+      const titles = decodeURIComponent(api.slice(api.indexOf('titles=') + 7)).split('|')
+      if (titles.length > 1) throw new Error('模擬限速：多標題請求俾人拒')
+      if (titles[0] === '足利義政') throw new Error('模擬單條持續失敗')
+      const pages = {}
+      for (const title of titles) {
+        const pageid = String([...title].reduce((a, c) => a + c.charCodeAt(0), 0) + 41)
+        pages[pageid] = title.includes('xxx_9f3a') || title === '大內政弘'
+          ? { title, missing: '' }
+          : { title, pageid: 1 }
+      }
+      return JSON.stringify({ query: { pages } })
+    }
+    const partial = findDead(offline, oneStuck, noNap)
+    chk('一批只有一條失敗時只把該條計為未驗', partial.unvalidated === 1)
+    chk('一批只有一條失敗時其餘死鏈仍要偵測',
+      partial.dead.length === 2 &&
+      partial.dead.every((d) => d.title.includes('xxx_9f3a') || d.title === '大內政弘'))
+
+    // 繁體請求、簡體 missing：normalized 要把 from 補回 missing，否則死鏈漏網。
+    // 簡體標題用跳脫寫入，避免自檢把測試夾具當敘述簡體字。
+    const convertedTo = '\u97e9\u539f\u4e4b\u6218'
+    const convertedMissing = findDead(
+      [mk('zh.wikipedia.org', '韓原之戰')],
+      () => JSON.stringify({
+        query: {
+          normalized: [{ from: '韓原之戰', to: convertedTo }],
+          pages: { '-1': { title: convertedTo, missing: '' } },
+        },
+      }),
+      noNap,
+    )
+    chk('簡繁轉換後的 missing 仍要判死',
+      convertedMissing.dead.length === 1 && convertedMissing.dead[0].title === '韓原之戰')
 
     const probe = [
       mk('zh.wikipedia.org', '織田信長'),
