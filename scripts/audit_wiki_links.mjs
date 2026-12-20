@@ -35,6 +35,20 @@ function curlFetch(api) {
   })
 }
 
+function looksRateLimited(text) {
+  return /too many requests|HTTP\s*429|rate[- ]?limit/i.test(String(text ?? ''))
+}
+
+function parseApiPayload(raw) {
+  const text = String(raw ?? '')
+  if (looksRateLimited(text)) throw new Error('You are making too many requests')
+  const data = JSON.parse(text)
+  if (data?.error && looksRateLimited(JSON.stringify(data.error))) {
+    throw new Error('You are making too many requests')
+  }
+  return data
+}
+
 function defaultNap(seconds) {
   try { execFileSync('sleep', [String(seconds)]) } catch { /* 忽略 */ }
 }
@@ -90,18 +104,31 @@ export function collectLinks(files) {
  * 真死鏈不受影響（拆細後 API 正常回應、仍會回 `missing`）。
  */
 function resolveChunk(host, titles, fetchImpl, nap = defaultNap) {
+  const api = `https://${host}/w/api.php?action=query&format=json&redirects=1&titles=` +
+    encodeURIComponent(titles.join('|'))
+  const attemptFetch = () => parseApiPayload(fetchImpl(api))
   let last = ''
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const api = `https://${host}/w/api.php?action=query&format=json&redirects=1&titles=` +
-        encodeURIComponent(titles.join('|'))
-      return JSON.parse(fetchImpl(api))
+      return attemptFetch()
     } catch (e) {
       last = String(e instanceof Error ? e.message : e).slice(0, 70)
       nap(2 + attempt * 4)
     }
   }
   if (titles.length === 1) {
+    // 單條仍撞上限流時再做短退避：共用 CI IP 常回非 JSON 的
+    // 「You are making too many requests」，三次之後立刻放棄會把活鏈算成未驗。
+    if (looksRateLimited(last)) {
+      for (const wait of [1.5, 3]) {
+        nap(wait)
+        try {
+          return attemptFetch()
+        } catch (e) {
+          last = String(e instanceof Error ? e.message : e).slice(0, 70)
+        }
+      }
+    }
     console.log(`  ! ${host} 單條「${titles[0]}」三次仍失敗：${last}`)
     return null
   }
@@ -194,6 +221,39 @@ function main() {
     // 真·斷網（連單條都失敗）must 仍保守計為未驗，唔好扮綠
     const allFail = findDead(offline, () => { throw new Error('模擬斷網') }, noNap)
     chk('全部失敗時要保守計為未驗（4 條），唔准當通過', allFail.unvalidated === 4)
+
+    // 單條先回非 JSON 限流、其後恢復：要重試補回，且真死鏈仍要判死。
+    const singleAttempts = new Map()
+    const rateThenOk = (api) => {
+      const titles = decodeURIComponent(api.slice(api.indexOf('titles=') + 7)).split('|')
+      // 批次一律限流以逼出二分；單條前四次仍回非 JSON 限流，第五次才恢復。
+      // 若沒有單條短退避，三次之後就會放棄，這條測試會紅。
+      if (titles.length > 1) return 'You are making too many requests to the API.'
+      const title = titles[0]
+      const n = (singleAttempts.get(title) || 0) + 1
+      singleAttempts.set(title, n)
+      if (n <= 4) return 'You are making too many requests to the API.'
+      const pages = {}
+      for (const item of titles) {
+        const pageid = String([...item].reduce((a, c) => a + c.charCodeAt(0), 0) + 17)
+        pages[pageid] = item.includes('唔存在') || item === '大內政弘'
+          ? { title: item, missing: '' }
+          : { title: item, pageid: 1 }
+      }
+      return JSON.stringify({ query: { pages } })
+    }
+    const recovered = findDead(offline, rateThenOk, noNap)
+    chk('單條限流恢復後無一條被當未驗', recovered.unvalidated === 0)
+    chk('單條限流恢復後真死鏈照樣偵測到',
+      recovered.dead.length === 2 &&
+      recovered.dead.every((d) => d.title === '此條目必定唔存在_xxx_9f3a' || d.title === '大內政弘'))
+    const stillLimited = findDead(
+      offline,
+      () => 'You are making too many requests to the API.',
+      noNap,
+    )
+    chk('持續限流時要保守計為未驗，唔准當死鏈或通過',
+      stillLimited.unvalidated === 4 && stillLimited.dead.length === 0)
 
     const probe = [
       mk('zh.wikipedia.org', '織田信長'),
