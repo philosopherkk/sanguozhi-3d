@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-49.27, -25.43), P(-46.63, -23.55), P(-43.21, -22.91),
     ],
   },
+  {
+    id: 'br4-1968-fifth-act',
+    name: '一九六八年第五號制度法案後聯邦中樞南下示意線（巴西利亞—里約熱內盧）',
+    year: 1968,
+    faction: F.military,
+    kind: 'land',
+    source: '《第五號制度法案》《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-47.88, -15.79), P(-43.21, -22.91),
+    ],
+  },
+  {
+    id: 'br4-1985-democratic',
+    name: '一九八五年民主轉型後全國憲政串聯示意線（聖保羅—巴西利亞）',
+    year: 1985,
+    faction: F.democratic,
+    kind: 'land',
+    source: '《一九八八年巴西聯邦憲法》《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-46.63, -23.55), P(-47.88, -15.79),
+    ],
+  },
 ]
 
 export const BR_MODERN_PACK: JapanDeepDivePack = {

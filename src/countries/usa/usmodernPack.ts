@@ -446,6 +446,28 @@ const ROUTES: MarchRoute[] = [
       P(-95.70, 39.03), P(-77.04, 38.91),
     ],
   },
+  {
+    id: 'us4-1963-march-washington',
+    name: '一九六三年向華盛頓進軍北上示意線（巴爾的摩—華盛頓）',
+    year: 1963,
+    faction: F.civil,
+    kind: 'land',
+    source: '《我有一個夢想》演說要旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-76.61, 39.29), P(-77.04, 38.91),
+    ],
+  },
+  {
+    id: 'us4-1958-nasa',
+    name: '一九五八年航太計畫全國協調西南示意線（華盛頓—休士頓—杭茲維爾）',
+    year: 1958,
+    faction: F.sunbelt,
+    kind: 'land',
+    source: '《國家航空暨太空法案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, 38.91), P(-95.37, 29.76), P(-86.59, 34.73),
+    ],
+  },
 ]
 
 export const US_MODERN_PACK: JapanDeepDivePack = {

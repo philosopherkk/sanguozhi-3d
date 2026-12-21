@@ -411,6 +411,28 @@ const ROUTES: MarchRoute[] = [
       P(30.52, 50.45), P(37.62, 55.76),
     ],
   },
+  {
+    id: 'ua3-1954-crimea-transfer',
+    name: '一九五四年克里米亞州轉移後行政聯繫示意線（莫斯科—基輔—辛菲羅波爾）',
+    year: 1954,
+    faction: F.soviet,
+    kind: 'land',
+    source: '《烏克蘭史》克里米亞條與一九五四年轉移法令大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(37.62, 55.76), P(30.52, 50.45), P(34.10, 44.95),
+    ],
+  },
+  {
+    id: 'ua3-1989-people-movement',
+    name: '一九八九年人民運動全國串聯示意線（基輔—日托米爾—利沃夫）',
+    year: 1989,
+    faction: F.upr,
+    kind: 'land',
+    source: '《烏克蘭史》烏克蘭人民運動條通說撮述；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.52, 50.45), P(28.66, 50.25), P(24.03, 49.84),
+    ],
+  },
 ]
 
 export const UA_SOVIET_PACK: JapanDeepDivePack = {
@@ -458,6 +480,17 @@ export const UA_SOVIET_PACK: JapanDeepDivePack = {
       location: '基輔與東西烏克蘭幹線（基輔—日托米爾—利沃夫）',
       type: 'politics',
       source: '《烏克蘭人民共和國第四普遍通告》《統一法案》；通說整理，非逐字引文。',
+      critical: true,
+    },
+    {
+      id: 'ua-1919',
+      year: 1919,
+      title: '東西烏克蘭以《統一法案》結盟',
+      desc: '烏克蘭人民共和國與西烏克蘭人民共和國於基輔簽署《統一法案》，宣告兩地合為單一國家，現代烏克蘭統一之象徵由此確立。',
+      factions: [F.upr, F.western],
+      location: '基輔',
+      type: 'politics',
+      source: '《統一法案》《烏克蘭人民共和國第四普遍通告》；通說整理，非逐字引文。',
       critical: true,
     },
     {
@@ -709,6 +742,22 @@ export const UA_SOVIET_PACK: JapanDeepDivePack = {
       role: '劇作家，被處決的文藝復興代表人物，一九三七年遭逮捕處決',
       summary: '烏克蘭劇作家，一八九二年生，一九二○年代文藝復興的代表人物，其劇作被視為烏克蘭戲劇藝術的經典。一九三七年遭逮捕，同年遭處決，成為大清洗摧毀烏克蘭文化的最悲愴象徵；解凍後獲平反。',
       source: '《被處決的文藝復興》條與烏克蘭文學史通說撮述；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ua3-skoropadsky',
+      name: '帕夫洛・斯科羅帕茨基',
+      faction: F.upr,
+      role: '德軍扶植的烏克蘭國酋長，短暫執政期間創辦烏克蘭國家科學院與大學',
+      summary: '一九一八年德軍扶植其出任烏克蘭國酋長，其短暫執政期間創辦烏克蘭國家科學院與大學。',
+      source: '《烏克蘭史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ua3-gorbachev',
+      name: '米哈伊爾・戈巴契夫',
+      faction: F.soviet,
+      role: '蘇共總書記，核災後推動公開化與加速改革',
+      summary: '車諾比事故後，戈巴契夫逐漸認知體制腐朽，並全面加速公開化改革進程，成為蘇聯晚期轉折之關鍵領袖。',
+      source: '《國際原子能總署車諾比事故報告》《烏克蘭史》；通說整理，非逐字引文。',
     },
   ],
 

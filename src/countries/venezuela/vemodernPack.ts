@@ -386,6 +386,28 @@ const ROUTES: MarchRoute[] = [
       P(-66.62, 10.47), P(-66.90, 10.38),
     ],
   },
+  {
+    id: 've4-1958-puntofijo',
+    name: '固定點公約簽署前後加拉加斯—固定點聯絡示意路線（加拉加斯—固定點）',
+    year: 1958,
+    faction: F.puntofijo,
+    kind: 'land',
+    source: '《固定點公約》《一九六一年委內瑞拉憲法》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-66.90, 10.38), P(-70.18, 11.72),
+    ],
+  },
+  {
+    id: 've4-1998-election',
+    name: '一九九八年大選競選自巴里納斯北上加拉加斯之示意路線（巴里納斯—馬拉凱—加拉加斯）',
+    year: 1998,
+    faction: F.bolivarian,
+    kind: 'land',
+    source: '《當代委內瑞拉政治史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-70.21, 8.62), P(-67.60, 10.25), P(-66.90, 10.38),
+    ],
+  },
 ]
 
 export const VE_MODERN_PACK: JapanDeepDivePack = {

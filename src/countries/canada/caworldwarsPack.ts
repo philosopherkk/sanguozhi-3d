@@ -440,6 +440,17 @@ const ROUTES: MarchRoute[] = [
       P(-75.70, 45.42), P(-71.50, 46.90),
     ],
   },
+  {
+    id: 'ca3-1918-hundred-days',
+    name: '一九一八年百日攻勢加拿大兵團北進示意線（亞眠—莫斯）',
+    year: 1918,
+    faction: F.expeditionary,
+    kind: 'land',
+    source: '百日攻勢與《貢比涅停戰協定》大旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(2.30, 49.90), P(3.95, 50.45),
+    ],
+  },
 ]
 
 export const CA_WORLDWARS_PACK: JapanDeepDivePack = {

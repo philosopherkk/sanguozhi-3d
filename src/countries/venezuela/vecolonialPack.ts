@@ -393,6 +393,28 @@ const ROUTES: MarchRoute[] = [
       P(-67.60, 10.25), P(-66.93, 10.60),
     ],
   },
+  {
+    id: 've1-1576-capital-move',
+    name: '一五七六年省會自科羅遷往加拉加斯之示意路線（科羅—巴基西梅托—瓦倫西亞—加拉加斯）',
+    year: 1576,
+    faction: F.crown,
+    kind: 'land',
+    source: '《委內瑞拉省征服與拓殖史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-69.67, 11.40), P(-69.32, 10.07), P(-68.01, 10.16), P(-66.90, 10.38),
+    ],
+  },
+  {
+    id: 've1-1749-uprising',
+    name: '一七四九年反對吉普斯誇公司壟斷之示意路線（馬拉凱—加拉加斯）',
+    year: 1749,
+    faction: F.creole,
+    kind: 'land',
+    source: '《委內瑞拉殖民經濟史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-67.60, 10.25), P(-66.90, 10.38),
+    ],
+  },
 ]
 
 export const VE_COLONIAL_PACK: JapanDeepDivePack = {

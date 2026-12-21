@@ -275,6 +275,28 @@ const ROUTES: MarchRoute[] = [
       P(6.17, 49.36), P(4.35, 50.85),
     ],
   },
+  {
+    id: 'be1-1384-burgundian-inheritance',
+    name: '一三八四年法蘭德斯入勃艮第後行政移交示意線（布魯日—根特—布魯塞爾）',
+    year: 1384,
+    faction: F.burgundy,
+    kind: 'land',
+    source: '《勃艮第編年史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(3.22, 51.21), P(3.72, 51.05), P(4.35, 50.85),
+    ],
+  },
+  {
+    id: 'be1-1566-iconoclasm',
+    name: '一五六六年聖像破壞運動波及低地示意線（安特衛普—布魯塞爾—根特）',
+    year: 1566,
+    faction: F.flanders,
+    kind: 'land',
+    source: '《八十年戰爭史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.40, 51.22), P(4.35, 50.85), P(3.72, 51.05),
+    ],
+  },
 ]
 
 export const BE_FLANDERS_PACK: JapanDeepDivePack = {
@@ -335,6 +357,18 @@ export const BE_FLANDERS_PACK: JapanDeepDivePack = {
       location: '阿蒂斯與西法蘭德斯',
       type: 'politics',
       source: '《根特編年史》《阿蒂斯和約》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be-1356',
+      year: 1356,
+      title: '《布拉邦歡樂入城憲章》頒布',
+      desc: '布拉邦公國頒行《一三五六年布拉邦歡樂入城憲章》，確認城市與領主之間的權利義務。',
+      factions: [F.burgundy, F.flanders],
+      location: '布拉邦與低地諸城',
+      type: 'politics',
+      source: '《一三五六年布拉邦歡樂入城憲章》；通說整理，非逐字引文。',
+      note: '憲章頒布未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'be-1384',
@@ -419,6 +453,18 @@ export const BE_FLANDERS_PACK: JapanDeepDivePack = {
       source: '《八十年戰爭史》；通說整理，非逐字引文。',
     },
     {
+      id: 'be-1568',
+      year: 1568,
+      title: '埃格蒙特與霍恩遇害',
+      desc: '動亂委員會以叛國罪審判埃格蒙特與霍恩，二人於一五六八年遇害。',
+      factions: [F.burgundy],
+      location: '布魯塞爾',
+      type: 'politics',
+      source: '《八十年戰爭史》；通說整理，非逐字引文。',
+      note: '處決之事未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'be-1576',
       year: 1576,
       title: '安特衛普大劫掠·南方由是寒心',
@@ -448,6 +494,18 @@ export const BE_FLANDERS_PACK: JapanDeepDivePack = {
       type: 'war',
       source: '《安特衛普圍城紀事》《八十年戰爭史》；通說整理，非逐字引文。',
       critical: true,
+    },
+    {
+      id: 'be-1585-fire-ships',
+      year: 1585,
+      title: '火船破橋·安特衛普守軍以火攻破斯海爾德橋',
+      desc: '安特衛普市長菲利普・范・馬爾尼克斯組織守城，以火船破橋之計重創西班牙軍之渡河橋梁。',
+      factions: [F.flanders, F.burgundy],
+      location: '斯海爾德河口',
+      type: 'war',
+      source: '《安特衛普圍城紀事》；通說整理，非逐字引文。',
+      note: '火攻之計未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'be-1648',
@@ -542,6 +600,22 @@ export const BE_FLANDERS_PACK: JapanDeepDivePack = {
       role: '腓力二世派鎮南尼德蘭之統帥，搗毀聖像運動後率軍南下，設動亂委員會鐵腕鎮壓',
       summary: '率西班牙精銳步兵方陣進駐布魯塞爾，增設動亂委員會處決埃格蒙特與霍恩，強徵十分稅，激化低地反抗，終釀八十年戰爭。',
       source: '《八十年戰爭史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be1-vanmarnix',
+      name: '菲利普・范・馬爾尼克斯',
+      faction: F.flanders,
+      role: '安特衛普市長與反西領袖，組織守城與火船破橋戰事',
+      summary: '安特衛普市長與反西領袖，組織守城與火船破橋之計，城陷後南北低地永久分途。',
+      source: '《安特衛普圍城紀事》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be1-robert2',
+      name: '羅伯特二世',
+      faction: F.liege,
+      role: '阿圖瓦伯爵兼法軍統帥，輕敵冒進致騎士團覆沒並戰死沙場',
+      summary: '阿圖瓦伯爵兼法軍統帥，於金馬刺戰役輕敵冒進，致騎士團覆沒並戰死沙場。',
+      source: '《根特編年史》；通說整理，非逐字引文。',
     },
   ],
 

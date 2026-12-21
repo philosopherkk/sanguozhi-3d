@@ -423,6 +423,28 @@ const ROUTES: MarchRoute[] = [
       P(-74.22, -13.16), P(-77.04, -12.06), P(-76.00, -9.30),
     ],
   },
+  {
+    id: 'pe4-1969-landlaw-coast',
+    name: '一九六九年土地改革北部糖棉產區聯絡示意路線（皮烏拉—利馬）',
+    year: 1969,
+    faction: F.military,
+    kind: 'land',
+    source: '《第一七七一六號土地改革法令》《秘魯現代史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-80.25, -5.20), P(-77.04, -12.06),
+    ],
+  },
+  {
+    id: 'pe4-2003-cvr-hearings',
+    name: '二〇〇三年真相與和解委員會安第斯聽證巡迴示意路線（利馬—萬卡約—阿亞庫喬）',
+    year: 2003,
+    faction: F.constitutional,
+    kind: 'land',
+    source: '《秘魯真相與和解委員會最終報告》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, -12.06), P(-75.21, -12.07), P(-74.22, -13.16),
+    ],
+  },
 ]
 
 export const PE_MODERN_PACK: JapanDeepDivePack = {

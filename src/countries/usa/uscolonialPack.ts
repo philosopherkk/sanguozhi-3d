@@ -440,6 +440,28 @@ const ROUTES: MarchRoute[] = [
       P(-73.39, 43.84), P(-73.64, 43.00),
     ],
   },
+  {
+    id: 'us1-1781-yorktown',
+    name: '一七八一年約克鎮圍城聯軍南下示意線（紐約—費城—里奇蒙—約克鎮）',
+    year: 1781,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《獨立戰爭史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.00, 40.71), P(-75.16, 39.95), P(-77.44, 37.54), P(-76.51, 37.24),
+    ],
+  },
+  {
+    id: 'us1-1774-congress',
+    name: '一七七四年第一屆大陸會議代表北上費城示意線（波士頓—紐約—費城）',
+    year: 1774,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《第一屆大陸會議議事錄》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.06, 42.36), P(-74.00, 40.71), P(-75.16, 39.95),
+    ],
+  },
 ]
 
 export const US_COLONIAL_PACK: JapanDeepDivePack = {

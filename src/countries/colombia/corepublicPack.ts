@@ -301,6 +301,28 @@ const ROUTES: MarchRoute[] = [
       P(-75.37, 6.15), P(-74.07, 4.71),
     ],
   },
+  {
+    id: 'co3-1885-delegates',
+    name: '一八八五年全國代表會議代表自卡利赴波哥大之示意路線（卡利—波哥大）',
+    year: 1885,
+    faction: F.conservador,
+    kind: 'land',
+    source: '《哥倫比亞共和國史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-76.53, 3.45), P(-74.07, 4.71),
+    ],
+  },
+  {
+    id: 'co3-1948-medellin',
+    name: '波哥大暴動後蔓延至麥德林之示意路線（波哥大—麥德林）',
+    year: 1948,
+    faction: F.liberal,
+    kind: 'land',
+    source: '《哥倫比亞共和國史》大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.07, 4.71), P(-75.57, 6.24),
+    ],
+  },
 ]
 
 export const CO_REPUBLIC_PACK: JapanDeepDivePack = {

@@ -264,6 +264,28 @@ const ROUTES: MarchRoute[] = [
       P(26.10, 44.43), P(27.59, 47.16),
     ],
   },
+  {
+    id: 'ro3-1881-kingdom',
+    name: '一八八一年升格王國後全國行政聯繫示意線（布加勒斯特—布拉索夫—阿爾巴尤利亞）',
+    year: 1881,
+    faction: F.kingdom,
+    kind: 'land',
+    source: '《一八六六年羅馬尼亞憲法》與升格王國記事大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(26.10, 44.43), P(25.60, 45.65), P(24.15, 45.80), P(23.57, 46.07),
+    ],
+  },
+  {
+    id: 'ro3-1916-wwi-west',
+    name: '一九一六年參戰後西進特蘭西瓦尼亞示意線（布加勒斯特—布拉索夫—克盧日）',
+    year: 1916,
+    faction: F.kingdom,
+    kind: 'land',
+    source: '《布加勒斯特密約》與羅馬尼亞一九一六年參戰記事大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(26.10, 44.43), P(25.60, 45.65), P(23.59, 46.77),
+    ],
+  },
 ]
 
 export const RO_KINGDOM_PACK: JapanDeepDivePack = {
@@ -334,6 +356,18 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       source: '《一八六六年羅馬尼亞憲法》；通說整理，非逐字引文。',
     },
     {
+      id: 'ro-1867',
+      year: 1867,
+      title: '奧匈折衷協議重組二元帝國',
+      desc: '奧匈帝國以《一八六七年奧匈折衷協議》重組為二元體制，特蘭西瓦尼亞與巴納特仍由布達佩斯政府管轄，羅馬尼亞兩公國之統一因而受奧匈之戒心所制。',
+      factions: [F.austria, F.kingdom],
+      location: '維也納與布達佩斯',
+      type: 'politics',
+      source: '《一八六七年奧匈折衷協議》《巴黎公約》；通說整理，非逐字引文。',
+      note: '帝國體制之調整未使本卡色塊改易，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ro-1877',
       year: 1877,
       title: '通過獨立宣言·從軍俄土戰爭',
@@ -398,6 +432,18 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       critical: true,
     },
     {
+      id: 'ro-1919',
+      year: 1919,
+      title: '巴黎和會開啟戰後領土協商',
+      desc: '一九一九年巴黎和會上，瑪麗皇后為羅馬尼亞領土主張積極展開外交游說，阿爾巴尤利亞大統一之既成事實遂獲戰後和約之確認。',
+      factions: [F.kingdom],
+      location: '巴黎',
+      type: 'politics',
+      source: '《阿爾巴尤利亞決議》與巴黎和會記事；通說整理，非逐字引文。',
+      note: '和會協商未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ro-1921',
       year: 1921,
       title: '頒行土地改革法·拆分大莊園分配農民',
@@ -426,6 +472,18 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       location: '布加勒斯特',
       type: 'politics',
       source: '《一九二三年羅馬尼亞憲法》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro-1938',
+      year: 1938,
+      title: '卡羅爾二世以王室獨裁取代憲制',
+      desc: '卡羅爾二世以王室獨裁取代一九二三年憲法之民主架構，戰間期多黨議會政治與制衡機制由此告終。',
+      factions: [F.kingdom],
+      location: '布加勒斯特',
+      type: 'politics',
+      source: '《一九二三年羅馬尼亞憲法》與王室獨裁記事；通說整理，非逐字引文。',
+      note: '政體雖轉為王室獨裁，但本卡色塊所屬未變，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ro-1940',
@@ -532,6 +590,22 @@ export const RO_KINGDOM_PACK: JapanDeepDivePack = {
       role: '一九四四年八二三政變之主謀，倒戈同盟國；一九四七年被迫退位，王國由此終結',
       summary: '卡羅爾二世長子，一九二一年出生，六歲即位，父王攝政；一九三〇年親政，旋為卡羅爾二世以王室獨裁取代。一九四〇年九月被迫退位離國，旋歸國而居虛位。一九四四年八月二十三日，年二十三之米哈伊一世發動政變逮捕安東內斯庫，倒戈同盟國對德宣戰；一九四七年十二月為羅國境內親蘇勢力迫令退位，羅馬尼亞王國由此終結。',
       source: '《一九四四年羅馬尼亞停戰協定》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro3-franz-joseph1',
+      name: '法蘭茲・約瑟夫一世',
+      faction: F.austria,
+      role: '奧地利皇帝，統治特蘭西瓦尼亞並對多瑙河公國統一深懷戒心',
+      summary: '奧匈帝國之皇帝，於二元帝國體制下持續管轄特蘭西瓦尼亞與巴納特，對多瑙河公國之統一深懷戒心。',
+      source: '《巴黎公約》《一八六七年奧匈折衷協議》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro3-carol2',
+      name: '卡羅爾二世',
+      faction: F.kingdom,
+      role: '米哈伊一世之父，一九三〇年親政並以王室獨裁取代民主憲制',
+      summary: '卡羅爾一世之孫，米哈伊一世之父。一九三〇年親政，旋為王室獨裁取代；一九四〇年九月被迫退位離國。',
+      source: '《第二次維也納仲裁》《一九二三年羅馬尼亞憲法》；通說整理，非逐字引文。',
     },
   ],
 

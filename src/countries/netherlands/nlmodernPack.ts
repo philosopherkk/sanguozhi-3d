@@ -272,6 +272,28 @@ const ROUTES: MarchRoute[] = [
       P(4.30, 52.07), P(12.48, 41.89),
     ],
   },
+  {
+    id: 'nl4-1951-eu-coal-steel',
+    name: '一九五一年歐煤鋼共同體協商西南示意線（海牙—布魯塞爾—盧森堡）',
+    year: 1951,
+    faction: F.eu,
+    kind: 'land',
+    source: '《歐洲煤鋼共同體條約》《荷蘭戰後政治史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.30, 52.07), P(4.35, 50.85), P(6.13, 49.61),
+    ],
+  },
+  {
+    id: 'nl4-1982-wassenaar',
+    name: '一九八二年瓦瑟納爾協議後勞資協商聯繫示意線（海牙—烏特勒支—阿姆斯特丹）',
+    year: 1982,
+    faction: F.polder,
+    kind: 'land',
+    source: '《瓦瑟納爾協議》《荷蘭戰後政治史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.30, 52.07), P(5.12, 52.09), P(4.90, 52.37),
+    ],
+  },
 ]
 
 export const NL_MODERN_PACK: JapanDeepDivePack = {
@@ -342,6 +364,18 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
       critical: true,
     },
     {
+      id: 'nl-1953-committee',
+      year: 1953,
+      title: '三角洲委員會成立·統籌防洪工程',
+      desc: '戰後首相德雷斯決策成立三角洲委員會，統籌北海大洪災後之救災與防洪工程規劃。',
+      factions: [F.coalition],
+      location: '海牙與澤蘭',
+      type: 'politics',
+      source: '《三角洲法》《荷蘭水利防洪史》；通說整理，非逐字引文。',
+      note: '委員會成立未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'nl-1957',
       year: 1957,
       title: '《羅馬條約》簽署與歐洲共同市場誕生',
@@ -403,6 +437,18 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《馬斯垂克條約》《瓦瑟納爾協議》；通說整理，非逐字引文。',
       critical: true,
+    },
+    {
+      id: 'nl-1992-ratification',
+      year: 1992,
+      title: '《馬斯垂克條約》批准程序與政治總動員',
+      desc: '《馬斯垂克條約》簽署後，荷蘭展開批准程序與政治總動員，以國會批准推動歐盟成立。',
+      factions: [F.eu],
+      location: '海牙與馬斯垂克',
+      type: 'politics',
+      source: '《馬斯垂克條約》；通說整理，非逐字引文。',
+      note: '批准程序未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'nl-1994',
@@ -549,6 +595,22 @@ export const NL_MODERN_PACK: JapanDeepDivePack = {
       role: '二〇〇二年出任首相之基督教民主呼籲黨領袖，主持歐洲統合調整時期之政壇',
       summary: '基督教民主呼籲黨領袖，二〇〇二年組閣任荷蘭首相；任內荷蘭於二〇〇五年就《歐盟憲法條約》舉行全民公投並遭否決，歐洲統合入於調整之期。',
       source: '《荷蘭戰後政治史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl4-vanveen',
+      name: '約翰・范・費恩',
+      faction: F.coalition,
+      role: '荷蘭水利總署工程師，早年預警潰堤風險並設計三角洲總體防洪藍圖',
+      summary: '荷蘭水利總署工程師，早年預警潰堤風險，並設計三角洲總體防洪藍圖。',
+      source: '《三角洲法》《荷蘭水利防洪史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl4-luns',
+      name: '約瑟夫・倫斯',
+      faction: F.eu,
+      role: '荷蘭長期任職外交部長，力主在歐洲共同市場與大西洋北約同盟間保持平衡',
+      summary: '長期出任荷蘭外交部長，力主在歐洲共同市場與大西洋北約同盟間保持平衡。',
+      source: '《羅馬條約》《北大西洋公約》；通說整理，非逐字引文。',
     },
   ],
 

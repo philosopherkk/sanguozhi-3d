@@ -263,6 +263,28 @@ const ROUTES: MarchRoute[] = [
       P(3.90, 52.30), P(2.70, 51.70), P(1.50, 51.20),
     ],
   },
+  {
+    id: 'nl1-1574-leiden-relief',
+    name: '一五七四年萊頓解圍後北上串聯示意線（布里勒—海牙—萊頓）',
+    year: 1574,
+    faction: F.republic,
+    kind: 'land',
+    source: '《八十年戰爭史》《荷蘭共和國史》記萊頓圍城解圍大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.15, 51.88), P(4.30, 52.07), P(4.49, 52.16),
+    ],
+  },
+  {
+    id: 'nl1-1576-ghent',
+    name: '一五七六年根特和約後諸省代表往來示意線（布魯塞爾—根特—烏特勒支）',
+    year: 1576,
+    faction: F.catholic,
+    kind: 'land',
+    source: '《八十年戰爭史》《根特和約》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(3.72, 51.05), P(5.12, 52.09),
+    ],
+  },
 ]
 
 export const NL_REVOLT_PACK: JapanDeepDivePack = {
@@ -323,6 +345,18 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
       source: '《八十年戰爭史》《荷蘭共和國史》；通說整理，非逐字引文。',
     },
     {
+      id: 'nl-1573',
+      year: 1573,
+      title: '阿爾瓦公爵遭召回·西班牙高壓政策調整',
+      desc: '阿爾瓦公爵因財政失控與民心盡失於一五七三年遭召回，西班牙低地總督之職由此更易。',
+      factions: [F.spain],
+      location: '馬德里與布魯塞爾',
+      type: 'politics',
+      source: '《八十年戰爭史》；通說整理，非逐字引文。',
+      note: '總督更易未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'nl-1574',
       year: 1574,
       title: '萊頓之圍解除·水與韌性之城',
@@ -331,6 +365,18 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
       location: '萊頓',
       type: 'war',
       source: '《八十年戰爭史》《荷蘭共和國史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl-1574-naarden',
+      year: 1574,
+      title: '拿騷的路易卒於奈爾登圍城期間',
+      desc: '拿騷的路易參與多次軍事行動，卒於一五七四年奈爾登圍城期間。',
+      factions: [F.republic],
+      location: '奈爾登',
+      type: 'war',
+      source: '《八十年戰爭史》；通說整理，非逐字引文。',
+      note: '將領之逝未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'nl-1576',
@@ -527,6 +573,22 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
       role: '戰爭末期聯省執政，主持連串圍城，築成共和國南方「聯省直轄地」防線',
       summary: '戰爭末期任聯省執政，主持一連串圍城之役，先後攻取布雷達、斯海爾托亨博斯與馬斯垂克，為明斯特和約確認獨立奠定軍事基礎。',
       source: '《荷蘭共和國史》《明斯特和約》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl1-johan-van-nassau',
+      name: '揚・范・拿騷',
+      faction: F.republic,
+      role: '海爾德蘭執政與沉默者威廉之弟，促成北方諸省簽署同盟的核心推手',
+      summary: '海爾德蘭執政，與沉默者威廉之弟，促成北方諸省簽署《烏特勒支同盟》，奠立聯邦共和基礎。',
+      source: '《烏特勒支同盟條約》《荷蘭共和國史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl1-philip4',
+      name: '菲利普四世',
+      faction: F.spain,
+      role: '西班牙國王，面對多線戰事與財政崩潰，最終批准承認荷蘭獨立',
+      summary: '西班牙國王，面對多線戰事與財政崩潰，最終批准《明斯特和約》，正式放棄對北方七省之主權宣稱。',
+      source: '《明斯特和約》；通說整理，非逐字引文。',
     },
   ],
 

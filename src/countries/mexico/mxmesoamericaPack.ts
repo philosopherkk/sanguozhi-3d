@@ -470,6 +470,28 @@ const ROUTES: MarchRoute[] = [
       P(-89.81, 18.11), P(-91.98, 17.51),
     ],
   },
+  {
+    id: 'mx1-1325-tenochtitlan',
+    name: '一三二五年墨西加人建城南下示意線（阿茲卡波特拉爾科—特諾奇蒂特蘭）',
+    year: 1325,
+    faction: F.central,
+    kind: 'land',
+    source: '《門多薩抄本》《拉米雷斯抄本》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.19, 19.49), P(-99.13, 19.43),
+    ],
+  },
+  {
+    id: 'mx1-1521-tenochtitlan-fall',
+    name: '一五二一年特諾奇蒂特蘭陷落後西撤示意線（特諾奇蒂特蘭—特斯科科）',
+    year: 1521,
+    faction: F.central,
+    kind: 'land',
+    source: '《征服新西班牙信史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-98.99, 19.49),
+    ],
+  },
 ]
 
 export const MX_MESOAMERICA_PACK: JapanDeepDivePack = {

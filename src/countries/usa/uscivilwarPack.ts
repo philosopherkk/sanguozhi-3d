@@ -431,6 +431,28 @@ const ROUTES: MarchRoute[] = [
       P(-84.39, 33.75), P(-81.09, 32.08),
     ],
   },
+  {
+    id: 'us2-1862-antietam',
+    name: '一八六二年安提坦戰役北進示意線（里士滿—弗雷德里克—安提坦）',
+    year: 1862,
+    faction: F.confederacy,
+    kind: 'land',
+    source: '《內戰軍事檔案》東線戰記之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.44, 37.54), P(-77.41, 39.41), P(-77.73, 39.42),
+    ],
+  },
+  {
+    id: 'us2-1865-appomattox',
+    name: '一八六五年阿波馬托克斯降約後東線聯軍南下示意線（里士滿—阿波馬托克斯）',
+    year: 1865,
+    faction: F.union,
+    kind: 'land',
+    source: '《格蘭特個人回憶錄》《內戰軍事檔案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.44, 37.54), P(-78.83, 37.35),
+    ],
+  },
 ]
 
 export const US_CIVILWAR_PACK: JapanDeepDivePack = {

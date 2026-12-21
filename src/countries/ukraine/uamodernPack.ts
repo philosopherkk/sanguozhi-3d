@@ -403,6 +403,28 @@ const ROUTES: MarchRoute[] = [
       P(30.52, 50.45), P(26.10, 44.43),
     ],
   },
+  {
+    id: 'ua4-1996-currency',
+    name: '一九九六年貨幣改革後全國經濟協調示意線（基輔—第聶伯羅—哈爾科夫）',
+    year: 1996,
+    faction: F.centrist,
+    kind: 'land',
+    source: '《烏克蘭憲法》及一九九六年貨幣改革大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.52, 50.45), P(35.05, 48.46), P(36.23, 49.99),
+    ],
+  },
+  {
+    id: 'ua4-2009-gas-crisis',
+    name: '二○○九年俄烏天然氣危機談判軸線（基輔—切爾尼戈夫—莫斯科，示意）',
+    year: 2009,
+    faction: F.centrist,
+    kind: 'land',
+    source: '《烏克蘭史》與二○○九年俄烏天然氣危機大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(30.52, 50.45), P(31.29, 51.49), P(37.62, 55.75),
+    ],
+  },
 ]
 
 export const UA_MODERN_PACK: JapanDeepDivePack = {
@@ -451,6 +473,18 @@ export const UA_MODERN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《烏克蘭獨立宣言法案》《別洛韋日協議》；通說整理，非逐字引文。',
       critical: true,
+    },
+    {
+      id: 'ua-1992',
+      year: 1992,
+      title: '流亡總統移交國家徽章與印信',
+      desc: '烏克蘭人民共和國最後一任流亡總統普拉維尤克親赴基輔，將國家徽章與印信移交克拉夫丘克，象徵一九一八年獨立法統之接續。',
+      factions: [F.centrist],
+      location: '基輔',
+      type: 'politics',
+      source: '《烏克蘭史》；通說整理，非逐字引文。',
+      note: '徽章移交未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ua-1994',
@@ -584,6 +618,18 @@ export const UA_MODERN_PACK: JapanDeepDivePack = {
       source: '《烏克蘭史》；通說整理，非逐字引文。',
     },
     {
+      id: 'ua-2013',
+      year: 2013,
+      title: '亞努科維奇暫停簽署歐盟聯繫國協議',
+      desc: '亞努科維奇內閣於維爾紐斯峰會前宣布暫停簽署《歐盟聯繫國協議》，引爆基輔獨立廣場的和平抗議與後來的尊嚴革命。',
+      factions: [F.proeu, F.proru],
+      location: '基輔獨立廣場與維爾紐斯',
+      type: 'politics',
+      source: '《歐盟—烏克蘭聯繫國協議》《烏克蘭史》；通說整理，非逐字引文。',
+      note: '此年廣場抗議雖為後來政權轉折之引線，但本卡色塊於二〇一四年方改，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ua-2014',
       year: 2014,
       title: '尊嚴革命與克里米亞・頓巴斯劇變',
@@ -593,6 +639,18 @@ export const UA_MODERN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《歐盟—烏克蘭聯繫國協議》《明斯克協議》；通說整理，非逐字引文。',
       critical: true,
+    },
+    {
+      id: 'ua-2014-poroshenko',
+      year: 2014,
+      title: '波羅申科當選總統並簽署歐盟聯繫國協議',
+      desc: '尊嚴革命後，企業家與前外長波羅申科於五月緊急選舉高票當選，任內完成《歐盟聯繫國協議》簽署與生效。',
+      factions: [F.proeu],
+      location: '基輔',
+      type: 'succession',
+      source: '《歐盟—烏克蘭聯繫國協議》《烏克蘭史》；通說整理，非逐字引文。',
+      note: '總統更迭未使本卡色塊再度改易，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
   ],
   people: [
@@ -667,6 +725,22 @@ export const UA_MODERN_PACK: JapanDeepDivePack = {
       role: '世界拳擊冠軍出身，二〇一二年進入最高拉達，尊嚴革命後當選基輔市長',
       summary: '世界拳擊冠軍出身，二〇一二年當選最高拉達議員，尊嚴革命期間為反對派主要領袖之一；革命後當選基輔市長，象徵廣場運動與城市改革的力量。',
       source: '《烏克蘭史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ua4-lukianenko',
+      name: '列夫科・盧基揚年科',
+      faction: F.proeu,
+      role: '資深人權異議人士，《烏克蘭獨立宣言法案》主要起草者',
+      summary: '長期投入人權與獨立運動，於一九九一年參與《烏克蘭獨立宣言法案》之起草，為獨立建國提供法案文本。',
+      source: '《烏克蘭獨立宣言法案》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ua4-yatsenyuk',
+      name: '阿爾謝尼・亞采紐克',
+      faction: F.proeu,
+      role: '反對派領袖與過渡政府總理，穩住財政瀕破與外患壓力下的行政運作',
+      summary: '尊嚴革命後出任過渡政府總理，在財政瀕臨破產與外患壓力下穩住行政運作。',
+      source: '《歐盟—烏克蘭聯繫國協議》《烏克蘭史》；通說整理，非逐字引文。',
     },
   ],
 

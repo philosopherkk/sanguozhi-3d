@@ -2107,6 +2107,471 @@ export const STORY_TOURS: readonly StoryTour[] = [
       },
     ],
   },
+  {
+    id: 'rome-to-renaissance-europe',
+    title: '羅馬遺產與歐洲文藝復興：從帝國到城邦',
+    subtitle:
+      '從西羅馬滅亡、卡佩王統與神聖羅馬帝國，到伊比利亞收復與義大利城邦均勢，呈現西歐古典傳統與近代轉折。',
+    themeTag: '古典傳統與文藝復興',
+    durationLabel: '6 站 · 緩讀約十二分鐘',
+    stops: [
+      {
+        topic: 'italy',
+        era: 'itrome',
+        year: 476,
+        eventId: 'it-476',
+        headline: '西羅馬帝國滅亡',
+        narration:
+          '駐義日耳曼傭兵首領奧多亞塞攻入拉韋納，廢黜末代皇帝羅慕路斯並奉還皇權徽章予東羅馬。',
+      },
+      {
+        topic: 'france',
+        era: 'frmedieval',
+        year: 987,
+        eventId: 'fr-987',
+        headline: '卡佩王朝之始',
+        narration:
+          '加洛林末王路易五歿而無嗣，貴族乃推舉卡佩為王，卡佩王朝由此起；王領域雖狹，父子相承之統既立，法蘭西王統遂綿綿…',
+      },
+      {
+        topic: 'germany',
+        era: 'dehre',
+        year: 962,
+        eventId: 'de-962',
+        headline: '鄂圖一世羅馬加冕',
+        narration:
+          '薩克森君主擊退遊牧威脅後南下義大利，獲教宗授予皇冠，開創德意志帝國八百餘年歷史法統。',
+      },
+      {
+        topic: 'spain',
+        era: 'esreconquista',
+        year: 711,
+        eventId: 'es-711',
+        headline: '倭馬亞軍渡海入伊比利亞',
+        narration:
+          '北非倭馬亞軍團跨海登陸並在瓜達萊特大敗西哥德王軍，半島多數城鎮隨即納入安達盧斯統轄。',
+      },
+      {
+        topic: 'italy',
+        era: 'itrenaissance',
+        year: 1454,
+        eventId: 'it-1454',
+        headline: '《洛迪和約》義大利城邦均勢',
+        narration:
+          '米蘭與威尼斯於洛迪停戰並擴大為五強同盟，首創常駐大使外交，開啟四十載相對昇平。',
+      },
+      {
+        topic: 'italy',
+        era: 'itrenaissance',
+        year: 1527,
+        eventId: 'it-1527',
+        headline: '羅馬之劫與文藝復興轉折',
+        narration:
+          '欠餉的神聖羅馬帝國傭兵破城洗劫羅馬並圍困教宗，重創文藝復興盛世並確立西班牙霸權。',
+      },
+    ],
+  },
+  {
+    id: 'atlantic-empires-and-reformation',
+    title: '大西洋海權與宗教改革：從地中海轉向大西洋',
+    subtitle:
+      '串聯宗教改革、荷蘭獨立戰爭與黃金時代、英國憲政演進，以及西荷英法的海上競逐。',
+    themeTag: '大西洋時代',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'germany',
+        era: 'dehre',
+        year: 1517,
+        eventId: 'de-1517',
+        headline: '馬丁・路德《九十五條論綱》與宗教改革',
+        narration:
+          '一五一七年，馬丁・路德刊出九十五條論綱，指摘贖罪券與教會主張，宗教改革由此展開。此後主張與帝國權威之爭擴及德意志諸邦，歐洲宗教與政局同受其影響。',
+      },
+      {
+        topic: 'netherlands',
+        era: 'nlrevolt',
+        year: 1568,
+        eventId: 'nl-1568',
+        headline: '八十年戰爭爆發與海利格萊之役',
+        narration:
+          '一五六八年，尼德蘭起義與西班牙之間的八十年戰爭爆發，海利格萊之役成為戰事開端。戰事延續，荷蘭獨立戰爭與歐洲列強之間的較量同步推進。',
+      },
+      {
+        topic: 'spain',
+        era: 'esempire',
+        year: 1588,
+        eventId: 'es-1588',
+        headline: '無敵艦隊遠征英格蘭受挫',
+        narration:
+          '一五八八年，西班牙無敵艦隊遠征英格蘭而受挫，海上霸權之爭再見轉折。英西之戰隨後持續，大西洋沿岸的軍事與貿易競逐更加激烈。',
+      },
+      {
+        topic: 'france',
+        era: 'frbourbon',
+        year: 1598,
+        eventId: 'fr-1598',
+        headline: '亨利四世頒布《南特敕令》',
+        narration:
+          '一五九八年，亨利四世頒布南特敕令，為法蘭西宗教戰爭尋求和緩。敕令之後，胡格諾武裝力量與王權之間的關係仍在調整，宗教與國家秩序同受影響。',
+      },
+      {
+        topic: 'netherlands',
+        era: 'nlgolden',
+        year: 1648,
+        eventId: 'nl-1648',
+        headline: '《明斯特和約》・西班牙認共和國獨立',
+        narration:
+          '一六四八年，明斯特和約簽署，西班牙承認荷蘭共和國獨立。八十年戰爭由此收束，聯省共和國的主權獲確認，其海上貿易與金融實力亦進一步擴展。',
+      },
+      {
+        topic: 'netherlands',
+        era: 'nlgolden',
+        year: 1667,
+        eventId: 'nl-1667',
+        headline: '奇襲梅德韋：艦隊焚毀英軍座艦',
+        narration:
+          '一六六七年，荷蘭艦隊奇襲梅德韋，焚毀英軍座艦，英荷戰爭中的海上競逐再現勝負。此役顯示聯省共和國的水師與補給能力，也令英國海防壓力加劇。',
+      },
+      {
+        topic: 'uk',
+        era: 'uktudor',
+        year: 1688,
+        eventId: 'uk-1688',
+        headline: '光榮革命與《權利法案》確立君主立憲',
+        narration:
+          '一六八八年，光榮革命爆發，威廉三世入主英格蘭，《權利法案》確立君主立憲之基。王權與國會之間的關係由此重新調整，英國憲政演進邁出關鍵一步。',
+      },
+    ],
+  },
+  {
+    id: 'napoleon-to-1848-europe',
+    title: '革命、復辟與民族統合：從法國到一八四八',
+    subtitle:
+      '從法國大革命與拿破崙戰爭、維也納體系，到比利時獨立、德義統一前夜與荷蘭憲政變局，對照十九世紀歐洲秩序重塑。',
+    themeTag: '十九世紀歐洲秩序',
+    durationLabel: '7 站 · 緩讀約十四分鐘',
+    stops: [
+      {
+        topic: 'france',
+        era: 'frrevolution',
+        year: 1789,
+        eventId: 'fr-1789',
+        headline: '巴士底獄陷落與人權宣言',
+        narration:
+          '一七八九年，巴黎武裝民眾攻破巴士底獄，國民議會同時廢除領主封建特權並頒行《人權和公民權宣言》。法國大革命由此震動全歐，現代民主憲政的開端也由此展開。',
+      },
+      {
+        topic: 'france',
+        era: 'frrevolution',
+        year: 1804,
+        eventId: 'fr-1804',
+        headline: '拿破崙加冕稱帝與民法典',
+        narration:
+          '一八〇四年，第一執政拿破崙以《法國民法典》固化財產與公民平等原則，同年冬於聖母院加冕稱帝。第一帝國由此開啟，拿破崙也以軍威改造歐洲版圖。',
+      },
+      {
+        topic: 'france',
+        era: 'frrevolution',
+        year: 1815,
+        eventId: 'fr-1815',
+        headline: '百日復位與滑鐵盧之敗',
+        narration:
+          '一八一五年，拿破崙自厄爾巴逃出、復位百日，卒敗於滑鐵盧並再行退位。維也納會議因而重新分劃歐陸之局，拿破崙戰爭也以失敗收束。',
+      },
+      {
+        topic: 'germany',
+        era: 'deprussia',
+        year: 1815,
+        eventId: 'de-1815',
+        headline: '維也納會議與德意志邦聯',
+        narration:
+          '拿破崙敗後，列強於維也納會議重組歐洲，德意志諸邦結為邦聯並由奧地利主持。普奧爭霸之局由此成形，維也納體系也成為十九世紀歐洲秩序的基礎。',
+      },
+      {
+        topic: 'belgium',
+        era: 'berevolution',
+        year: 1830,
+        eventId: 'be-1830',
+        headline: '比利時革命與獨立建國',
+        narration:
+          '一八三〇年，布魯塞爾市民與義勇軍擊退荷蘭軍隊，比利時革命宣告脫離荷蘭並制訂立憲憲法。比利時獨立建國由此展開，低地的政治版圖也隨之改寫。',
+      },
+      {
+        topic: 'italy',
+        era: 'itrisorgimento',
+        year: 1848,
+        eventId: 'it-1848',
+        headline: '義大利革命與薩丁尼亞憲法',
+        narration:
+          '一八四八年，革命風暴席捲全義，薩丁尼亞頒布《阿爾貝托憲法》並領導抗奧戰爭。戰後獨守立憲成為統一核心，德義統一前夜的民族與憲政訴求亦見於此。',
+      },
+      {
+        topic: 'netherlands',
+        era: 'nlkingdom',
+        year: 1848,
+        eventId: 'nl-1848',
+        headline: '托爾貝克修憲與議會內閣制',
+        narration:
+          '一八四八年，歐洲革命風暴之下，威廉二世果斷讓步，托爾貝克修憲確立大臣責任制與直選國會。荷蘭和平步入君主立憲時代，王權與國會的關係再次調整。',
+      },
+    ],
+  },
+  {
+    id: 'eastern-europe-and-steppe-frontiers',
+    title: '東歐諸邦與歐亞草原邊疆：定居王國與草原帝國',
+    subtitle:
+      '從基輔羅斯與蒙古西征、皮雅斯特與波蘭立陶宛聯邦，到哥薩克與多瑙河公國，呈現東歐定居王國與草原及帝國邊疆的互動。',
+    themeTag: '東歐與草原邊疆',
+    durationLabel: '8 站 · 緩讀約十六分鐘',
+    stops: [
+      {
+        topic: 'poland',
+        era: 'plpiast',
+        year: 966,
+        eventId: 'pl-966',
+        headline: '梅什科一世受洗與波蘭建國',
+        narration:
+          '九六六年，皮雅斯特大公梅什科一世迎娶波希米亞公主並率宮廷歸信羅馬天主教，波蘭建國史頁由此開啟。此後波蘭納入拉丁基督教文明，與東歐各邦的政治與宗教關係同受影響。',
+      },
+      {
+        topic: 'ukraine',
+        era: 'uakyivan',
+        year: 988,
+        eventId: 'ua-988',
+        headline: '弗拉基米爾大公推行羅斯受洗',
+        narration:
+          '九八八年，基輔聯姻拜占庭皇室，弗拉基米爾大公於第聶伯河為軍民施洗，羅斯受洗由此推行。東正教國教地位與斯拉夫書寫傳統也於此奠立。',
+      },
+      {
+        topic: 'mongolia',
+        era: 'mnempire',
+        year: 1206,
+        eventId: 'mn-1206',
+        headline: '鐵木真統一草原與成吉思汗即位',
+        narration:
+          '一二〇六年，鐵木真並諸部、會忽鄰勒台於怯綠連河之源，即成吉思汗位並建大蒙古國。草原諸部由此統合，西征與邊疆互動的新階段亦隨之展開。',
+      },
+      {
+        topic: 'ukraine',
+        era: 'uakyivan',
+        year: 1240,
+        eventId: 'ua-1240',
+        headline: '蒙古攻陷基輔與王統承續',
+        narration:
+          '一二四〇年，拔都西征軍轟破基輔城垣並焚毀古都，羅斯故土由此步入分流。西烏克蘭由加利西亞王公接續王統，定居王國與草原帝國的邊疆關係也因此改寫。',
+      },
+      {
+        topic: 'romania',
+        era: 'roprincipalities',
+        year: 1330,
+        eventId: 'ro-1330',
+        headline: '波薩達之役與瓦拉幾亞自樹',
+        narration:
+          '一三三〇年，瓦拉幾亞大公巴沙布一世於波薩達之役大破匈牙利軍，公國由此脫離匈王宗主而自樹。巴沙布王朝之基也於此確立，多瑙河公國的自主道路隨之推進。',
+      },
+      {
+        topic: 'poland',
+        era: 'plcommonwealth',
+        year: 1569,
+        eventId: 'pl-1569',
+        headline: '盧布林聯合與波蘭立陶宛聯邦',
+        narration:
+          '一五六九年，波蘭與立陶宛於盧布林合為聯邦，共戴一君而內政法令各保留。波蘭立陶宛聯邦由此成立，東歐定居王國與邊疆勢力的互動也進入新階段。',
+      },
+      {
+        topic: 'ukraine',
+        era: 'uacossack',
+        year: 1648,
+        eventId: 'ua-1648',
+        headline: '赫梅利尼茨基起義與哥薩克酋長國',
+        narration:
+          '一六四八年，札波羅熱軍團聯合克里米亞騎兵連挫波蘭王軍，赫梅利尼茨基起義與哥薩克酋長國建立由此展開。第聶伯中游的軍團自治政體也進駐基輔，邊疆政權形塑隨之加深。',
+      },
+      {
+        topic: 'romania',
+        era: 'rokingdom',
+        year: 1859,
+        eventId: 'ro-1859',
+        headline: '庫扎雙重當選與兩公國聯合',
+        narration:
+          '一八五九年，摩爾達維亞與瓦拉幾亞議會先後推舉亞歷山德魯・約安・庫扎為大公，兩公國聯合由此促成。現代羅馬尼亞國家也於此誕生，多瑙河公國的統合歷程邁出關鍵一步。',
+      },
+    ],
+  },
+  {
+    id: 'americas-ancient-to-independence',
+    title: '美洲古文明至獨立浪潮：從帝國領地到諸共和國',
+    subtitle:
+      '串聯阿茲特克與印加帝國、殖民總督區建制與十九世紀拉丁美洲獨立運動，對照西葡美洲由帝國領地走向諸共和國與帝國的歷程。',
+    themeTag: '美洲帝國與獨立',
+    durationLabel: '9 站 · 緩讀約十八分鐘',
+    stops: [
+      {
+        topic: 'mexico',
+        era: 'mxmesoamerica',
+        year: 1428,
+        eventId: 'mx-1428',
+        headline: '阿茲特克三方同盟崛起',
+        narration:
+          '一四二八年，特諾奇蒂特蘭、特斯科科與特拉科潘聯手擊滅舊霸主阿斯卡波察爾科，阿茲特克三方同盟由此崛起。橫跨墨西哥谷地的貢賦帝國格局也於此開啟。',
+      },
+      {
+        topic: 'peru',
+        era: 'peinca',
+        year: 1438,
+        eventId: 'pe-1438',
+        headline: '帕查庫特克改革與印加擴張',
+        narration:
+          '一四三八年，庫斯科王子帕查庫特克擊潰昌卡聯軍並即位改制，創設四方大區與米塔勞役等制度。印加帝國隨之橫掃安第斯，安第斯高原的政治版圖也隨之擴大。',
+      },
+      {
+        topic: 'mexico',
+        era: 'mxnewspain',
+        year: 1535,
+        eventId: 'mx-1535',
+        headline: '新西班牙總督轄區與銀礦經濟',
+        narration:
+          '一五三五年，西班牙王室派駐總督，新西班牙總督轄區建立文官架構。隨後中北部大型銀礦與汞齊提煉興起，白銀貿易也貫通歐亞美。',
+      },
+      {
+        topic: 'peru',
+        era: 'peviceroyalty',
+        year: 1542,
+        eventId: 'pe-1542',
+        headline: '秘魯總督轄區與利馬中樞',
+        narration:
+          '一五四二年，西班牙國王頒行《印度新法》並創設秘魯總督轄區，以利馬為南美軍政與白銀貿易中心。殖民秩序由此收編，安第斯與沿海地區的統治體系也隨之整合。',
+      },
+      {
+        topic: 'colombia',
+        era: 'cocolonial',
+        year: 1717,
+        eventId: 'co-1717',
+        headline: '新格拉納達總督轄區設立',
+        narration:
+          '一七一七年，波旁王室自秘魯總督轄區析出南美洲北部諸省，新格拉納達總督轄區設立並定都波哥大。加勒比海防、財政統攝與邊疆治理因此獲得強化。',
+      },
+      {
+        topic: 'venezuela',
+        era: 'vebolivar',
+        year: 1811,
+        eventId: 've-1811',
+        headline: '七月五日委內瑞拉獨立宣言',
+        narration:
+          '一八一一年，委內瑞拉國民議會決議與馬德里決裂，七月五日獨立宣言頒行並確立第一共和國。西語美洲的獨立運動由此邁出關鍵一步。',
+      },
+      {
+        topic: 'argentina',
+        era: 'arindependence',
+        year: 1816,
+        eventId: 'ar-1816',
+        headline: '圖庫曼國會宣告獨立',
+        narration:
+          '一八一六年，西北內陸議會集結聯省代表於圖庫曼國會，簽署建國文書並正式斷絕與伊比利王室的從屬關係。藍白國旗與主權邦國的法理地位也於此確立。',
+      },
+      {
+        topic: 'colombia',
+        era: 'cograncolombia',
+        year: 1819,
+        eventId: 'co-1819',
+        headline: '博亞卡戰役與大哥倫比亞成立',
+        narration:
+          '一八一九年，玻利瓦爾與桑坦德爾率解放軍翻越皮斯巴山口，於博亞卡橋擊潰西班牙主力並解放波哥大。大哥倫比亞共和國由此締造，北安第斯的獨立歷程也隨之推進。',
+      },
+      {
+        topic: 'brazil',
+        era: 'brempire',
+        year: 1822,
+        eventId: 'br-1822',
+        headline: '伊皮蘭加呼聲與巴西獨立建國',
+        narration:
+          '一八二二年，佩德羅親王抗拒葡萄牙議會復辟殖民舊制，於聖保羅伊皮蘭加河畔宣告獨立並登基稱帝。巴西由此獨立建國，帝國體制也隨之確立。',
+      },
+    ],
+  },
+  {
+    id: 'north-atlantic-and-modern-americas',
+    title: '北美聯邦與近代美洲變局：從獨立到民主制度',
+    subtitle:
+      '串聯美國獨立與內戰、加拿大聯邦自治、墨西哥革命與巴西阿根廷近代國家轉型，呈現西半球制度演進與跨洲連結。',
+    themeTag: '近代美洲制度',
+    durationLabel: '8 站 · 緩讀約十六分鐘',
+    stops: [
+      {
+        topic: 'usa',
+        era: 'uscolonial',
+        year: 1776,
+        eventId: 'us-1776',
+        headline: '《獨立宣言》與美國獨立戰爭',
+        narration:
+          '一七七六年，北美十三州抗議重稅並爆發武裝衝突，費城大陸會議宣讀《獨立宣言》，決意擺脫王室統治。美國獨立戰爭由此展開，北美的政治秩序也隨之改寫。',
+      },
+      {
+        topic: 'argentina',
+        era: 'arbuilding',
+        year: 1853,
+        eventId: 'ar-1853',
+        headline: '《一八五三年憲法》與聯邦共和制',
+        narration:
+          '一八五三年，聖菲全國代表借鏡美洲憲政典範，頒布《一八五三年憲法》，明定三權分立與聯邦共和制。開放內河航運、廣納歐洲移民的現代化立國綱領也於此確立。',
+      },
+      {
+        topic: 'usa',
+        era: 'uscivilwar',
+        year: 1865,
+        eventId: 'us-1865',
+        headline: '阿波馬托克斯降約與內戰落幕',
+        narration:
+          '一八六五年，南軍統帥李於阿波馬托克斯向格蘭特簽訂降約，美國內戰落幕。聯邦獲存，美利堅聯盟國由此而亡，重建與國家統一的課題隨之推進。',
+      },
+      {
+        topic: 'canada',
+        era: 'caconfed',
+        year: 1867,
+        eventId: 'ca-1867',
+        headline: '《英屬北美法案》與加拿大聯邦',
+        narration:
+          '一八六七年，四個英屬北美省份經夏洛特敦與魁北克協商，依《英屬北美法案》組成加拿大自治領。中央權威與省域分治兼具的議會聯邦由此建立。',
+      },
+      {
+        topic: 'brazil',
+        era: 'brempire',
+        year: 1888,
+        eventId: 'br-1888',
+        headline: '《黃金法》與奴隸制廢除',
+        narration:
+          '一八八八年，攝政公主伊莎貝爾簽署《黃金法》及相關法令，無條件解放全國殘餘奴隸。西半球最後的蓄奴制度由此結束，巴西社會與勞動關係也隨之轉變。',
+      },
+      {
+        topic: 'brazil',
+        era: 'brrepublic',
+        year: 1889,
+        eventId: 'br-1889',
+        headline: '巴西共和國成立與聯邦總統制',
+        narration:
+          '一八八九年，陸軍元帥豐塞卡發動政變終結帝制，巴西共和國成立並採聯邦總統制。隨後聖保羅與米納斯兩州的咖啡牛奶政治也形塑了中央政權的輪替格局。',
+      },
+      {
+        topic: 'mexico',
+        era: 'mxrevolution',
+        year: 1910,
+        eventId: 'mxr-1910',
+        headline: '墨西哥革命爆發',
+        narration:
+          '一九一〇年，狄亞斯獨裁三十餘年後，馬德羅發布《聖路易斯波托西計畫》號召起義，北部與南方農民軍群起。墨西哥革命由此爆發，專制統治與社會訴求的矛盾也隨之表面化。',
+      },
+      {
+        topic: 'argentina',
+        era: 'arbuilding',
+        year: 1912,
+        eventId: 'ar-1912',
+        headline: '《薩恩斯・佩尼亞法》與普遍秘密投票',
+        narration:
+          '一九一二年，阿根廷推動選舉革新，以兵役冊杜絕舞弊並落實無記名義務投票。普遍秘密投票與在野保障由此確立，和平的大眾政黨輪替時代也隨之開啟。',
+      },
+    ],
+  },
 ]
 
 /** 依 id 尋找導覽；查無此 id 回 undefined。 */

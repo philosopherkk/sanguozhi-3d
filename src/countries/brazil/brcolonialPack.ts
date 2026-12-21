@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-36.80, -13.30), P(-38.35, -13.05),
     ],
   },
+  {
+    id: 'br1-1534-captaincies',
+    name: '一五三四年世襲都督區設立後沿海行政示意線（薩爾瓦多—里約熱內盧—聖保羅）',
+    year: 1534,
+    faction: F.crown,
+    kind: 'land',
+    source: '《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-38.48, -12.97), P(-43.21, -22.91), P(-46.63, -23.55),
+    ],
+  },
+  {
+    id: 'br1-1750-madrid-treaty',
+    name: '一七五〇年馬德里條約後邊界調整與拓荒示意線（聖保羅—庫亞巴）',
+    year: 1750,
+    faction: F.bandeirantes,
+    kind: 'land',
+    source: '《馬德里條約》《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-46.63, -23.55), P(-56.10, -15.60),
+    ],
+  },
 ]
 
 export const BR_COLONIAL_PACK: JapanDeepDivePack = {
@@ -524,6 +546,7 @@ export const BR_COLONIAL_PACK: JapanDeepDivePack = {
       location: '里約熱內盧',
       type: 'politics',
       source: '《巴西簡史》《巴西史》；通說整理，非逐字引文。',
+      critical: true,
       note: '本條為通說撮述，非逐字引文。',
     },
   ],

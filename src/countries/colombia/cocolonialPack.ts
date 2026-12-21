@@ -245,6 +245,28 @@ const ROUTES: MarchRoute[] = [
       P(-69.67, 11.42), P(-71.50, 9.00), P(-73.20, 6.80), P(-74.07, 4.71),
     ],
   },
+  {
+    id: 'co1-1717-viceroyalty',
+    name: '一七一七年新格拉納達總督轄區設立後政令南下示意線（卡塔赫納—聖菲波哥大）',
+    year: 1717,
+    faction: F.crown,
+    kind: 'land',
+    source: '《新格拉納達總督轄區設立王室敕令》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.50, 10.40), P(-74.07, 4.71),
+    ],
+  },
+  {
+    id: 'co1-1783-botanical',
+    name: '一七八三年皇家植物誌考察北上示意線（聖菲波哥大—卡烏卡河谷）',
+    year: 1783,
+    faction: F.crown,
+    kind: 'land',
+    source: '《新格拉納達皇家植物誌》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.07, 4.71), P(-76.50, 3.00),
+    ],
+  },
 ]
 
 export const CO_COLONIAL_PACK: JapanDeepDivePack = {

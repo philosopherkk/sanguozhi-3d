@@ -263,6 +263,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(5.68, 50.85),
     ],
   },
+  {
+    id: 'be4-1963-language',
+    name: '一九六三年語區協商後全國行政聯繫示意線（布魯塞爾—魯汶—那慕爾）',
+    year: 1963,
+    faction: F.flanders,
+    kind: 'land',
+    source: '《比利時現代史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(4.70, 50.88), P(4.87, 50.47),
+    ],
+  },
+  {
+    id: 'be4-1980-federal',
+    name: '一九八〇年聯邦化後三大區協調幹道（布魯塞爾—根特—那慕爾—列日）',
+    year: 1980,
+    faction: F.federal,
+    kind: 'land',
+    source: '《比利時現代史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(3.72, 51.05), P(4.87, 50.47), P(5.57, 50.63),
+    ],
+  },
 ]
 
 export const BE_MODERN_PACK: JapanDeepDivePack = {

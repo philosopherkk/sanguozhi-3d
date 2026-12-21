@@ -311,6 +311,28 @@ const ROUTES: MarchRoute[] = [
       P(-60.70, -31.63), P(-60.60, -32.50), P(-60.58, -33.38),
     ],
   },
+  {
+    id: 'ar1-1818-maipu',
+    name: '安第斯軍團自越嶺終站進軍邁普戰場之示意路線（越嶺終站—邁普）',
+    year: 1818,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《聖馬丁書信與公文集》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-70.72, -32.75), P(-70.77, -33.50),
+    ],
+  },
+  {
+    id: 'ar1-1831-pact',
+    name: '聯邦公約簽署前後首都與聖菲之聯絡示意路線（布宜諾斯艾利斯—聖菲）',
+    year: 1831,
+    faction: F.federalist,
+    kind: 'land',
+    source: '《一八三一年聯邦公約》《阿根廷歷史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-58.38, -34.60), P(-60.70, -31.63),
+    ],
+  },
 ]
 
 export const AR_INDEPENDENCE_PACK: JapanDeepDivePack = {

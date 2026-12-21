@@ -272,6 +272,28 @@ const ROUTES: MarchRoute[] = [
       P(26.10, 44.43), P(4.35, 50.85),
     ],
   },
+  {
+    id: 'ro4-1966-decree',
+    name: '一九六六年人口政策後全國動員示意線（布加勒斯特—皮特什蒂—錫比烏）',
+    year: 1966,
+    faction: F.communist,
+    kind: 'land',
+    source: '《一九六六年第七七〇號法令》大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(26.10, 44.43), P(24.87, 44.86), P(24.15, 45.80),
+    ],
+  },
+  {
+    id: 'ro4-1991-land-reform',
+    name: '一九九一年土地改革後農村復原示意線（布加勒斯特—雅西—克拉約瓦）',
+    year: 1991,
+    faction: F.democratic,
+    kind: 'land',
+    source: '《一九九一年土地法》大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(26.10, 44.43), P(27.59, 47.16), P(23.80, 44.33),
+    ],
+  },
 ]
 
 export const RO_MODERN_PACK: JapanDeepDivePack = {
@@ -332,6 +354,18 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
       source: '《一九四八年羅馬尼亞人民共和國憲法》；通說整理，非逐字引文。',
     },
     {
+      id: 'ro-1958',
+      year: 1958,
+      title: '爭取蘇軍撤離完成',
+      desc: '喬治烏－德治於一九五八年促成蘇軍撤離。',
+      factions: [F.communist],
+      location: '布加勒斯特',
+      type: 'politics',
+      source: '《一九四八年羅馬尼亞人民共和國憲法》；通說整理，非逐字引文。',
+      note: '蘇軍撤離未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ro-1966',
       year: 1966,
       title: '頒布第七七〇號法令·強制催增人口',
@@ -350,6 +384,18 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
       location: '布加勒斯特',
       type: 'politics',
       source: '《一九六五年憲法》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro-1962',
+      year: 1962,
+      title: '完成全面農業集體化',
+      desc: '羅馬尼亞於一九六二年完成全面農業集體化。',
+      factions: [F.communist],
+      location: '全國農村',
+      type: 'politics',
+      source: '《羅馬尼亞共產主義獨裁分析總統委員會報告》；通說整理，非逐字引文。',
+      note: '集體化完成未使本卡色塊改易，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ro-1974',
@@ -547,6 +593,22 @@ export const RO_MODERN_PACK: JapanDeepDivePack = {
       role: '一九八九年革命後首任首相，主持過渡政府與首屆多黨大選，主導轉型開局',
       summary: '一九八九年十二月以救國陣線成員身分出任首相，主持過渡政府與多黨政治之開局；一九九〇年五月大選後續任，一九九一年在轉型陣痛與礦工事件壓力下辭職。',
       source: '《救國陣線對全國公報》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro4-tokes',
+      name: '拉茲洛・托凱什',
+      faction: F.democratic,
+      role: '蒂米什瓦拉歸正會牧師，其反抗強遷行動點燃一九八九年全國革命',
+      summary: '身為蒂米什瓦拉歸正會牧師，其反抗當局強遷之行動意外成為一九八九年全國革命之導火線。',
+      source: '《羅馬尼亞共產主義獨裁分析總統委員會報告》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro4-tariceanu',
+      name: '克林・波佩斯庫－特里恰努',
+      faction: F.democratic,
+      role: '二〇〇四至二〇〇八總理，簽署《盧森堡入盟條約》',
+      summary: '二〇〇四至二〇〇八年間出任總理，簽署《盧森堡入盟條約》，並引領羅馬尼亞度過入盟首年之經濟繁榮期。',
+      source: '《保加利亞及羅馬尼亞加入歐洲聯盟條約》；通說整理，非逐字引文。',
     },
   ],
 

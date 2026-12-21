@@ -426,6 +426,28 @@ const ROUTES: MarchRoute[] = [
       P(-71.97, -13.53), P(-73.20, -12.90),
     ],
   },
+  {
+    id: 'pe1-1533-cusco-conquest',
+    name: '皮薩羅自卡哈馬卡進抵庫斯科之示意路線（卡哈馬卡—萬卡約—庫斯科）',
+    year: 1533,
+    faction: F.conquistador,
+    kind: 'land',
+    source: '《秘魯征服實錄》《印加王室述評》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-78.51, -7.16), P(-75.21, -12.07), P(-71.97, -13.53),
+    ],
+  },
+  {
+    id: 'pe1-1527-north',
+    name: '印加北征自庫斯科經卡哈馬卡至基多之示意路線（庫斯科—卡哈馬卡—基多）',
+    year: 1527,
+    faction: F.inca,
+    kind: 'land',
+    source: '《秘魯編年史》《秘魯征服實錄》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.97, -13.53), P(-78.51, -7.16), P(-78.51, -0.22),
+    ],
+  },
 ]
 
 export const PE_INCA_PACK: JapanDeepDivePack = {
