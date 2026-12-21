@@ -275,7 +275,7 @@ const ROMANIA_SLOTS: Slot[] = [
 ]
 
 const NETHERLANDS_SLOTS: Slot[] = [
-  { id: 'nlrevolt', from: 1568, to: 1648 },
+  { id: 'nlrevolt', from: 1566, to: 1648 },
   { id: 'nlgolden', from: 1602, to: 1795 },
   { id: 'nlkingdom', from: 1815, to: 1945 },
   { id: 'nlmodern', from: 1945, to: 2005 },
