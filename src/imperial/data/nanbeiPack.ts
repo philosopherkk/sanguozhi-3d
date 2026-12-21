@@ -10,6 +10,7 @@ import {
   NANBEI_577,
 } from './realmRanges'
 import { NANBEI_ROUTES } from './routesNanbei'
+import { TAO_CHENGYU_BRIDGE } from './chengyuBridgeTao'
 
 export const NANBEI_PACK: ImperialPack = {
   id: 'nanbei',
@@ -847,5 +848,6 @@ export const NANBEI_PACK: ImperialPack = {
       type: 'war',
       critical: true,
     },
+    ...TAO_CHENGYU_BRIDGE,
   ],
 }

@@ -2343,5 +2343,25 @@
     "stamp": "9cfbd852",
     "page": "史記 (維基文庫點校本)/卷062",
     "at": "2026-12-20"
+  },
+  "src/imperial/data/chengyuBridgeJin.ts#jin-303-huating": {
+    "stamp": "4e6bd878",
+    "page": "晉書 (維基文庫點校本)/卷054",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeJin.ts#jin-313-zhongliu": {
+    "stamp": "dae068e5",
+    "page": "晉書 (維基文庫點校本)/卷062",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeTao.ts#nb-406-wudou": {
+    "stamp": "cb3dbfb0",
+    "page": "晉書 (維基文庫點校本)/卷094",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeXue.ts#tang-662-sanjian": {
+    "stamp": "7da61fd3",
+    "page": "舊唐書 (維基文庫點校本)/卷83",
+    "at": "2026-12-21"
   }
 }
