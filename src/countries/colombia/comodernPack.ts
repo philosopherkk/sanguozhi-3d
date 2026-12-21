@@ -253,6 +253,28 @@ const ROUTES: MarchRoute[] = [
       P(-75.59, 6.23), P(-75.60, 6.25),
     ],
   },
+  {
+    id: 'co4-1985-palace',
+    name: '最高法院宮殿包圍之變示意路線（國會大廈—最高法院宮殿）',
+    year: 1985,
+    faction: F.armed,
+    kind: 'land',
+    source: '《哥倫比亞共和國史》相關史事撮要；通說整理，非逐字引文。',
+    points: [
+      P(-74.07639, 4.59750), P(-74.07560, 4.59889),
+    ],
+  },
+  {
+    id: 'co4-1991-assembly-venue',
+    name: '一九九一年制憲大會會址遷移示意路線（國會大廈—哥倫比亞會議中心）',
+    year: 1991,
+    faction: F.reform,
+    kind: 'land',
+    source: '《一九九一年政治憲法》及相關史事撮要；通說整理，非逐字引文。',
+    points: [
+      P(-74.07639, 4.59750), P(-74.07161, 4.61520),
+    ],
+  },
 ]
 
 export const CO_MODERN_PACK: JapanDeepDivePack = {

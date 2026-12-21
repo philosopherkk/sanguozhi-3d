@@ -391,6 +391,28 @@ const ROUTES: MarchRoute[] = [
       P(-66.90, 10.48), P(-68.00, 10.18),
     ],
   },
+  {
+    id: 've2-1818-llanos',
+    name: '派斯率草原騎兵自安哥斯圖拉西進奧里諾科草原之示意路線（安哥斯圖拉—阿普雷）',
+    year: 1818,
+    faction: F.llanero,
+    kind: 'land',
+    source: '《何塞・安東尼奧・派斯自傳》《委內瑞拉獨立戰爭史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-63.55, 8.12), P(-67.47, 7.89),
+    ],
+  },
+  {
+    id: 've2-1823-maracaibo',
+    name: '一八二三年解放聯軍自卡貝略港北上馬拉開波之示意路線（卡貝略港—馬拉開波）',
+    year: 1823,
+    faction: F.patriot,
+    kind: 'land',
+    source: '《委內瑞拉獨立戰爭史》《玻利瓦爾書信集》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-68.02, 10.47), P(-71.63, 10.63),
+    ],
+  },
 ]
 
 export const VE_BOLIVAR_PACK: JapanDeepDivePack = {

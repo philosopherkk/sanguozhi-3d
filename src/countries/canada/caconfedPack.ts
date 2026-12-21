@@ -450,6 +450,28 @@ const ROUTES: MarchRoute[] = [
       P(-97.14, 49.90), P(-109.88, 49.57),
     ],
   },
+  {
+    id: 'ca2-1871-bc-entry',
+    name: '一八七一年卑詩入邦後東西行政聯繫示意線（渥太華—溫尼伯—維多利亞）',
+    year: 1871,
+    faction: F.dominion,
+    kind: 'land',
+    source: '《卑詩入邦條款》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.70, 45.42), P(-97.14, 49.90), P(-123.37, 48.43),
+    ],
+  },
+  {
+    id: 'ca2-1905-prairies',
+    name: '一九〇五年亞伯達與薩斯喀徹溫建省後西部發展軸線（溫尼伯—雷吉納—愛德蒙頓）',
+    year: 1905,
+    faction: F.metisWest,
+    kind: 'land',
+    source: '《一九〇五年亞伯達與薩斯喀徹溫法案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-97.14, 49.90), P(-104.62, 50.45), P(-113.49, 53.54),
+    ],
+  },
 ]
 
 export const CA_CONFED_PACK: JapanDeepDivePack = {

@@ -439,6 +439,28 @@ const ROUTES: MarchRoute[] = [
       P(-73.55, 45.51), P(-73.90, 45.57),
     ],
   },
+  {
+    id: 'ca1-1813-thames',
+    name: '一八一三年泰晤士河之役南下示意線（底特律—泰晤士河畔）',
+    year: 1813,
+    faction: F.indigenousFur,
+    kind: 'land',
+    source: '《泰晤士河之役紀》與一八一二年戰爭史事大旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-83.05, 42.33), P(-81.93, 42.56),
+    ],
+  },
+  {
+    id: 'ca1-1840-union-act',
+    name: '一八四〇年聯合法案後省會遷往金斯頓示意線（蒙特婁—金斯頓）',
+    year: 1840,
+    faction: F.britishNA,
+    kind: 'land',
+    source: '《1840年聯合法案》與加拿大殖民史事大旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-73.55, 45.51), P(-76.48, 44.23),
+    ],
+  },
 ]
 
 export const CA_COLONIAL_PACK: JapanDeepDivePack = {

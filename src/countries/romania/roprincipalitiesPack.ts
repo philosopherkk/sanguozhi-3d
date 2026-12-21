@@ -285,6 +285,28 @@ const ROUTES: MarchRoute[] = [
       P(23.57, 46.07), P(23.91, 46.18),
     ],
   },
+  {
+    id: 'ro2-1330-posada',
+    name: '一三三〇年波薩達之役匈軍北進示意線（布拉索夫—波薩達—布加勒斯特）',
+    year: 1330,
+    faction: F.habsburg,
+    kind: 'land',
+    source: '《瓦拉幾亞編年史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(25.60, 45.65), P(25.05, 45.27), P(26.10, 44.43),
+    ],
+  },
+  {
+    id: 'ro2-1601-mihai-east',
+    name: '一六〇一年勇敢者米哈伊東征摩爾達維亞示意線（阿爾巴尤利亞—蘇恰瓦—雅西）',
+    year: 1601,
+    faction: F.principalities,
+    kind: 'land',
+    source: '《羅馬尼亞人在勇敢者米哈伊治下之史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(23.57, 46.07), P(26.26, 47.65), P(27.59, 47.16),
+    ],
+  },
 ]
 
 export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {
@@ -352,6 +374,18 @@ export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {
       note: '羅維納之役與納貢之始諸家記述分歧：或繫羅維納之役於一三九四年或一三九五年，稱臣納貢之定型或在一三九六年尼科波利斯之役後，中文維基米爾恰一世條導言與正文系年亦互有出入；本卡依本包奧斯曼宗主派系紀年從一三九五年，故標 disputed 以存其信。',
     },
     {
+      id: 'ro-1396',
+      year: 1396,
+      title: '尼科波利斯之役·基督教聯軍潰敗',
+      desc: '基督教聯軍於尼科波利斯潰敗於奧斯曼軍，米爾恰一世所部亦受重創。',
+      factions: [F.principalities, F.ottoman],
+      location: '尼科波利斯',
+      type: 'war',
+      source: '《瓦拉幾亞編年史》；通說整理，非逐字引文。',
+      note: '聯軍潰敗未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ro-1402',
       year: 1402,
       title: '安卡拉之役後瓦拉幾亞短暫去羈',
@@ -360,6 +394,18 @@ export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {
       location: '瓦拉幾亞',
       type: 'politics',
       source: '《瓦拉幾亞編年史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro-1462',
+      year: 1462,
+      title: '弗拉德三世夜襲特爾戈維什泰奧斯曼軍營',
+      desc: '弗拉德三世於特爾戈維什泰夜襲奧斯曼軍營，震驚全歐，其威名後來亦成為近代吸血鬼文學原型。',
+      factions: [F.principalities, F.ottoman],
+      location: '特爾戈維什泰',
+      type: 'war',
+      source: '《瓦拉幾亞編年史》；通說整理，非逐字引文。',
+      note: '夜襲之役未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ro-1475',
@@ -411,6 +457,18 @@ export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {
       location: '瓦拉幾亞南部卡盧格雷尼',
       type: 'war',
       source: '《羅馬尼亞人在勇敢者米哈伊治下之史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro-1599',
+      year: 1599,
+      title: '勇敢者米哈伊入主特蘭西瓦尼亞',
+      desc: '勇敢者米哈伊於一五九九年入主特蘭西瓦尼亞，為其後統御三公國之先聲。',
+      factions: [F.principalities, F.habsburg],
+      location: '特蘭西瓦尼亞',
+      type: 'politics',
+      source: '《羅馬尼亞人在勇敢者米哈伊治下之史》；通說整理，非逐字引文。',
+      note: '單入特蘭西瓦尼亞未完成三地共主，本卡色塊之重大改易繫於一六〇〇年，故不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ro-1600',
@@ -556,6 +614,22 @@ export const RO_PRINCIPALITIES_PACK: JapanDeepDivePack = {
       role: '特蘭西瓦尼亞羅馬尼亞農民起義領袖，一八四八年率阿普塞尼山武裝捍衛民族平等',
       summary: '特蘭西瓦尼亞羅馬尼亞農民出身，一八四八年革命中領導阿普塞尼山區農民武裝，堅持羅馬尼亞民族平等與自治訴求，與匈牙利革命政府爆發武裝衝突，成為特蘭西瓦尼亞羅匈關係史的核心人物。',
       source: '《特蘭西瓦尼亞史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro2-bayezid1',
+      name: '巴耶濟德一世',
+      faction: F.ottoman,
+      role: '奧斯曼蘇丹，平定保加利亞後北上啟釁，收多瑙河北岸公國入宗主勢力',
+      summary: '平定保加利亞後北上啟釁，收多瑙河北岸公國入宗主勢力，為兩公國長期宗藩之局之開端。',
+      source: '《摩爾達維亞編年史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro2-basta',
+      name: '喬治・巴斯塔',
+      faction: F.habsburg,
+      role: '哈布斯堡帝國將領，表面與米哈伊協同作戰，實於一六〇一年策動將其刺殺於圖爾達',
+      summary: '表面與勇敢者米哈伊協同作戰，實於一六〇一年策動將其刺殺於圖爾達。',
+      source: '《羅馬尼亞人在勇敢者米哈伊治下之史》；通說整理，非逐字引文。',
     },
   ],
 

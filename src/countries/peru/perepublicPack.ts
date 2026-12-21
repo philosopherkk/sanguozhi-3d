@@ -414,6 +414,28 @@ const ROUTES: MarchRoute[] = [
       P(-77.04, -12.06), P(-74.22, -13.16),
     ],
   },
+  {
+    id: 'pe3-1854-abolition-link',
+    name: '一八五四年廢奴法令與安第斯—首都政令聯絡示意路線（萬卡約—利馬）',
+    year: 1854,
+    faction: F.republic,
+    kind: 'land',
+    source: '《一八五四年萬卡約廢奴法令》《秘魯共和國史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.21, -12.07), P(-77.04, -12.06),
+    ],
+  },
+  {
+    id: 'pe3-1883-ancon',
+    name: '一八八三年安孔條約簽署前後利馬—安孔聯絡示意路線（利馬—安孔）',
+    year: 1883,
+    faction: F.republic,
+    kind: 'land',
+    source: '《安孔條約》《秘魯共和國史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, -12.06), P(-77.17, -11.77),
+    ],
+  },
 ]
 
 export const PE_REPUBLIC_PACK: JapanDeepDivePack = {

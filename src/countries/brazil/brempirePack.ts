@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-57.63, -25.28), P(-56.80, -23.90), P(-56.03, -22.65),
     ],
   },
+  {
+    id: 'br2-1888-golden-law',
+    name: '一八八八年《黃金法》後全國廢奴宣傳示意線（里約熱內盧—聖保羅—薩爾瓦多）',
+    year: 1888,
+    faction: F.abolition,
+    kind: 'land',
+    source: '《黃金法》《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-43.21, -22.91), P(-46.63, -23.55), P(-38.48, -12.97),
+    ],
+  },
+  {
+    id: 'br2-1889-republic',
+    name: '一八八九年共和政變後全國政權移交示意線（里約熱內盧—彼得羅波利斯—聖保羅）',
+    year: 1889,
+    faction: F.abolition,
+    kind: 'land',
+    source: '《巴西簡史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-43.21, -22.91), P(-43.18, -22.51), P(-46.63, -23.55),
+    ],
+  },
 ]
 
 export const BR_EMPIRE_PACK: JapanDeepDivePack = {

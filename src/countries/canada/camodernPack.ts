@@ -452,6 +452,17 @@ const ROUTES: MarchRoute[] = [
       P(-63.13, 46.24), P(-75.70, 45.42),
     ],
   },
+  {
+    id: 'ca4-1967-expo-nation',
+    name: '一九六七年建國百年世博全國連結示意線（蒙特婁—渥太華—溫哥華）',
+    year: 1967,
+    faction: F.plural,
+    kind: 'land',
+    source: '《蒙特婁世界博覽會檔案》與加拿大建國百年史事大旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-73.57, 45.50), P(-75.70, 45.42), P(-123.12, 49.28),
+    ],
+  },
 ]
 
 export const CA_MODERN_PACK: JapanDeepDivePack = {

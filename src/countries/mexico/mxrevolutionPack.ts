@@ -301,6 +301,17 @@ const ROUTES: MarchRoute[] = [
       P(-96.13, 19.19), P(-98.20, 19.05),
     ],
   },
+  {
+    id: 'mxr2-1910-revolution-march',
+    name: '一九一〇年馬德羅起義南下示意線（聖路易斯波托西—墨西哥城）',
+    year: 1910,
+    faction: F.revolutionary,
+    kind: 'land',
+    source: '《聖路易斯波托西計畫》與《墨西哥革命史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-100.99, 22.15), P(-99.13, 19.43),
+    ],
+  },
 ]
 
 export const MX_REVOLUTION_PACK: JapanDeepDivePack = {

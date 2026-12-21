@@ -472,6 +472,7 @@ export const DE_MODERN_PACK: JapanDeepDivePack = {
       location: '柏林',
       type: 'politics',
       source: '《德意志聯邦共和國基本法》；通說整理，非逐字引文。',
+      note: '本條僅為聯邦總理更迭與大聯合政府組成，統一後之德意志聯邦共和國之政權延續未變，亦無疆域或時代界線之改變，故不標 critical。',
     },
     {
       id: 'de-1958',

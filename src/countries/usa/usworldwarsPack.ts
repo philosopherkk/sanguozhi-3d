@@ -445,6 +445,28 @@ const ROUTES: MarchRoute[] = [
       P(-84.27, 36.01), P(-106.30, 35.88),
     ],
   },
+  {
+    id: 'us3-1933-newdeal',
+    name: '一九三三年新政後全國救濟與復興串聯示意線（華盛頓—匹茲堡—芝加哥）',
+    year: 1933,
+    faction: F.federal,
+    kind: 'land',
+    source: '《羅斯福首任就職演說》《社會安全法案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-77.04, 38.91), P(-79.99, 40.44), P(-87.80, 41.85),
+    ],
+  },
+  {
+    id: 'us3-1929-crash',
+    name: '一九二九年大崩盤後全國金融與救濟聯繫示意線（紐約—芝加哥—丹佛）',
+    year: 1929,
+    faction: F.industrial,
+    kind: 'land',
+    source: '《1929年大崩盤》與大蕭條史事大旨之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.00, 40.71), P(-87.80, 41.85), P(-104.99, 39.74),
+    ],
+  },
 ]
 
 export const US_WORLDWARS_PACK: JapanDeepDivePack = {

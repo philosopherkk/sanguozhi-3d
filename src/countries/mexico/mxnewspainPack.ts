@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-104.90, 21.24), P(-107.39, 24.81), P(-108.98, 34.93),
     ],
   },
+  {
+    id: 'mx2-1811-morelos',
+    name: '一八一一年莫雷洛斯獨立軍南下示意線（瓜達拉哈拉—奇爾潘辛戈）',
+    year: 1811,
+    faction: F.insurgent,
+    kind: 'land',
+    source: '《墨西哥獨立革命史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-103.35, 20.68), P(-99.50, 17.55),
+    ],
+  },
+  {
+    id: 'mx2-1821-independence',
+    name: '一八二一年獨立告成後全國統合示意線（墨西哥城—韋拉克魯斯）',
+    year: 1821,
+    faction: F.insurgent,
+    kind: 'land',
+    source: '《墨西哥獨立革命史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-96.13, 19.19),
+    ],
+  },
 ]
 
 export const MX_NEWSPAIN_PACK: JapanDeepDivePack = {
@@ -525,6 +547,7 @@ export const MX_NEWSPAIN_PACK: JapanDeepDivePack = {
       location: '科爾多瓦與墨西哥城',
       type: 'politics',
       source: '《墨西哥獨立革命史》；通說整理，非逐字引文。',
+      critical: true,
       note: '本條為通說撮述，非逐字引文；所本為《墨西哥獨立革命史》之通說撮述。',
     },
   ],

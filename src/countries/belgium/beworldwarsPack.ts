@@ -272,6 +272,28 @@ const ROUTES: MarchRoute[] = [
       P(4.35, 50.85), P(2.35, 48.86),
     ],
   },
+  {
+    id: 'be3-1915-ypres',
+    name: '一九一五年伊普爾戰役後西撤防線示意線（布魯塞爾—根特—伊普爾）',
+    year: 1915,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《比利時王國一九一四年抗戰白皮書》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(3.72, 51.05), P(2.88, 50.85),
+    ],
+  },
+  {
+    id: 'be3-1940-occupation',
+    name: '一九四〇年德軍入侵後南下布魯塞爾與安特衛普示意線（列日—布魯塞爾—安特衛普）',
+    year: 1940,
+    faction: F.germany,
+    kind: 'land',
+    source: '《比利時佔領史研究》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(5.57, 50.63), P(4.35, 50.85), P(4.40, 51.22),
+    ],
+  },
 ]
 
 export const BE_WORLDWARS_PACK: JapanDeepDivePack = {
@@ -393,6 +415,18 @@ export const BE_WORLDWARS_PACK: JapanDeepDivePack = {
       critical: true,
     },
     {
+      id: 'be-1944-relief',
+      year: 1944,
+      title: '巴頓第三軍馳援·解巴斯托涅包圍',
+      desc: '美軍第三軍團司令巴頓嚴冬急轉兵鋒北進，衝破德軍包圍圈並馳援巴斯托涅。',
+      factions: [F.belgium, F.germany],
+      location: '盧森堡—巴斯托涅',
+      type: 'war',
+      source: '《美軍歐洲戰區阿登戰役官史》；通說整理，非逐字引文。',
+      note: '馳援之役未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'be-1944-lib',
       year: 1944,
       title: '盟軍光復布魯塞爾與安特衛普',
@@ -462,6 +496,18 @@ export const BE_WORLDWARS_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《斯巴克報告書》《一九五七年羅馬條約》；通說整理，非逐字引文。',
       critical: true,
+    },
+    {
+      id: 'be-1957-spaak',
+      year: 1957,
+      title: '《斯巴克報告書》與共同市場藍本',
+      desc: '比利時外長斯巴克主持《斯巴克報告書》，於瓦爾迪謝斯城堡籌議共同市場藍本，為《羅馬條約》之談判提供基礎。',
+      factions: [F.europe, F.belgium],
+      location: '布魯塞爾（瓦爾迪謝斯城堡）',
+      type: 'politics',
+      source: '《斯巴克報告書》；通說整理，非逐字引文。',
+      note: '報告書之擬定未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'be-1945',
@@ -547,6 +593,22 @@ export const BE_WORLDWARS_PACK: JapanDeepDivePack = {
       role: '一九五〇年二十一歲登基終結王室危機，其後長年為國家團結與戰後重建之象徵中心',
       summary: '利奧波德三世之子，王室問題風暴中于一九五〇年登基，以年輕與虔敬挽回法語區之信任；其後在位數十載，成為比利時戰後重建與歐洲統合之象徵人物。',
       source: '《一九五七年羅馬條約》《比利時一九五〇年王室問題諮詢公投檔案》大旨；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be3-mcauliffe',
+      name: '安東尼・麥考利夫',
+      faction: F.belgium,
+      role: '美軍第一〇一空降師代理師長，於巴斯托涅被圍絕境中堅守交通樞紐',
+      summary: '美軍第一〇一空降師代理師長，於巴斯托涅被圍絕境中堅守交通樞紐，為盟軍反擊之關鍵樞紐。',
+      source: '《美軍歐洲戰區阿登戰役官史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be3-patton',
+      name: '喬治・巴頓',
+      faction: F.belgium,
+      role: '美軍第三軍團司令，嚴冬急轉兵鋒北進衝破德軍包圍圈馳援巴斯托涅',
+      summary: '美軍第三軍團司令，嚴冬急轉兵鋒北進，衝破德軍包圍圈並馳援巴斯托涅。',
+      source: '《美軍歐洲戰區阿登戰役官史》；通說整理，非逐字引文。',
     },
   ],
 

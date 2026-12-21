@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-99.13, 19.43), P(-97.87, 20.32),
     ],
   },
+  {
+    id: 'mxm2-1934-land-reform',
+    name: '一九三四年土地改革後全國農村復興示意線（墨西哥城—瓜達拉哈拉—莫雷利亞）',
+    year: 1934,
+    faction: F.state,
+    kind: 'land',
+    source: '《墨西哥現代史》卡德納斯土地改革大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-103.35, 20.68), P(-101.19, 19.77),
+    ],
+  },
+  {
+    id: 'mxm2-1942-war-mobilization',
+    name: '一九四二年對軸心國宣戰後全國動員示意線（墨西哥城—韋拉克魯斯）',
+    year: 1942,
+    faction: F.state,
+    kind: 'land',
+    source: '《墨西哥現代史》對軸心國宣戰大旨；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-99.13, 19.43), P(-96.13, 19.20),
+    ],
+  },
 ]
 
 export const MX_MODERN_PACK: JapanDeepDivePack = {

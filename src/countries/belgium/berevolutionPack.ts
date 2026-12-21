@@ -275,6 +275,28 @@ const ROUTES: MarchRoute[] = [
       P(4.60, 50.72), P(4.41, 50.68),
     ],
   },
+  {
+    id: 'be2-1790-united-belgium',
+    name: '一七九〇年比利時合眾國建立後全國聯繫示意線（布魯塞爾—根特—列日）',
+    year: 1790,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《比利時合眾國聯合條約》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(3.72, 51.05), P(5.57, 50.63),
+    ],
+  },
+  {
+    id: 'be2-1831-constitution',
+    name: '一八三一年憲法施行後全國行政聯繫示意線（布魯塞爾—梅赫倫—安特衛普）',
+    year: 1831,
+    faction: F.belgium,
+    kind: 'land',
+    source: '《一八三一年比利時憲法》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(4.35, 50.85), P(4.48, 51.03), P(4.40, 51.22),
+    ],
+  },
 ]
 
 export const BE_REVOLUTION_PACK: JapanDeepDivePack = {
@@ -386,6 +408,18 @@ export const BE_REVOLUTION_PACK: JapanDeepDivePack = {
       source: '《比利時革命史》；通說整理，非逐字引文。',
     },
     {
+      id: 'be-1830-dutch-advance',
+      year: 1830,
+      title: '荷軍自北方南進·革命蔓延全國',
+      desc: '荷蘭聯合王國自北方南進鎮壓比利時革命，列日志願軍馳援布魯塞爾。',
+      factions: [F.belgium, F.netherlands],
+      location: '布魯塞爾與北方邊境',
+      type: 'war',
+      source: '《比利時革命史》；通說整理，非逐字引文。',
+      note: '軍事調動未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'be-1830',
       year: 1830,
       title: '比利時革命與獨立建國',
@@ -435,6 +469,18 @@ export const BE_REVOLUTION_PACK: JapanDeepDivePack = {
       location: '布魯塞爾與梅赫倫',
       type: 'politics',
       source: '《比利時史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be-1838',
+      year: 1838,
+      title: '列強調停·威廉一世接受比利時獨立',
+      desc: '威廉一世因財政耗竭於一八三八年接受列強調停，最終承認比利時獨立，為一八三九年《倫敦條約》之框架埋下伏筆。',
+      factions: [F.netherlands, F.coalition],
+      location: '布魯塞爾與倫敦',
+      type: 'politics',
+      source: '《一八三九年倫敦條約》；通說整理，非逐字引文。',
+      note: '調停之事未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'be-1839',
@@ -541,6 +587,22 @@ export const BE_REVOLUTION_PACK: JapanDeepDivePack = {
       role: '英國外交大臣，主導倫敦會議並力推比利時永久中立，以防法國獨佔低地',
       summary: '英國自由主義政治之耆宿，長期任外交大臣；倫敦會議期間調處比荷爭端，推動列強共同擔保比利時永久中立，形塑十九世紀後半低地之國際法框架。',
       source: '《一八三九年倫敦條約》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be2-vandernoot',
+      name: '亨德里克・范德努爾特',
+      faction: F.belgium,
+      role: '布拉班特貴族，自布達拉返鄉領導起義並發布《布拉班特人民宣言》',
+      summary: '布拉班特貴族，自布達拉返鄉領導起義並發布《布拉班特人民宣言》，其後主政比利時合眾國。',
+      source: '《布拉班特人民宣言》《比利時合眾國聯合條約》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'be2-napoleon',
+      name: '拿破崙・波拿巴',
+      faction: F.coalition,
+      role: '法蘭西皇帝，企圖於比利時境內分割殲滅反法聯軍',
+      summary: '法蘭西皇帝，企圖於比利時境內分割殲滅反法聯軍，終於滑鐵盧戰役功敗垂成。',
+      source: '《威靈頓滑鐵盧戰報》；通說整理，非逐字引文。',
     },
   ],
 

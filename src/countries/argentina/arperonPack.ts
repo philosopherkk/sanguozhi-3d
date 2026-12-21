@@ -413,6 +413,28 @@ const ROUTES: MarchRoute[] = [
       P(-58.37, -34.61), P(-57.63, -25.28),
     ],
   },
+  {
+    id: 'ar3-1947-suffrage-tour',
+    name: '一九四七年女性參政推動全國巡迴之示意路線（五月廣場—羅薩里奧—哥多華）',
+    year: 1947,
+    faction: F.peronist,
+    kind: 'land',
+    source: '《我生命的理由》《一九四九年阿根廷憲法》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-58.37, -34.61), P(-60.65, -32.95), P(-64.18, -31.42),
+    ],
+  },
+  {
+    id: 'ar3-1969-cordoba',
+    name: '一九六九年哥多華起義工運學生串聯示意路線（哥多華—羅薩里奧—五月廣場）',
+    year: 1969,
+    faction: F.civic,
+    kind: 'land',
+    source: '《阿根廷歷史》《絕不重演報告》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-64.18, -31.42), P(-60.65, -32.95), P(-58.37, -34.61),
+    ],
+  },
 ]
 
 export const AR_PERON_PACK: JapanDeepDivePack = {

@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-58.38, -34.60), P(-59.40, -33.90), P(-60.38, -33.25),
     ],
   },
+  {
+    id: 'ar2-1859-cepeda',
+    name: '一八五九年塞佩達再戰前後聯邦軍南下之示意路線（布宜諾斯艾利斯—塞佩達）',
+    year: 1859,
+    faction: F.liberal,
+    kind: 'land',
+    source: '《阿根廷歷史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-58.38, -34.60), P(-60.58, -33.38),
+    ],
+  },
+  {
+    id: 'ar2-1879-conquest',
+    name: '征服荒漠之役聯邦軍南下示意路線（布宜諾斯艾利斯—聖羅莎—內烏肯）',
+    year: 1879,
+    faction: F.pan,
+    kind: 'land',
+    source: '《布宜諾斯艾利斯聯邦化法》《阿根廷歷史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-58.38, -34.60), P(-64.29, -36.62), P(-68.06, -38.95),
+    ],
+  },
 ]
 
 export const AR_BUILDING_PACK: JapanDeepDivePack = {

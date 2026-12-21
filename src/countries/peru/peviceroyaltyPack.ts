@@ -418,6 +418,28 @@ const ROUTES: MarchRoute[] = [
       P(-76.20, -13.71), P(-77.04, -12.06),
     ],
   },
+  {
+    id: 'pe2-1569-toledo',
+    name: '托萊多總督遷村與米塔政策南部高原聯絡示意路線（庫斯科—普諾—波托西）',
+    year: 1569,
+    faction: F.viceroyalty,
+    kind: 'land',
+    source: '《秘魯總督區檔案》《印度新法》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.97, -13.53), P(-70.02, -15.84), P(-65.75, -19.59),
+    ],
+  },
+  {
+    id: 'pe2-1781-tinta',
+    name: '廷塔敗績後圖帕克・阿馬魯二世南下庫斯科之示意路線（廷塔—庫斯科）',
+    year: 1781,
+    faction: F.indigenous,
+    kind: 'land',
+    source: '《安第斯大起義檔案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.41, -14.14), P(-71.97, -13.53),
+    ],
+  },
 ]
 
 export const PE_VICEROYALTY_PACK: JapanDeepDivePack = {

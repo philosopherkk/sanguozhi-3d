@@ -272,6 +272,28 @@ const ROUTES: MarchRoute[] = [
       P(-71.45, 10.40), P(-70.92, 9.83),
     ],
   },
+  {
+    id: 've3-1936-hydrocarbons',
+    name: '一九三六年石油法改革全國聯絡示意路線（馬拉開波—馬拉凱—加拉加斯）',
+    year: 1936,
+    faction: F.caudillo,
+    kind: 'land',
+    source: '《委內瑞拉近代政治史》《委內瑞拉石油史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-71.64, 10.64), P(-67.59, 10.24), P(-66.90, 10.38),
+    ],
+  },
+  {
+    id: 've3-1948-election',
+    name: '一九四八年普選總統競選自馬拉凱北上加拉加斯之示意路線（馬拉凱—加拉加斯）',
+    year: 1948,
+    faction: F.reform,
+    kind: 'land',
+    source: '羅慕洛・貝坦科爾特《委內瑞拉：政治與石油》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-67.59, 10.24), P(-66.90, 10.38),
+    ],
+  },
 ]
 
 export const VE_OIL_PACK: JapanDeepDivePack = {
@@ -352,6 +374,18 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
       location: '加拉加斯與塔奇拉州',
       type: 'succession',
       source: '《委內瑞拉近代政治史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 've-1910',
+      year: 1910,
+      title: '軍官學校設立·現代國軍建制',
+      desc: '戈麥斯於一九一〇年設立軍官學校，將鬆散地方武裝轉化為忠於中央的現代化職業軍隊。',
+      factions: [F.caudillo],
+      location: '加拉加斯與安第斯軍營',
+      type: 'politics',
+      source: '《委內瑞拉近代政治史》；通說整理，非逐字引文。',
+      note: '軍制建設計畫未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 've-1935',
@@ -475,6 +509,18 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
       source: '《委內瑞拉近代政治史》《委內瑞拉石油史》；通說整理，非逐字引文。',
       critical: true,
     },
+    {
+      id: 've-1943',
+      year: 1943,
+      title: '石油法改革·提高政府油稅分成',
+      desc: '梅迪納・安加里塔任內頒布提高政府油稅分成的新石油法。',
+      factions: [F.oligarchy, F.caudillo],
+      location: '加拉加斯與馬拉開波油田',
+      type: 'politics',
+      source: '《委內瑞拉石油史》；通說整理，非逐字引文。',
+      note: '石油法改革未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
   ],
   people: [
     {
@@ -548,6 +594,22 @@ export const VE_OIL_PACK: JapanDeepDivePack = {
       role: '戈麥斯病逝後相繼主政的安第斯將領，逐步放寬言論並允許政黨活動',
       summary: '戈麥斯病逝後，與梅迪納・安加里塔等安第斯將領相繼主政，逐步放寬言論、允許政黨活動，並於一九四三年頒布提高政府油稅分成的新石油法；惟總統仍由國會間接選舉，直選之爭遂與日俱增。',
       source: '《委內瑞拉近代政治史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 've3-pena',
+      name: '米格爾・佩尼亞',
+      faction: F.oligarchy,
+      role: '瓦倫西亞法學家與分離運動策士，協助派斯對抗波哥大並主持制憲',
+      summary: '瓦倫西亞法學家與分離運動策士，協助派斯對抗波哥大並主持瓦倫西亞制憲會議。',
+      source: '《一八三〇年委內瑞拉憲法》；通說整理，非逐字引文。',
+    },
+    {
+      id: 've3-torres',
+      name: '古默辛多・托雷斯',
+      faction: F.oligarchy,
+      role: '建設部部長，曾主張制訂《碳氫化合物法》維護國家礦權與提高特許費率',
+      summary: '建設部部長，曾主張制訂《碳氫化合物法》，維護國家礦權並提高外資特許費率。',
+      source: '《委內瑞拉石油史》；通說整理，非逐字引文。',
     },
   ],
 

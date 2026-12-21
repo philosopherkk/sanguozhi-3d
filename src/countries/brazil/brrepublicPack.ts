@@ -290,6 +290,28 @@ const ROUTES: MarchRoute[] = [
       P(-48.50, -1.46), P(-48.20, -8.50), P(-47.88, -15.79),
     ],
   },
+  {
+    id: 'br3-1937-constitution',
+    name: '一九三七年瓦加斯憲法後全國勞動與城市串聯示意線（里約熱內盧—貝洛奧里藏特—聖保羅）',
+    year: 1937,
+    faction: F.vargas,
+    kind: 'land',
+    source: '《一九三七年巴西憲法》《巴西史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-43.21, -22.91), P(-43.94, -19.92), P(-46.63, -23.55),
+    ],
+  },
+  {
+    id: 'br3-1943-labor-laws',
+    name: '一九四三年統合勞動法後工業城市聯繫示意線（聖保羅—庫里奇巴）',
+    year: 1943,
+    faction: F.vargas,
+    kind: 'land',
+    source: '《統合勞動法》《巴西史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-46.63, -23.55), P(-49.27, -25.43),
+    ],
+  },
 ]
 
 export const BR_REPUBLIC_PACK: JapanDeepDivePack = {

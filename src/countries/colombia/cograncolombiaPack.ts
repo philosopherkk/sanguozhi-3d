@@ -301,6 +301,28 @@ const ROUTES: MarchRoute[] = [
       P(-74.07, 4.71), P(-73.60, 6.20), P(-73.35, 8.23),
     ],
   },
+  {
+    id: 'co2-1810-july20',
+    name: '一八一〇年七月二十日獨立呼聲後高原聯絡示意線（聖菲波哥大—通哈）',
+    year: 1810,
+    faction: F.santander,
+    kind: 'land',
+    source: '《聖菲獨立宣言法案》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-74.07, 4.71), P(-73.36, 5.53),
+    ],
+  },
+  {
+    id: 'co2-1823-reconquest',
+    name: '一八二三年再征服遠征軍南下示意線（卡塔赫納—聖菲波哥大）',
+    year: 1823,
+    faction: F.royalist,
+    kind: 'land',
+    source: '《哥倫比亞獨立戰爭史》之通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(-75.50, 10.40), P(-74.07, 4.71),
+    ],
+  },
 ]
 
 export const CO_GRANCOLOMBIA_PACK: JapanDeepDivePack = {
@@ -522,6 +544,7 @@ export const CO_GRANCOLOMBIA_PACK: JapanDeepDivePack = {
       location: '波哥大、加拉加斯與基多',
       type: 'politics',
       source: '《大哥倫比亞史》《玻利瓦爾書信集》；通說整理，非逐字引文。',
+      critical: true,
     },
   ],
   people: [

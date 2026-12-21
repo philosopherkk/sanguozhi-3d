@@ -274,6 +274,28 @@ const ROUTES: MarchRoute[] = [
       P(4.50, 52.90), P(2.80, 52.00), P(0.20, 51.20), P(-1.80, 50.30), P(-3.56, 50.45),
     ],
   },
+  {
+    id: 'nl2-1652-first-war',
+    name: '一六五二年第一次英荷戰爭聯省艦隊出海示意海路線（荷蘭近海—索爾貝海域）',
+    year: 1652,
+    faction: F.regents,
+    kind: 'sea',
+    source: '《航海條例》《荷蘭共和國史》之通說；通說整理，非逐字引文，海線各點取海面。',
+    points: [
+      P(4.20, 52.55), P(3.00, 52.45), P(1.80, 52.33),
+    ],
+  },
+  {
+    id: 'nl2-1667-medway',
+    name: '一六六七年奇襲梅德韋示意海路線（荷蘭近海—泰晤士河口）',
+    year: 1667,
+    faction: F.regents,
+    kind: 'sea',
+    source: '《荷蘭共和國史》記奇襲梅德韋大旨；通說整理，非逐字引文，海線各點取海面。',
+    points: [
+      P(4.20, 52.55), P(2.80, 52.00), P(1.20, 51.50),
+    ],
+  },
 ]
 
 export const NL_GOLDEN_PACK: JapanDeepDivePack = {
@@ -355,6 +377,18 @@ export const NL_GOLDEN_PACK: JapanDeepDivePack = {
       source: '《荷蘭共和國史》；通說整理，非逐字引文。',
     },
     {
+      id: 'nl-1619-batavia',
+      year: 1619,
+      title: '東印度公司進據爪哇巴達維亞',
+      desc: '一六一九年公司進據爪哇巴達維亞，設亞洲總部，為荷蘭在亞洲之貿易與軍事據點奠定基礎。',
+      factions: [F.regents],
+      location: '爪哇巴達維亞',
+      type: 'politics',
+      source: '《荷蘭東印度公司特許狀》《荷蘭共和國史》；通說整理，非逐字引文。',
+      note: '海外據點之設立未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'nl-1641',
       year: 1641,
       title: '東印度公司奪馬六甲',
@@ -426,6 +460,18 @@ export const NL_GOLDEN_PACK: JapanDeepDivePack = {
       critical: true,
     },
     {
+      id: 'nl-1672-solebay',
+      year: 1672,
+      title: '索爾貝海戰·聯省艦隊力挫敵軍',
+      desc: '災難年，德・魯伊特率聯省艦隊於索爾貝海域力挫英法聯合艦隊，粉碎敵軍登陸荷蘭本土之企圖。',
+      factions: [F.regents, F.orangists],
+      location: '索爾貝海域',
+      type: 'war',
+      source: '《荷蘭共和國史》；通說整理，非逐字引文。',
+      note: '海戰之捷未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'nl-1678',
       year: 1678,
       title: '《奈梅亨和約》簽訂·共和國保全領土',
@@ -454,6 +500,18 @@ export const NL_GOLDEN_PACK: JapanDeepDivePack = {
       location: '海牙',
       type: 'politics',
       source: '《荷蘭共和國史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl-1794',
+      year: 1794,
+      title: '法軍冬渡冰封河道·愛國者軍團北進',
+      desc: '嚴冬冰封河道後，法軍將領皮什格呂與荷蘭愛國者軍團將領丹德爾斯率軍北逼荷蘭南界。',
+      factions: [F.patriots, F.orangists],
+      location: '冰封河道與荷蘭南界',
+      type: 'war',
+      source: '《荷蘭共和國史》；通說整理，非逐字引文。',
+      note: '冬渡之役未改變本卡色塊所屬，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'nl-1795',
@@ -539,6 +597,22 @@ export const NL_GOLDEN_PACK: JapanDeepDivePack = {
       role: '舊聯省末代執政，與愛國者運動衝突不已，水防線失守後流亡英國',
       summary: '一七五一年嗣任執政，在位期間與愛國者運動衝突不已；一七八七年借普魯士之兵鎮壓愛國者，一七九五年法軍越過冰封河道時倉皇流亡英國，奧蘭治執政世系因之終結。',
       source: '《海牙條約》《荷蘭共和國史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl2-koon',
+      name: '揚・彼得斯佐恩・庫恩',
+      faction: F.regents,
+      role: '東印度公司總督，建巴達維亞為亞洲貿易樞紐並強硬壟斷香料產區',
+      summary: '於一六一九年公司進據爪哇後出任總督，建巴達維亞為亞洲貿易樞紐，並強硬壟斷香料產區。',
+      source: '《荷蘭東印度公司特許狀》《荷蘭共和國史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'nl2-frederick-william2',
+      name: '腓特烈・威廉二世',
+      faction: F.orangists,
+      role: '普魯士國王，應威廉五世之請出兵鎮壓愛國者',
+      summary: '普魯士國王，應威廉五世之請出兵鎮壓愛國者，大批黨人亡走巴黎。',
+      source: '《荷蘭共和國史》；通說整理，非逐字引文。',
     },
   ],
 

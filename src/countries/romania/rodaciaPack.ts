@@ -275,6 +275,28 @@ const ROUTES: MarchRoute[] = [
       P(19.61, 44.97), P(21.90, 43.32),
     ],
   },
+  {
+    id: 'ro1-1211-teutonic-barsa',
+    name: '一二一一年條頓騎士團入駐巴爾察蘭示意線（布拉索夫—錫比烏—阿普盧姆）',
+    year: 1211,
+    faction: F.hungary,
+    kind: 'land',
+    source: '《維也納插圖編年史》與條頓騎士團東拓史通說；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(25.60, 45.65), P(24.15, 45.80), P(23.57, 46.07),
+    ],
+  },
+  {
+    id: 'ro1-1241-mongol-transylvania',
+    name: '一二四一年蒙軍入侵特蘭西瓦尼亞示意線（東部邊城—錫比烏—阿普盧姆）',
+    year: 1241,
+    faction: F.hungary,
+    kind: 'land',
+    source: '《維也納插圖編年史》等匈牙利編年史；通說整理，非逐字引文，路徑為示意。',
+    points: [
+      P(26.10, 45.90), P(24.15, 45.80), P(23.57, 46.07),
+    ],
+  },
 ]
 
 export const RO_DACIA_PACK: JapanDeepDivePack = {
@@ -336,6 +358,18 @@ export const RO_DACIA_PACK: JapanDeepDivePack = {
       critical: true,
     },
     {
+      id: 'ro-212',
+      year: 212,
+      title: '達契亞自由民普遍取得羅馬公民權',
+      desc: '自二一二年起，達契亞行省自由民普遍獲羅馬公民權，行省社會之法律地位因此進一步納入帝國體制。',
+      factions: [F.roman, F.dacia],
+      location: '達契亞行省',
+      type: 'politics',
+      source: '《羅馬史》《羅馬史概要》；通說整理，非逐字引文。',
+      note: '公民權普及未使行省色塊改易，非關鍵事變，不標關鍵旗。',
+      critical: false,
+    },
+    {
       id: 'ro-251',
       year: 251,
       title: '阿布里圖斯之敗·德西鳥斯戰歿',
@@ -388,6 +422,18 @@ export const RO_DACIA_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《維也納插圖編年史》；通說整理，非逐字引文。',
       note: '騎士團於一二二五年為貝拉四世強制逐出，其地還於王室；入居之年諸家記述略同，本條從一二一一年說。',
+    },
+    {
+      id: 'ro-1225',
+      year: 1225,
+      title: '貝拉四世逐出條頓騎士團',
+      desc: '匈牙利王貝拉四世強制逐出條頓騎士團，其地還於王室，巴爾察蘭之屯戍殖居局面由此告終。',
+      factions: [F.hungary],
+      location: '巴爾察蘭（特蘭西瓦尼亞東南）',
+      type: 'politics',
+      source: '《維也納插圖編年史》；通說整理，非逐字引文。',
+      note: '騎士團撤離未使本卡色塊改易，非關鍵事變，不標關鍵旗。',
+      critical: false,
     },
     {
       id: 'ro-1228',
@@ -443,6 +489,18 @@ export const RO_DACIA_PACK: JapanDeepDivePack = {
       type: 'succession',
       source: '《維也納插圖編年史》；通說整理，非逐字引文。',
       note: '爭位相持逾十年，查理・羅貝爾卒於一三一〇年加冕，是為查理一世。',
+    },
+    {
+      id: 'ro-1310',
+      year: 1310,
+      title: '查理・羅貝爾加冕為匈牙利國王',
+      desc: '阿帕德王朝絕嗣後，安茹王朝的查理・羅貝爾與波希米亞的瓦茨拉夫爭位相持逾十年，查理・羅貝爾卒於一三一〇年加冕，是為查理一世。',
+      factions: [F.hungary],
+      location: '匈牙利',
+      type: 'succession',
+      source: '《維也納插圖編年史》；通說整理，非逐字引文。',
+      note: '王位爭奪終以加冕告一段落，但本卡色塊未因是改易，非關鍵事變。',
+      critical: false,
     },
     {
       id: 'ro-1312',
@@ -548,6 +606,22 @@ export const RO_DACIA_PACK: JapanDeepDivePack = {
       role: '匈牙利安茹王朝國王，羅茲戈尼鎮壓叛貴族，波薩達卻敗於巴薩拉布一世',
       summary: '安茹王朝入主匈牙利之君主，一三〇一年阿帕德王朝絕嗣後與瓦茨拉夫爭立，卒登王位是為查理一世。一三一二年羅茲戈尼之戰粉碎貴族叛亂，王權遂固；惟一三三〇年波薩達之戰敗於巴薩拉布一世，無力吞併瓦拉幾亞。',
       source: '《維也納插圖編年史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro1-andrew2',
+      name: '安德烈二世',
+      faction: F.hungary,
+      role: '邀條頓騎士團入居巴爾察蘭以防庫曼人',
+      summary: '匈牙利王安德烈二世邀條頓騎士團入居特蘭西瓦尼亞東南之巴爾察蘭，築城堡以防庫曼人。',
+      source: '《維也納插圖編年史》；通說整理，非逐字引文。',
+    },
+    {
+      id: 'ro1-bela4',
+      name: '貝拉四世',
+      faction: F.hungary,
+      role: '逐出條頓騎士團，其地還於王室',
+      summary: '一二二五年強制逐出條頓騎士團，其地還於王室；一二四一年蒙古軍破其王軍後，貝拉四世倉皇南逃，匈牙利幾近亡國。',
+      source: '《維也納插圖編年史》等匈牙利編年史；通說整理，非逐字引文。',
     },
   ],
 
