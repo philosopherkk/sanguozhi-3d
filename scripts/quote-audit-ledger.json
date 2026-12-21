@@ -1760,9 +1760,9 @@
     "at": "2026-11-27"
   },
   "src/imperial/data/nanbeiPack.ts#nb-386-beiwei": {
-    "stamp": "c00bd238",
+    "stamp": "339d7541",
     "page": "資治通鑑/卷106",
-    "at": "2026-11-27"
+    "at": "2026-12-21"
   },
   "src/imperial/data/nanbeiPack.ts#nb-420-liuyu": {
     "stamp": "720724e4",
@@ -2323,5 +2323,105 @@
     "stamp": "483b8cf",
     "page": "資治通鑑/卷178",
     "at": "2026-12-15"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-304": {
+    "stamp": "b6fc06cf",
+    "page": "資治通鑑/卷085",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-311": {
+    "stamp": "e3661699",
+    "page": "資治通鑑/卷087",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-316": {
+    "stamp": "2b1b8ac7",
+    "page": "資治通鑑/卷089",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-317": {
+    "stamp": "ce16feaf",
+    "page": "資治通鑑/卷090",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#taixue-399": {
+    "stamp": "fd186b80",
+    "page": "魏書/卷2",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#sixue-438": {
+    "stamp": "987ab4c4",
+    "page": "宋書/卷93",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-478": {
+    "stamp": "c36ad932",
+    "page": "宋書/卷97",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#wujing-505": {
+    "stamp": "362c6698",
+    "page": "梁書/卷48",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/suiPack.ts#sui-607": {
+    "stamp": "24200230",
+    "page": "隋書/卷81",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/suiPack.ts#sui-617": {
+    "stamp": "d0918a31",
+    "page": "資治通鑑/卷184",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-979": {
+    "stamp": "31d38a91",
+    "page": "宋史/卷4",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/tangPack.ts#tang-756": {
+    "stamp": "8b549578",
+    "page": "資治通鑑/卷218",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#feishui-383": {
+    "stamp": "d9dc2038",
+    "page": "資治通鑑/卷105",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/jinPack.ts#jin-266-fengjian": {
+    "stamp": "7fb6245b",
+    "page": "資治通鑑/卷079",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/minguoPack.ts#mg-1912": {
+    "stamp": "c793a6f6",
+    "page": "清帝遜位詔書",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/minguoPack.ts#mg-1943": {
+    "stamp": "efa885c7",
+    "page": "開羅宣言",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1898-wuxu": {
+    "stamp": "31957355",
+    "page": "清史稿/卷24",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1905-feikeju": {
+    "stamp": "5f593ea2",
+    "page": "停罷科舉詔",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1911": {
+    "stamp": "c9ba9b53",
+    "page": "清史稿/卷25",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1895-maguan": {
+    "stamp": "edf3612b",
+    "page": "清史稿/卷24",
+    "at": "2026-12-21"
   }
 }
