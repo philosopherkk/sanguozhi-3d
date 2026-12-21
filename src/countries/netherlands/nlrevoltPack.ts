@@ -1,4 +1,4 @@
-// 荷蘭時代包一：低地諸省與八十年戰爭（一五六八—一六四八年）。
+// 荷蘭時代包一：低地諸省與八十年戰爭（一五六六—一六四八年）。
 // 自沉默者威廉高舉反抗西班牙哈布斯堡統治旗幟，歷經《烏特勒支同盟》締造北方七省聯合，迄《明斯特和約》獲承認獨立，尼德蘭聯省共和國於戰火中誕生。
 // 地圖沿用共用矢量底圖與荷蘭領域名，座標一律以經緯度撰寫後經 europePx 投影。
 import type { MarchRoute } from '../../data/marchRoutes'
@@ -59,6 +59,15 @@ const DETAILS: Record<string, EraDetail> = {
 }
 
 const READINGS: Record<string, EraReading> = {
+  'nl-1566': {
+    quote: '一五六六年，聖像破壞運動席捲低地諸省，宗教衝突與地方不滿共同推動起義。',
+    source: '《八十年戰爭史》所記一五六六年運動撮述，本句乃通說撮述，非逐字引文。',
+    layers: {
+      elementary: '一五六六年，低地多個城市出現破壞聖像的運動。這場宗教衝突使西班牙王室的統治更加尖銳，也為日後的獨立起義積累了民怨；對立由城市擴及更廣的社群。',
+      secondary: '一五六六年，喀爾文新教影響在低地擴散，多地市民參與破壞聖像運動。西班牙王室隨後加強宗教與軍事鎮壓，地方貴族、市民與新教徒的不滿因此共同推向武裝反抗；這場運動雖非八十年戰爭的單一開端，卻是理解起義宗教與社會背景的重要環節，並使宗教衝突由城市蔓延至更廣的社群。',
+      university: '一五六六年的聖像破壞運動，是低地宗教衝突由信仰爭議轉化為公共秩序危機的重要節點。喀爾文新教在城市與農村之間擴散，部分市民以破壞聖像表達對舊有宗教權威的拒絕；西班牙王室則以宗教裁判所、駐軍與稅制回應挑戰。這種對抗並非一五六八年的全部原因，但它說明起義不能只以軍事導火線理解：地方自治傳統、商業階層利益與宗教身份在戰前已形成交織壓力。運動後阿爾瓦公爵的高壓政策進一步擴大反彈，使反抗由特定社群擴及更廣貴族與市民網絡。因此，一五六六年的事件宜與一五六八年海利格萊之役分開觀察——前者展示社會動員與宗教衝突的累積，後者標記戰爭開端。兩者相連，卻不是同一個制度轉折，這也提醒讀者在敘述荷蘭獨立時，同時保留宗教史、憲政史與戰爭史的不同層次。',
+    },
+  },
   'nl-1568': {
     quote: '諸省自古享有議會賦稅與司法特權，王室若遣重兵苛稅、迫害良心，低地諸邦必起而護其自由。',
     source: '《八十年戰爭史》《奧蘭治親王辯護書》大旨，本句乃通說撮述，非逐字引文。',
@@ -292,7 +301,7 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
   title: '荷蘭 · 低地諸省與八十年戰爭',
   tag: '八十年戰爭 · 烏特勒支同盟 · 明斯特和約',
   footer: '色塊為八十年戰爭期間聯省共和國、西班牙王室與南方諸省勢力分布之示意，非現代國界。自起義烽火至明斯特和約，北方七省歷經八十載戰火終成獨立共和國。',
-  yearMin: 1568,
+  yearMin: 1566,
   yearMax: 1648,
   initialYear: 1579,
   mapBase: EUROPE_COUNTRY_BASEMAPS.netherlands,
@@ -304,11 +313,12 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
   ],
   factions: [
     { id: F.republic, name: '尼德蘭聯省共和國（北方諸省）', color: '#9a3412', activeFrom: 1568, activeTo: 1648, source: '《烏特勒支同盟條約》《明斯特和約》；通說整理，非逐字引文。' },
-    { id: F.spain, name: '西班牙哈布斯堡王室', color: '#8b2635', activeFrom: 1568, activeTo: 1648, source: '《八十年戰爭史》《明斯特和約》；通說整理，非逐字引文。' },
+    { id: F.spain, name: '西班牙哈布斯堡王室', color: '#8b2635', activeFrom: 1566, activeTo: 1648, source: '《八十年戰爭史》《明斯特和約》；通說整理，非逐字引文。' },
     { id: F.catholic, name: '南方天主教諸省與阿臘斯同盟', color: '#1f4e79', activeFrom: 1568, activeTo: 1648, source: '《阿臘斯同盟條約》《根特和約》；通說整理，非逐字引文。' },
   ],
-  keyYears: [1568, 1579, 1648],
+  keyYears: [1566, 1568, 1579, 1648],
   territoryByYear: {
+    [1566]: { nl_holland: F.spain, nl_north: F.spain, nl_east: F.spain, nl_south: F.spain },
     [1568]: { nl_holland: F.spain, nl_north: F.republic, nl_east: F.spain, nl_south: F.spain },
     [1579]: { nl_holland: F.republic, nl_north: F.republic, nl_east: F.republic, nl_south: F.catholic },
     [1648]: { nl_holland: F.republic, nl_north: F.republic, nl_east: F.republic, nl_south: F.republic },
@@ -323,6 +333,17 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
   routes: ROUTES,
 
   events: [
+    {
+      id: 'nl-1566',
+      year: 1566,
+      title: '聖像破壞運動與低地宗教衝突',
+      desc: '低地多地出現大規模聖像破壞運動，宗教衝突與地方不滿加劇，成為起義前的重要社會背景。',
+      factions: [F.republic, F.spain],
+      location: '安特衛普、荷蘭與法蘭德斯',
+      type: 'politics',
+      source: '《八十年戰爭史》；通說整理，非逐字引文。',
+      critical: false,
+    },
     {
       id: 'nl-1568',
       year: 1568,
@@ -630,6 +651,7 @@ export const NL_REVOLT_PACK: JapanDeepDivePack = {
     ],
   },
   shadeNotes: {
+    [1566]: '聖像破壞運動發生時，低地諸省仍屬西班牙哈布斯堡王室統治；四區均作西班牙王室之色，示意一五六八年起義前之態勢。所本為《八十年戰爭史》；通說整理，非逐字引文。',
     [1568]: '北部弗里斯蘭與格羅寧根近郊作聯省起義軍之色，荷蘭、東部與南部作西班牙王室之色，示意一五六八年海利格萊起義初燃而阿爾瓦公爵仍控制多數城鎮之態勢。所本為《八十年戰爭史》；通說整理，非逐字引文。',
     [1579]: '荷蘭、北部與東部作尼德蘭聯省共和國之色，南部布拉邦與林堡作南方天主教陣營之色，示意《烏特勒支同盟》與《阿臘斯同盟》確立南北分流之大勢。所本為《烏特勒支同盟條約》《阿臘斯同盟條約》；通說整理，非逐字引文。',
     [1648]: '四區均作尼德蘭聯省共和國之色，示意《明斯特和約》確認北方七省與南方斯海爾托亨博斯、布雷達、馬斯垂克等聯省直轄地全境納入共和國主權版圖。所本為《明斯特和約》；通說整理，非逐字引文。',

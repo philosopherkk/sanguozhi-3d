@@ -526,7 +526,7 @@ export const ROMANIA_ERA_SLOTS: EraSlotMeta<RomaniaEraSlot>[] = [
 
 /** 荷蘭四期：年界與 src/countries/netherlands/*Pack.ts 的 yearMin／yearMax 一致。 */
 export const NETHERLANDS_ERA_SLOTS: EraSlotMeta<NetherlandsEraSlot>[] = [
-  { id: 'nlrevolt', label: '低地諸省與八十年戰爭', range: '1568–1648' },
+  { id: 'nlrevolt', label: '低地諸省與八十年戰爭', range: '1566–1648' },
   { id: 'nlgolden', label: '荷蘭黃金時代與海上貿易', range: '1602–1795' },
   { id: 'nlkingdom', label: '荷蘭王國與殖民帝國', range: '1815–1945' },
   { id: 'nlmodern', label: '二戰重建與歐洲整合', range: '1945–2005' },
