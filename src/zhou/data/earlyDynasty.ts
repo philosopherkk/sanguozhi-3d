@@ -694,8 +694,9 @@ export const EARLY_DYNASTY_EVENTS: ZhouTimelineEvent[] = [
 
 洛邑的考古現狀也應說明：洛陽一帶的東周城址資料較多，西周洛邑的城垣與宮殿區至今沒有完整輪廓，只能靠器物與墓葬分佈推測。因此本圖的成周是一個小色塊加註記，而不是一座畫得出輪廓的城。這是把「文獻有都」與「考古見城」分開處理的必要做法。`,
     outcomeSource: '《尚書·召誥》《洛誥》；何尊銘文（《殷周金文集成》著錄）；譚其驤主編《中國歷史地圖集》第一冊',
-    classicQuote: '宅茲中國。',
-    classicSource: '何尊。銘文又說唯武王既克大邑商。金文釋文屬通說整理，非逐字引文。',
+    classicQuote: '太保朝至于洛，卜宅。厥既得卜，則經營。',
+    classicSource:
+      '《尚書·召誥》（zh.wikisource《尚書/召誥》：「惟太保先周公相宅。……太保朝至于洛，卜宅。厥既得卜，則經營。」）；《史記》卷四周本紀（zh.wikisource《史記 (維基文庫點校本)/卷004》：「成王在豐，使召公復營洛邑，如武王之意。」）。何尊「宅茲中國」見 outcomeSource，金文無 Wikisource 全文，本欄不復原銘文。標點從今本。',
     paraphrase: false,
     layers: {
       elementary:
