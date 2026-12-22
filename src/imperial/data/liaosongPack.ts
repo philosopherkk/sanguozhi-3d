@@ -10,6 +10,7 @@ import {
   LIAOSONG_960,
 } from './realmRanges'
 import { P as a } from './waypoints'
+import { LIAOSONG_CHENGYU_BRIDGE } from './chengyuBridgeLiaosong'
 
 export const LIAOSONG_PACK: ImperialPack = {
   id: 'liaosong',
@@ -976,6 +977,7 @@ export const LIAOSONG_PACK: ImperialPack = {
         { name: '世傑', role: '以淮兵殊死戰者（人名依引文欄）' },
       ],
     },
+    ...LIAOSONG_CHENGYU_BRIDGE,
   ],
   profiles: {
     宋: {
