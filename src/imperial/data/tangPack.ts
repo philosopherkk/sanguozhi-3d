@@ -8,6 +8,7 @@ import {
   TANG_880,
 } from './realmRanges'
 import { SUITANG_ROUTES } from './routesSuitang'
+import { XUE_CHENGYU_BRIDGE } from './chengyuBridgeXue'
 
 const TANG_ROUTES = SUITANG_ROUTES.filter((r) => r.year >= 618)
 
@@ -792,6 +793,7 @@ export const TANG_PACK: ImperialPack = {
         { name: '李存勖', role: '河東藩鎮，不奉後梁（人名依敘述欄）' },
       ],
     },
+    ...XUE_CHENGYU_BRIDGE,
   ],
   profiles: {
     唐: {

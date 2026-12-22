@@ -2,6 +2,7 @@ import type { ImperialPack } from '../types'
 import { line } from './line'
 import { JIN_280, JIN_291, JIN_311, JIN_316 } from './realmRanges'
 import { P as a } from './waypoints'
+import { JIN_CHENGYU_BRIDGE } from './chengyuBridgeJin'
 
 export const JIN_PACK: ImperialPack = {
   id: 'jin',
@@ -348,6 +349,7 @@ export const JIN_PACK: ImperialPack = {
       outcomeSource:
         '《晉書·孝愍帝紀》；《資治通鑑》卷八十九；通說整理，非逐字引文；人名愍帝依題名欄與敘述欄',
     },
+    ...JIN_CHENGYU_BRIDGE,
   ],
   profiles: {
     西晉: {
@@ -388,5 +390,5 @@ export const JIN_PACK: ImperialPack = {
       { faction: '西晉', name: '司馬熾', role: '懷帝', source: '《晉書·孝懷帝紀》；通說整理，非逐字引文' },
     ],
   },
-  emptyHint: '此年無登錄專條。試 280、291、304、311、316。',
+  emptyHint: '此年無登錄專條。試 280、291、303、304、311、313、316。',
 }
