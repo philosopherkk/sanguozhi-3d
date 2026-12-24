@@ -18,6 +18,10 @@ import {
   IMJIN_SITUATION,
   imjinDetailFor,
 } from './imjinWarEvents'
+import {
+  AZUCHI_CHENGYU_BRIDGE_EVENTS,
+  AZUCHI_CHENGYU_BRIDGE_READINGS,
+} from './chengyuBridgeAzuchi'
 
 const REGION_DOMAINS: Record<SengokuRegionId, string[]> = {
   奧羽: ['d0', 'd4', 'd5', 'd15', 'd18'],
@@ -134,6 +138,7 @@ const FACTIONS = [
 
 // 三層意譯（小學生／中學生／大學生）。軍記與追想記一律標明性質；無可逐字比對之本文者寫「通說整理」。
 const READINGS: Record<string, EraReading> = {
+  ...AZUCHI_CHENGYU_BRIDGE_READINGS,
   'az-1573': {
     quote: "通說整理：元龜四年七月，織田信長放逐將軍足利義昭，室町幕府名實俱亡。",
     source: '通說整理，非逐字引文（《信長公記》屬軍記追想，非官方記錄）',
@@ -463,6 +468,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     },
     // 朝鮮之役專條（1592–1598）：出處、disputed 理由與查證口徑見 imjinWarEvents.ts
     ...IMJIN_EVENTS,
+    ...AZUCHI_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {

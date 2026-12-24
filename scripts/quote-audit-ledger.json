@@ -2593,5 +2593,20 @@
     "stamp": "32c37c6e",
     "page": "幽霊屋敷",
     "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeAzuchi.ts#az-1600-uwasa": {
+    "stamp": "e704391b",
+    "page": "酒中日記",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1680-shichi": {
+    "stamp": "872e8e4f",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1899-gaden": {
+    "stamp": "380670df",
+    "page": "古琉球/三鳥問答",
+    "at": "2026-12-24"
   }
 }
