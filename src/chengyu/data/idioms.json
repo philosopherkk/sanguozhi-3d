@@ -222,13 +222,15 @@
     "reading": "huà shé tiān zú",
     "meaningZhHant": "比喻做多餘的事，反而弄巧成拙。",
     "eraLink": {
-      "kind": "year",
+      "kind": "event",
+      "id": "zq-m300-huashe",
       "year": -300
     },
     "source": {
       "class": "史籍",
       "cite": "《戰國策·齊策二》"
     },
+    "note": "《戰國策·齊策二》記陳軫以舍人畫蛇添足為喻，說昭陽罷兵。策文不繫絕對年。eraLink 接本專案事件『《戰國策·齊策二》記陳軫以畫蛇添足說昭陽罷兵』（zq-m300-huashe，前300），沿用舊年錨為時代座標：前300是概算，本條不謂此事發生於前300。",
     "locale": "zh"
   },
   {
@@ -288,13 +290,15 @@
     "reading": "máng rén mō xiàng",
     "meaningZhHant": "比喻對事物只知片面，便妄下結論。",
     "eraLink": {
-      "kind": "year",
+      "kind": "event",
+      "id": "qh-200-mangxiang",
       "year": 200
     },
     "source": {
       "class": "經典",
-      "cite": "《大般涅槃經·觀象品》"
+      "cite": "《大般涅槃經·師子吼菩薩品》"
     },
+    "note": "《大般涅槃經》師子吼菩薩品以王令盲人摸象為喻。舊檔 cite 作觀象品，今本可核之文在師子吼品，故改正。eraLink 接本專案事件『《大般涅槃經》師子吼品記王令盲人摸象』（qh-200-mangxiang，200），沿用舊年錨為時代座標：200是概算，不是譯經之年，本條不謂摸象之事發生於200。",
     "locale": "zh"
   },
   {

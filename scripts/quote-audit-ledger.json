@@ -2523,5 +2523,15 @@
     "stamp": "627e6d54",
     "page": "韓非子/內儲說上七術",
     "at": "2026-12-24"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qh-200-mangxiang": {
+    "stamp": "10e51cc2",
+    "page": "大般涅槃經_(三十六卷)/30",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-huashe": {
+    "stamp": "5b55a80d",
+    "page": "戰國策_(士禮居叢書本)/齊/二",
+    "at": "2026-12-24"
   }
 }
