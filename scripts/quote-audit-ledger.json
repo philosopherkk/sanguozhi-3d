@@ -2608,5 +2608,20 @@
     "stamp": "380670df",
     "page": "古琉球/三鳥問答",
     "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1687-neko": {
+    "stamp": "1ebc1291",
+    "page": "半七捕物帳 第七巻/夜叉神堂",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1703-chushingura": {
+    "stamp": "b2b97b18",
+    "page": "半七捕物帳 第二巻/勘平の死",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1786-ishibashi": {
+    "stamp": "797e108d",
+    "page": "萬石浪人",
+    "at": "2026-12-24"
   }
 }
