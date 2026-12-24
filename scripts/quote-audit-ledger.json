@@ -2533,5 +2533,20 @@
     "stamp": "5b55a80d",
     "page": "戰國策_(士禮居叢書本)/齊/二",
     "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-712-katashi": {
+    "stamp": "ac8a3780",
+    "page": "古事記/中卷",
+    "at": "2026-12-24"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qh-m200-qisi": {
+    "stamp": "5a176cbf",
+    "page": "史記 (維基文庫點校本)/卷105",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-jingwa": {
+    "stamp": "153df389",
+    "page": "莊子/秋水",
+    "at": "2026-12-24"
   }
 }

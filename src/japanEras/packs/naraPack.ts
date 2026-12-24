@@ -3,6 +3,7 @@ import type { JapanDeepDivePack } from '../deepDiveTypes'
 import { D, JP_DOMAINS, paintDomains } from '../jpDomains'
 import type { EraReading } from '../types'
 import { fact, noDetail, profile } from '../packHelpers'
+import { NARA_CHENGYU_BRIDGE_EVENTS, NARA_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeNara'
 
 const F = {
   court: '朝廷',
@@ -91,6 +92,7 @@ const routes: MarchRoute[] = [
  * 第卅六／第卅八；卷第一另見飛鳥槽 as-700 一條）。
  */
 const READINGS: Record<string, EraReading> = {
+  ...NARA_CHENGYU_BRIDGE_READINGS,
   'nr-710': {
     // 查證（2026-11-12）：引文已對 zh.wikisource 逐字核對
     // https://zh.wikisource.org/wiki/%E7%BA%8C%E6%97%A5%E6%9C%AC%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%BA%94
@@ -432,6 +434,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《續日本紀》；通說整理，非逐字引文',
     },
+    ...NARA_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {
