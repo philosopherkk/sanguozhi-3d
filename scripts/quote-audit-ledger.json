@@ -2548,5 +2548,20 @@
     "stamp": "153df389",
     "page": "莊子/秋水",
     "at": "2026-12-24"
+  },
+  "src/heian/data/chengyuBridge.ts#heian-803-jakuniku": {
+    "stamp": "926d17fa",
+    "page": "送浮屠文暢師序",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeAsuka.ts#as-700-ishin": {
+    "stamp": "3cd474bd",
+    "page": "六祖壇經/行由品",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-759-minawa": {
+    "stamp": "682ff1b3",
+    "page": "万葉集/第五巻",
+    "at": "2026-12-24"
   }
 }

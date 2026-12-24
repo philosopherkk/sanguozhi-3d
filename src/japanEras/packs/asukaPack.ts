@@ -3,6 +3,7 @@ import type { JapanDeepDivePack } from '../deepDiveTypes'
 import { D, JP_DOMAINS, paintDomains } from '../jpDomains'
 import type { EraReading } from '../types'
 import { fact, noDetail, profile } from '../packHelpers'
+import { ASUKA_CHENGYU_BRIDGE_EVENTS, ASUKA_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeAsuka'
 
 const F = {
   court: '大王家',
@@ -83,6 +84,7 @@ const routes: MarchRoute[] = [
  * 第廿八；《續日本紀》卷第一／卷第五）；未逐字取得者寫「通說整理，非逐字引文」。
  */
 const READINGS: Record<string, EraReading> = {
+  ...ASUKA_CHENGYU_BRIDGE_READINGS,
   'as-538': {
     quote: '西蕃諸國，一皆禮之。豐秋日本，豈獨背也。',
     source:
@@ -480,6 +482,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
         '藤原京為首見有條坊制實跡的都城，「首個」之說通說如此，考古上坊條之完備程度仍有討論。',
       critical: true,
     },
+    ...ASUKA_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {
