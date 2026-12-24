@@ -30,7 +30,7 @@
   "audit:quotes": {
     "exit": 0,
     "errors": 0,
-    "warns": 40
+    "warns": 39
   },
   "audit:credits": {
     "exit": 0
@@ -114,7 +114,7 @@
     "exit": 0,
     "missingCentury": 0,
     "shortage": 0,
-    "noEventLink": 30
+    "noEventLink": 27
   },
   "audit:war-shape": {
     "exit": 0,
