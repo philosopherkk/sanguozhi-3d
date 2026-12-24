@@ -2,7 +2,7 @@
   "audit:data": {
     "exit": 0,
     "fail": 0,
-    "warn": 9
+    "warn": 1
   },
   "audit:data:teeth": {
     "exit": 0,
@@ -48,7 +48,7 @@
   "audit:chengyu": {
     "exit": 0,
     "fail": 0,
-    "warn": 1
+    "warn": 0
   },
   "audit:map": {
     "exit": 0,
@@ -114,7 +114,7 @@
     "exit": 0,
     "missingCentury": 0,
     "shortage": 0,
-    "noEventLink": 4
+    "noEventLink": 0
   },
   "audit:war-shape": {
     "exit": 0,
