@@ -2463,5 +2463,50 @@
     "stamp": "7da61fd3",
     "page": "舊唐書 (維基文庫點校本)/卷83",
     "at": "2026-12-21"
+  },
+  "src/data/timelineDetails.ts#207-longzhong": {
+    "stamp": "f58954c2",
+    "page": "三國志 (維基文庫點校本)/卷35",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-963-beijiu": {
+    "stamp": "c764ae08",
+    "page": "宋史 (維基文庫點校本)/卷250",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-1140-huanglong": {
+    "stamp": "926968f7",
+    "page": "宋史 (維基文庫點校本)/卷365",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-1010-huadi": {
+    "stamp": "28d68992",
+    "page": "宋史 (維基文庫點校本)/卷319",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-436-daojishi": {
+    "stamp": "99d9c958",
+    "page": "宋書 (維基文庫點校本)/卷43",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-337-dongchuang": {
+    "stamp": "133f1213",
+    "page": "晉書 (維基文庫點校本)/卷080",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-498-zouji": {
+    "stamp": "2a61d19f",
+    "page": "南齊書 (維基文庫點校本)/卷26",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeTang.ts#tang-643-sanjing": {
+    "stamp": "72aa42d8",
+    "page": "資治通鑑 (維基文庫點校本)/卷196",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeTang.ts#tang-742-koumi": {
+    "stamp": "3d69c35a",
+    "page": "資治通鑑 (維基文庫點校本)/卷215",
+    "at": "2026-12-24"
   }
 }
