@@ -6,6 +6,7 @@ import type { JapanDeepDivePack } from '../deepDiveTypes'
 import type { EraDetail, EraReading } from '../types'
 import { JP_DOMAINS, paintDomains } from '../jpDomains'
 import { fact, profile } from '../packHelpers'
+import { EDO_CHENGYU_BRIDGE_EVENTS, EDO_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeEdo'
 
 const F = {
   bakufu: '幕府直轄',
@@ -365,6 +366,7 @@ const DETAILS: Record<string, EraDetail> = {
   },
 }
 const READINGS: Record<string, EraReading> = {
+  ...EDO_CHENGYU_BRIDGE_READINGS,
   'edo-1739-eshi': {
     quote: '元文年間：場所經營與處刑',
     source:
@@ -1024,6 +1026,7 @@ export const EDO_PACK: JapanDeepDivePack = {
       critical: true,
       note: '關鍵事變：本年「奧羽」入勢力範圍表，薩長行軍線（鳥羽·伏見、東海道東征、江戶開城、北越·長岡、會津）首次出現。惟幕府一列與其直轄色塊至本年圖上仍存，本卡不寫「幕府色塊消失」；色塊仍沿用1867年之舊。翌年箱館事終、置開拓使改稱北海道，見「明治日本」。',
     },
+    ...EDO_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {

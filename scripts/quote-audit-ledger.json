@@ -2563,5 +2563,20 @@
     "stamp": "682ff1b3",
     "page": "万葉集/第五巻",
     "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-720-chikuba": {
+    "stamp": "d1fbaf4d",
+    "page": "晉書 (維基文庫點校本)/卷077",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1845-ichigo": {
+    "stamp": "c709baca",
+    "page": "国体の本義",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1905-junin": {
+    "stamp": "988155f7",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
   }
 }
