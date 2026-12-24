@@ -698,7 +698,8 @@ export const VE_COLONIAL_PACK: JapanDeepDivePack = {
       location: '加拉加斯',
       type: 'politics',
       source: '《委內瑞拉制度史》；通說整理，非逐字引文。',
-      note: '本年為本包時代終點。四月十九日自治革命詳見獨立戰爭包 ve-1810，本卡只標殖民時代收束，不重述該日經過。',
+      critical: true,
+      note: '本年為本包時代終點。本包 F.crown、F.creole、F.indigenous 之 activeTo 皆係 1810，三派系紀年至是而終，政權興亡之變成立，故標 critical。四月十九日自治革命詳見獨立戰爭包 ve-1810，本卡只標殖民時代收束，不重述該日經過。',
     },
 
   ],
