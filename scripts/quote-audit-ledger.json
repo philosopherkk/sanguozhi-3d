@@ -2578,5 +2578,20 @@
     "stamp": "988155f7",
     "page": "吾輩は猫である",
     "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1800-hana": {
+    "stamp": "74a492f7",
+    "page": "浮雲 (二葉亭四迷)",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1638-hotoke": {
+    "stamp": "c5236202",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1932-isseki": {
+    "stamp": "32c37c6e",
+    "page": "幽霊屋敷",
+    "at": "2026-12-24"
   }
 }
