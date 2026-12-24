@@ -2,7 +2,7 @@
   "audit:data": {
     "exit": 0,
     "fail": 0,
-    "warn": 19
+    "warn": 9
   },
   "audit:data:teeth": {
     "exit": 0,
@@ -30,7 +30,7 @@
   "audit:quotes": {
     "exit": 0,
     "errors": 0,
-    "warns": 44
+    "warns": 40
   },
   "audit:credits": {
     "exit": 0
