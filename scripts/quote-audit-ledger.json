@@ -2508,5 +2508,20 @@
     "stamp": "3d69c35a",
     "page": "資治通鑑 (維基文庫點校本)/卷215",
     "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m400-kezhou": {
+    "stamp": "69493c23",
+    "page": "呂氏春秋/卷十五",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m400-yaner": {
+    "stamp": "cf296c74",
+    "page": "呂氏春秋/卷二十四",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-lanyu": {
+    "stamp": "627e6d54",
+    "page": "韓非子/內儲說上七術",
+    "at": "2026-12-24"
   }
 }
