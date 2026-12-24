@@ -432,7 +432,7 @@ export const TIMELINE_DETAILS: Record<string, TimelineDetail> = {
     classicSource: '《三國志·蜀書·先主傳》',
     // 查證（2026-11-12）：引文逐字見 https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B732 蜀書二先主傳
     zhwikiUrl: 'https://zh.wikipedia.org/wiki/夏侯渊',
-    source: '《三國志·蜀書·先主傳》《黃忠傳》；《魏書·夏侯淵傳》《張郃傳》',
+    source: '《三國志·蜀書·先主傳》《三國志·蜀書·黃忠傳》；《三國志·魏書·夏侯淵傳》《三國志·魏書·張郃傳》',
     modernParaphrase:
       '建安二十四年正月，劉備奪定軍山，黃忠推鋒破斬夏侯淵，漢中前線主帥遂決。',
   },
@@ -454,7 +454,7 @@ export const TIMELINE_DETAILS: Record<string, TimelineDetail> = {
       '操與備相守積月，魏軍士多亡。夏，五月，操悉引出漢中諸軍還長安，劉備遂有漢中。',
     classicSource: '《資治通鑑》卷六十八漢紀六十建安二十四年；《三國志·魏書·武帝紀》但書三月出斜谷事，不書五月之退',
     zhwikiUrl: 'https://zh.wikipedia.org/wiki/漢中之戰',
-    source: '《資治通鑑》卷六十八；《三國志·魏書·武帝紀》《張既傳》',
+    source: '《資治通鑑》卷六十八；《三國志·魏書·武帝紀》《三國志·魏書·張既傳》',
     modernParaphrase:
       '建安二十四年夏五月，曹操相守既久、士卒多亡，悉引漢中諸軍還長安；劉備遂有漢中。',
     disputed: true,
@@ -478,7 +478,7 @@ export const TIMELINE_DETAILS: Record<string, TimelineDetail> = {
     classicQuote: '秋，七月，劉備自稱漢中王，設壇場於沔陽，陳兵列眾。',
     classicSource: '《資治通鑑》卷六十八；參《三國志·蜀書·先主傳》（彼書作「群下上先主為漢中王」）',
     zhwikiUrl: 'https://zh.wikipedia.org/wiki/劉備',
-    source: '《資治通鑑》卷六十八；《三國志·蜀書·先主傳》《魏延傳》《法正傳》',
+    source: '《資治通鑑》卷六十八；《三國志·蜀書·先主傳》《三國志·蜀書·魏延傳》《三國志·蜀書·法正傳》',
     modernParaphrase:
       '建安二十四年秋七月，劉備稱漢中王，沔陽置壇，建制拜封自此出於王府。',
     note: '《通鑑》「自稱」與《先主傳》「群下上」之異屬史筆立場，兩存之。',

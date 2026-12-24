@@ -274,6 +274,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本古代史通說',
       disputed: true,
+      note: '大型古墳東擴是否等於軍事征服，學界有爭議；本槽只記文化影響可見，不把示意邊界寫成一次征服。',
     },
     {
       id: 'kf-400',
@@ -286,6 +287,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本古代史通說',
       disputed: true,
+      note: '鐵器與渡來文化經九州、瀨戶內進入畿內，屬交流示意；地圖西線只表示方向，不是一次行軍。',
     },
     {
       id: 'kf-500',
@@ -323,6 +325,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       summary: '個人名多依《日本書紀》後期追述，不宜當實名年表。色塊代表畿內王權集團。',
       source: '日本古代史通說',
       disputed: true,
+      note: '個人名多依《日本書紀》後期追述，不宜當實名年表；本條是畿內王權集團總稱，不是某一位可考的大王。',
     },
   ],
   situation: {
