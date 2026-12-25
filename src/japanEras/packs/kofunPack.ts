@@ -258,7 +258,8 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato],
       location: '大和',
       type: 'politics',
-      source: '日本古代史研究通說',
+      source:
+        '《三國志》卷三十〈烏丸鮮卑東夷傳〉倭人條（三世紀中原側記述，非日本自述）；日本古代史研究通說。起始年約數，考古分期與文獻紀年不同軌',
       disputed: true,
       critical: true,
       note: '起始年約數；考古分期與文獻紀年不一致。本槽政權欄四系（ヤマト、九州勢力、出雲系、關東古墳群）與時代界並始於此年，故標 critical。',
@@ -272,9 +273,10 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato, F.kanto],
       location: '東海／關東',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《日本書紀》卷第七景行紀（720年成書之追述，東征不得當史實）；日本古代史通說。大型古墳東擴是否等於軍事征服，學界有爭議',
       disputed: true,
-      note: '畿內類型古墳影響可見於東海至關東。是否等於軍事征服，學界有爭議。起始年約數。',
+      note: '大型古墳東擴是否等於軍事征服，學界有爭議；本槽只記文化影響可見，不把示意邊界寫成一次征服。',
     },
     {
       id: 'kf-400',
@@ -285,9 +287,10 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato, F.kyushu],
       location: '瀨戶內',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《宋書》卷九十七〈夷貊下〉倭國傳（五世紀南朝側往來，非鐵器西線的同時行軍日誌）；日本古代史通說。地圖西線只表示交流方向',
       disputed: true,
-      note: '鐵器、渡來文化經九州、瀨戶內進入畿內。地圖西線只表示交流方向，不是一次行軍。',
+      note: '鐵器與渡來文化經九州、瀨戶內進入畿內，屬交流示意；地圖西線只表示方向，不是一次行軍。',
     },
     {
       id: 'kf-500',
@@ -298,7 +301,10 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato],
       location: '大和',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《日本書紀》卷第十七 繼體天皇廿二年條（720年成書之追述，磐井之亂屬六世紀前期；本圖五百年僅係王權集中過程的示意，非該事的實年）；日本古代史通說',
+      disputed: true,
+      note: '五百年只標王權趨向集中的段落，不是磐井之亂的實年。書紀為720年追述，詔詞與辭令不作當時文書；亂後屯倉見同卷廿二年條。',
     },
     {
       id: 'kf-527-iwai',
@@ -323,9 +329,10 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       birth: 250,
       death: 537,
       summary: '個人名多依《日本書紀》後期追述，不宜當實名年表。色塊代表畿內王權集團。',
-      source: '日本古代史通說',
+      source:
+        '《日本書紀》各卷（720年成書之追述，非實名年表）；《三國志》卷三十〈烏丸鮮卑東夷傳〉倭人條（三世紀外部記述）；日本古代史通說',
       disputed: true,
-      note: '個人名多依《日本書紀》後期追述，不宜當實名年表。色塊代表畿內王權集團。',
+      note: '個人名多依《日本書紀》後期追述，不宜當實名年表；本條是畿內王權集團總稱，不是某一位可考的大王。',
     },
   ],
   situation: {
@@ -341,28 +348,42 @@ export const KOFUN_PACK: JapanDeepDivePack = {
         true,
       ),
       grain: fact('稻作與屯倉傳統見於後來文獻，斛數不載。', '《日本書紀》系追述'),
-      politics: fact('大型古墳與王權儀禮是政治中心的指標。', '日本古代史通說'),
+      politics: fact(
+        '大型古墳與王權儀禮是政治中心的指標。',
+        '《三國志》卷三十〈烏丸鮮卑東夷傳〉倭人條；《日本書紀》各卷（追述，非當時文書）；日本古代史通說',
+      ),
       economy: fact('鐵、玉、渡來技術經交流進入畿內。無全國財政。', '日本古代史通說'),
     }),
     [F.kyushu]: profile({
       population: fact('北部九州人口不詳。', '日本古代史通說'),
       military: fact('與半島往來頻繁，軍制不載。', '日本古代史通說', true),
       grain: fact('本地稻作。無斛數。', '日本古代史通說'),
-      politics: fact('相對獨立的政治中心，後來納入ヤマト秩序。', '日本古代史通說'),
+      politics: fact(
+        '相對獨立的政治中心，後來納入ヤマト秩序。',
+        '《宋書》卷九十七〈夷貊下〉倭國傳；《日本書紀》卷第十七繼體天皇條（磐井之亂，追述）；日本古代史通說',
+      ),
       economy: fact('半島貿易與鐵資源重要。', '日本古代史通說'),
     }),
     [F.izumo]: profile({
       population: fact('山陰人口不詳。', '日本古代史通說'),
       military: fact('史無兵數。', '日本古代史通說'),
       grain: fact('本地農業。無斛數。', '日本古代史通說'),
-      politics: fact('出雲系神話與古墳反映後來的政治記憶，不是當年國界。', '日本古代史通說', true),
+      politics: fact(
+        '出雲系神話與古墳反映後來的政治記憶，不是當年國界。',
+        '《古事記》上卷；《出雲國風土記》（八世紀地域記憶，非古墳國界）；日本古代史通說',
+        true,
+      ),
       economy: fact('山陰與日本海交流。', '日本古代史通說'),
     }),
     [F.kanto]: profile({
       population: fact('關東古墳群地區人口不詳。', '日本古代史通說'),
       military: fact('無兵籍。', '日本古代史通說'),
       grain: fact('關東平原農業。無斛數。', '日本古代史通說'),
-      politics: fact('大型古墳與畿內的關係有從屬／並立兩說。', '日本古代史通說', true),
+      politics: fact(
+        '大型古墳與畿內的關係有從屬／並立兩說。',
+        '《日本書紀》卷第七景行天皇條（東征屬傳說，非實錄）；日本古代史通說',
+        true,
+      ),
       economy: fact('在地生產為主。', '日本古代史通說'),
     }),
   },
@@ -372,7 +393,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
         faction: F.yamato,
         name: '畿內王權',
         role: '古墳儀禮中心',
-        source: '日本古代史通說',
+        source: '《三國志》卷三十〈烏丸鮮卑東夷傳〉倭人條（三世紀中原側記述）；日本古代史通說',
       },
     ],
     350: [
@@ -380,7 +401,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
         faction: F.yamato,
         name: 'ヤマト大王',
         role: '東擴期（名號追述）',
-        source: '日本古代史通說',
+        source: '《日本書紀》卷第七景行天皇條（720年成書之追述）；日本古代史通說',
       },
     ],
     500: [
@@ -388,7 +409,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
         faction: F.yamato,
         name: 'ヤマト大王',
         role: '集權加強期',
-        source: '日本古代史通說',
+        source: '《宋書》卷九十七〈夷貊下〉倭國傳；《日本書紀》卷第十七繼體天皇條；日本古代史通說',
       },
     ],
   },

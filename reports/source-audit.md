@@ -5705,3 +5705,40 @@ QUEUE_EMPTY：佇列工具印「待辦 0 條」且「出處具名但無原文」
   - `src/countries/korea/koancientPack.ts#ko-598` 開皇十八年隋伐高句麗：引文兩段（「漢王諒軍出臨渝關，值水潦，饋運不繼，軍中乏食，復遇疾疫」及「秋，九月，己丑，師還，死者什八九。高麗王元亦惶懼遣使謝罪，上表稱『遼東糞土臣元』，上於是罷兵，待之如初」）以 `qsrc.py '資治通鑑/卷178'` 逐段核對，各匹配 1 處、逐字相符（含「饋運不繼」與點校本「周羅□」缺字在省略號內），數據欄無需改動，直接 `--mark` 入帳（page＝資治通鑑/卷178）。
 - 閘門：commit 前 `node scripts/agent-selfcheck.mjs origin/main`（命中 0、新漢字 0）＋`npm run audit:chars`（硬傷 0）＋`npm run audit:quotes`（錯誤 0）；本輪 1 個數據 commit（73700e72）再加呢節報告 commit。收工 `npx tsc -b` exit 0；`agent-probe-if-ui.sh` 印 mp=SKIP(no-ui-diff)。全程冇 push。
 - 收工狀態：`agent-queue.mjs accuracy --todo=2` 待辦 0 條；`audit:quotes -- --todo` 待辦 0 條；已查證 382→383、未查證 0。兩池俱空，提前收工。最後指令 `end accuracy` 放鎖。
+
+## 第250輪（2026-12-20）｜Hard-Queue Sweeper B——十二條具名出處補逐字引文
+
+- 官方 `--todo` 仍為 0；「出處具名但無原文」池因先前通說標記而不再列出。本輪從仍具 `classicQuote` 欄、出處點名正史的事件卡補原文。
+- 做了 12 條，皆先 `qsrc.py` 匹配 1 處再 `--mark`：
+  - `nanbeiPack.ts#nb-304` 《資治通鑑》卷085「劉淵遷都左國城……改元曰元熙」
+  - `nanbeiPack.ts#nb-311` 《資治通鑑》卷087「丁酉，王彌、呼延晏克宣陽門……幽於端門」
+  - `nanbeiPack.ts#nb-316` 《資治通鑑》卷089「今窮厄如此，外無救援，當忍恥出降」
+  - `nanbeiPack.ts#nb-317` 《資治通鑑》卷090「辛卯，即晉王位，大赦，改元」
+  - `nanbeiPack.ts#taixue-399` 《魏書》卷2「初令五經羣書各置博士，增國子太學生員三千人」
+  - `nanbeiPack.ts#sixue-438` 《宋書》卷93「開館於鷄籠山……凡四學並建」
+  - `nanbeiPack.ts#nb-478` 《宋書》卷97「弟武立，自稱使持節、都督……七國諸軍事」
+  - `nanbeiPack.ts#wujing-505` 《梁書》卷48「四年初，開五館，以瑒兼《五經》博士」
+  - `suiPack.ts#sui-607` 《隋書》卷81「日出處天子致書日没處天子無恙」（用字從點校本）
+  - `suiPack.ts#sui-617` 《資治通鑑》卷184「軍頭雷永吉先登，遂克長安」
+  - `liaosongPack.ts#ls-979` 《宋史》卷4「繼元降，北漢平，凡得州十、縣四十、戶三萬五千二百二十」
+  - `tangPack.ts#tang-756` 《資治通鑑》卷218「乾祐進攻潼關，克之」及「肅宗即位於靈武城南樓……改元」
+- 閘門：`audit:quotes` 錯誤 0、已查證 383→395、未查證 0；`audit:chars` 硬傷 0。
+- 剩餘：具 `classicQuote` 欄而仍無原文的事件卡仍多，下輪可續補同檔南北朝／隋唐／元明清卡。
+
+## 第251輪（2026-12-21）｜Hard-Queue Sweeper B——重放十二條並續補九條逐字引文
+
+- 開工 `git rebase origin/main` 衝突：前輪頭像檔與主線 `edda4dba` 已入庫的同名圖檔 add/add 衝突。已 `git rebase --abort`，改自 `origin/main` 重放前輪十二條引文，頭像不重做。
+- 頭像計畫 2026-12-20 無未完成行；`audit:portraits` fail 0、linked 371/371。
+- 官方 `--todo` 仍為 0。本輪續補 9 條，皆先 `qsrc.py` 匹配 1 處再 `--mark`：
+  - `nanbeiPack.ts#feishui-383` 《資治通鑑》卷105「秦兵逼肥水而陳，晉兵不得渡。」
+  - `nanbeiPack.ts#nb-386-beiwei` 《資治通鑑》卷106「春，正月，戊申，拓跋珪大會於牛川，即代王位，改元登國。」
+  - `jinPack.ts#jin-266-fengjian` 《資治通鑑》卷079「封皇叔祖父孚爲安平王……皆爲王。」
+  - `minguoPack.ts#mg-1912` 《清帝遜位詔書》「今全國人民心理多傾向共和……定為共和立憲國體。」
+  - `minguoPack.ts#mg-1943` 《開羅宣言》「……東北四省、臺灣、澎湖群島等，歸還中華民國。」
+  - `yuanMingQingPack.ts#ymq-1898-wuxu` 《清史稿》卷24「乙巳，詔定國是……」
+  - `yuanMingQingPack.ts#ymq-1905-feikeju` 《停罷科舉詔》「著即自丙午科為始……」
+  - `yuanMingQingPack.ts#ymq-1911` 《清史稿》卷25「乙卯，武昌新軍變附於革命黨……」
+  - `yuanMingQingPack.ts#ymq-1895-maguan` 《清史稿》卷24「李鴻章與日本全權伊籐博文……償軍費二萬萬」
+- 查不到可入庫逐字者，維持通說：`prc-1972`、`prc-1978` 維基文庫正文為簡體，`audit:quotes`／`audit:chars` 不收；`ymq-1901-xinchou` 第八款用字「碍」，硬傷閘不收；`mg-1945-talks`、`prc-1949`、`南京條約` 正文在 Page 掃描空間，抽不出逐字。
+- 閘門：`audit:quotes` 錯誤 0、已查證 395→403、未查證 0；`audit:chars` 硬傷 0；`audit:portraits` 371/371。
+- 剩餘：citations 封鎖 36、map 封鎖 8、enrichment 未做 36（封鎖 11）、march 未做 50。

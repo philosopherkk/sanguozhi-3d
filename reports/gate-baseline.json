@@ -2,7 +2,7 @@
   "audit:data": {
     "exit": 0,
     "fail": 0,
-    "warn": 20
+    "warn": 1
   },
   "audit:data:teeth": {
     "exit": 0,
@@ -15,8 +15,8 @@
   "audit:portraits": {
     "exit": 0,
     "fail": 0,
-    "linked": 352,
-    "files": 352
+    "linked": 371,
+    "files": 371
   },
   "audit:portraits:teeth": {
     "exit": 0,
@@ -25,12 +25,12 @@
   "audit:ranges": {
     "exit": 0,
     "fail": 0,
-    "warn": 236
+    "warn": 168
   },
   "audit:quotes": {
     "exit": 0,
     "errors": 0,
-    "warns": 44
+    "warns": 36
   },
   "audit:credits": {
     "exit": 0
@@ -48,7 +48,7 @@
   "audit:chengyu": {
     "exit": 0,
     "fail": 0,
-    "warn": 1
+    "warn": 0
   },
   "audit:map": {
     "exit": 0,
@@ -114,11 +114,11 @@
     "exit": 0,
     "missingCentury": 0,
     "shortage": 0,
-    "noEventLink": 51
+    "noEventLink": 0
   },
   "audit:war-shape": {
     "exit": 0,
-    "schematic": 57,
+    "schematic": 10,
     "selfInt": 0
   },
   "audit:reading-layers": {
@@ -131,7 +131,7 @@
   },
   "audit:event-depth": {
     "exit": 0,
-    "gap": 42,
+    "gap": 0,
     "padding": 0,
     "jpGap": 0
   },

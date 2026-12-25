@@ -18,6 +18,10 @@ import {
   IMJIN_SITUATION,
   imjinDetailFor,
 } from './imjinWarEvents'
+import {
+  AZUCHI_CHENGYU_BRIDGE_EVENTS,
+  AZUCHI_CHENGYU_BRIDGE_READINGS,
+} from './chengyuBridgeAzuchi'
 
 const REGION_DOMAINS: Record<SengokuRegionId, string[]> = {
   奧羽: ['d0', 'd4', 'd5', 'd15', 'd18'],
@@ -134,6 +138,7 @@ const FACTIONS = [
 
 // 三層意譯（小學生／中學生／大學生）。軍記與追想記一律標明性質；無可逐字比對之本文者寫「通說整理」。
 const READINGS: Record<string, EraReading> = {
+  ...AZUCHI_CHENGYU_BRIDGE_READINGS,
   'az-1573': {
     quote: "通說整理：元龜四年七月，織田信長放逐將軍足利義昭，室町幕府名實俱亡。",
     source: '通說整理，非逐字引文（《信長公記》屬軍記追想，非官方記錄）',
@@ -352,7 +357,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       factions: ['織田'],
       location: '京都',
       type: 'politics',
-      source: '中文維基「足利義昭」；日本戰國通說',
+      source:
+        '《信長公記》卷六（元龜四年，真木島退座與降伏兩條；家臣太田牛一追想，非官方記錄）；日本戰國通說。室町終焉年有一五七三年追放、一五八八年辭任、一五九七年之死三說，本條不採單一說',
       disputed: true,
       note: '斷代口徑：1573年追放義昭、1588年辭任征夷大將軍、1597年義昭之死，三說皆可作「室町幕府終焉」，本條不採單一說。紀年口徑：是年改元天正，元龜四年即天正元年，故同一事有「元龜四年七月」與「天正元年七月」兩種寫法。將軍一職之名義存廢與其實質終結不同步，地圖此年只畫畿內控制權的轉移。',
     },
@@ -365,7 +371,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       factions: ['織田', '豐臣'],
       location: '京都／山崎',
       type: 'war',
-      source: '中文維基「本能寺之變」',
+      source:
+        '《信長公記》卷十五（天正十年「信長公本能寺にて御腹めされ候事」；家臣太田牛一追想，成書於事變後數十年，對話不作實錄）；日本戰國通說。自刃說與燒死說並存，遺體未獲',
       disputed: true,
       note: '動機無定論：野心說、怨望說、朝廷黑幕說、與幕府殘黨連動說各據不同材料，無一能單獨支撐，本條並列而不取一說。死狀（自刃或燒死）與遺體所在亦無確證。日期口徑：天正十年六月二日在曆算下作1582年6月21日，引用須先指明採哪一套。主要敘事《信長公記》係家臣太田牛一追想、成書於事變後數十年，對話與心理描寫不作實錄。',
     },
@@ -408,7 +415,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       factions: ['豐臣', '北條', '德川'],
       location: '小田原',
       type: 'war',
-      source: '中文維基「小田原征伐」',
+      source:
+        '《言經卿記》（山科言經日記，京都公家同時期見聞，非關東軍情實錄）；《北條五代記》（軍記文學，作者與成書年代有爭議，把滅亡寫成失德因果，不作實錄）；《甫庵太閤記》（軍記）；《小田原衆所領役帳》（北條領國役帳，非此役戰報）；日本戰國通說。兵力通說「二十萬」出自軍記，本條不取定數。東北奧州仕置與蝦夷地仍在支配圈外',
     },
     {
       id: 'az-1592',
@@ -445,7 +453,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       factions: ['德川', '豐臣'],
       location: '關原',
       type: 'war',
-      source: '中文維基「關原之戰」',
+      source:
+        '《慶長記》（實德寺慶保；成書於戰後，非戰場日誌）；《關原軍記大成》（十七世紀末軍記，對話與時刻不作實錄）；《德川實紀》（十九世紀幕府官修，立場為德川正統）；日本戰國通說。兵力、死傷與倒戈時刻各源差異極大，本條不寫「八萬對八萬」「半日決戰」之類通行數字',
       disputed: true,
       note: '兵力、死傷與倒戈時刻各源差異極大，本條不寫「八萬對八萬」「半日決戰」之類通行數字。戰鬥細節幾乎全出自《關原軍記大成》（十七世紀末軍記）與《德川實紀》（十九世紀幕府官修），二者皆後出且立場明確；同時代的一手材料（公家日記、傳教士書簡、各藩家系記錄）反而彼此不合。地圖此年只畫兩軍集結與觀望位置，不把西軍地區塗色。',
     },
@@ -463,6 +472,7 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
     },
     // 朝鮮之役專條（1592–1598）：出處、disputed 理由與查證口徑見 imjinWarEvents.ts
     ...IMJIN_EVENTS,
+    ...AZUCHI_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {

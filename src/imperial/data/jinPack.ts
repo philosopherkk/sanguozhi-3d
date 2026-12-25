@@ -2,6 +2,7 @@ import type { ImperialPack } from '../types'
 import { line } from './line'
 import { JIN_280, JIN_291, JIN_311, JIN_316 } from './realmRanges'
 import { P as a } from './waypoints'
+import { JIN_CHENGYU_BRIDGE } from './chengyuBridgeJin'
 
 export const JIN_PACK: ImperialPack = {
   id: 'jin',
@@ -89,6 +90,9 @@ export const JIN_PACK: ImperialPack = {
       desc: '泰始元年，司馬炎分封司馬氏諸王並使都督諸州軍事，曹魏宗室無權之制就此反轉。改變的是西晉的權力結構：政令出自洛陽朝廷，但雍、豫、荊、徐等地的兵權落入宗室手中，後來八王之亂的組織條件在本年成立。',
       factions: ['西晉', '司馬氏諸王'],
       source: '《晉書·武帝紀》；《晉書·地理志》；《通典·封建》；通說整理，非逐字引文',
+      classicQuote:
+        '封皇叔祖父孚爲安平王，叔父干爲平原王、亮爲扶風王、胄爲東莞王、駿爲汝陰王、肜爲梁王、倫爲琅邪王，弟攸爲齊王、鑒爲樂安王、機爲燕王，又封群從司徒望等十七人皆爲王。',
+      classicSource: '《資治通鑑》卷七十九晉紀一泰始元年（原文已逐字核對；用字從點校本，爲不作為）',
       causes: `制之實。題名欄記本卡為泰始分封：宗室執兵，其年為266年；敘述欄記泰始元年司馬炎分封司馬氏諸王並使都督諸州軍事，曹魏宗室無權之制就此反轉，改變的是西晉的權力結構。
 
 鑑戒之別。大學欄言司馬炎鑑於曹魏「王室孤立」的教訓，以宗室為藩屏，諸王受封食邑、又以封國戶數備軍，並出鎮鄴城、長安、襄陽、許昌等要地；此說是否出於事後合理化，結果欄列為爭點之一，說者謂之，不定為因果。
@@ -345,6 +349,7 @@ export const JIN_PACK: ImperialPack = {
       outcomeSource:
         '《晉書·孝愍帝紀》；《資治通鑑》卷八十九；通說整理，非逐字引文；人名愍帝依題名欄與敘述欄',
     },
+    ...JIN_CHENGYU_BRIDGE,
   ],
   profiles: {
     西晉: {
@@ -385,5 +390,5 @@ export const JIN_PACK: ImperialPack = {
       { faction: '西晉', name: '司馬熾', role: '懷帝', source: '《晉書·孝懷帝紀》；通說整理，非逐字引文' },
     ],
   },
-  emptyHint: '此年無登錄專條。試 280、291、304、311、316。',
+  emptyHint: '此年無登錄專條。試 280、291、303、304、311、313、316。',
 }

@@ -10,6 +10,7 @@ import {
   LIAOSONG_960,
 } from './realmRanges'
 import { P as a } from './waypoints'
+import { LIAOSONG_CHENGYU_BRIDGE } from './chengyuBridgeLiaosong'
 
 export const LIAOSONG_PACK: ImperialPack = {
   id: 'liaosong',
@@ -230,6 +231,8 @@ export const LIAOSONG_PACK: ImperialPack = {
       location: '太原',
       type: 'war',
       source: '《宋史·太宗紀》；通說整理，非逐字引文',
+      classicQuote: '甲申，繼元降，北漢平，凡得州十、縣四十、戶三萬五千二百二十。',
+      classicSource: '《宋史》卷四太宗紀太平興國四年（原文已逐字核對）',
       critical: true,
       note: '本條與 depth.ts 同 id 短條以 id 去重，以此正卡為準。北漢倚遼自保，滅於本年；高梁河之敗是同歲異事，燕雲色塊不能因此改歸宋。',
       causes: '一、結構性原因。北漢自劉崇建國（951）以來倚遼為援，據太原一州及雲、代、忻、汾等軍，戶才三萬餘，然城堅兵悍，為後漢殘餘在河東的據點；周世宗與宋初數度北攻，皆因遼援太原而師老無功，北漢以是小國而久存。二、統一的順序把外援割斷。荊湖（963）、後蜀（965）、南漢（971）、南唐（975）相繼平定，吳越與泉漳納土（978），南方既畢，北漢兩面失援，遼自保且不足，救太原之師屢為邊軍所卻。三、直接觸發。太宗即位後屢詔促劉繼元入朝，繼元稱疾不行；太平興國三年（978）吳越既附，東南無後顧之憂，太宗遂決計親征，四年正月自將北出。',
@@ -974,6 +977,7 @@ export const LIAOSONG_PACK: ImperialPack = {
         { name: '世傑', role: '以淮兵殊死戰者（人名依引文欄）' },
       ],
     },
+    ...LIAOSONG_CHENGYU_BRIDGE,
   ],
   profiles: {
     宋: {

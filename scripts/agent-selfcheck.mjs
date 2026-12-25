@@ -155,6 +155,30 @@ function maskNearKana(s) {
   if (!kana.length) return s
   return [...s].map((c, i) => (kana.some((k) => Math.abs(k - i) < 4) ? '\u0000' : c)).join('')
 }
+// 成語卡 lemma 照原典字形（「七転八起」裡的日本新字，不是繁體敘述寫錯）。
+// commit 訊息常直接寫 lemma、不加「」；不剝這層，--commits 會把已入庫的日文成語標題判成硬傷。
+// 只遮蔽 idioms.json 裡實際出現、且含 HARD 字的 lemma，避免把敘述裡的同一個字一起放行。
+function loadChengyuLemmasWithHardChars() {
+  try {
+    const rows = JSON.parse(readFileSync(join(ROOT, 'src/chengyu/data/idioms.json'), 'utf8'))
+    if (!Array.isArray(rows)) return []
+    return rows
+      .map((row) => (row && typeof row.lemma === 'string' ? row.lemma : ''))
+      .filter((lemma) => lemma && [...lemma].some((c) => SIMPLIFIED.has(c)))
+      .sort((a, b) => b.length - a.length)
+  } catch {
+    return []
+  }
+}
+const CHENGYU_HARD_LEMMAS = loadChengyuLemmasWithHardChars()
+function maskChengyuLemmas(s) {
+  let out = s
+  for (const lemma of CHENGYU_HARD_LEMMAS) {
+    if (!out.includes(lemma)) continue
+    out = out.split(lemma).join('\u0000'.repeat(lemma.length))
+  }
+  return out
+}
 // 已核准的史料原字形（reports/chars-allowlist.json）：只有「檔＋字＋錨喺同一行」才豁免。
 function loadAllowlist() {
   try {
@@ -208,7 +232,9 @@ if (commitsOnly) {
     // （例：fix(chars): 派系敘述「噶廈」正體化），日文史料題名則走《》與假名鄰字遮蔽。
     // 對齊 HARD 之後多查 700 支字（一批只在日文出現的字形也在表內），
     // 不剝這層就會把自己的修正 commit 報成錯字。
-    const msgText = maskNearKana(stripQuoted(line))
+    // lemma 要先剝：maskNearKana 會把「噂をすれば影、七転八起」裡的「七」遮掉，
+    // 之後就對不上整條 lemma，剩下的日本新字仍會被判硬傷。
+    const msgText = maskNearKana(maskChengyuLemmas(stripQuoted(line)))
     for (const c of msgText) {
       if (SIMPLIFIED.has(c)) commitHits.push([`commit #${n}`, `簡體字／日本新字「${c}」`, line.split('\n')[0]])
     }

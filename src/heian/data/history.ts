@@ -1,4 +1,9 @@
 import type { EraDetail, EraEvent, EraPerson, EraReading } from '../../japanEras/types'
+import {
+  HEIAN_CHENGYU_BRIDGE_DETAILS,
+  HEIAN_CHENGYU_BRIDGE_EVENTS,
+  HEIAN_CHENGYU_BRIDGE_READINGS,
+} from './chengyuBridge'
 
 /**
  * 人物連結欄位之紀律（沿用 task_0008／PR #95 於 `src/sengoku/data/timelineDetails.ts` 之慣例）：
@@ -552,6 +557,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
       source: '《山槐記》承安4年條；《平家納経》關連記錄；通說整理，非逐字引文',
       note: '宋錢的流入在此時期推高國內的貨幣經濟；「平氏的貿易」是一門一族的經營，不是國家的對外貿易。',
     },
+  ...HEIAN_CHENGYU_BRIDGE_EVENTS,
 ]
 
 /*
@@ -560,6 +566,7 @@ export const HEIAN_EVENTS: EraEvent[] = [
  * 經過依時間順序並標出轉折，結果分短期、長期、分期爭議與史料批判四層。
  */
 export const HEIAN_DETAILS: Record<string, HeianDetail> = {
+  ...HEIAN_CHENGYU_BRIDGE_DETAILS,
   'heian-1016-sessho': {
     causes: '結構性原因是道長一系的外戚資源已累積到必須換取制度名分的程度：一條朝道長以「內覽」行政，位止於一上（首席公卿），攝關之名不在其身，其權全出自後宮與除目的人事網——名與實的落差，是非定時炸彈。三條天皇為冷泉天皇皇子、母為兼家之女超子，與道長一系的血緣本疏；其入宮之女妍子雖出道長，三條所欲立之東宮卻是後宮娍子所生之子敦明親王，外戚對皇嗣的支配由此出現裂口。直接觸發是長和三、四年（1014、1015）三條天皇目疾日篤（通說謂服仙丹之後失明），同年與翌年內裏相次燒失，政務停滯；道長兩度促其讓位，三條以立敦明為東宮為條件，長和五年（1016）讓位於道長的外孫敦成親王（一條天皇與彰子之子）。',
     course: '第一階段是換帝：長和五年正月廿九日三條讓位、敦成踐祚，二月七日即位，年八歲；三條退為上皇，翌年四月出家、五月崩，年四十二。第二階段是名分的取得：幼帝在位，道長以外祖父之身受攝政之宣下——他一生追求而未得的攝關之名，至此方到手。第三階段是名與實的拆分：寬仁元年（1017）道長讓攝政於嫡子賴通，自任太政大臣；寬仁三年出家而仍以「後見」決大政。同年八月，前約之東宮敦明親王辭位，冷泉、圓融兩系迭立之局終結，皇位長期歸入道長外孫一系。第四階段是儀禮的加冕：諸女相次入宮立后，通說稱「一家立三后」驚動朝廷，立后之宴上有望月之詠——本檔對該歌「視天下為己有」的詮釋標 disputed，歌之本見於同時代日記，非後世偽作。全程以即位、讓位、立后、宣下四種常規儀式完成，無一兵一獄。',
@@ -1219,6 +1226,7 @@ const layers = (
 ): EraReading['layers'] => ({ elementary, secondary, university })
 
 export const HEIAN_READING: Record<string, EraReading> = {
+  ...HEIAN_CHENGYU_BRIDGE_READINGS,
   'heian-1016-sessho': {
     quote: '長和五年正月廿九日，三條天皇讓位；二月七日帝踐祚，年八歲——外祖父道長由此得攝政之名。',
     source: '通說整理，非逐字引文：《御堂關白記》《小右記》《日本紀略》俱查無 Wikisource 正文（ja.wikisource 檢索該三書條頁不得）；讓位、踐祚之年月與年歲依通說，見事件 note',

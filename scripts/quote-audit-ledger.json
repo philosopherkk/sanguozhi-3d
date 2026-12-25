@@ -1760,9 +1760,9 @@
     "at": "2026-11-27"
   },
   "src/imperial/data/nanbeiPack.ts#nb-386-beiwei": {
-    "stamp": "c00bd238",
+    "stamp": "339d7541",
     "page": "資治通鑑/卷106",
-    "at": "2026-11-27"
+    "at": "2026-12-21"
   },
   "src/imperial/data/nanbeiPack.ts#nb-420-liuyu": {
     "stamp": "720724e4",
@@ -2323,6 +2323,316 @@
     "stamp": "483b8cf",
     "page": "資治通鑑/卷178",
     "at": "2026-12-15"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-304": {
+    "stamp": "b6fc06cf",
+    "page": "資治通鑑/卷085",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-311": {
+    "stamp": "e3661699",
+    "page": "資治通鑑/卷087",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-316": {
+    "stamp": "2b1b8ac7",
+    "page": "資治通鑑/卷089",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-317": {
+    "stamp": "ce16feaf",
+    "page": "資治通鑑/卷090",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#taixue-399": {
+    "stamp": "fd186b80",
+    "page": "魏書/卷2",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#sixue-438": {
+    "stamp": "987ab4c4",
+    "page": "宋書/卷93",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#nb-478": {
+    "stamp": "c36ad932",
+    "page": "宋書/卷97",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#wujing-505": {
+    "stamp": "362c6698",
+    "page": "梁書/卷48",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/suiPack.ts#sui-607": {
+    "stamp": "24200230",
+    "page": "隋書/卷81",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/suiPack.ts#sui-617": {
+    "stamp": "d0918a31",
+    "page": "資治通鑑/卷184",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/liaosongPack.ts#ls-979": {
+    "stamp": "31d38a91",
+    "page": "宋史/卷4",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/tangPack.ts#tang-756": {
+    "stamp": "8b549578",
+    "page": "資治通鑑/卷218",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/nanbeiPack.ts#feishui-383": {
+    "stamp": "d9dc2038",
+    "page": "資治通鑑/卷105",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/jinPack.ts#jin-266-fengjian": {
+    "stamp": "7fb6245b",
+    "page": "資治通鑑/卷079",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/minguoPack.ts#mg-1912": {
+    "stamp": "c793a6f6",
+    "page": "清帝遜位詔書",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/minguoPack.ts#mg-1943": {
+    "stamp": "efa885c7",
+    "page": "開羅宣言",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1898-wuxu": {
+    "stamp": "31957355",
+    "page": "清史稿/卷24",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1905-feikeju": {
+    "stamp": "5f593ea2",
+    "page": "停罷科舉詔",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1911": {
+    "stamp": "c9ba9b53",
+    "page": "清史稿/卷25",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/yuanMingQingPack.ts#ymq-1895-maguan": {
+    "stamp": "edf3612b",
+    "page": "清史稿/卷24",
+    "at": "2026-12-21"
+  },
+  "src/qinhan/data/chengyuBridge.ts#huoguang-m68": {
+    "stamp": "be6bc108",
+    "page": "漢書 (維基文庫點校本)/卷068",
+    "at": "2026-12-20"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qutu-m66": {
+    "stamp": "b2abe384",
+    "page": "漢書 (維基文庫點校本)/卷068",
+    "at": "2026-12-20"
+  },
+  "src/qinhan/data/chengyuBridge.ts#delong-32": {
+    "stamp": "98c584f1",
+    "page": "後漢書 (維基文庫點校本)/卷17",
+    "at": "2026-12-20"
+  },
+  "src/zhou/data/chengyuBridge.ts#guanbao": {
+    "stamp": "9cfbd852",
+    "page": "史記 (維基文庫點校本)/卷062",
+    "at": "2026-12-20"
+  },
+  "src/imperial/data/chengyuBridgeJin.ts#jin-303-huating": {
+    "stamp": "4e6bd878",
+    "page": "晉書 (維基文庫點校本)/卷054",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeJin.ts#jin-313-zhongliu": {
+    "stamp": "dae068e5",
+    "page": "晉書 (維基文庫點校本)/卷062",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeTao.ts#nb-406-wudou": {
+    "stamp": "cb3dbfb0",
+    "page": "晉書 (維基文庫點校本)/卷094",
+    "at": "2026-12-21"
+  },
+  "src/imperial/data/chengyuBridgeXue.ts#tang-662-sanjian": {
+    "stamp": "7da61fd3",
+    "page": "舊唐書 (維基文庫點校本)/卷83",
+    "at": "2026-12-21"
+  },
+  "src/data/timelineDetails.ts#207-longzhong": {
+    "stamp": "f58954c2",
+    "page": "三國志 (維基文庫點校本)/卷35",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-963-beijiu": {
+    "stamp": "c764ae08",
+    "page": "宋史 (維基文庫點校本)/卷250",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-1140-huanglong": {
+    "stamp": "926968f7",
+    "page": "宋史 (維基文庫點校本)/卷365",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeLiaosong.ts#ls-1010-huadi": {
+    "stamp": "28d68992",
+    "page": "宋史 (維基文庫點校本)/卷319",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-436-daojishi": {
+    "stamp": "99d9c958",
+    "page": "宋書 (維基文庫點校本)/卷43",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-337-dongchuang": {
+    "stamp": "133f1213",
+    "page": "晉書 (維基文庫點校本)/卷080",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeNanbei.ts#nb-498-zouji": {
+    "stamp": "2a61d19f",
+    "page": "南齊書 (維基文庫點校本)/卷26",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeTang.ts#tang-643-sanjing": {
+    "stamp": "72aa42d8",
+    "page": "資治通鑑 (維基文庫點校本)/卷196",
+    "at": "2026-12-24"
+  },
+  "src/imperial/data/chengyuBridgeTang.ts#tang-742-koumi": {
+    "stamp": "3d69c35a",
+    "page": "資治通鑑 (維基文庫點校本)/卷215",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m400-kezhou": {
+    "stamp": "69493c23",
+    "page": "呂氏春秋/卷十五",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m400-yaner": {
+    "stamp": "cf296c74",
+    "page": "呂氏春秋/卷二十四",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-lanyu": {
+    "stamp": "627e6d54",
+    "page": "韓非子/內儲說上七術",
+    "at": "2026-12-24"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qh-200-mangxiang": {
+    "stamp": "10e51cc2",
+    "page": "大般涅槃經_(三十六卷)/30",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-huashe": {
+    "stamp": "5b55a80d",
+    "page": "戰國策_(士禮居叢書本)/齊/二",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-712-katashi": {
+    "stamp": "ac8a3780",
+    "page": "古事記/中卷",
+    "at": "2026-12-24"
+  },
+  "src/qinhan/data/chengyuBridge.ts#qh-m200-qisi": {
+    "stamp": "5a176cbf",
+    "page": "史記 (維基文庫點校本)/卷105",
+    "at": "2026-12-24"
+  },
+  "src/zhou/data/chengyuBridge.ts#zq-m300-jingwa": {
+    "stamp": "153df389",
+    "page": "莊子/秋水",
+    "at": "2026-12-24"
+  },
+  "src/heian/data/chengyuBridge.ts#heian-803-jakuniku": {
+    "stamp": "926d17fa",
+    "page": "送浮屠文暢師序",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeAsuka.ts#as-700-ishin": {
+    "stamp": "3cd474bd",
+    "page": "六祖壇經/行由品",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-759-minawa": {
+    "stamp": "682ff1b3",
+    "page": "万葉集/第五巻",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeNara.ts#nr-720-chikuba": {
+    "stamp": "d1fbaf4d",
+    "page": "晉書 (維基文庫點校本)/卷077",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1845-ichigo": {
+    "stamp": "c709baca",
+    "page": "国体の本義",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1905-junin": {
+    "stamp": "988155f7",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1800-hana": {
+    "stamp": "74a492f7",
+    "page": "浮雲 (二葉亭四迷)",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1638-hotoke": {
+    "stamp": "c5236202",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1932-isseki": {
+    "stamp": "32c37c6e",
+    "page": "幽霊屋敷",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeAzuchi.ts#az-1600-uwasa": {
+    "stamp": "e704391b",
+    "page": "酒中日記",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1680-shichi": {
+    "stamp": "872e8e4f",
+    "page": "吾輩は猫である",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeModern.ts#mj-1899-gaden": {
+    "stamp": "380670df",
+    "page": "古琉球/三鳥問答",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1687-neko": {
+    "stamp": "1ebc1291",
+    "page": "半七捕物帳 第七巻/夜叉神堂",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1703-chushingura": {
+    "stamp": "b2b97b18",
+    "page": "半七捕物帳 第二巻/勘平の死",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1786-ishibashi": {
+    "stamp": "797e108d",
+    "page": "萬石浪人",
+    "at": "2026-12-24"
+  },
+  "src/japanEras/packs/chengyuBridgeEdo.ts#edo-1674-momokuri": {
+    "stamp": "ad499294",
+    "page": "桃の伝説",
+    "at": "2026-12-24"
+  },
+  "src/data/readingLayers.ts#207-longzhong": {
+    "stamp": "a6bb12c5",
+    "page": "三國志 (維基文庫點校本)/卷35",
+    "at": "2026-12-24"
   },
   "src/zhou/data/earlyDynasty.ts#zhou-chengzhou": {
     "stamp": "f04673e5",

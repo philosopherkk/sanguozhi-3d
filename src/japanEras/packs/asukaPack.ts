@@ -3,6 +3,7 @@ import type { JapanDeepDivePack } from '../deepDiveTypes'
 import { D, JP_DOMAINS, paintDomains } from '../jpDomains'
 import type { EraReading } from '../types'
 import { fact, noDetail, profile } from '../packHelpers'
+import { ASUKA_CHENGYU_BRIDGE_EVENTS, ASUKA_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeAsuka'
 
 const F = {
   court: '大王家',
@@ -83,6 +84,7 @@ const routes: MarchRoute[] = [
  * 第廿八；《續日本紀》卷第一／卷第五）；未逐字取得者寫「通說整理，非逐字引文」。
  */
 const READINGS: Record<string, EraReading> = {
+  ...ASUKA_CHENGYU_BRIDGE_READINGS,
   'as-538': {
     quote: '西蕃諸國，一皆禮之。豐秋日本，豈獨背也。',
     source:
@@ -480,6 +482,7 @@ export const ASUKA_PACK: JapanDeepDivePack = {
         '藤原京為首見有條坊制實跡的都城，「首個」之說通說如此，考古上坊條之完備程度仍有討論。',
       critical: true,
     },
+    ...ASUKA_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {
@@ -547,7 +550,10 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       population: fact('國造地帶無合併口數。', '日本古代史通說'),
       military: fact('各自分兵，無統一兵籍。', '日本古代史通說'),
       grain: fact('在地稻作。', '日本古代史通說'),
-      politics: fact('色塊表示尚未完全編入中央的地方。', '地圖圖例'),
+      politics: fact(
+        '色塊表示尚未完全編入中央的地方。',
+        '《日本書紀》各卷（國造・縣主等地方豪族記述，追述非戶籍）；地圖圖例示意',
+      ),
       economy: fact('在地經濟。', '日本古代史通說'),
     }),
   },

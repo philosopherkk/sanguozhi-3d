@@ -3,6 +3,7 @@ import type { JapanDeepDivePack } from '../deepDiveTypes'
 import { D, JP_DOMAINS, paintDomains } from '../jpDomains'
 import type { EraReading } from '../types'
 import { fact, noDetail, profile } from '../packHelpers'
+import { NARA_CHENGYU_BRIDGE_EVENTS, NARA_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeNara'
 
 const F = {
   court: '朝廷',
@@ -91,6 +92,7 @@ const routes: MarchRoute[] = [
  * 第卅六／第卅八；卷第一另見飛鳥槽 as-700 一條）。
  */
 const READINGS: Record<string, EraReading> = {
+  ...NARA_CHENGYU_BRIDGE_READINGS,
   'nr-710': {
     // 查證（2026-11-12）：引文已對 zh.wikisource 逐字核對
     // https://zh.wikisource.org/wiki/%E7%BA%8C%E6%97%A5%E6%9C%AC%E7%B4%80/%E5%8D%B7%E7%AC%AC%E4%BA%94
@@ -432,6 +434,7 @@ export const NARA_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '《續日本紀》；通說整理，非逐字引文',
     },
+    ...NARA_CHENGYU_BRIDGE_EVENTS,
   ],
   people: [
     {
@@ -474,14 +477,20 @@ export const NARA_PACK: JapanDeepDivePack = {
       population: fact('藤原氏不是獨立戶籍單位。', '日本古代史通說'),
       military: fact('仲麻呂能動員部分兵力，敗於764年。', '《續日本紀》', true),
       grain: fact('靠官職與莊園。無獨立倉斛。', '日本古代史通說'),
-      politics: fact('北家等支系長期掌政。', '日本古代史通說'),
+      politics: fact(
+        '北家等支系長期掌政。',
+        '《續日本紀》各卷（藤原氏任官與政爭記事，非獨立王國）；日本古代史通說',
+      ),
       economy: fact('莊園與貴族經濟。', '日本古代史通說'),
     }),
     [F.emishi]: profile({
       population: fact('東北未完全編戶，口數不詳。', '《續日本紀》系', true),
       military: fact('與朝廷軍屢有衝突。兵數不載。', '《續日本紀》', true),
       grain: fact('在地農業、狩獵。無租庸調總冊。', '日本古代史通說'),
-      politics: fact('色塊表示未納入完整律令支配的地帶。', '地圖圖例'),
+      politics: fact(
+        '色塊表示未納入完整律令支配的地帶。',
+        '《續日本紀》卷第八・第九・第卅六（征夷與城柵記事，東北未完全編戶）；地圖圖例示意',
+      ),
       economy: fact('與城柵貿易、朝貢關係複雜。', '日本古代史通說'),
     }),
   },

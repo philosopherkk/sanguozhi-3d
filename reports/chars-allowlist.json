@@ -358,5 +358,47 @@
     "char": "夸",
     "context": "埃卡特佩克與特諾奇蒂特蘭之君，一五〇二年卒",
     "reason": "夸烏特莫克乃阿茲特克末代君主 Cuauhtémoc 之譯音，夸係正體本字（opencc 夸→誇 乃譯音誤映，同新加坡法夸爾先例）；錨喺該行先至豁免。錨「埃卡特佩克與特諾奇蒂特蘭之君，一五〇二年卒」"
+  },
+  {
+    "file": "src/zhou/data/chengyuBridge.ts",
+    "char": "廪",
+    "context": "原文作「請爲王吹竽」「廪食」",
+    "reason": "《韓非子·內儲說上》維基文庫本作「廪食」，引文照原形。錨「原文作「請爲王吹竽」「廪食」」喺該行先至豁免"
+  },
+  {
+    "file": "src/zhou/data/chengyuBridge.ts",
+    "char": "廪",
+    "context": "原文「請爲王吹竽」「廪食以數百人」",
+    "reason": "同上：outcome 所引原文照維基文庫本。錨「原文「請爲王吹竽」「廪食以數百人」」喺該行先至豁免"
+  },
+  {
+    "file": "src/zhou/data/chengyuBridge.ts",
+    "char": "廪",
+    "context": "宣王說之，廪食以數百人。宣王死",
+    "reason": "classicQuote 逐字照《韓非子/內儲說上七術》維基文庫本。錨「宣王說之，廪食以數百人。宣王死」喺該行先至豁免"
+  },
+  {
+    "file": "src/zhou/data/chengyuBridge.ts",
+    "char": "廪",
+    "context": "原文作「請爲王吹竽」「廪食以數百人」「好一一聽之",
+    "reason": "大學層引原文照維基文庫本。錨「原文作「請爲王吹竽」「廪食以數百人」「好一一聽之」喺該行先至豁免"
+  },
+  {
+    "file": "src/zhou/data/chengyuBridge.ts",
+    "char": "廪",
+    "context": "廪是原文用字，我方敘述改用通行正體廩",
+    "reason": "說明原文用字與我方敘述用字之別，廪照原形。錨「廪是原文用字，我方敘述改用通行正體廩」喺該行先至豁免"
+  },
+  {
+    "file": "src/qinhan/data/chengyuBridge.ts",
+    "char": "脚",
+    "context": "其觸脚者，言象如木臼",
+    "reason": "classicQuote 逐字照《大般涅槃經 (三十六卷)/30》維基文庫本。錨「其觸脚者，言象如木臼」喺該行先至豁免"
+  },
+  {
+    "file": "src/qinhan/data/chengyuBridge.ts",
+    "char": "脚",
+    "context": "脚是原文用字，我方敘述改用通行正體腳",
+    "reason": "說明原文用字與我方敘述用字之別，脚照原形。錨「脚是原文用字，我方敘述改用通行正體腳」喺該行先至豁免"
   }
 ]

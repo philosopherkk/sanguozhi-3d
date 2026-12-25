@@ -4,6 +4,7 @@ import type { MarchRoute } from '../../data/marchRoutes'
 import type { DeepDiveDomain, JapanDeepDivePack } from '../deepDiveTypes'
 import type { EraEvent, EraPerson } from '../types'
 import { fact, profile } from '../packHelpers'
+import { MODERN_CHENGYU_BRIDGE_EVENTS, MODERN_CHENGYU_BRIDGE_READINGS } from './chengyuBridgeModern'
 
 const F = {
   jp: '日本（明治政府／日本國）',
@@ -551,6 +552,7 @@ const events: EraEvent[] = [
     factions: [F.jp], location: '日本·南西諸島', type: 'politics',
     source: '內閣府『國家安全保障戰略』（2022年12月16日）；防衛省『防衛白書』2023年版',
   },
+  ...MODERN_CHENGYU_BRIDGE_EVENTS,
 ]
 
 const WIKI = (t: string) => `https://zh.wikipedia.org/wiki/${t}`
@@ -1387,7 +1389,7 @@ Object.assign(DETAILS, {
 })
 
 
-const READINGS: Record<string, { quote: string; source: string; layers: { elementary: string; secondary: string; university: string } }> = {  'mj-1894-sino-japan': {
+const READINGS: Record<string, { quote: string; source: string; layers: { elementary: string; secondary: string; university: string } }> = {  ...MODERN_CHENGYU_BRIDGE_READINGS,  'mj-1894-sino-japan': {
     quote: '「朕茲ニ淸國ニ對シテ戰ヲ宣ス」',
     source:
       '《清國ニ対スル宣戦ノ詔勅》明治二十七年（1894）八月一日詔書首句（ja.wikisource 條目名採日本新字體），已逐字核對 ja.wikisource「原文」節，本文作「朕茲ニ淸國ニ對シテ戰ヲ宣ス」；同條「常用漢字版」僅字體差異，非文字不同。中文意譯見下方三層，原文不作逐字對譯。按：本條原寫「朕今陸海軍ニ勅シ清國ト戰爭狀態ニ在ルコヲ宣セシム」，該句查無於詔書本文，非原文，本輪已依核對結果改訂',
