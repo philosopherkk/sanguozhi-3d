@@ -258,7 +258,8 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato],
       location: '大和',
       type: 'politics',
-      source: '日本古代史研究通說',
+      source:
+        '《三國志》卷三十〈烏丸鮮卑東夷傳〉倭人條（三世紀中原側記述，非日本自述）；日本古代史研究通說。起始年約數，考古分期與文獻紀年不同軌',
       disputed: true,
       critical: true,
       note: '起始年約數；考古分期與文獻紀年不一致。本槽政權欄四系（ヤマト、九州勢力、出雲系、關東古墳群）與時代界並始於此年，故標 critical。',
@@ -272,7 +273,8 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato, F.kanto],
       location: '東海／關東',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《日本書紀》卷第七景行紀（720年成書之追述，東征不得當史實）；日本古代史通說。大型古墳東擴是否等於軍事征服，學界有爭議',
       disputed: true,
       note: '大型古墳東擴是否等於軍事征服，學界有爭議；本槽只記文化影響可見，不把示意邊界寫成一次征服。',
     },
@@ -285,7 +287,8 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato, F.kyushu],
       location: '瀨戶內',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《宋書》卷九十七〈夷貊下〉倭國傳（五世紀南朝側往來，非鐵器西線的同時行軍日誌）；日本古代史通說。地圖西線只表示交流方向',
       disputed: true,
       note: '鐵器與渡來文化經九州、瀨戶內進入畿內，屬交流示意；地圖西線只表示方向，不是一次行軍。',
     },
