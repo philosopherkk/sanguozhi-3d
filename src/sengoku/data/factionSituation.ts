@@ -84,7 +84,10 @@ export const SENGOKU_SITUATION: Record<SengokuFactionId, FactionProfile> = {
     population: fact('未被上列大名單獨著色的國人與小名，沒有合併人口。', '中文維基「戰國時代」'),
     military: fact('各自為戰，沒有統一兵籍。', '中文維基「戰國時代」'),
     grain: fact('在地年貢。', '中文維基「戰國時代」'),
-    politics: fact('色塊表示尚未歸入主要大名的地區。', '地圖圖例'),
+    politics: fact(
+      '色塊表示尚未歸入主要大名的地區。',
+      '《信長公記》《甫庵太閤記》《德川實紀》用以核對上列主要大名的政治歸屬；未歸入上列者在地圖上標「其他」，此為圖例分類，非諸書所立的政區名',
+    ),
     economy: fact('沒有跨國的財政。', '中文維基「戰國時代」'),
   },
 }
