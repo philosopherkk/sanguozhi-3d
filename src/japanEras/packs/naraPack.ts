@@ -477,14 +477,20 @@ export const NARA_PACK: JapanDeepDivePack = {
       population: fact('藤原氏不是獨立戶籍單位。', '日本古代史通說'),
       military: fact('仲麻呂能動員部分兵力，敗於764年。', '《續日本紀》', true),
       grain: fact('靠官職與莊園。無獨立倉斛。', '日本古代史通說'),
-      politics: fact('北家等支系長期掌政。', '日本古代史通說'),
+      politics: fact(
+        '北家等支系長期掌政。',
+        '《續日本紀》各卷（藤原氏任官與政爭記事，非獨立王國）；日本古代史通說',
+      ),
       economy: fact('莊園與貴族經濟。', '日本古代史通說'),
     }),
     [F.emishi]: profile({
       population: fact('東北未完全編戶，口數不詳。', '《續日本紀》系', true),
       military: fact('與朝廷軍屢有衝突。兵數不載。', '《續日本紀》', true),
       grain: fact('在地農業、狩獵。無租庸調總冊。', '日本古代史通說'),
-      politics: fact('色塊表示未納入完整律令支配的地帶。', '地圖圖例'),
+      politics: fact(
+        '色塊表示未納入完整律令支配的地帶。',
+        '《續日本紀》卷第八・第九・第卅六（征夷與城柵記事，東北未完全編戶）；地圖圖例示意',
+      ),
       economy: fact('與城柵貿易、朝貢關係複雜。', '日本古代史通說'),
     }),
   },

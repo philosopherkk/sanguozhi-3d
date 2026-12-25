@@ -550,7 +550,10 @@ export const ASUKA_PACK: JapanDeepDivePack = {
       population: fact('國造地帶無合併口數。', '日本古代史通說'),
       military: fact('各自分兵，無統一兵籍。', '日本古代史通說'),
       grain: fact('在地稻作。', '日本古代史通說'),
-      politics: fact('色塊表示尚未完全編入中央的地方。', '地圖圖例'),
+      politics: fact(
+        '色塊表示尚未完全編入中央的地方。',
+        '《日本書紀》各卷（國造・縣主等地方豪族記述，追述非戶籍）；地圖圖例示意',
+      ),
       economy: fact('在地經濟。', '日本古代史通說'),
     }),
   },
