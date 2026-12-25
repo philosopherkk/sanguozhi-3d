@@ -484,7 +484,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       role: '霸主',
       death: 1582,
       summary: '上洛、築安土，死於本能寺。',
-      source: '日本戰國通說',
+      source:
+        '《信長公記》卷六（元龜四年放逐義昭）、卷十五（天正十年本能寺；家臣太田牛一追想，非官方記錄）；日本戰國通說。本條不附逐字引文',
     },
     {
       id: 'az-hideyoshi',
@@ -495,7 +496,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       role: '關白·太閤',
       death: 1598,
       summary: '統一戰爭與朝鮮之役。',
-      source: '日本戰國通說',
+      source:
+        '《甫庵太閤記》卷三（山崎合戰）、卷十二（小田原；ja.wikisource 題《太閤記》，小瀨甫庵軍記，對話不作實錄）；《明史》卷三百二十〈朝鮮傳〉（稱關白平秀吉）；日本戰國通說',
     },
     {
       id: 'az-ieyasu',
@@ -506,7 +508,8 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
       role: '將軍',
       death: 1616,
       summary: '關原勝出，開江戶幕府；大坂之陣滅豐臣。',
-      source: '日本戰國通說',
+      source:
+        '《德川實紀·東照宮御實紀》卷二（桶狹間後與信長同盟）、卷四（小田原、關原）、卷五（慶長八年征夷大將軍宣下；十九世紀幕府官修，立場為德川正統）；《明史》卷三百二十〈朝鮮傳〉（家康求和）；日本戰國通說',
     },
     // 朝鮮之役人物（日·明·朝鮮三方）
     ...IMJIN_PEOPLE,
@@ -514,21 +517,21 @@ export const AZUCHI_PACK: JapanDeepDivePack = {
   situation: { ...SENGOKU_SITUATION, ...IMJIN_SITUATION },
   leadersByYear: {
     1573: [
-      { faction: '織田', name: '織田信長', role: '霸主', source: '日本戰國通說' },
-      { faction: '德川', name: '德川家康', role: '同盟', source: '日本戰國通說' },
+      { faction: '織田', name: '織田信長', role: '霸主', source: '《信長公記》卷六（元龜四年真木島退座與降伏；家臣太田牛一追想，非官方記錄）；日本戰國通說' },
+      { faction: '德川', name: '德川家康', role: '同盟', source: '《德川實紀·東照宮御實紀》卷二（清洲同盟；十九世紀幕府官修）；日本戰國通說' },
     ],
     1582: [
-      { faction: '豐臣', name: '羽柴秀吉', role: '主導', source: '日本戰國通說' },
+      { faction: '豐臣', name: '羽柴秀吉', role: '主導', source: '《信長公記》卷十五（本能寺後）；《甫庵太閤記》卷三（山崎合戰；小瀨甫庵軍記，對話不作實錄）；日本戰國通說' },
     ],
     1590: [
-      { faction: '豐臣', name: '豐臣秀吉', role: '關白', source: '日本戰國通說' },
-      { faction: '德川', name: '德川家康', role: '關東', source: '日本戰國通說' },
+      { faction: '豐臣', name: '豐臣秀吉', role: '關白', source: '《甫庵太閤記》卷十二（小田原；小瀨甫庵軍記，對話不作實錄）；《德川實紀·東照宮御實紀》卷四（小田原征伐）；日本戰國通說' },
+      { faction: '德川', name: '德川家康', role: '關東', source: '《德川實紀·東照宮御實紀》卷四（小田原後移封江戶；十九世紀幕府官修）；《甫庵太閤記》卷十二；日本戰國通說' },
     ],
     1600: [
-      { faction: '德川', name: '德川家康', role: '東軍', source: '日本戰國通說' },
+      { faction: '德川', name: '德川家康', role: '東軍', source: '《德川實紀·東照宮御實紀》卷四（關原；十九世紀幕府官修，立場為德川正統）；日本戰國通說。兵力不取定數' },
     ],
     1615: [
-      { faction: '德川', name: '德川家康', role: '大御所', source: '日本戰國通說' },
+      { faction: '德川', name: '德川家康', role: '大御所', source: '《德川實紀》（元和元年大坂之陣；十九世紀幕府官修。ja.wikisource《東照宮御實紀》轉錄僅見卷一至卷十，元和元年卷次本輪未逐字核對）；日本戰國通說' },
     ],
     ...IMJIN_LEADERS_BY_YEAR,
   },
