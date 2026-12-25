@@ -467,6 +467,7 @@ export const WUDAI_PACK: ImperialPack = {
       politics: '錢鏐以後，978年納土。',
       source: '《新五代史·吳越世家》；通說整理，非逐字引文',
       disputed: true,
+      note: '兩浙口數不詳。錢氏據兩浙至978年納土，本包下界在960年，色塊只示意浙江一帶，不是州縣實界。',
     },
     閩: {
       population: '福建口數不詳。',
@@ -475,6 +476,7 @@ export const WUDAI_PACK: ImperialPack = {
       politics: '王審知以後內亂，945年入南唐。',
       source: '《新五代史·閩世家》；通說整理，非逐字引文',
       disputed: true,
+      note: '福建口數不詳。王審知以後內亂，945年入南唐；色塊示意福建，不是州縣實界。',
     },
     南平: {
       population: '江陵一隅，無總冊。',
@@ -483,6 +485,7 @@ export const WUDAI_PACK: ImperialPack = {
       politics: '高季興以後，963年入宋。色塊只圈江陵，不是整個湖北。',
       source: '《新五代史·南平世家》；通說整理，非逐字引文',
       disputed: true,
+      note: '江陵一隅，無總冊。色塊只圈江陵，不是整個湖北。',
     },
     南漢: {
       population: '嶺南口數不詳。',

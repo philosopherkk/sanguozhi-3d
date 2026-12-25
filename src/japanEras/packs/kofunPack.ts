@@ -274,6 +274,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本古代史通說',
       disputed: true,
+      note: '畿內類型古墳影響可見於東海至關東。是否等於軍事征服，學界有爭議。起始年約數。',
     },
     {
       id: 'kf-400',
@@ -286,6 +287,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       type: 'politics',
       source: '日本古代史通說',
       disputed: true,
+      note: '鐵器、渡來文化經九州、瀨戶內進入畿內。地圖西線只表示交流方向，不是一次行軍。',
     },
     {
       id: 'kf-500',
@@ -323,6 +325,7 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       summary: '個人名多依《日本書紀》後期追述，不宜當實名年表。色塊代表畿內王權集團。',
       source: '日本古代史通說',
       disputed: true,
+      note: '個人名多依《日本書紀》後期追述，不宜當實名年表。色塊代表畿內王權集團。',
     },
   ],
   situation: {
