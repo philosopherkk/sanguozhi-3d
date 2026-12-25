@@ -25,7 +25,7 @@
   "audit:ranges": {
     "exit": 0,
     "fail": 0,
-    "warn": 182
+    "warn": 179
   },
   "audit:quotes": {
     "exit": 0,
