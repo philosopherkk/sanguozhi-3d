@@ -301,7 +301,10 @@ export const KOFUN_PACK: JapanDeepDivePack = {
       factions: [F.yamato],
       location: '大和',
       type: 'politics',
-      source: '日本古代史通說',
+      source:
+        '《日本書紀》卷第十七 繼體天皇廿二年條（720年成書之追述，磐井之亂屬六世紀前期；本圖五百年僅係王權集中過程的示意，非該事的實年）；日本古代史通說',
+      disputed: true,
+      note: '五百年只標王權趨向集中的段落，不是磐井之亂的實年。書紀為720年追述，詔詞與辭令不作當時文書；亂後屯倉見同卷廿二年條。',
     },
     {
       id: 'kf-527-iwai',
