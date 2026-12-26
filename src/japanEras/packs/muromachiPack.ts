@@ -313,7 +313,8 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       factions: [F.ashikaga, F.south],
       location: '京都／吉野',
       type: 'politics',
-      source: '日本中世史通說',
+      source:
+        '『建武式目』（建武三年施政綱目）；『梅松論』『太平記』（皆軍記文學，非史實記錄）；日本中世史通說',
     },
     {
       id: 'mu-1350',
@@ -323,7 +324,8 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       factions: [F.ashikaga, F.south],
       location: '畿內',
       type: 'war',
-      source: '日本中世史通說',
+      source:
+        '『園太曆』觀應元年條（洞院公賢日記，同時代記錄）；『太平記』卷第二十六（軍記文學，非史實記錄）；日本中世史通說',
       disputed: true,
       note: '擾亂跨多年；此地圖用1350作示意年。觀應擾亂為幕府內部尊氏與直義之爭，於地圖無政權出現或退出、南北兩朝格局不改，非關鍵事變，不標 critical；畿內動盪之影響見其後條目。',
     },
@@ -336,7 +338,8 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       factions: [F.ashikaga, F.south, F.north],
       location: '京都',
       type: 'politics',
-      source: '日本中世史通說',
+      source:
+        '『續神皇正統記』（室町後期史論，記明德三年南方御和睦、三種神器歸座；北朝正統立場）；日本中世史通說。合一條件另見足利義滿請文，本條不附逐字引文',
     },
     {
       id: 'mu-1441-kakitsu',
@@ -389,7 +392,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       role: '將軍',
       death: 1358,
       summary: '推翻建武政權，開室町幕府。',
-      source: '日本中世史通說',
+      source: '『梅松論』『太平記』（皆軍記文學，非史實記錄）；『建武式目』；日本中世史通說',
     },
     {
       id: 'mu-yoshimitsu',
@@ -400,7 +403,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       role: '將軍',
       death: 1408,
       summary: '南北朝合一前後的幕府高峰；金閣相關文化象徵。',
-      source: '日本中世史通說',
+      source: '『花營三代記』；『明德記』（明德之亂軍記，非史實記錄）；『續神皇正統記』；日本中世史通說',
     },
     {
       id: 'mu-go-daigo',
@@ -411,7 +414,8 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
       role: '南朝',
       death: 1339,
       summary: '建武中興失敗後據吉野。',
-      source: '日本中世史通說',
+      source:
+        '『增鏡』（歷史物語，記事止於1333年還幸）；『建武年間記』；『太平記』（軍記文學，非史實記錄）；『神皇正統記』；日本中世史通說',
     },
   ],
   situation: {
@@ -426,41 +430,53 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
         true,
       ),
       grain: fact('幕府財政靠料所與臨時課役，不是諸國年貢總倉。', '日本中世史通說'),
-      politics: fact('將軍居京都。南北朝合一後權威一度回升，應仁後崩壞。', '日本中世史通說'),
+      politics: fact(
+        '將軍居京都。南北朝合一後權威一度回升，應仁後崩壞。',
+        '『建武式目』；『花營三代記』（義滿・義持・義量三代幕府記錄）；『梅松論』（軍記文學，非史實記錄）；日本中世史通說',
+      ),
       economy: fact('京都土倉·酒屋是課稅對象；諸國年貢多在守護手裡。', '日本中世史通說'),
     }),
     [F.south]: profile({
       population: fact('吉野行在無全國口數。', '日本中世史通說'),
       military: fact('依皇黨與地方武士。兵力遠小於幕府全盛。', '日本中世史通說', true),
       grain: fact('在地支援。斛數不載。', '日本中世史通說'),
-      politics: fact('1336–1392 與北朝並立。', '日本中世史通說'),
+      politics: fact(
+        '1336–1392 與北朝並立。',
+        '『神皇正統記』（北畠親房，南朝正統論）；『太平記』（軍記文學，非史實記錄）；日本中世史通說',
+      ),
       economy: fact('無獨立全國財政。', '日本中世史通說'),
     }),
     [F.north]: profile({
       population: fact('京都北朝與公家人口不詳。', '日本中世史通說'),
       military: fact('軍事多依幕府。', '日本中世史通說'),
       grain: fact('公家莊園。', '日本中世史通說'),
-      politics: fact('持明院統在京，與幕府合作。', '日本中世史通說'),
+      politics: fact(
+        '持明院統在京，與幕府合作。',
+        '『園太曆』（洞院公賢日記，北朝公家記錄）；『梅松論』（幕府側軍記，非史實記錄）；日本中世史通說',
+      ),
       economy: fact('京中商業與莊園。', '日本中世史通說'),
     }),
     [F.shugo]: profile({
       population: fact('各守護領無合併口數。', '日本中世史通說'),
       military: fact('應仁時細川·山名等大軍在京，人數記載不一。', '《應仁記》', true),
       grain: fact('在地年貢。', '日本中世史通說'),
-      politics: fact('色塊表示地方守護／國人；1467年京中混戰。', '地圖圖例'),
+      politics: fact(
+        '色塊表示地方守護／國人；1467年京中混戰。',
+        '『建武式目』「諸國守護人殊可被擇政務器用事」條；《應仁記》（軍記文學，非史實記錄）；地圖圖例示意',
+      ),
       economy: fact('守護領國經濟，不是幕府總帳。', '日本中世史通說'),
     }),
   },
   leadersByYear: {
     1336: [
-      { faction: F.ashikaga, name: '足利尊氏', role: '將軍', source: '日本中世史通說' },
-      { faction: F.south, name: '後醍醐天皇', role: '南朝', source: '日本中世史通說' },
+      { faction: F.ashikaga, name: '足利尊氏', role: '將軍', source: '『建武式目』；『梅松論』『太平記』（軍記文學，非史實記錄）；日本中世史通說' },
+      { faction: F.south, name: '後醍醐天皇', role: '南朝', source: '『太平記』（軍記文學，非史實記錄）；『神皇正統記』；『建武年間記』；日本中世史通說' },
     ],
     1350: [
-      { faction: F.ashikaga, name: '足利尊氏', role: '將軍', source: '日本中世史通說' },
+      { faction: F.ashikaga, name: '足利尊氏', role: '將軍', source: '『園太曆』觀應元年條；『太平記』卷第二十六（軍記文學，非史實記錄）；日本中世史通說' },
     ],
     1392: [
-      { faction: F.ashikaga, name: '足利義滿', role: '將軍', source: '日本中世史通說' },
+      { faction: F.ashikaga, name: '足利義滿', role: '將軍', source: '『續神皇正統記』（記明德三年南方御和睦）；日本中世史通說' },
     ],
     1467: [
       {
@@ -469,7 +485,7 @@ export const MUROMACHI_PACK: JapanDeepDivePack = {
         role: '東西軍',
         source: '《應仁記》；通說整理，非逐字引文',
       },
-      { faction: F.ashikaga, name: '足利義政', role: '將軍', source: '日本中世史通說' },
+      { faction: F.ashikaga, name: '足利義政', role: '將軍', source: '《應仁記》（軍記文學，非史實記錄）；『後法興院記』（近衛政家日記，現存1466–1468）；『大乘院寺社雜事記』（尋尊日記，應仁元年條）；日本中世史通說' },
     ],
   },
   emptyHint: '此年無登錄專條。試 1336、1392、1467、1493。',
